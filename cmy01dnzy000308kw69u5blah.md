@@ -13,6 +13,8 @@ tags: javascript, ios, android, bluetooth, nextjs
 
 **Keep Bluetooth in a Client Component and your data fetching in a Server Component.** A Next.js server can look up an equipment record. Only the user’s phone can ask them to choose the accessory next to it.
 
+The Client Component starts device selection on the phone. The Next.js server can render the rest of the page without access to the peripheral. In a configured Despia build, [native iOS and Android Bluetooth](https://setup.despia.com/connectivity/web-bluetooth) can supply the Web Bluetooth interface through `navigator.bluetooth`. No Bluetooth SDK import is required.
+
 A common mistake is to add `'use client'` and then read `navigator.bluetooth` at the top of the file. Next.js can still pre-render the initial HTML. Put the hardware access inside the event handler so the first render has no browser dependency.
 
 ## Keep the route server-rendered
@@ -70,7 +72,7 @@ To isolate failures, run a production build first. A build-time navigator error 
 
 ## Before testing on iPhone and Android
 
-In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
+In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the API when it is missing and preserves an existing browser implementation. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
 ## Can the dashboard stay on your existing server?
 
