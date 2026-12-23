@@ -13,6 +13,8 @@ tags: javascript, ios, android, bluetooth, vercel
 
 **Compare the final origin of the connection screen with the URL configured in Despia.** Matching page content proves very little. Two Vercel deployments can serve the same JavaScript from different origins.
 
+Vercel serves the page. The installed app checks the page origin. The selected accessory communicates with the phone over BLE, so the data can stay on the phone until your code submits it. In a configured Despia build, [native iOS and Android Bluetooth](https://setup.despia.com/connectivity/web-bluetooth) can supply the Web Bluetooth interface through `navigator.bluetooth`. No Bluetooth SDK import is required.
+
 Imagine your release starts at `https://app.example.com`. After authentication the callback leaves the operator at `https://project.vercel.app/connect`. Both hosts use HTTPS, but the hostname changed. An embedded native feature restricted to the configured origin may disappear at precisely that step.
 
 ## Record the origin after every redirect
@@ -36,6 +38,21 @@ console.table(inspectBluetoothPage('https://app.example.com'))
 
 A path change from `/login` to `/connect` on the same origin is fine for this check. A different subdomain or a nondefault port changes the result. A positive API check alone does not identify who provided it, because an existing implementation can remain available.
 
+## Display the result on a phone without DevTools
+
+Add `<output id="ble-env"></output>` to the diagnostic route. Run this after the element and the previous helper are defined, replacing the example URL with the exact configured origin. Remove the diagnostic when finished.
+
+```javascript
+const report = inspectBluetoothPage('https://app.example.com')
+document.querySelector('#ble-env').textContent = [
+  report.actual,
+  report.matches ? 'Origin matches' : 'Origin mismatch',
+  report.topLevel ? 'Main page' : 'Inside a frame',
+  report.secure ? 'Secure context' : 'Insecure context',
+  report.chooser ? 'Picker API present' : 'Picker API missing'
+].join(' · ')
+```
+
 ## Separate staging from production
 
 Use the [Vercel environment guide](https://vercel.com/docs/deployments/environments) to identify which deployment your domain serves. Test preview changes with a separate staging configuration. Keep the production app pointed at its stable host. Configure the authentication return URL to land on the correct host and check a direct link into the connection screen.
@@ -47,7 +64,7 @@ If both now show the chooser, move to accessory filters. DNS changes will not ma
 
 ## Before testing on iPhone and Android
 
-In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
+In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the API when it is missing and preserves an existing browser implementation. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
 ## Which URL belongs in the release checklist?
 
