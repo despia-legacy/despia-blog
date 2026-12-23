@@ -1,7 +1,7 @@
 ---
 title: "Next.js Web Bluetooth on iOS and Android with the App Router"
-seoTitle: "Next.js Bluetooth in a Client Component on iOS and Android"
-seoDescription: "Keep Next.js Server Components for data and put the BLE picker in a client island. Read a battery without touching navigator during SSR."
+seoTitle: "Next.js Web Bluetooth for iOS and Android Apps"
+seoDescription: "Add a BLE sensor button to the Next.js App Router with Despia. Keep server rendering and read the battery from a client tap."
 datePublished: 2026-12-23T11:15:26.750Z
 cuid: cmy01dnzy000308kw69u5blah
 slug: nextjs-web-bluetooth-app-router
@@ -72,6 +72,14 @@ To isolate failures, run a production build first. A build-time navigator error 
 
 In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
-[Build a Next.js mobile app with Despia](https://despia.com/)
+## Can the dashboard stay on your existing server?
+
+Keep the equipment query and account checks on the server. Send a serializable asset label to the button. If users can move from kit A to kit B without a full navigation, key the button by asset ID so the old percentage cannot follow them. Require confirmation before saving a value against the new kit.
+
+[Check the final Vercel origin](https://blog.despia.com/vercel-web-bluetooth-origin-debugging) after production sign-in if the picker disappears.
+
+For a missing picker, [trace the tap and check user activation](https://blog.despia.com/claude-code-web-bluetooth-debugging) before changing the API route.
+
+[Connect your Next.js deployment to Despia](https://despia.com/) and test the signed-in route on iOS and Android.
 
 *Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
