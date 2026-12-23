@@ -11,7 +11,9 @@ tags: javascript, ios, android, bluetooth, webflow
 
 ---
 
-**A Wized app can show a BLE reading in a Webflow design without loading a separate Bluetooth library.** Wized manages the displayed state. The page uses `navigator.bluetooth` to talk to the nearby accessory inside Despia.
+**A Wized app can show a BLE reading in a Webflow design without loading a separate Bluetooth library.** Wized manages the displayed state. 
+
+The Webflow button starts the native picker. Your handler reads the bytes and writes a number into Wized. Only a later save action needs to contact your backend. In a configured Despia build, [native iOS and Android Bluetooth](https://setup.despia.com/connectivity/web-bluetooth) can supply the Web Bluetooth interface through `navigator.bluetooth`. No Bluetooth SDK import is required.
 
 ## Create a local result before saving anything
 
@@ -57,6 +59,19 @@ window.Wized.push((Wized) => {
 </script>
 ```
 
+## Display the candidate without losing a zero reading
+
+For a plain JavaScript output, add `<output id="ble-preview"></output>` beside the button. Put this helper inside the Wized callback after `const v = Wized.data.v`. Call `renderCandidate()` after each assignment to `v.ble_percent`. Both `null` and `undefined` mean there is no candidate. A numeric zero still displays as `0%`.
+
+```javascript
+function formatBattery(percent) {
+  return percent == null ? 'No reading' : percent + '%'
+}
+function renderCandidate() {
+  document.querySelector('#ble-preview').textContent = formatBattery(v.ble_percent)
+}
+```
+
 ## Why not open the picker from requestend?
 
 A completed network request can arrive long after the click. Wized’s initialization callback should attach the button handler. The user’s tap should open the chooser. If you need to load a member profile first, finish loading it before enabling the button.
@@ -66,7 +81,7 @@ For a member portal, keep the selected record fixed while the reading is pending
 
 ## Before testing on iPhone and Android
 
-In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
+In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the API when it is missing and preserves an existing browser implementation. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
 ## Can two members safely share a checkout tablet?
 
