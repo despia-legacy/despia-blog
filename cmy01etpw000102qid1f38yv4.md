@@ -1,7 +1,7 @@
 ---
 title: "Wized and Webflow Bluetooth: Put a BLE Reading in the Data Store"
-seoTitle: "Wized Web Bluetooth on Webflow with Despia"
-seoDescription: "Read a BLE battery from a Webflow button and update Wized variables. Keep the native picker inside a user gesture and handle late requests."
+seoTitle: "Wized and Webflow BLE Battery Reads with Despia"
+seoDescription: "Connect a Webflow button to a BLE device and display the result in Wized. Confirm the active record before saving a reading."
 datePublished: 2026-12-23T11:16:20.843Z
 cuid: cmy01etpw000102qid1f38yv4
 slug: wized-webflow-ble-battery
@@ -68,6 +68,14 @@ For a member portal, keep the selected record fixed while the reading is pending
 
 In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
-[Build a Wized and Webflow mobile app with Despia](https://despia.com/)
+## Can two members safely share a checkout tablet?
+
+Start a read for member A, then test what happens if the account changes before the chooser closes. Either block that change during the request or discard the result using a record check. The example assumes a stable record. Keep the server responsible for authorizing each save.
+
+[Check the Webflow name filter](https://blog.despia.com/webflow-bluetooth-device-filter) if a compatible model is missing from the chooser.
+
+If the project uses WeWeb instead, [return the result from a WeWeb action](https://blog.despia.com/weweb-native-bluetooth-workflow) rather than assigning Wized variables.
+
+[Build a Wized mobile app with Despia](https://despia.com/) and test the shared-tablet workflow.
 
 *Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
