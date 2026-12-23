@@ -1,13 +1,13 @@
 ---
 title: "Why Your Lovable App Still Shows the Old Screen After Publish"
-seoTitle: "Lovable OTA Updates: Why Your App Still Shows Old UI"
-seoDescription: "Troubleshoot Lovable OTA updates in a Despia app. Check the live URL, service worker and local server to find out why a phone still shows the old screen."
+seoTitle: "Lovable OTA Updates on iOS and Android with Despia"
+seoDescription: "Fix stale Lovable screens in a Despia mobile app. Check the published URL, service worker and local server before a rebuild."
 datePublished: 2026-12-23T09:30:00.000Z
 cuid: cmxzxn28p000208ld5latgwqm
 slug: lovable-ota-updates
 cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc845368-b284-4aef-8914-977dfeec9fea.png
 ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc845368-b284-4aef-8914-977dfeec9fea.png
-tags: ios, android, webview, lovable
+tags: ios, android, webview, ota, lovable
 
 ---
 
@@ -92,6 +92,10 @@ For a value that requires biometric confirmation, the [Vault reference](https://
 
 Follow [Despia’s update guide](https://setup.despia.com/best-practices/updates/overview) for the delivery mode you use. Confirm the new label and the actual fix on the same installation that showed the bug.
 
-[Explore Despia for iOS and Android](https://despia.com/) if you want to keep shipping layout fixes from your existing web project.
+## Does a new hardware feature need another build?
+
+Suppose your release changes the label layout and adds Bluetooth printing. The layout can come from your published site. A binary missing the Bluetooth capability still needs a native release. Verify the two changes separately using the [printer integration checklist](https://blog.despia.com/lovable-bluetooth-label-printer-ios-android) and compare the [Lovable Native and Despia release paths](https://blog.despia.com/lovable-native-vs-despia).
+
+[Build your Lovable mobile app with Despia](https://despia.com/) and verify a small layout fix on the installed app.
 
 *Technical references checked on December 22, 2026. The JavaScript examples were checked with simulated responses. Test the native behavior in your own configured build before release.*
