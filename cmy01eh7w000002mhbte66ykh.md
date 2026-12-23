@@ -1,7 +1,7 @@
 ---
-title: "Web Bluetooth in Plain HTML: Read a BLE Battery Without npm"
-seoTitle: "Web Bluetooth HTML Example for iPhone and Android"
-seoDescription: "Read a BLE battery in plain JavaScript with Despia. Test the device picker, GATT connection and characteristic without npm."
+title: "How to Get Native Bluetooth in a WebView Mobile App on iOS and Android"
+seoTitle: "Native Bluetooth in a WebView Mobile App on iOS and Android"
+seoDescription: "Add native Bluetooth in a WebView mobile app with Despia. Test a real BLE connection on iOS and Android with one HTML file and no Bluetooth SDK import."
 datePublished: 2026-12-23T11:16:04.625Z
 cuid: cmy01eh7w000002mhbte66ykh
 slug: html-web-bluetooth-ble-javascript
@@ -11,29 +11,27 @@ tags: javascript, ios, html, android, bluetooth
 
 ---
 
-**You can test Web Bluetooth with one HTML file.** Publish this file on your configured HTTPS host. In a Bluetooth-enabled Despia build, use `navigator.bluetooth` from a tap. You can skip npm, UMD and ES module imports for this feature.
+Your Bluetooth button works on a laptop. You put the same page inside a WebView wrapper, open it on an iPhone and find that `navigator.bluetooth` is missing. **Despia lets you keep the web page and ship a mobile app with native Bluetooth on iOS and Android.**
 
-Choose an accessory that advertises Battery Service (0x180F) and exposes a readable Battery Level (0x2A19). The first number identifies a group of features. The second identifies the value to read within that group.
+## Can I fix a missing Bluetooth API with a script tag?
 
-## Is this Web Bluetooth or native Bluetooth?
+A script can give your page a JavaScript function. Something on the phone still has to ask for permission, discover nearby accessories and connect to the one the user chooses. If the current WebView app has no native implementation for that work, a CDN script alone cannot supply it.
 
-**Web Bluetooth is the JavaScript interface. Despia can supply the native iOS or Android implementation behind it.** In a Bluetooth-enabled build, Despia makes the API available to the configured HTTPS main page when the web engine lacks it. If the engine already implements Web Bluetooth, Despia preserves that implementation. Testing for `navigator.bluetooth` alone cannot identify the provider.
+That’s the part Despia adds. Your site runs in WKWebView on iOS and a Chromium-based WebView on Android. In a Bluetooth-enabled build, Despia supplies the Web Bluetooth interface on the configured HTTPS main page when the engine lacks it. An existing browser implementation stays in place.
 
-| Your JavaScript | What happens when Despia supplies the API |
-| --- | --- |
-| `requestDevice()` in a tap handler | The phone presents a native picker for matching accessories and handles permission as needed. |
-| `device.gatt.connect()` | The phone acts as the BLE central and connects to the selected accessory. |
-| `getPrimaryService()` and `getCharacteristic()` | The app locates a service and a value exposed by that accessory. |
-| `readValue()` | Your code gets a `DataView` containing the bytes read from the device. |
-| `disconnect()` | The example releases its connection after the read. |
+**Web Bluetooth is the API you write against. Native Bluetooth is how Despia carries out the work.** The same JavaScript can open a native picker, connect to an accessory and receive the bytes it returns. No Bluetooth npm package, URL scheme or separate Swift and Kotlin implementations are required from you.
 
-For Battery Level, a single byte of `0x55` means 85%. The same byte in a vendor-specific service might mean something else. The manufacturer defines that format.
+## What if I already shipped a WebView wrapper?
 
-## Prepare the phone before you paste the example
+If you own its native source, you can implement BLE in both projects and expose the operations to JavaScript yourself. That gives you control over the native code and its maintenance.
 
-In Despia Studio, enable **Addons → Bluetooth**, set a specific iOS permission message and install a fresh build. Save the following as `battery.html` on the configured HTTPS origin. Open it directly in the installed app, in the foreground, on a physical phone. An iframe or a local file cannot exercise Despia’s integration. Android 12 and later use Nearby devices permission. Earlier Android versions need fine location permission in the build and may need Location Services enabled. See [Despia’s Bluetooth setup](https://setup.despia.com/connectivity/web-bluetooth).
+With Despia, point a project at your existing HTTPS site, turn on **Addons → Bluetooth**, set an iOS permission message and install a fresh build. Your web app stays the source of truth. You can [export the Xcode and Android Studio projects](https://setup.despia.com/introduction) if you later need to maintain the native side yourself.
 
-## A single page that reports the failing step
+A website deployment cannot retrofit Bluetooth into an old binary. If you are replacing an app already in the stores, [check your app identifiers and signing access](https://setup.despia.com/lovable/ownership) before planning the update.
+
+## One HTML file tells you how far the phone gets
+
+Save this as `battery.html` and serve it on the configured HTTPS origin. Open it directly in the installed app on a physical phone. Choose an accessory that advertises Battery Service (`0x180F`) and exposes a readable Battery Level (`0x2A19`).
 
 ```html
 <!doctype html>
@@ -82,25 +80,22 @@ read.onclick = async () => {
 </html>
 ```
 
-## What should the output show?
+If the accessory returns the byte `0x55`, the screen shows 85%. The 20% warning is a decision in your HTML. You can change that threshold in the next web deployment without changing the native Bluetooth implementation.
 
-A reading of 15 shows `15% · Low battery`. The 20% threshold is a UI choice in this example. It does not come from the operating system. Zero is a valid reading. A two-byte payload or a number above 100 produces `Read percentage · RangeError`.
+## The last message tells you what to fix
 
-If selection fails, check the tap, permissions and advertisement first. If the error starts with `Find Battery Level`, the device already connected. Check its characteristic list before changing the app’s domain. Despia supports foreground BLE central operations. Bluetooth Classic and continuous background tracking need a different approach.
+| Last step | What to check |
+| --- | --- |
+| Check HTTPS and Bluetooth support | Confirm the installed build includes Bluetooth. Compare the final origin after login and open the page outside any iframe. |
+| Choose device | Start directly from a tap. Check permissions and confirm the accessory advertises the service in the filter. |
+| Connect | Wake the accessory and check whether another phone is holding its connection. |
+| Find Battery Level | Check the characteristic UUID against the device manual. |
+| Read percentage | The example expects exactly one byte from 0 to 100. A custom sensor may use a different format. |
 
-## The picker is empty. Should I change the filter?
+Android 12 and later ask for Nearby devices. Earlier Android versions require fine location permission in the build and may need Location Services enabled. On iOS, if the API disappears when incoming links are enabled, [Despia’s troubleshooting guidance](https://setup.despia.com/connectivity/web-bluetooth#enable-bluetooth) calls for a fresh V3 staging build.
 
-A peripheral may expose Battery Service after connection without advertising it. If the vendor confirms a name prefix, try `filters: [{ namePrefix: 'YourVendor' }]` with `optionalServices: [0x180f]` in the same options object. Replace the prefix. [MDN explains how service access follows the request](https://developer.mozilla.org/en-US/docs/Web/API/Bluetooth/requestDevice).
+The phone acts as a BLE central. This covers foreground operations such as [reading a gauge in React](https://blog.despia.com/react-web-bluetooth-gatt-reconnect) or [printing a label from Lovable](https://blog.despia.com/lovable-bluetooth-label-printer-ios-android). A Bluetooth Classic printer or an unattended background tracker has different requirements.
 
-If discovery works but the reading fails, check whether this characteristic supports a read. A one-byte battery percentage is specific to this example. Do not use that decoder for a multibyte temperature or weight measurement.
+## Test your WebView mobile app with one accessory
 
-
-## What should a hardware vendor demonstrate?
-
-Ask for a live read on the accessory you plan to ship. Record the advertised service, the readable characteristic and the expected byte format. The example accepts one byte from 0 to 100. A temperature probe with a different payload needs its own decoder, even if discovery succeeds.
-
-
-
-[Build an iOS and Android app from your HTML with Despia](https://despia.com/) and repeat the test on both phones. Follow the [iOS build guide](https://setup.despia.com/deployment/apple-ios/automatic) and [Android build guide](https://setup.despia.com/deployment/google-android/automatic).
-
-*Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
+[Check the supported Bluetooth operations](https://setup.despia.com/connectivity/web-bluetooth) and [build with Despia](https://despia.com/). Start with the same HTTPS page and the same accessory on both phones.
