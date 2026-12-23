@@ -7,7 +7,7 @@ cuid: cmy02ojat000208jr2tnn1f3t
 slug: move-off-lovable
 cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/aa2fb588-1880-400b-ad39-17cbc9bb1b2f.png
 ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/aa2fb588-1880-400b-ad39-17cbc9bb1b2f.png
-tags: android-app-development, ios, android, lovable
+tags: android-app-development, ios, android, app-store, lovable
 
 ---
 
