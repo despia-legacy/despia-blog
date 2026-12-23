@@ -1,7 +1,7 @@
 ---
-title: "Connect a Bluetooth Label Printer to a Lovable App on iPhone and Android"
-seoTitle: "Lovable Bluetooth Label Printing for iOS and Android"
-seoDescription: "Connect a Lovable app to a BLE label printer with Despia. Check the write mode, packet limit and printed result before a rollout."
+title: "How to Add Native Bluetooth to Your Lovable Mobile App"
+seoTitle: "Native Bluetooth in a Lovable Mobile App with Despia"
+seoDescription: "Add native Bluetooth in a Lovable mobile app with Despia. Connect a BLE label printer on iOS and Android and keep your existing order and label screens."
 datePublished: 2026-12-23T11:15:16.965Z
 cuid: cmy01dgfz000608jtbe4vd674
 slug: lovable-bluetooth-label-printer-ios-android
@@ -11,21 +11,29 @@ tags: javascript, ios, android, bluetooth, lovable
 
 ---
 
-**You can keep a Lovable web label designer and use native BLE printing in a Despia app.** Despia exposes `navigator.bluetooth` on the configured HTTPS page. The printer still needs a compatible Bluetooth Low Energy service and a command format your app understands.
+You can now add **native Bluetooth to your Lovable mobile app** and print labels on iPhone and Android. With Despia, the operator can open an order, choose a nearby BLE printer and print from the label designer you already built in Lovable. Change the barcode layout in Lovable and both installed apps can load the updated design.
 
-Despia’s [December 22 changelog](https://setup.despia.com/changelog) reports printing on a REEKON P1L on both platforms with a compatible integration. That result applies to that implementation. A Bluetooth logo on another printer is insufficient evidence.
+## Can I keep my Lovable web app?
 
-## Start with the printer manual
+Yes. [Lovable’s mobile builder](https://docs.lovable.dev/features/mobile-apps) uses Expo and React Native. That makes sense if you want a separate mobile interface. For a working web label designer, we’d keep the designer and add native Bluetooth to the app that runs it.
 
-Find four things before prompting Lovable. You need the advertised service UUID, the write characteristic UUID, the maximum packet size and the printer’s label protocol. Ask the vendor whether printing uses BLE or Bluetooth Classic. Despia’s Web Bluetooth path supports the former.
+Despia builds iOS and Android apps from your published Lovable URL. The page calls `navigator.bluetooth.requestDevice()`. Where the web engine lacks the API, Despia supplies the native picker, BLE connection and characteristic writes behind that JavaScript interface. You don’t install a Bluetooth package in Lovable.
 
-[Publish the Lovable website](https://docs.lovable.dev/features/publish) and configure its stable HTTPS origin in Despia. Enable **Addons → Bluetooth**, describe label printing for the iOS permission prompt and install a new native build on each device. Use the main page on a real phone. This guide concerns the existing web UI. [Lovable’s Expo and React Native builder](https://docs.lovable.dev/features/mobile-apps) uses a separate mobile interface.
+## Which Bluetooth printers work?
 
-## Give Lovable a precise implementation task
+[Despia documents a REEKON P1L printing labels on both platforms](https://setup.despia.com/connectivity/web-bluetooth#check-a-printer-connection) with an app that implements its protocol. That last detail matters. The phone can deliver bytes to a printer and still produce a blank label if the bytes are in the wrong format.
 
-> Add Connect printer and Print one test label as separate actions. Start the native picker in the Connect click handler. Use only the service, characteristic and packet format supplied by the manufacturer. If any are missing, tell me which ones. Never invent the bytes or retry an ambiguous print automatically.
+Before you order hardware, get the BLE service UUID, write characteristic UUID, packet limit and label protocol from the manufacturer. A Bluetooth Classic-only printer needs a different integration.
 
-The following helpers assume the device advertises the supplied service. Pass a full 128-bit service UUID string, a full 128-bit characteristic UUID string and an array of correctly framed Uint8Array packets from your printer integration.
+## Give Lovable a connection test before asking it to print
+
+Connect the published HTTPS URL in Despia Studio. Enable **Addons → Bluetooth**, add a purpose message for iOS and install fresh builds on physical phones. Use the order screen in the installed app. A Lovable editor preview cannot demonstrate the native picker.
+
+Here’s the prompt we’d use with the printer manual attached.
+
+> Keep the existing label preview. Add a Check printer button beside Print. Use the service and characteristic from the manufacturer’s BLE guide. If either is missing, ask me for it. Show the supported write modes before sending any print data. Keep Print disabled until we have a working encoder for this printer.
+
+Save this as `printer.js`. The picker filter assumes the printer advertises the service. Use the full UUID strings from the manual.
 
 ```javascript
 async function choosePrinter(serviceId, writeId) {
@@ -55,24 +63,60 @@ async function sendLabel(output, packets, limit) {
     } else throw new Error('This characteristic cannot accept writes')
   }
 }
+
+export { choosePrinter, sendLabel }
 ```
 
-Call `choosePrinter` directly from the tap. Keep its result in page memory. Disable the print button while sending and handle any vendor-required pacing or status checks between packets. A write without response indicates local submission. Even an acknowledged write cannot tell you that paper advanced.
+To try the connection independently, serve this as `check.html` beside `printer.js` on the configured origin. It sends no print data.
 
-## Avoid printing the same order twice
+```html
+<form id="printer-check">
+  <label>Service UUID <input name="service" required></label>
+  <label>Write characteristic UUID <input name="outputId" required></label>
+  <button type="submit">Check printer</button>
+  <output aria-live="polite"></output>
+</form>
+<script type="module">
+import { choosePrinter } from './printer.js'
+const form = document.querySelector('#printer-check')
+const button = form.querySelector('button')
+const result = form.querySelector('output')
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (button.disabled) return
+  let printer
+  button.disabled = true
+  result.textContent = 'Checking…'
+  try {
+    printer = await choosePrinter(
+      form.elements.service.value.trim(),
+      form.elements.outputId.value.trim()
+    )
+    const p = printer.output.properties
+    const modes = []
+    if (p.write) modes.push('with response')
+    if (p.writeWithoutResponse) modes.push('without response')
+    result.textContent = modes.length
+      ? 'Writable ' + modes.join(' and ')
+      : 'No supported write mode'
+  } catch (error) {
+    result.textContent = 'Printer check failed · ' + error.name
+  } finally {
+    printer?.device.gatt.disconnect()
+    button.disabled = false
+  }
+}
+</script>
+```
 
-Print one label. Inspect roll dimensions and scan the QR code before enabling a batch. If the connection drops, mark the job as unconfirmed and ask the operator to inspect the output. On reconnect, discover the service and characteristic again. Disconnect with `device.gatt.disconnect()` when done.
+## Why did the write succeed but the label never came out?
 
-You can reuse a selected device in the same open document. After a reload, invite the operator to choose it again. Keep the app in the foreground throughout printing.
+The connection test tells you which writes are available. For the actual Print action, call `choosePrinter` from a tap, then pass its `output` to `sendLabel(output, packets, limit)` with the encoded `Uint8Array` packets and the vendor’s limit in bytes. Close the connection in a `finally` block after the job or keep it for the next order while the page stays open.
 
-## Can you use your current warehouse printer?
+The helper prefers writes with a response. Follow the manual if your printer requires a different mode, a pause or an acknowledgment between packets. A write without response only confirms local submission. Inspect the first label and scan the barcode before printing a batch. If the connection drops after a write, check the roll before retrying the order.
 
-Request a sample job from the manufacturer for the exact firmware and label stock. Confirm whether the printer accepts writes with a response, without one, or both. If both are available, follow the vendor’s protocol. The example above prefers writes with a response. Insert any required acknowledgments or delays before sending the next packet.
+Once that works, you can change the label layout in Lovable and [ship the web update](https://blog.despia.com/lovable-ota-updates) without rebuilding the Bluetooth integration.
 
-[Compare the Lovable mobile release options](https://blog.despia.com/lovable-native-vs-despia) if your team also changes the label designer each week.
+## Print your first label from Lovable
 
-If a coding assistant needs the exact methods, [connect Despia documentation in Lovable](https://blog.despia.com/despia-mcp-in-lovable) and give it the printer protocol separately.
-
-[Build a Lovable printing pilot with Despia](https://despia.com/) and verify a physical label before ordering more printers. See [Despia for Lovable](https://setup.despia.com/platform-support/lovable).
-
-*Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
+[Connect your Lovable project to Despia](https://setup.despia.com/lovable/how-it-works) and [build your mobile app](https://despia.com/). Start with the printer and label stock your team actually uses.
