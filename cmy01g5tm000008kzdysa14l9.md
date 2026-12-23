@@ -1,7 +1,7 @@
 ---
 title: "Laravel and Bluetooth: Read a BLE Sensor Into a Blade Form"
-seoTitle: "Laravel Blade Bluetooth Readings on iOS and Android"
-seoDescription: "Connect a nearby BLE sensor in JavaScript, prefill a Blade form and validate the confirmed reading in Laravel before saving."
+seoTitle: "Laravel Bluetooth for iOS and Android with Blade"
+seoDescription: "Read a BLE sensor into a Laravel inspection form with Despia. Keep manual entry, confirmation and server validation."
 datePublished: 2026-12-23T11:17:23.158Z
 cuid: cmy01g5tm000008kzdysa14l9
 slug: laravel-blade-web-bluetooth
@@ -77,6 +77,14 @@ Test a zero reading, a value above 100 and an expired session. Also check that p
 
 In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
-[Keep Laravel hosted and add native device access with Despia](https://despia.com/)
+## How should a field team handle manual overrides?
+
+If the distinction matters for reporting, keep the measured candidate separate from the editable value and ask for a reason when they differ. Store who confirmed the result. Client-supplied metadata cannot establish the physical origin of the reading.
+
+[Handle a replaced inspection form](https://blog.despia.com/htmx-web-bluetooth-swap) if the site loads the next job without a full page reload.
+
+For older pages that load forms through AJAX, use [a delegated jQuery picker](https://blog.despia.com/jquery-web-bluetooth-device-picker) instead of binding a new listener on each response.
+
+[Build a Laravel mobile app with Despia](https://despia.com/) and verify the complete inspection flow.
 
 *Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
