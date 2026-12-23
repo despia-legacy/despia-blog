@@ -60,7 +60,7 @@ Compare the report with the old deployment before asking the agent to make chang
 
 | Area | What to inspect | Test on an existing installation |
 | --- | --- | --- |
-| SDK | One npm import or CDN loader per entry point, plus the lockfile or pinned URL | Save a favorite and check for a single haptic |
+| SDK | One NPM import or CDN loader per entry point, plus the lockfile or pinned URL | Save a favorite and check for a single haptic |
 | Billing | Stable RevenueCat external ID and entitlement name | A paying test account can reopen its plan without buying again |
 | Push | Session endpoint, OneSignal App ID and notification path | A test message opens the right account’s order |
 | Preferences | Original vault key and return field | A reader’s large-text setting survives the change |
