@@ -1,7 +1,7 @@
 ---
 title: "How to Make Lovable Deep Links Open the Right Screen"
 seoTitle: "Lovable Deep Links for iOS and Android With Despia"
-seoDescription: "Set up Lovable deep links with Despia. Verify your iOS and Android domains, preserve the destination through login and test what happens on a cold launch."
+seoDescription: "Open the right Lovable screen on iOS and Android with Despia. Verify domains, preserve login redirects and test cold starts."
 datePublished: 2026-12-23T11:51:51.560Z
 cuid: cmy02ohsq000307jq8xwehza4
 slug: lovable-deep-links
