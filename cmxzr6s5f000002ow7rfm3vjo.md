@@ -1,7 +1,7 @@
 ---
 title: "How to Connect Despia MCP in Lovable and Verify It Works"
-seoTitle: "Despia MCP in Lovable: Connect and Test Your First Call"
-seoDescription: "Connect Despia MCP in Lovable, verify an SDK lookup and add haptic feedback after a successful save. Test the result on an installed iOS or Android app."
+seoTitle: "Connect Despia MCP to Lovable for iOS and Android"
+seoDescription: "Connect Lovable to Despia docs and test a haptic response with despia-native. Learn when a feature uses a browser API instead."
 datePublished: 2026-12-23T06:30:00.000Z
 cuid: cmxzr6s5f000002ow7rfm3vjo
 slug: despia-mcp-in-lovable
@@ -101,6 +101,10 @@ If reopening the list makes the phone vibrate, check whether the call runs whene
 
 [Connect your published Lovable site to Despia](https://setup.despia.com/lovable/how-it-works) and run those four checks on the same build. Once they pass, choose a second interaction from the [Lovable feature library](https://setup.despia.com/lovable/features).
 
-[Build a Lovable mobile app with Despia](https://despia.com/) to try the same save action in an installed app.
+## Which integration should you ask Lovable to generate?
+
+Haptic feedback uses an SDK command. For a compatible BLE printer, start with the [Web Bluetooth reference](https://setup.despia.com/connectivity/web-bluetooth) instead. Despia exposes the picker through `navigator.bluetooth.requestDevice()` in a configured build. A documentation lookup cannot grant permission or identify the printer’s packet format. Use the [Lovable label printing guide](https://blog.despia.com/lovable-bluetooth-label-printer-ios-android) to plan the device test.
+
+[Connect your Lovable web app to Despia](https://despia.com/) and validate the save action on a physical phone.
 
 *Technical references checked on December 22, 2026. The JavaScript examples were checked with simulated responses. Test the native behavior in your own configured build before release.*
