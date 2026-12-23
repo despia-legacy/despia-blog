@@ -1,7 +1,7 @@
 ---
 title: "Add a Bluetooth Device Picker to a jQuery Web App Without Duplicate Prompts"
-seoTitle: "jQuery Web Bluetooth for Dynamic Forms on iOS and Android"
-seoDescription: "Use one delegated, namespaced jQuery handler for a BLE picker on an AJAX-loaded form. Separate selection from device verification."
+seoTitle: "jQuery Web Bluetooth for iOS and Android Forms"
+seoDescription: "Add a BLE chooser to a jQuery work order form with Despia. Keep one click handler after AJAX updates and verify the selection."
 datePublished: 2026-12-23T11:17:17.426Z
 cuid: cmy01g1eb000007lbbopb7f6k
 slug: jquery-web-bluetooth-device-picker
@@ -58,6 +58,12 @@ A tool’s display name is not a verified inventory identity. Keep it out of sav
 
 In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
-[Explore a Despia build for an existing jQuery application](https://despia.com/)
+## How much of a legacy work order screen must change?
+
+Start with the persistent container and one form. Load three successive work orders, then tap once. Expect one chooser and a selection attached only to the active button. If your code reuses the same button between jobs, explicitly clear its stored selection when the job changes.
+
+[Review the stale-result guard](https://blog.despia.com/htmx-web-bluetooth-swap) for a second example of handling partial page replacement.
+
+[Bring your jQuery application to mobile with Despia](https://despia.com/) and pilot one work order.
 
 *Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
