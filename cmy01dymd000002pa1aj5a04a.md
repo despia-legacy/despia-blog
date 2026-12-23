@@ -1,7 +1,7 @@
 ---
 title: "React Web Bluetooth: Reconnect a BLE Device Without Stale GATT Handles"
-seoTitle: "React Web Bluetooth Reconnection on iOS and Android"
-seoDescription: "Build a React web hook that remembers a BLE device for the open page, reconnects after a dropped link and discovers fresh GATT attributes."
+seoTitle: "React Web Bluetooth for iOS and Android with Despia"
+seoDescription: "Reconnect a BLE gauge in a React web app. Reuse a selection on the open page and rediscover GATT services after each connection."
 datePublished: 2026-12-23T11:15:40.518Z
 cuid: cmy01dymd000002pa1aj5a04a
 slug: react-web-bluetooth-gatt-reconnect
@@ -79,6 +79,14 @@ The hook closes each short read deliberately. A sleeping device may require waki
 
 In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
 
-[Use your React web interface in a Despia mobile app](https://despia.com/)
+## Can a technician retry without selecting the gauge again?
+
+Within this mounted screen, Retry uses the last selection. Show which gauge will be read before enabling Retry. For a shared tablet, reset the component when the operator or job changes. A retained selection is convenient for a second measurement on the same job and risky across unrelated jobs.
+
+[See the Next.js client component](https://blog.despia.com/nextjs-web-bluetooth-app-router) if this React screen is rendered on the server first.
+
+For a sensor that pushes new readings, [compare the BLE notification lifecycle](https://blog.despia.com/vue-js-bluetooth-ble-notifications) before adding a polling timer.
+
+[Build a React mobile app with Despia](https://despia.com/) and test two consecutive jobs on the same phone.
 
 *Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
