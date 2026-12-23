@@ -1,7 +1,7 @@
 ---
 title: "Can You Move Off Lovable and Keep Your App Store Listing?"
 seoTitle: "Move Off Lovable and Keep Your iOS and Android App"
-seoDescription: "Move off Lovable without losing your mobile update path. Check your domain, export Despia projects and test the new host on an already installed app."
+seoDescription: "Keep your iOS and Android store listings when leaving Lovable. Check domains, signing access and Despia project exports."
 datePublished: 2026-12-23T11:51:53.501Z
 cuid: cmy02ojat000208jr2tnn1f3t
 slug: move-off-lovable
