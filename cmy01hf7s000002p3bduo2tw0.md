@@ -7,7 +7,7 @@ cuid: cmy01hf7s000002p3bduo2tw0
 slug: weweb-native-bluetooth-workflow
 cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/520dc99d-602c-4189-9629-54b82e4cf8db.png
 ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/520dc99d-602c-4189-9629-54b82e4cf8db.png
-tags: javascript, ios, android, bluetooth
+tags: javascript, ios, android, bluetooth, weweb
 
 ---
 
