@@ -14,9 +14,9 @@ There is a common pitch aimed at Base44 builders: WebView apps cannot scale, the
 
 ## The kernel of truth: a bare wrapper is a rejection
 
-Services that take your published Base44 URL and package it in a shell ship one thing: a full-screen browser view. No push, no native billing, no biometrics, no offline story, no device access beyond what a mobile browser already gives you. Apple's Guideline 4.2 and the minimum-functionality bar exist for exactly this. If your app loads identically in Safari and inside the shell, a reviewer can reject it, and Google Play enforces the same bar. So the criticism lands on the wrapper category. It does not land on the rendering engine.
+A minimal WebView and a configured store build can run the same URL with different capabilities. [Base44’s own store builds](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) include push options and support iOS purchases. Despia can add OneSignal and RevenueCat to a separate build.
 
-This is the sleight of hand in the rebuild-to-React-Native pitch. It takes the real failure of a dumb wrapper and pins it on WebView rendering, then sells a full rewrite as the only cure. The actual cure is native capability, and you do not need a second codebase to get it.
+Before deciding to rewrite your interface, identify which native integration you need and test it with the current web app.
 
 ## "WebView is slow" is measuring the wrong thing
 
@@ -82,15 +82,15 @@ if (isDespia) despia(`setonesignalplayerid://?user_id=${userId}`)
 if (isDespia) despia(`revenuecat://launchPaywall?external_id=${userId}`)
 ```
 
-| Capability | Bare wrapper / Mobile Submit | Base44 on Despia |
+| Capability | Base44 store build | Base44 on Despia |
 | --- | --- | --- |
-| Rendering | Browser view, no native behaviour | Same WKWebView / Chromium engines, GPU compositing |
-| Digital goods | No StoreKit or Play Billing | RevenueCat, native In-App Purchase |
+| Rendering | WebView | WKWebView or Android WebView |
+| Digital purchases | Apple In-App Purchase on iOS. No built-in Google Play Billing | RevenueCat on iOS and Android |
 | Physical goods and services | Web checkout in the WebView | Native Stripe PaymentSheet |
-| Push | Not supported | OneSignal, targeted by user id |
+| Push | Built-in, with credentials | OneSignal, targeted by user ID |
 | Secure token storage | Cleared with browser/WebView storage | Storage Vault, outside WebView storage, reinstall-resistant with iCloud / Android backup |
 | Device access | Basic browser APIs | GPS, gyroscope, HealthKit, NFC, camera, 50+ features |
-| Google sign-in | WebView OAuth, blocked by Google | Native `oauth://` secure browser |
+| Google sign-in | Check the supported login flow in the generated app | Secure browser via `oauth://` |
 | Escape hatch | None | Full Xcode and Android Studio export |
 
 Because Base44 builds by prompt, you can also hand its AI the Despia MCP so it writes the native calls directly instead of reaching for packages Base44 cannot install. Add `https://setup.despia.com/mcp` under Settings, Account, MCP connections.
