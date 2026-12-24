@@ -12,7 +12,7 @@ tags: ios, ios-app-developer, mobile-app, ios-app-development, appstore, base44
 
 Apple does not care that your app was built in Base44. It cares whether the binary does something Safari does not, whether the listing is honest, and whether a reviewer can get inside it. Almost every rejection a Base44 builder gets is one of those three.
 
-**Short answer.** Base44 can generate store files for the App Store, but what it generates is a secure WebView wrapper that opens only your app's URL, with no native push, no full offline mode, no HealthKit and no built-in StoreKit yet. If you need those while keeping Base44 as the source of truth, converting means running the same Base44 frontend inside a native runtime that ships a signed binary with the capabilities added underneath. Either way you need an Apple Developer Program membership in your own name at $99 a year, a bundle ID with the right capabilities, a listing with device screenshots and accurate purpose strings, App Privacy answers that match reality, and a working demo account. Review is usually 24 to 48 hours.
+Base44 can generate an iOS build with notifications and Apple In-App Purchase. If you want OneSignal or RevenueCat, you can instead build your published Base44 project with Despia and submit it from your own Apple account.
 
 This guide covers both halves: the conversion, then the submission.
 
@@ -20,11 +20,11 @@ This guide covers both halves: the conversion, then the submission.
 
 Base44 does generate store files. From the Mobile app tab you can scan your app against Apple's guidelines and produce the files you submit from your own Apple developer account. So the question is not whether you can get a build. It is what is inside it.
 
-Per [Base44's own documentation](https://docs.base44.com/documentation/building-your-app/uploading-to-app-stores), that build runs your published app inside a secure web view, a lightweight native wrapper that opens only your app's URL, and it does not currently support native-only features such as push notifications or full offline mode. HealthKit and built-in StoreKit are not there yet either. The upside their docs also name is real: publish a content or design change in Base44 and it appears in the app without a new store version.
+Start with [Base44’s iOS instructions](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). Check the Apple account, product identifiers and push credentials for the build you plan to ship.
 
-If your app takes no payments, sends no notifications and touches no hardware, use that and stop reading. It is free and already in your dashboard.
+If those integrations cover the app, test that build in TestFlight first.
 
-Everything below is for the other case: a real signed binary with native capability, built from the same Base44 project through a native runtime, which is what Despia does.
+For the Despia route, keep the same published project and configure the native services in your Despia build.
 
 **What converting actually means here.** Nothing is regenerated and nothing is rewritten. Your Base44 project stays exactly where it is and keeps being the thing you edit. The runtime ships it as a signed iOS binary and hands the web layer the device, so push, biometrics and purchases become available from the code you already have. You end up with one codebase, not two, and web changes keep going out over the air with no resubmission.
 
@@ -68,7 +68,7 @@ A login wall is fine, because that is your app behaving normally. What is not fi
 
 Guideline 4.2 asks that your app include features, content and UI that elevate it beyond a repackaged website. The subject of that sentence is your features, not your rendering engine. A binary that only loads your Base44 URL fails it correctly.
 
-Push is the strongest single answer, because reaching a user between sessions is visibly not a website behaviour. Base44 has no terminal, so you add the SDK by asking the Builder AI to install `despia-native`, approving the prompt, and publishing.
+For OneSignal push, ask Base44’s builder to install the NPM package `despia-native`. Connect the OneSignal project and platform credentials before testing a signed Despia build.
 
 ```javascript
 import despia from 'despia-native'
@@ -98,7 +98,7 @@ Full setup: [the Base44 push guide](https://blog.despia.com/base44-push-notifica
 
 ## Selling anything digital
 
-Digital goods and subscriptions unlocked inside the app go through StoreKit. That is 3.1.1 and no architecture changes it. Physical goods and real-world services do not.
+For digital products, check [App Review Guideline 3.1](https://developer.apple.com/app-store/review/guidelines/) for the product and storefront. The following example assumes an Apple in-app purchase through RevenueCat.
 
 ```javascript
 if (isDespia) {
@@ -110,7 +110,7 @@ if (isDespia) {
 window.onRevenueCatPurchase = checkEntitlements
 ```
 
-Apple also requires a restore path, which is the same entitlement check you use to unlock the feature. The Base44 setup, including the version that needs no webhooks, is [here](https://blog.despia.com/base44-in-app-purchases-without-webhooks-revenuecat).
+Use a separate [Restore Purchases action](https://blog.despia.com/base44-restore-purchases-fix-guideline-3-1-1). A routine entitlement check cannot initiate a store restore.
 
 ## Login, and the two rules attached to it
 
@@ -152,13 +152,13 @@ The full pre-submission list is in [the Base44 rejection checklist](https://blog
 
 ## After you are live
 
-Base44 changes ship over the air with no resubmission. Edit, publish, users get it on next launch.
+Web fixes can reach a connected app when it loads fresh content. A new entitlement, native SDK or permission requires a new build. Check store policy before making material changes.
 
 Native configuration still needs a build and a review. Apple also runs an annual SDK clock: since 28 April 2026 every upload must be built with Xcode 26 and the iOS 26 SDK, and that moves every year. If the runtime is maintained upstream, that is a rebuild you trigger rather than a project you maintain.
 
 ## Common questions
 
-**Can Base44 publish to the App Store on its own?** Yes. It generates the files you submit from your own Apple developer account. What it does not give you, per Base44's own docs, is native push, full offline mode, HealthKit or built-in StoreKit, so the question is whether your app needs any of those.
+**Can Base44 generate iOS files on its own?** Yes. Submit the generated build through your Apple developer account. Test the configured features before submission.
 
 **Do I need a Mac or Xcode?** No. Builds, signing and submission run from the browser. You need your own Apple Developer account because the app ships under your name.
 
