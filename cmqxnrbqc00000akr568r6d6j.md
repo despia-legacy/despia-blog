@@ -18,9 +18,9 @@ Mobile Submit is a convenience layer, and a good one for what it targets. It wra
 
 If your app is a content experience, a directory, a dashboard, or a form-driven tool, that is often enough to get on the stores. You never leave the editor, and you do not touch Xcode.
 
-The ceiling is in Base44's own docs. The mobile app runs your web app inside a secure web view, and native-only features such as push notifications and full offline mode are not supported. HealthKit is not supported. There is no StoreKit or Google Play Billing integration yet, so you cannot sell digital goods, and routing them through Stripe gets the app rejected. Permissions are set by an AI scan and are not editable. The start URL is chosen for you. The bundle ID is fixed at `com.base[app-id].app` and cannot be changed, which causes signing-key mismatches if you ever uploaded the same brand from another tool.
+[Base44’s publishing instructions](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) include iOS and Android push and Apple In-App Purchase on iOS. Google Play Billing and third-party purchase plugins are outside that build’s documented support.
 
-None of that is a knock on Base44 as a builder. It is the difference between a webview that opens your URL and a native runtime that gives that URL real device access.
+If you need one subscription entitlement shared across Apple and Google, compare the RevenueCat path below.
 
 ## Where Despia changes the shape of the app
 
@@ -39,7 +39,7 @@ if (isDespia) {
 }
 ```
 
-Then your backend sends to that user through OneSignal, even when the app is closed. The same pattern unlocks in-app purchases, which Base44 cannot do today:
+Once the device is subscribed and linked, your backend can target that user through OneSignal. For purchases across both stores, configure RevenueCat before launching the paywall.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
@@ -61,12 +61,12 @@ For physical goods, Despia gives you the native Stripe PaymentSheet instead of a
 | --- | --- | --- |
 | Runs your published Base44 app | Yes, in a webview | Yes, in a native runtime |
 | One codebase, no second project | Yes | Yes |
-| Push notifications | Not supported | OneSignal, external user ID targeting |
-| Digital goods (subscriptions, unlocks) | No StoreKit or Play Billing | RevenueCat, App Store and Play Billing |
-| Physical goods payments | Stripe in webview risks rejection | Native Stripe PaymentSheet |
+| Push notifications | APNs and Firebase setup | OneSignal with external ID targeting |
+| Digital purchases | Apple In-App Purchase on iOS. No built-in Google Play Billing | RevenueCat on iOS and Android |
+| Physical goods payments | Web checkout such as Stripe | Native Stripe PaymentSheet option |
 | Offline mode | Not supported | Local server, serves from localhost |
 | Biometrics | Not available | Face ID, Touch ID, fingerprint |
-| Other device features | Webview only | 50+ including GPS, haptics, NFC, HealthKit, widgets |
+| Other device features | Check supported capabilities for your build | Includes GPS, haptics and NFC |
 | Over-the-air web updates | Yes | Yes, via remote hydration |
 | Bundle ID control | Fixed, not changeable | Configurable |
 | Native export escape hatch | No | Full Xcode and Android Studio projects |
@@ -74,13 +74,13 @@ For physical goods, Despia gives you the native Stripe PaymentSheet instead of a
 
 ## The rejection most webview apps hit
 
-There is a second reason this matters, and it is about getting approved at all. Apple and Google reject apps that read as a repackaged website under their minimum functionality rules. A pure webview shell with no native behaviour is the textbook trigger. The standard fix is to add real native features, push, biometrics, offline, haptics, so the app does more than a browser tab. That is precisely the set Despia provides and Mobile Submit does not, which means Despia is not only adding capability, it is reducing the odds of a minimum-functionality rejection.
+Apple’s [minimum functionality guideline](https://developer.apple.com/app-store/review/guidelines/) asks what users can do beyond a repackaged site. Show the reviewer a complete workflow. Neither a specific provider nor the presence of push guarantees approval.
 
 ## When Base44 Mobile Submit is the right call
 
-Use Mobile Submit when the app genuinely is a content or web experience and you want zero extra surface area. If you do not need push, do not sell anything in-app, do not need offline, and the app is read-mostly, the built-in flow gets you on the stores without learning anything new. There is real value in never leaving the editor, and for a v1 you want in front of users this week, that can be the correct trade. You can always move to Despia later when a feature demands native access, since the web app does not change.
+Start with Base44 if the included push and purchase options cover your target platforms. Generate a test build and check those workflows with your own store accounts.
 
-The line is simple. If your app needs to behave like an app, notify, charge, authenticate with a fingerprint, work offline, Mobile Submit's webview cannot reach those, and Despia's runtime can, from the same Base44 codebase.
+Consider Despia when your launch requires additional native integrations, such as OneSignal or RevenueCat for both stores.
 
 ## Ship one app, not two
 
