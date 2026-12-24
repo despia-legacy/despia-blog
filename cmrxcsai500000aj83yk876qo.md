@@ -93,7 +93,7 @@ if (isDespia) {
 }
 ```
 
-Physical goods and real-world services are the opposite case. Apple and Google take no cut and require Stripe there, and using In-App Purchase for a shipped product or a booking gets you rejected too. If your Base44 app sells merch, delivery, or appointments, route those through Stripe:
+For physical goods and services consumed outside the app, you can choose a processor such as Stripe. Neither store requires Stripe specifically. Check [Apple’s guidelines](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) for your product.
 
 ```javascript
 async function checkoutCart() {
