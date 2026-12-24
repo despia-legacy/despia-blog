@@ -1,7 +1,7 @@
 ---
-title: "WebView In-App Purchases Without Apple Rejection"
-seoTitle: "WebView In-App Purchases Without Apple Rejection"
-seoDescription: "How to wire RevenueCat in-app purchases through Despia so the native purchase sheet shows for Apple reviewers and clears App Review on the first try."
+title: "WebView In-App Purchases and App Review With RevenueCat"
+seoTitle: "WebView In-App Purchases and App Review With RevenueCat"
+seoDescription: "Integrate RevenueCat billing in a WebView app with Despia. Check native purchase presentation, restore access and verify entitlements on the server."
 datePublished: 2026-06-30T14:16:58.520Z
 cuid: cmr0qd6rs00000ahu31834klh
 slug: webview-in-app-purchases-without-apple-rejection
@@ -10,17 +10,17 @@ tags: webview, pwa, iap, appstore
 
 ---
 
-You added payments, submitted, and got the 3.1.1 rejection. Or worse: it works on your phone, works on TestFlight, and the reviewer says the purchase does nothing. Both of these come down to the same handful of mistakes, and none of them are hard to fix once you know what Apple is actually looking at. This is the path to a native StoreKit purchase, through RevenueCat, in a Despia app, that passes review the first time.
+Did App Review report that your WebView paywall doesn’t work? Check the payment method, product availability and restore flow separately. This guide covers StoreKit purchases through RevenueCat in a Despia build.
 
 ## Why Apple rejected you
 
-Almost every IAP rejection is one of three things.
+Compare the review message with these three checks.
 
-The first is selling digital goods through anything other than Apple's billing. A Stripe checkout, a JotForm payment, a link to your website. Apple does not care that it is embedded in your app. If the thing being unlocked is digital and consumed inside the app, it has to go through StoreKit. Guideline 3.1.1.
+First, identify what the customer is buying. Check [Apple’s payment rules](https://developer.apple.com/app-store/review/guidelines/) for the product, storefront and any relevant exceptions before choosing a purchase flow.
 
 The second is the reviewer never seeing a purchase sheet. The app builds, the button is there, they tap it, and nothing happens. To a reviewer, a purchase flow that does not visibly launch is a broken or hidden purchase flow, and it gets rejected. This is the one that drives people up the wall, because it works everywhere except the review sandbox.
 
-The third is no restore. Apple requires a way to restore previous non-consumable and subscription purchases. No restore button, automatic rejection.
+Third, check the restore mechanism for eligible purchases. Include the navigation path in review notes.
 
 Despia plus RevenueCat handles all three, but only if the setup and the code are both right. Either one wrong and you get a paywall that previews perfectly in the RevenueCat dashboard and fails on a real device.
 
@@ -86,21 +86,19 @@ window.onRevenueCatPurchase = () => {
 
 Note where each piece lives. The `despia()` calls sit inside the `isDespia` check. The `window.onRevenueCatPurchase` callback is assigned outside it. That split matters: the native calls only make sense in the native runtime, but the callback should be defined no matter where the code loads.
 
-## Add restore, or you get rejected for it
+## Separate access checks from purchase restoration
 
-Restore is not optional. Read the user's existing purchases through the purchase history scheme and unlock from there:
+In the client module that imports Despia, check the current customer for display purposes. Replace `premium` with your own entitlement identifier.
 
 ```javascript
-async function pollEntitlements() {
-  const data = await despia('getpurchasehistory://', ['restoredData'])
-  const active = (data.restoredData ?? []).filter(p => p.isActive)
-  if (active.some(p => p.entitlementId === 'premium')) {
-    unlockPremium()
-  }
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-Wire that same function to a visible "Restore purchases" button. That button is what a reviewer looks for, and its absence is a clean rejection on its own.
+Use a separate Restore Purchases control. In the configured Despia app, call `despia('revenuecat://center')` from its click action. Let the user initiate restoration there. [Refresh entitlements after the restore](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). Reading purchase history cannot start a restore.
 
 ## Grant access from the webhook, not the client
 
