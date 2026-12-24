@@ -1,5 +1,7 @@
 ---
 title: "Building a Complete iOS App with Apple Sign-In, In-App Purchases, and Push Notifications in Under 2 Hours"
+seoTitle: "Building a Complete iOS App with Apple Sign-In, In-App Purchases, and Push Notifications in Under 2 Hours"
+seoDescription: "Follow an iOS app build with Despia covering Apple sign-in, in-app purchases and push notifications in one walkthrough."
 datePublished: 2025-09-10T20:03:38.008Z
 cuid: cmfeeqefr000202jjbnruaycl
 slug: building-a-complete-ios-app-with-apple-sign-in-in-app-purchases-and-push-notifications-in-under-2-hours
