@@ -30,15 +30,15 @@ Base44's documentation is also unusually straight about what the mobile wrapper 
 
 ## Where do the two paths diverge?
 
-**At what the mobile app is. The Base44 mobile app is documented as a web view that opens your published URL, with push notifications available.**
+Start with [Base44’s store build options](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). You can keep your published web app, configure push on both platforms and sell digital products on iOS.
 
 Despia is a native runtime with over 50 device capabilities callable from the same web code, plus full native project export. The practical divergence is not the count. It is which specific capabilities decide whether your app can ship at all.
 
 |  | Base44 mobile app | Despia |
 | --- | --- | --- |
 | What it is | Web view around your published URL | Native runtime, WKWebView and Chromium WebView |
-| Native features | Push notifications | Over 50, called from one JavaScript function |
-| Digital purchases | No compliant path documented yet | RevenueCat paywalls, purchases, Customer Center |
+| Native integrations | Includes push and iOS purchases | Includes OneSignal and RevenueCat |
+| Digital purchases | Apple In-App Purchase on iOS. No built-in Google Play Billing | RevenueCat on iOS and Android |
 | Push | Sent by Base44 via your APNs key and Firebase | Sent by OneSignal, from an account you own |
 | Biometrics | Not supported | Face ID and Touch ID bound to encrypted storage |
 | Persistent storage | Not supported | Survives uninstall and reinstall, syncs per account |
@@ -53,11 +53,11 @@ Despia is a native runtime with over 50 device capabilities callable from the sa
 
 Three rows do most of the deciding.
 
-**Digital purchases.** Base44 documents that Stripe must not be used for digital goods in the mobile app, that both stores require their own billing, and that a StoreKit and Play Billing integration is in progress. If you sell subscriptions, that is not a preference, it is a blocked path.
+**Digital purchases.** If you only sell on iOS, compare Base44’s Apple In-App Purchase flow first. If you also need Google Play Billing, Despia can connect your published app to RevenueCat in a separate build. Installing a JavaScript package in Base44 alone won’t add the native RevenueCat SDK.
 
 **Bundle ID and entry URL.** Both are generated and fixed, which means the app's permanent public identity and the address it loads are decided by the platform. Neither can be renamed later on either store.
 
-**Native capability breadth.** This is what guideline 4.2 is actually asking about, and an app whose entire native surface is push notifications is the case Apple's standard 4.2 rejection letter names by example.
+**Native features.** Review the actual user experience against [Apple’s minimum functionality rule](https://developer.apple.com/app-store/review/guidelines/). A count of available SDKs cannot predict approval.
 
 ## Why does Despia integrate OneSignal instead of building push?
 
@@ -110,7 +110,7 @@ None of that predicts you will leave Base44. Plenty of apps stay for years and s
 
 ## When is the built-in path the better call?
 
-**When your app sells nothing digital, needs no offline capability, does not depend on biometrics or persistent credentials, and you have no plan to move off Base44.**
+**When Base44 covers the features your customers use.** Confirm the purchase, restore and notification flows on the devices you support before adding a second provider.
 
 One vendor and one bill is a real advantage, and a second tool buys complexity you will not use. That is a genuine and reasonably common category. An internal tool, a members area, a booking front end for an existing business, a content app with enough substance that a reviewer immediately sees why it is an app. If that is your product, use the built-in path and spend the saved time on the app itself.
 
