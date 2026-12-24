@@ -1,5 +1,7 @@
 ---
 title: "How Despia was Created"
+seoTitle: "How Despia was Created"
+seoDescription: "Read how John’s Advanced Web View project evolved into Despia and why the team built a native runtime for web apps."
 datePublished: 2025-06-29T20:32:11.090Z
 cuid: cmci4lxle000102l3105kcyzn
 slug: how-despia-was-created
