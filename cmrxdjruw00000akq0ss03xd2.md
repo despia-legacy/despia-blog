@@ -1,7 +1,7 @@
 ---
-title: "Turn a React Web App into a Mobile App"
-seoTitle: "Turn a React Web App into a Mobile App"
-seoDescription: "Convert a React web app into a native mobile app and publish it to the App Store and Google Play, with native device features and no ejecting."
+title: "Turn a React Web App Into an iOS and Android App"
+seoTitle: "Turn a React Web App Into an iOS and Android App"
+seoDescription: "Use your existing React DOM components in a Despia mobile app. Install the SDK, call a native action on tap and test the interface after a render."
 datePublished: 2026-07-23T10:34:34.590Z
 cuid: cmrxdjruw00000akq0ss03xd2
 slug: turn-a-react-web-app-into-a-mobile-app
@@ -10,115 +10,27 @@ tags: react-js, reactjs, webview, webapp, pwa
 
 ---
 
-* * *
+If you’ve already built your product with React DOM, can you put it on the App Store and Google Play without replacing your components? Despia can load your published React app in a mobile build.
 
-Your React app is the source of truth. Despia runs it as a native mobile app on the App Store and Google Play and hands it 50+ device features through one function. This covers the path, plus the two React specifics that keep it clean: gating in effects and assigning callbacks correctly.
+## Which package do I install?
 
-## Install the package
-
-```bash
-npm install despia-native
-```
-
-The package ships TypeScript definitions, so the import is typed with no extra setup:
+Use the NPM command `npm install despia-native` in the frontend workspace. Import the SDK at the top of the file that owns the interaction. In a server-rendered framework, keep the device action in client code.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Installing `despia-native` adds the JavaScript bridge. Features that need native SDKs, such as OneSignal, RevenueCat, or Stripe, still need the matching Despia integration enabled and a fresh native build.
+Publish the updated page and use that URL in Despia. Generate the native builds. Check the same account on your deployed website and on a phone with the signed app installed.
 
-## Detect the Despia runtime
+## Test the native connection
 
-`despia()` only resolves inside the Despia app. In a normal browser it is inert, so guard every call and one build serves web and native.
+Put these lines inside the existing React `onClick` handler. Avoid triggering the action from render or an effect.
 
 ```javascript
-const ua = typeof navigator !== 'undefined' ? navigator.userAgent.toLowerCase() : ''
-export const isDespia = ua.includes('despia')
-export const isDespiaIOS = isDespia && (ua.includes('iphone') || ua.includes('ipad'))
-export const isDespiaAndroid = isDespia && ua.includes('android')
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('lighthaptic://')
 ```
 
-Export these from one module. The `typeof navigator` guard keeps it safe on Next.js or any SSR build, where the server has no `navigator`. On a client-only app the guard is simply harmless.
+Test once before and once after a state update. A state change by itself should never trigger the haptic. For an example that needs an active connection across renders, see [Bluetooth in a React mobile app](https://blog.despia.com/react-web-bluetooth-gatt-reconnect).
 
-## Call features from an effect
-
-Do native work in effects, not in render. Render runs on the server and on every re-render, effects run once on the client where the runtime lives. Here it reads live entitlements from the native store, no backend call:
-
-```jsx
-import { useEffect, useState } from 'react'
-import despia from 'despia-native'
-import { isDespia } from './despia'
-
-function Gate() {
-  const [premium, setPremium] = useState(false)
-
-  useEffect(() => {
-    if (!isDespia) return
-    despia('getpurchasehistory://', ['restoredData']).then(({ restoredData }) => {
-      const active = (restoredData ?? []).filter((p) => p.isActive)
-      setPremium(active.some((p) => p.entitlementId === 'premium'))
-    })
-  }, [])
-
-  return premium ? <Premium /> : <Upsell />
-}
-```
-
-Fire-and-forget calls drop straight into a handler. Register the user for push, or launch the native paywall on a tap:
-
-```jsx
-<button onClick={() => isDespia && despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)}>
-  Go Premium
-</button>
-```
-
-That paywall is for digital goods. Physical goods and real-world services take the opposite rail: Apple and Google take no cut and require Stripe, so a shipped product or a booking goes through the native Stripe sheet, not the paywall:
-
-```jsx
-async function checkoutCart() {
-  const res = await fetch('/api/create-payment-intent', { method: 'POST' })
-  const { publishable_key, client_secret } = await res.json()
-  if (isDespia) {
-    despia(`stripe://payment?publishable_key=${publishable_key}&payment_intent_client_secret=${client_secret}`)
-  }
-}
-```
-
-## Assign callbacks once, outside render
-
-Native events arrive on `window.onXxx`. Set them in an effect with an empty dependency array so you register one handler for the app's lifetime, not one per render:
-
-```jsx
-useEffect(() => {
-  window.onRevenueCatPurchase = () => refreshEntitlements()
-  return () => { window.onRevenueCatPurchase = undefined }
-}, [])
-```
-
-Assigning these in the render body would rebind on every pass and leak stale closures. The effect is the right home.
-
-## Point your AI editor at the Despia docs
-
-If you scaffold React with Cursor, VS Code, Windsurf, or Claude, give it the Despia MCP so it writes against the real API instead of hallucinating scheme names. The remote server is the same everywhere:
-
-```json
-{
-  "mcpServers": {
-    "despia": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://setup.despia.com/mcp"]
-    }
-  }
-}
-```
-
-Cursor reads `~/.cursor/mcp.json`, VS Code reads `.vscode/mcp.json` under a `servers` key, and any MCP-capable AI builder takes the URL `https://setup.despia.com/mcp` directly. Local editors need Node 18 or newer.
-
-MCP is the best way to keep generation accurate. If your setup has no MCP support, the second-best option is to paste the relevant feature pages from `setup.despia.com` into the chat before you prompt.
-
-## Add this to your app
-
-Every native capability here is one function call away, inside the React codebase you already have. No Xcode, no native project to keep in sync, and web updates ship over the air.
-
-[Read the full reference at setup.despia.com](https://setup.despia.com)
+See [Despia’s haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Build your iOS and Android app with Despia](https://despia.com/).
