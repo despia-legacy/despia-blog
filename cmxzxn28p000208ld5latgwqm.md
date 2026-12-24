@@ -1,7 +1,7 @@
 ---
-title: "Why Your Lovable App Still Shows the Old Screen After Publish"
-seoTitle: "Lovable OTA Updates on iOS and Android with Despia"
-seoDescription: "Fix stale Lovable screens in a Despia mobile app. Check the published URL, service worker and local server before a rebuild."
+title: "How to Update Your Lovable Mobile App Without Resubmitting It to the App Store"
+seoTitle: "Lovable OTA Updates for iOS and Android with Despia"
+seoDescription: "Use Lovable OTA updates with Despia to publish changes to your web interface on iOS and Android. Learn when to rebuild and how to fix a stale screen."
 datePublished: 2026-12-23T09:30:00.000Z
 cuid: cmxzxn28p000208ld5latgwqm
 slug: lovable-ota-updates
@@ -11,91 +11,52 @@ tags: ios, android, webview, ota, lovable
 
 ---
 
-**A layout fix on a Lovable site can reach an installed Despia app without a store release.** The phone still needs to load the updated web assets. If a laptop shows the new Save button but an iPhone shows the old form, first compare the production URL and frontend version on both devices.
+If you’ve turned your Lovable project into an iOS and Android app, do you have to submit a new version to both stores every time you change something in Lovable? With Despia, a change to an existing web screen can reach your installed app as soon as it loads the updated deployment.
 
-That distinction is why Despia is a strong fit for teams that ship frequent web fixes. You can correct or roll back a web deployment while keeping the installed binary in place. The first troubleshooting question is which layer owns the screen.
+That’s an over-the-air update, usually shortened to OTA. Here’s how to use it, what still requires a new build and what to check if your phone keeps showing the old version.
 
-## Is the screen actually part of your web deployment?
+## How do Lovable updates reach the installed app?
 
-Check how the app was built. If the form lives in a separate React Native project, publishing your website leaves that bundled screen untouched. The [Lovable and Despia comparison](https://setup.despia.com/platform-support/lovable) explains the two release paths.
+When you [connect your Lovable project to Despia](https://setup.despia.com/platform-support/lovable), you give Despia the published URL. The native iOS and Android apps open your interface from that address. They can also use native features included in the installed build.
 
-If Despia loads the form from your published web app, put a small build label on a test screen, such as `form-42`. Use a value shipped with the frontend. A version number fetched from an API can give a false positive because old JavaScript can still request new data.
+Change a heading in Lovable, publish the project and open the production URL in a browser. Once you see the new heading there, load the page again in the installed app. You’ve just tested the entire update path without uploading another binary.
 
-## What does the production URL serve?
+An already open page may still have the previous JavaScript in memory. Publishing doesn’t force an immediate refresh in every user’s hands.
 
-Open the exact address configured in Despia in a private browser window. Follow the same login steps and visit the affected route. Compare the hostname after redirects with the address in Studio. A Lovable preview and a custom production domain can show different revisions.
+## What can I change without another store submission?
 
-| What you observe | Where to look next |
+| Change | How it reaches the installed app |
 | --- | --- |
-| Private browser and phone both show the old label | Production deployment, domain or hosting cache |
-| Browser shows the new label but one phone stays behind | The device’s cached web assets and update path |
-| Label changed but the form looks old | Account flags, route selection and conditional rendering |
-| Online launch works but offline launch shows the previous revision | Whether the offline build finished updating |
+| Fix spacing, copy or validation on a web screen | Publish the updated web project |
+| Change data returned by your backend | The app receives it on its next request |
+| Use a native command the current build already supports | Publish the web code and check compatibility with older versions |
+| Add a new permission, entitlement or native SDK | Build and distribute a new app version |
+| Change the app icon packaged in the binary | Create a new native build |
 
-## Could a service worker be serving the old bundle?
+A web deployment still has to respect the rules of each store. If a release materially changes the purpose or behavior of the app, review the applicable requirements before shipping it. [Despia’s update guide](https://setup.despia.com/best-practices/updates/overview) covers the distinction.
 
-Despia’s [OTA troubleshooting guide](https://setup.despia.com/roadblocks/runtime/no-ota-updates) flags PWA plugins as a common cause. Check the project for `vite-plugin-pwa` or Workbox and inspect which requests the registered worker handles. A worker can answer a navigation from an older cached page even after the host has deployed a new one.
+## Why does the website update while the mobile app stays the same?
 
-Ask Lovable to help isolate the cause before editing anything.
+Start with the URL in Despia. It’s common to have a Lovable preview, a published Lovable address and a custom domain open at the same time. Check the exact address the installed build uses, including any redirects.
 
-> Find where this project registers service workers. Show how navigation requests and versioned JavaScript files are cached. Identify what activates a new worker and what an existing installation does on its next launch. Leave the project unchanged.
+Next, check your browser’s network panel. If the HTML still references an older JavaScript bundle, look at the deployment and caching headers before changing anything in the mobile app. If a service worker controls the page, check which version it serves when the phone goes back online.
 
-Save any work in progress, fully close the app, wait a few seconds and relaunch online. Keep an affected installation for the retest. A fresh installation alone can hide the exact upgrade problem your customers face.
+There’s one more place to check if you enabled [Despia Local Server](https://setup.despia.com/local-server/reference). The app can load a downloaded web build from the device. Confirm that your deployment updates the files used by Local Server, then test a launch with a connection and a subsequent launch offline.
 
-## What changes if you use Despia Local Server?
+## What happens to users who haven’t updated the native app?
 
-With `@despia/local`, the installed app serves downloaded web assets from localhost after the initial download. It can start from its existing copy while an update arrives in the background. Confirm Local Server is enabled in Despia. Check that the [asset manifest](https://setup.despia.com/local-server/reference) at `/despia/local.json` contains the expected files and that `deployed_at` changed with the new deployment. Test an online refresh before going offline again.
+They can still receive the new web interface. That’s why it’s worth checking for a feature before displaying a control that depends on it.
 
-## When do you need another store release?
-
-A layout correction can use the existing web deployment. A new native SDK, entitlement or permission declaration missing from the installed build requires a new binary. Requesting access already declared in the build is a separate step. Ship that build first and keep a working path for people on older versions. For a material change in what the app does, review the store rules before release.
-
-## How can an iOS app remember a preference after a web update?
-
-Consider a reading app that adds a large-text mode. After the web deployment, a returning reader should keep their choice. On a build that supports [Despia Storage Vault](https://setup.despia.com/native-features/storage-vault), you can keep a small preference outside the web bundle. Despia uses iCloud Key Value Store on iOS and Android Key/Value Backup on Android. Account settings and backup availability affect recovery. Design for a missing value.
-
-Run `npm install despia-native@1.0.28`. Put these functions in a client module. Call the writer when the reader changes the setting and the reader when opening the screen.
+For example, if you already use the Despia NPM package, you can check whether the installed runtime exposes contact records.
 
 ```javascript
 import despia from 'despia-native'
 
-function inApp() {
-  return typeof window !== 'undefined' && /despia/i.test(navigator.userAgent)
-}
-
-export function saveTextMode(large) {
-  const mode = large ? 'large' : 'normal'
-  if (!inApp()) return localStorage.setItem('readerTextMode', mode)
-  return despia('setvault://?key=readerTextMode&value=' + mode + '&locked=false')
-}
-
-export async function readTextMode() {
-  if (typeof window === 'undefined') return 'normal'
-  try {
-    const mode = inApp()
-      ? (await despia('readvault://?key=readerTextMode', ['readerTextMode'])).readerTextMode
-      : localStorage.getItem('readerTextMode')
-    return mode === 'large' ? 'large' : 'normal'
-  } catch {
-    return 'normal'
-  }
-}
+const hasContactRecords = despia.contactsReadAvailable === true
 ```
 
-Render a readable default immediately. Apply the stored setting when it arrives unless the reader has already changed it. Use a unique key that does not collide with an existing browser global. The watched key must match the query key exactly. A missing value or timeout should leave the default usable. Catch write failures in the settings screen. Dispatching a write does not confirm cloud synchronization.
+Use that value to decide whether to offer the native option. Keep the existing web experience available on older builds. When a feature requires a native update, distribute the binary first and then enable the interface for versions that support it.
 
-Try a fresh install, change the font size, close and reopen, then deploy a color change and check the same device again. Test another device separately. Browser storage and the native vault are separate. The sample uses one shared preference key across accounts in this installation. Keep private account data and paid access decisions out of this example.
+## Keep publishing from Lovable
 
-For a value that requires biometric confirmation, the [Vault reference](https://setup.despia.com/native-features/storage-vault) documents `locked=true` on write. Check cancellation and unavailable biometrics on your target builds before making a locked read part of startup.
-
-## Verify the update on the original phone
-
-Follow [Despia’s update guide](https://setup.despia.com/best-practices/updates/overview) for the delivery mode you use. Confirm the new label and the actual fix on the same installation that showed the bug.
-
-## Does a new hardware feature need another build?
-
-Suppose your release changes the label layout and adds Bluetooth printing. The layout can come from your published site. A binary missing the Bluetooth capability still needs a native release. Verify the two changes separately using the [printer integration checklist](https://blog.despia.com/lovable-bluetooth-label-printer-ios-android) and compare the [Lovable Native and Despia release paths](https://blog.despia.com/lovable-native-vs-despia).
-
-[Build your Lovable mobile app with Despia](https://despia.com/) and verify a small layout fix on the installed app.
-
-*Technical references checked on December 22, 2026. The JavaScript examples were checked with simulated responses. Test the native behavior in your own configured build before release.*
+[Read how Despia handles OTA updates](https://setup.despia.com/best-practices/updates/overview) or [connect your Lovable app to Despia](https://despia.com/). You can keep one web project for your website and your installed mobile apps.
