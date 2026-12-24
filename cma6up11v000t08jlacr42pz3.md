@@ -1,7 +1,7 @@
 ---
-title: "How to Avoid Apple's 30% Fee After the Court Ruling using Despia"
-seoTitle: "How to Avoid Apple's 30% Fee After the Court Ruling using Despia"
-seoDescription: "A step-by-step guide for Despia app developers to implement external payment processing"
+title: "Can a Despia iOS App Link to External Checkout in the US?"
+seoTitle: "Can a Despia iOS App Link to External Checkout in the US?"
+seoDescription: "Check Apple’s US storefront rules for external checkout links in a Despia iOS app. Handle deep links, cancellations and server-side payment confirmation."
 datePublished: 2025-05-02T13:49:46.771Z
 cuid: cma6up11v000t08jlacr42pz3
 slug: how-to-avoid-apples-30-fee-after-the-court-ruling-using-despia
@@ -11,84 +11,22 @@ tags: apple, app-store
 
 ---
 
-The recent court ruling has opened new possibilities for app developers to bypass Apple's 30% commission by implementing external payment processing. This guide explains how Despia developers can take advantage of this opportunity while maintaining a seamless user experience.
+Can you link from a Despia iPhone app to checkout on your website? For apps on the United States App Store storefront, Apple’s [Guideline 3.1.1(a)](https://developer.apple.com/app-store/review/guidelines/) allows links and calls to action to other purchase methods without the external purchase link entitlement. That permission alone doesn’t tell you what fees apply.
 
-## What You'll Need
+## Which checkout can you offer?
 
-* A Despia app
-    
-* A third-party payment processor account (like Stripe, PayPal, or Polar)
-    
-* Access to your website domain + hosting
-    
+Identify what the user is buying first. A physical product delivered to the customer is different from a subscription that unlocks digital tools inside your app. For digital purchases, check the current rules for the App Store storefront where the app is offered. Don’t infer that storefront from the interface language.
 
-## Setting Up App Links
+For other storefronts, check the exceptions and entitlement terms in Apple’s guidelines. If you need to offer native in-app purchases, see [Despia’s RevenueCat integration](https://setup.despia.com/payments/revenuecat/reference). Review your applicable developer agreements before comparing fees.
 
-First, you need to set up App Links to ensure your app can handle specific URLs, creating a smooth transition between web and app experiences:
+## How to return from web checkout
 
-1. Create a .json file named `apple-app-site-association` with the following content:
-    
+Where an external purchase link is permitted, create the checkout session on your server for the signed-in account. Open the provider’s checkout using the configured browser behavior in your build. Set the return destination to a URL you control and follow [Despia’s deep link documentation](https://setup.despia.com/native-features/deeplinking) to route the user back to the right screen.
 
-```json
-{
-  "applinks": {
-    "details": [
-      {
-        "appIDs": [
-          "{TEAM-ID}.{BUNDLE-ID}"
-        ],
-        "components": [
-          {
-            "/": "/*",
-            "comment": "Matches any URL path, so all links open the app."
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+A return URL can be opened independently of payment. Check the payment provider’s verified transaction status on your backend before granting access. If confirmation hasn’t arrived, show a pending state and let the user check again.
 
-2. Host this file at `/.well-known/apple-app-site-association` on your website's root directory. This special path is recognized by iOS to handle app links properly.
-    
+## Test before submitting
 
-## Configuring Your Despia App
+Try a completed payment, a cancelled checkout and a return link opened without paying. Only the confirmed purchase should unlock access. Test the fallback when the app isn’t installed and verify which purchase options each storefront displays.
 
-Next, configure your Despia app to handle links correctly:
-
-1. In the Despia Editor, navigate to "Link Handling"
-    
-2. Add your payment processor URL into the "Always Open in Browser" field to meet Apple's external policy compliance requirements
-    
-3. Enable Associated Domains in Despia (for more details on associated domains, refer to [this informative video about app links](https://www.youtube.com/watch?v=ENEwGyJPvPo))
-    
-
-## Implementing the Payment Flow
-
-Now, let's implement the payment flow that bypasses Apple's 30% commission:
-
-1. Generate a checkout link in your app that includes necessary parameters like the user account ID (refer to your payment processor's documentation for specifics)
-    
-2. Open this link using `window.location.href = "https://your-payment-processor.com/pay/123"`
-    
-3. The link opens in Safari, allowing the user to complete payment outside of your app, avoiding Apple's commission
-    
-4. Set your success URL to be under the same host your Despia app runs on
-    
-5. After payment completion, the success page will open directly in your app, creating a smooth app → web → app flow
-    
-
-This approach feels almost 100% native, especially since users can also utilize Apple Pay via your third-party processor.
-
-## Important Notes
-
-* This workaround currently only applies to apps in the United States due to regional differences in the court ruling
-    
-* Your success URL must be under the same domain as your app to maintain the seamless transition back to the app
-    
-* Be sure to thoroughly test this implementation across different iOS versions
-    
-
-By following this guide, you can offer your users alternative payment options while avoiding Apple's 30% commission. The approach creates a professional user experience that integrates web payments seamlessly with your Despia app.
-
-*Note: Always review the latest App Store guidelines and legal requirements as they continue to evolve following the court ruling.*
+Describe your checkout route in App Review notes. [Build your iOS app with Despia](https://despia.com/) and test the complete return path before submitting.
