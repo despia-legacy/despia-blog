@@ -27,84 +27,56 @@ Now install the NPM package in your Svelte project.
 npm install despia-native
 ```
 
-## Call an interstitial from SvelteKit
+## Where do I import Despia in SvelteKit?
 
-Put this in `src/lib/ads.js`. In a plain Svelte project, any module you import from your component will do.
+Put this in the existing script block of the component that shows your ad.
 
 ```javascript
 import despia from 'despia-native'
+```
 
-export function showInterstitial() {
-  const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-  if (isDespia) despia('admob://interstitial')
+If you’re using SvelteKit, keep `window` and `navigator` inside browser events or [onMount](https://svelte.dev/docs/svelte/lifecycle-hooks). The server can render the rest of your page normally.
+
+## Display an interstitial ad
+
+Call Despia at a natural break after an activity finishes. The following goes directly in the event that runs at that point.
+
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('admob://interstitial')
+```
+
+Don’t put the request inside a reactive effect. If one of the values the effect reads changes, Svelte could repeat the ad request. Use a single completion event instead.
+
+## Handle a rewarded video in Svelte
+
+Register the result callback once inside your existing `onMount` block. For the first test, log the status so you know what the native app sent back.
+
+```javascript
+window.onAdMobRewardedResult = ({ status }) => {
+  console.log(status)
 }
 ```
 
-In SvelteKit, import it with `import { showInterstitial } from '$lib/ads.js'`. Call it from the browser after a completed activity, at a natural break. Avoid calling it in a reactive effect. Updating a value that the effect reads could display the ad again.
+Use the following in your existing button click handler. The button should explain the exact benefit the user is choosing to watch for.
 
-Notice that `navigator` is inside the function. SvelteKit can import the module while rendering a page on the server without trying to read the user agent at that point.
-
-## Handle a rewarded ad in Svelte 5
-
-AdMob tells the installed app when someone earns a reward. Despia passes the result to your web app through `window.onAdMobRewardedResult`. [Svelte’s onMount](https://svelte.dev/docs/svelte/lifecycle-hooks) gives you a convenient place to register that callback on the client.
-
-```svelte
-<script>
-  import { onMount } from 'svelte'
-  import despia from 'despia-native'
-
-  let { offer, onEarned } = $props()
-  let isDespia = $state(false)
-  let pending = $state(false)
-  let message = $state('')
-
-  onMount(() => {
-    function result({ status }) {
-      pending = false
-      if (status === 'rewarded') onEarned()
-      if (['busy', 'unavailable', 'failed'].includes(status)) {
-        message = 'No ad available right now.'
-      }
-    }
-
-    window.onAdMobRewardedResult = result
-    isDespia = navigator.userAgent.toLowerCase().includes('despia')
-    return () => {
-      if (window.onAdMobRewardedResult === result) {
-        delete window.onAdMobRewardedResult
-      }
-    }
-  })
-
-  function watch() {
-    if (isDespia && pending === false) {
-      pending = true
-      message = ''
-      despia('displayrewardedad://')
-    }
-  }
-</script>
-
-{#if isDespia}
-  <button type="button" disabled={pending} onclick={watch}>
-    Watch an ad for {offer}
-  </button>
-  <p role="status">{message}</p>
-{/if}
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('displayrewardedad://')
 ```
 
-Supply the benefit as `offer` and pass a function as `onEarned`. The component hides the offer in a regular browser. A dismissed video clears the loading state, and an earned result calls your function.
+Only `rewarded` indicates that the user earned the benefit. You can set your Svelte state directly in the callback. A dismissal alone doesn’t earn a reward. On `busy`, `failed` or `unavailable`, clear the waiting state without requesting another video automatically.
 
-## Should this go in +page.svelte or +layout.svelte?
+## Should the callback go in +page.svelte or +layout.svelte?
 
-If you only display ads on one page and it stays mounted, that page can own the callback. If several routes offer the same benefit, put a single instance in their shared layout. Otherwise, navigating away can remove the handler before a delayed result arrives.
+If the page stays mounted while the video plays, it can own the callback. When several pages use rewarded ads, keep one handler in the shared layout. Otherwise a page change can replace the handler right before a delayed result arrives.
 
-For account credits, use [AdMob server-side verification](https://setup.despia.com/native-features/admob/rewarded-ads#verify-rewards-on-your-server). Your SvelteKit server can receive the signed callback even when the user has already left the page.
+If the reward belongs to a signed-in account, your SvelteKit backend can receive a [verified callback from Google](https://setup.despia.com/native-features/admob/rewarded-ads#verify-rewards-on-your-server) even when the user has left the page.
 
-## Test the installed app
+## Test both versions of your Svelte app
 
-Check that the published site still renders in a browser, then install your Despia builds with Google’s [iOS](https://developers.google.com/admob/ios/test-ads) and [Android](https://developers.google.com/admob/android/test-ads) test ads. If you change an ad unit in Despia, rebuild before testing the new value.
+Open the deployed URL in the browser to confirm the page still renders. Then use the installed builds with Google’s [iOS test ads](https://developers.google.com/admob/ios/test-ads) and [Android test ads](https://developers.google.com/admob/android/test-ads). Changes to your Svelte interface can ship over the air. Changes to the AdMob unit IDs require a new native build.
 
 ## Get it on the stores
 
-[See the native ad setup](https://setup.despia.com/native-features/admob/Iinterstitial) or [turn your Svelte app into an iOS and Android app with Despia](https://despia.com/).
+[See how to configure interstitials](https://setup.despia.com/native-features/admob/Iinterstitial) or [build your Svelte mobile app with Despia](https://despia.com/).
