@@ -4,7 +4,7 @@ seoTitle: "Despia vs Median for a Lovable Mobile App"
 seoDescription: "Compare Despia and Median for a Lovable app. See how license renewals affect a three-year budget and which deployment checks to run before choosing."
 datePublished: 2026-07-25T09:01:35.161Z
 cuid: cms053w2k00000akxh4mmg56j
-slug: despia-vs-median-for-a-lovable-mobile-app
+slug: lovable-to-app-despia-vs-median-co
 cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/4c7fb7f9-ac4e-40bc-9c77-7ca558d8dfa8.png
 tags: android-app-development, ios, android, webview, webapp, pwa, ios-app-development, lovable
 
