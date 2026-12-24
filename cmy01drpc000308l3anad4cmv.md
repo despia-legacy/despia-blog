@@ -1,7 +1,7 @@
 ---
-title: "SvelteKit Bluetooth on iOS and Android: Disconnect When a Page Closes"
-seoTitle: "SvelteKit BLE Connections on iOS and Android"
-seoDescription: "Connect a BLE accessory in Svelte 5 with Despia. Release the connection on navigation and test a reused SvelteKit route."
+title: "How to Add Native Bluetooth to a Svelte Mobile App on iOS and Android"
+seoTitle: "Native Bluetooth in a Svelte Mobile App with Despia"
+seoDescription: "Add native Bluetooth in a Svelte mobile app with Despia. Connect a BLE device from SvelteKit, read its data and subscribe to updates on iOS and Android."
 datePublished: 2026-12-23T11:15:31.580Z
 cuid: cmy01drpc000308l3anad4cmv
 slug: sveltekit-bluetooth-ble-svelte-5
@@ -11,87 +11,61 @@ tags: javascript, ios, android, bluetooth, svelte
 
 ---
 
-**A SvelteKit route can own a short-lived Bluetooth connection.** The tricky case is leaving the route while the picker or GATT connection is still pending. A cleanup function can run before there is a connection to close.
+If you’re building a Svelte or SvelteKit app and need access to Bluetooth on iOS and Android, you can keep your existing web project. Despia gives your installed app native Bluetooth Low Energy support through `navigator.bluetooth`. You can use it directly in Svelte without installing a separate Bluetooth plugin.
 
-For an equipment inspection screen, let the route keep the device only while the inspector is there. If it needs to survive several screens, choose a common layout deliberately and decide when the session ends.
+## Where do you enable Bluetooth in SvelteKit?
 
-## A Svelte 5 connection component
+The native setting is in Despia. Connect your published SvelteKit URL, open **Addons → Bluetooth** and turn on **Enable Bluetooth**. Add an iOS permission message, save and install fresh iOS and Android builds on your test devices.
 
-Put this in a `.svelte` component on the inspection route. This sample checks that a device advertising the standard Battery Service can connect. It does not read the battery.
+In SvelteKit, the important part is where you access the API. Your server renders pages, but Bluetooth runs on the phone. Keep the connection request inside the browser click handler. You don’t have to disable server rendering for the rest of your project.
 
-```svelte
-<script>
-  import { onDestroy } from 'svelte'
-  let status = $state('Ready')
-  let busy = $state(false)
-  let active = $state(false)
-  let device
-  let closed = false
+## Connect to a BLE device directly from Svelte
 
-  function release() {
-    device?.removeEventListener('gattserverdisconnected', lost)
-    device?.gatt?.disconnect()
-    device = undefined
-    active = false
-  }
-  function lost() {
-    release()
-    status = 'Connection lost'
-  }
-  async function connect() {
-    if (closed || active || busy) return
-    if (!navigator.bluetooth?.requestDevice) {
-      status = 'Bluetooth unavailable'
-      return
-    }
-    busy = true
-    status = 'Choosing'
-    try {
-      const selected = await navigator.bluetooth.requestDevice({
-        filters: [{ services: ['battery_service'] }]
-      })
-      if (closed) return
-      device = selected
-      await selected.gatt.connect()
-      if (closed) {
-        selected.gatt.disconnect()
-        return
-      }
-      selected.addEventListener('gattserverdisconnected', lost)
-      active = true
-      status = 'Connected'
-    } catch {
-      release()
-      status = 'No connection'
-    } finally {
-      busy = false
-    }
-  }
-  onDestroy(() => { closed = true; release() })
-</script>
-<button type="button" onclick={connect} disabled={busy || active}>Connect</button>
-<button type="button" disabled={!active}
-  onclick={() => { release(); status = 'Ready' }}>Disconnect</button>
-<output>{status}</output>
+The following code belongs in the async click handler of your existing Connect button. Use a nearby device that advertises the Battery Service for this example.
+
+```javascript
+const device = await navigator.bluetooth.requestDevice({
+  filters: [{ services: ['battery_service'] }]
+})
+const server = await device.gatt.connect()
+const service = await server.getPrimaryService('battery_service')
+const battery = await service.getCharacteristic('battery_level')
 ```
 
-The handler uses [Svelte 5 event syntax](https://svelte.dev/docs/svelte/v5-migration-guide). The local `selected` reference lets the function close a late connection even if [onDestroy](https://svelte.dev/docs/svelte/lifecycle-hooks) already cleared the component’s reference. No browser API runs during initial rendering.
+The first call opens the picker. The next three give you the characteristic that holds the battery level. If you’re also serving the page to regular browsers, check that `navigator.bluetooth?.requestDevice` exists before showing the Connect option.
 
-## Test a navigation that reuses the component
+## Read a value or subscribe to changes?
 
-Navigate between two equipment IDs while the same page component remains mounted. Destruction alone will not protect that transition. Key the component by the equipment ID with `{#key equipmentId}<Connection />{/key}` when each record needs a separate session. Verify the second record starts disconnected. Then test cancel, deliberate disconnect and a peripheral losing power.
+To display the current value, continue in the same handler.
 
+```javascript
+const value = await battery.readValue()
+console.log(value.getUint8(0) + '%')
+```
 
-## Before testing on iPhone and Android
+If you want the interface to update when the value changes, check whether `battery.properties.notify` or `battery.properties.indicate` is true. For a characteristic that supports notifications, listen for changes before starting the subscription.
 
-In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
+```javascript
+battery.addEventListener('characteristicvaluechanged', event => {
+  console.log(event.target.value.getUint8(0) + '%')
+})
+await battery.startNotifications()
+```
 
-## What happens when an inspector changes jobs mid-connection?
+You can assign that percentage directly to your Svelte state instead of printing it. Don’t expect an immediate change event. The device may only send an update when the value changes. That’s why reading once before subscribing is useful.
 
-Start connecting on job A, navigate to job B before the connection settles, then let the first request finish. Job B should still show Ready. Repeat while navigating away with an active connection. These are separate failure paths in a field inspection app.
+## What happens when I leave the page?
 
-[Check a real characteristic read](https://blog.despia.com/html-web-bluetooth-ble-javascript) after the connection lifecycle works.
+Keep the references to the device and characteristic for as long as you use them. When the user disconnects, stop notifications if you started them, then disconnect the GATT session. Also handle a lost connection so the UI lets the user reconnect.
 
-[Build a SvelteKit mobile app with Despia](https://despia.com/) and verify the job switch on both platforms.
+If you navigate between SvelteKit routes, decide which page or layout owns the connection. Reloading the document clears the selected devices in Despia. After a reconnect, discover the services and characteristics again.
 
-*Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
+This integration supports foreground BLE connections. For another accessory, replace the battery UUIDs and decoding with the values specified by its manufacturer.
+
+## Why do I receive each change twice after navigation?
+
+Count incoming events while the screen is visible, then leave and return once. A single device update reaching two handlers suggests an old listener is still registered. Remove the same listener reference that was originally attached. If the connection itself ended, [reconnect and obtain a fresh characteristic](https://blog.despia.com/react-web-bluetooth-gatt-reconnect) before subscribing again.
+
+## Build your Svelte mobile app
+
+[See Despia’s Bluetooth examples](https://setup.despia.com/connectivity/web-bluetooth) or [connect your SvelteKit project to Despia](https://despia.com/).
