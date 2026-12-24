@@ -1,7 +1,7 @@
 ---
-title: "RevenueCat Purchase Not Confirming : Cause and Fix"
-seoTitle: "RevenueCat Purchase Not Confirming: Cause and Fix"
-seoDescription: "If your RevenueCat checkout keeps spinning after a successful purchase, the cause is backend confirmation. Fix it with a native store check."
+title: "RevenueCat Purchase Not Confirming? Check the Entitlement"
+seoTitle: "RevenueCat Purchase Not Confirming? Check the Entitlement"
+seoDescription: "Diagnose a stalled RevenueCat paywall in a Despia app. Check purchase results, customer identity and active entitlements before retrying."
 datePublished: 2026-07-09T07:28:12.316Z
 cuid: cmrd6q67y00000ajfghpw3bf6
 slug: revenuecat-purchase-not-confirming-cause-and-fix
@@ -10,9 +10,9 @@ tags: android-app-development, ios, android, ios-app-development, revenuecat, in
 
 ---
 
-You wired up RevenueCat, the App Store sandbox charges the test card, the purchase goes through, and then the paywall just sits there spinning. It never closes. The user paid and the app still acts locked. This is the most common in-app purchase bug in a WebView app, and it is almost never a purchase problem. It is a confirmation problem, and it is usually one line of logic in the wrong place.
+Does your RevenueCat paywall keep spinning after a sandbox purchase? Check what the app is waiting for before starting a second transaction. A successful store test and a delayed backend update can happen together.
 
-## The paywall is waiting on the wrong signal
+## Is the paywall waiting for a backend update?
 
 Here is the pattern that breaks, and it is the pattern an AI coding tool writes by default. After the purchase, the app calls a backend function to confirm the subscription, polls it a few times, and only closes the paywall once that backend says `subscribed: true`.
 
@@ -42,60 +42,25 @@ That backend function reads subscription state from somewhere you control, usual
 
 Any one of these leaves the loop running its full length and giving up, seconds after a payment that actually succeeded. The common thread is the same in every case: the paywall is waiting on a copy of the truth instead of the truth.
 
-## The purchase already succeeded
+## Diagnose a delayed purchase result
 
-The store confirmed the transaction on the device the moment it completed. RevenueCat calls `window.onRevenueCatPurchase()` right then, client-side. That callback is a signal that a transaction happened. It is not an instruction to go poll a server, and access should not wait on one.
+Check the purchase outcome, customer identity and entitlement mapping independently. A waiting screen doesn’t prove that checkout succeeded. Inspect the result before retrying a purchase.
 
-The subscription state already lives on the device. The store caches it. RevenueCat can read it back instantly and offline through the native layer, with no round trip to anything you host. In a WebView app running on Despia, that read is a single call across to the native runtime. So the correct source of truth for closing the paywall is the store on the device, not a table in your database.
-
-## The fix: confirm from the store, not the server
-
-Read the active entitlements straight from the store and close the paywall off that result. Run it on load, after every purchase, and before you reveal anything gated.
+Install `despia-native` from NPM and add `import despia from 'despia-native'` once in the client module of your configured Despia build. The example checks the `premium` entitlement.
 
 ```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-async function refreshEntitlements() {
-  if (!isDespia) return
-  const { restoredData } = await despia('getpurchasehistory://', ['restoredData'])
-  const active = (restoredData ?? []).filter(p => p.isActive)
-  setPremium(active.some(p => p.entitlementId === 'premium'))
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
-
-refreshEntitlements()                               // on load
-window.onRevenueCatPurchase = refreshEntitlements   // and after every purchase
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-The paywall now closes when `refreshEntitlements` finds an active entitlement, the instant the payment clears. `getpurchasehistory://` reads the store directly, so there is nothing to wait on and nothing to sync. The `entitlementId` you match on is shared across both stores, so this code does not care which platform it is running on. More on how that entitlement is wired below.
+[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
 
-Note the placement. The `despia()` call sits inside the `isDespia` gate. The `window.onRevenueCatPurchase` assignment sits outside it, because it is a callback the runtime invokes, not a call you make.
+## Verify paid access on the server
 
-## You do not need webhooks to protect the server
-
-The frontend restore is right for showing and hiding UI. It reflects what the client claims, which is fine for the interface and not enough for anything a manipulated client could walk away with. For a request that costs money or serves paid content, verify server-side.
-
-The usual way to do that is webhooks: RevenueCat posts subscription events, you catch them, and you keep a copy of the state in your database. For an AI-built app that is a lot of moving parts to stand up and keep healthy, failed deliveries, replays, ordering, signature checks, and you do not need any of it. Ask RevenueCat directly at the moment the request is made.
-
-```javascript
-// server-side only, the secret key never ships inside the app
-async function hasActiveEntitlement(appUserId, entitlementId) {
-  const id = encodeURIComponent(appUserId)   // anon ids carry a $RCAnonymousID: prefix
-  const res = await fetch(
-    `https://api.revenuecat.com/v2/projects/${PROJECT_ID}/customers/${id}/active_entitlements`,
-    { headers: { Authorization: `Bearer ${RC_SECRET_KEY}` } }
-  )
-  if (res.status === 404) return false   // a customer RevenueCat has never seen
-  if (!res.ok) throw new Error(`RevenueCat ${res.status}`)
-  const { items = [] } = await res.json()
-  return items.some(e => e.entitlement_id === entitlementId)
-}
-```
-
-Two things decide whether this works. The `appUserId` you check has to match the `external_id` you launched the paywall with, or RevenueCat resolves a different customer and correctly returns nothing. And in sandbox this endpoint sometimes reads empty even when the entitlement is active, so during testing confirm against the older subscriber lookup before you conclude anything is broken.
-
-What you give up without webhooks is real-time reaction. A cancellation will not cut a live session on the same second, you find out at the next check, which is the user's next request in practice. If a feature truly needs instant state, add a webhook then, as a layer on top of this, not a prerequisite for it.
+If the transaction appears in RevenueCat but your API denies access, compare the authenticated account mapping with the identity used at checkout. Treat an unavailable provider as an unresolved request.
 
 ## While you are here, check the detection code
 
@@ -126,7 +91,7 @@ if (isDespia) {
 }
 ```
 
-The entitlement you read back on restore is the opposite. Attach both platform products to a single entitlement in RevenueCat and the same `entitlementId` comes back on iOS and Android, which is why the restore fix above stays platform agnostic while the purchase call does not.
+Map both store products to the intended entitlement in RevenueCat. Product IDs and entitlement IDs serve different purposes.
 
 Gate every native call on `isDespia`. If the purchase code was written against globals that do not exist, the confirmation logic was probably written the same way, which is how you ended up with a paywall that waits on a server that never answers.
 
