@@ -119,7 +119,7 @@ The SDK never registered the device. There is nothing for an External ID to atta
 
 **On iOS, the Push Notifications capability is not enabled on your bundle ID.** Despia bundles the SDK and provisions the notification service extension, but enabling the Push Notifications capability on your core bundle ID is done by you in Apple Developer Console. APNs rejects registration without it even when your key and OneSignal config are correct. Go to developer.apple.com, Identifiers, open your core bundle ID, tick Push Notifications under Capabilities, save, then rebuild.
 
-**On Android, Firebase is not wired up.** Android push runs through Firebase Cloud Messaging. If the FCM credentials are wrong or missing, the device never gets a token and never appears in OneSignal. Confirm there is an Android app in your Firebase project using the exact same package name as your Despia app, and that the Server Key and Sender ID are pasted into OneSignal under Settings, Push and In-App, Google Android.
+**Check the Android project.** Verify the package name and Firebase project in the app configuration. A phone can register successfully while delivery fails because OneSignal has credentials for a different project. Send one targeted test and inspect the delivery result.
 
 **The OneSignal App ID in Despia is wrong.** Copy it fresh from OneSignal, Settings, Keys and IDs, paste it into Despia, and rebuild. One wrong character means the device registers against nothing.
 
@@ -253,7 +253,7 @@ window.onNotificationEvent = function (payload) {
 
 **Where do I enable the iOS Push Notifications capability?** In Apple Developer Console, Identifiers, open your core bundle ID, tick Push Notifications under Capabilities, save, then rebuild in Despia. This is not toggled by adding the App ID in Despia.
 
-**How do I set up Firebase for Android push?** Create a Firebase project, add an Android app with the exact same package name as your Despia app, then paste the Server Key and Sender ID into OneSignal under Settings, Push and In-App, Google Android. Rebuild after.
+**How do I set up Firebase for Android push?** Register the matching Android package, enable the FCM HTTP v1 API and follow [OneSignal’s instructions](https://documentation.onesignal.com/docs/en/android-firebase-credentials) to upload the Firebase service account JSON to OneSignal. Keep that private key separate from the app configuration file.
 
 **A user denied notifications. Can I ask again?** Not with a fresh system prompt on iOS. Check the state with `checkNativePushPermissions://` and, if denied, route them to their app settings with `settingsapp://` where they can re-enable manually.
 
