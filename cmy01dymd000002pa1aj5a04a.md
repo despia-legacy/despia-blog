@@ -1,7 +1,7 @@
 ---
-title: "React Web Bluetooth: Reconnect a BLE Device Without Stale GATT Handles"
-seoTitle: "React Web Bluetooth for iOS and Android with Despia"
-seoDescription: "Reconnect a BLE gauge in a React web app. Reuse a selection on the open page and rediscover GATT services after each connection."
+title: "How to Add Native Bluetooth to a React Mobile App on iOS and Android"
+seoTitle: "Native Bluetooth in a React Mobile App with Despia"
+seoDescription: "Add native Bluetooth in a React mobile app with Despia. Keep your React web code, open the native BLE picker and reconnect on iOS and Android."
 datePublished: 2026-12-23T11:15:40.518Z
 cuid: cmy01dymd000002pa1aj5a04a
 slug: react-web-bluetooth-gatt-reconnect
@@ -11,82 +11,54 @@ tags: javascript, ios, android, reactjs, bluetooth
 
 ---
 
-**Keep the selected Bluetooth device in a React ref and reacquire its services after a disconnect.** Storing the old characteristic in state is a tempting shortcut. When an accessory wakes up, that reference can belong to a GATT connection that ended minutes ago.
+If you’re looking for a Bluetooth library for React, most mobile examples assume you’re already using React Native. But what if your app is built with React for the web and all you need is access to the phone’s Bluetooth?
 
-Consider a warehouse tablet that checks the same gauge repeatedly. The operator should be able to choose a device once on the open page and ask for a fresh battery reading after the gauge wakes.
+You can use the Web Bluetooth API from your existing React project. Despia provides native BLE connectivity in the installed iOS and Android apps, so there’s no need to rewrite your interface in React Native.
 
-## A hook for two different buttons
+## What do I install in React?
 
-The first button chooses an accessory advertising Battery Service. The second reuses the selection. Callers should disable both while busy.
+For Bluetooth itself, nothing. Despia exposes `navigator.bluetooth` on your app’s main HTTPS page. You can use it from the same click handler you already have in React. The native part is enabled when you generate the mobile app.
 
-```jsx
-import { useEffect, useRef, useState } from 'react'
+Connect your production web URL to Despia. In **Addons → Bluetooth**, enable the feature, enter your iOS Bluetooth permission message and generate fresh builds. Install them on physical devices with Bluetooth turned on.
 
-export function useGauge() {
-  const selected = useRef(null)
-  const generation = useRef(0)
-  const [message, setMessage] = useState('Choose a gauge')
-  const [busy, setBusy] = useState(false)
-  useEffect(() => () => {
-    generation.current++
-    selected.current?.gatt?.disconnect()
-    selected.current = null
-  }, [])
+## How to open the native Bluetooth picker from React
 
-  async function read(choose) {
-    const turn = generation.current
-    if (busy) return
-    setBusy(true)
-    setMessage('Reading')
-    let device
-    try {
-      if (choose) {
-        const next = await navigator.bluetooth.requestDevice({
-          filters: [{ services: ['battery_service'] }]
-        })
-        if (turn !== generation.current) return
-        selected.current?.gatt?.disconnect()
-        selected.current = next
-      }
-      device = selected.current
-      if (!device) throw new Error('Choose a gauge first')
-      const server = await device.gatt.connect()
-      if (turn !== generation.current) return
-      const service = await server.getPrimaryService('battery_service')
-      const level = await service.getCharacteristic('battery_level')
-      const data = await level.readValue()
-      if (data.byteLength !== 1 || data.getUint8(0) > 100) throw new RangeError()
-      if (turn === generation.current) setMessage(data.getUint8(0) + '%')
-    } catch {
-      if (turn === generation.current) setMessage('Check selection and try again')
-    } finally {
-      device?.gatt?.disconnect()
-      if (turn === generation.current) setBusy(false)
-    }
-  }
-  return { busy, message, choose: () => read(true), retry: () => read(false) }
-}
+Use an existing async `onClick` handler. Check that `navigator.bluetooth?.requestDevice` is available in the browser before offering the action. Make the request from the tap so the phone can show the picker.
+
+```javascript
+const device = await navigator.bluetooth.requestDevice({
+  filters: [{ services: ['battery_service'] }]
+})
 ```
 
-Bind `choose` and `retry` directly to separate click handlers. Hide the controls when `navigator.bluetooth?.requestDevice` is absent, checking in browser code after hydration. The [React effect](https://react.dev/reference/react/useEffect) only handles cleanup. Opening the chooser inside an effect would lose the explicit user gesture.
+This example needs a BLE device advertising the standard Battery Service. For your own device, use the service UUID in the manufacturer’s documentation. Avoid launching the picker from a mount effect. The user needs to choose when to connect.
 
-## What survives a disconnect?
+## Read data from the selected device
 
-The hook closes each short read deliberately. A sleeping device may require waking before Retry works. Canceling a replacement selection retains the last chosen gauge, so label Retry with the previous selection or clear it if the operator switches records. A full document reload in Despia clears device selections. A component remount also clears this hook’s ref. Ask for a fresh selection then.
+Continue inside the same handler. The connection gives you a GATT server. From there you select the service and the characteristic you want to read.
 
+```javascript
+const server = await device.gatt.connect()
+const service = await server.getPrimaryService('battery_service')
+const battery = await service.getCharacteristic('battery_level')
+const value = await battery.readValue()
+console.log(value.getUint8(0) + '%')
+```
 
-## Before testing on iPhone and Android
+Use the returned number in your React state wherever you want to display it. That one-byte percentage format belongs to Battery Level. Other characteristics can have entirely different data formats.
 
-In Despia Studio enable **Addons → Bluetooth**, explain the use on iOS and install a fresh build for each platform. Use the configured HTTPS origin in the main page, with Bluetooth on and the app in the foreground. Despia supplies the Web Bluetooth interface without an SDK import where the API is missing. Existing browser implementations retain their own behavior. This integration is for BLE central operations. Bluetooth Classic and persistent background connections are outside its scope.
+## How do I reconnect without opening the picker again?
 
-## Can a technician retry without selecting the gauge again?
+Keep the selected BluetoothDevice in a React ref while the page stays open. When you’re finished reading, call `device.gatt.disconnect()`. If the same device is still selected, you can connect to its GATT server again without running the picker every time.
 
-Within this mounted screen, Retry uses the last selection. Show which gauge will be read before enabling Retry. For a shared tablet, reset the component when the operator or job changes. A retained selection is convenient for a second measurement on the same job and risky across unrelated jobs.
+After reconnecting, repeat the service and characteristic lookups. Holding on to a characteristic from the previous connection is a common reason the first read works and the second one fails.
 
-[See the Next.js client component](https://blog.despia.com/nextjs-web-bluetooth-app-router) if this React screen is rendered on the server first.
+One more distinction matters in React. A component can unmount without reloading the document. A ref in that component disappears, even if the page still has its selection. Keep the ref in a shared parent if several screens need it. A full document reload clears the selection in Despia.
 
-For a sensor that pushes new readings, [compare the BLE notification lifecycle](https://blog.despia.com/vue-js-bluetooth-ble-notifications) before adding a polling timer.
+## Will the same React app still work on the web?
 
-[Build a React mobile app with Despia](https://despia.com/) and test two consecutive jobs on the same phone.
+Yes, as long as you handle browsers where Bluetooth isn’t available. Despia leaves an existing browser implementation in place. Its native support is for foreground BLE connections inside your configured app. Bluetooth Classic uses a different protocol.
 
-*Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
+## Add Bluetooth to your React web app
+
+[See the Web Bluetooth API supported by Despia](https://setup.despia.com/connectivity/web-bluetooth) or [build your React mobile app](https://despia.com/).
