@@ -1,7 +1,7 @@
 ---
-title: "Can You Move Off Lovable and Keep Your App Store Listing?"
-seoTitle: "Move Off Lovable and Keep Your iOS and Android App"
-seoDescription: "Keep your iOS and Android store listings when leaving Lovable. Check domains, signing access and Despia project exports."
+title: "Can You Leave Lovable and Keep Your iOS and Android App?"
+seoTitle: "How to Move Off Lovable Without Losing Your Mobile App"
+seoDescription: "Move off Lovable and keep your mobile app, store listings and installed users. Learn how to move your web project, domain and signing access with Despia."
 datePublished: 2026-12-23T11:51:53.501Z
 cuid: cmy02ojat000208jr2tnn1f3t
 slug: move-off-lovable
@@ -11,66 +11,53 @@ tags: android-app-development, ios, android, app-store, lovable
 
 ---
 
-**Yes, you can move off Lovable and keep your existing store listings.** With Despia, you can change the web editor or host while keeping the installed app pointed at a domain you own. To continue shipping native updates, retain the existing app identifiers, developer accounts and signing access.
+If you’ve built your app in Lovable and published it to the App Store and Google Play, what happens if you decide to move to Cursor, Claude Code or Codex? Do you need to start over and ask everyone to download another app?
 
-Before moving to Cursor or Codex, check the URL inside the installed build. If it points directly to a Lovable subdomain, buying a custom domain today won’t change the address inside yesterday’s binary. [Despia’s migration guide](https://setup.despia.com/lovable/ownership) explains when to plan a native update.
+If you’re using Despia, you can change where you edit and host your web project while keeping the same mobile app. The part to check first is the URL your users already have installed.
 
-## Which part of Lovable are you replacing?
+## Are you leaving the editor or the hosting service?
 
-| What changes | What you need to preserve |
-| --- | --- |
-| The tool you use to edit code | A buildable web repository and the existing deployment process |
-| The service hosting the site | The hostname, routes, authentication callbacks and backend behavior |
-| The provider building the native app | Store records, identifiers, signing access and native configuration |
+If all you want to change is the tool you write code in, start by [connecting Lovable to GitHub](https://docs.lovable.dev/integrations/github). Clone the project, install its dependencies and check that you can build it outside Lovable. Keep deploying to the address the installed app already opens.
 
-If you only want to edit code elsewhere, start with the repository. Build the same revision outside Lovable and confirm your host still deploys from the expected branch. A different editor alone requires no DNS change.
+You don’t need to change domains, create new store listings or move the backend just to use a different editor.
 
-## What should you back up before moving?
+Moving the hosting is a separate decision. Open your Despia project and check the exact production URL before making that change.
 
-Check that you can clone and build your synced web source. Then account for everything outside Git. Uploaded files, database records, server functions and provider configuration can each live somewhere different. For a membership app, verify that an existing member can sign in and retrieve a file uploaded before the move.
+## If your app loads a domain you own
 
-If you also want control over native builds, Despia exports both projects. For iOS, choose **Export Project → Swift Project → Export Source Code + Dependencies**. For Android, use **Export Project** and open the result in Android Studio. Verify each project opens before changing build providers.
+Suppose the installed app opens `https://app.example.com`. You can move the website to another provider and keep that address. The installed app still asks for the same URL.
 
-Keep your Android upload keystore separately and check its upload certificate against Play Console. With Play App Signing, Google manages the distribution signing key separately. On iOS, confirm access to the same Apple team, bundle ID and App Store Connect record.
+1. Deploy the current web project to the new host. Recreate its server configuration and environment settings.
+2. Test sign-in, direct links to internal pages, API requests and file uploads on the new deployment.
+3. Configure your existing hostname and HTTPS certificate. Record the current DNS settings so you can switch back if necessary.
+4. Point the domain to the new host. Open a copy of the app that was already installed before the move.
 
-## How do you move hosts without stranding existing users?
+That last step matters. A fresh installation can hide a problem that only affects users with an existing session or a cached version of the site.
 
-Deploy the same revision on the new host first. Combining a redesign with a migration makes it harder to tell whether a broken login came from a code change or a missing redirect.
+## If the installed app opens a lovable.app URL
 
-1. Recreate the server settings and test a nested URL directly on staging. Refresh the page there to catch missing rewrite rules.
-2. Test sign-in, a return from an external provider, a purchase flow in its test environment and a link into a private screen.
-3. Configure the existing hostname and certificate on the new host. Record the previous DNS values and keep the previous deployment available.
-4. After switching, open an already installed app. Check an existing session and publish a harmless visual change to prove the next web update can reach that copy.
+You can’t change an address already stored in a native build by editing DNS for a different domain. Keep the old address working and plan a native update that points to a [domain you control](https://docs.lovable.dev/features/custom-domain). Test both versions before making any decisions about the old deployment.
 
-If the app still loads a `lovable.app` URL, keep that endpoint working while you plan a native release pointing to your domain. Test the old version alongside the new one.
+If you haven’t published yet, set the custom domain as the production URL before your first build. It gives you one less thing to migrate later.
 
-## Do you need a new store listing?
+## Does the GitHub export include everything?
 
-For an existing Despia app, changing only the web editor or web host while retaining the same app identity does not require a new listing. If you change native build providers, verify that the next signed build can update the existing app under the same identity. Exporting source is only one part of that check.
+Git gives you the files committed to your repository. Check your database, uploaded files, authentication settings, server functions and external services separately. Make sure you control the accounts that run them and have a way to restore the data.
 
-## How do I use Codex or Claude Code to audit the mobile app before moving?
+For the mobile apps, retain access to App Store Connect and Google Play Console. Record the existing bundle ID, Android package name and signing arrangements. Those are what let you continue updating the apps people already have.
 
-In a client that supports remote MCP servers, connect to the [Despia documentation MCP server](https://setup.despia.com/mcp-server) at `https://setup.despia.com/mcp`. A documentation lookup can explain the expected behavior. Your installed build and the production domain still need a separate test.
+## Can you also move the native projects?
 
-Start with this read-only prompt in the exported repository.
+Yes. Despia provides [iOS project export](https://setup.despia.com/deployment/apple-ios/manual) and [Android Studio project export](https://setup.despia.com/deployment/google-android/manual). Android source export requires a paid Android license for that project. Build credits alone don’t unlock it.
 
-> Use Despia MCP to look up RevenueCat, OneSignal, Storage Vault and deep linking. Link each reference. Find the actual imports, script tags, callbacks and command strings in this project. Report file names and line numbers for every match. Flag missing integrations as unknown. Do not print secrets or edit files. If a lookup fails, tell me which one.
+If you’re changing build providers, retain the Android upload keystore separately. With Play App Signing, the upload key and the key Google uses to sign distributed builds serve different purposes. Keep credentials in secure storage and out of AI prompts.
 
-Compare the report with the old deployment before asking the agent to make changes.
+If you’re only moving off Lovable, you can leave your Despia build process exactly where it is.
 
-| Area | What to inspect | Test on an existing installation |
-| --- | --- | --- |
-| SDK | One NPM import or CDN loader per entry point, plus the lockfile or pinned URL | Save a favorite and check for a single haptic |
-| Billing | Stable RevenueCat external ID and entitlement name | A paying test account can reopen its plan without buying again |
-| Push | Session endpoint, OneSignal App ID and notification path | A test message opens the right account’s order |
-| Preferences | Original vault key and return field | A reader’s large-text setting survives the change |
+## What should I test before switching hosts?
 
-Ask for the smallest change that fixes one failing check. If the AI suggests replacing the user ID with a new random ID, stop and trace how existing subscriptions and notifications map to accounts. A working homepage can hide an identity migration problem.
+Open an existing link from outside the app on a phone with the current store build. Check the final screen before and after the hosting change. A home page that loads correctly can hide a missing domain association file. The [Lovable deep link guide](https://blog.despia.com/lovable-deep-links) shows which two files to check.
 
-## Keep the next move simple
+## Keep control of your mobile app
 
-Use [Despia’s Lovable setup guide](https://setup.despia.com/lovable/how-it-works) to connect a domain you control from the first build. Before your next release, verify that you can restore the web project and reproduce the native build independently.
-
-[Explore Despia’s native export options](https://despia.com/) if you want to keep control of your next iOS and Android release.
-
-*Technical references checked on December 22, 2026.*
+[Read the Despia ownership checklist](https://setup.despia.com/lovable/ownership) or [build your mobile app on a domain you own](https://despia.com/).
