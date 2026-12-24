@@ -1,5 +1,7 @@
 ---
 title: "What is Despia?"
+seoTitle: "What is Despia?"
+seoDescription: "Learn how Despia runs web apps on iOS and Android and connects JavaScript to native mobile features."
 datePublished: 2025-07-23T17:59:37.402Z
 cuid: cmdg9q6ka000k02lh25m86qt2
 slug: what-is-despia
