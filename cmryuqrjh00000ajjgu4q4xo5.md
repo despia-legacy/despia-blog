@@ -1,7 +1,7 @@
 ---
 title: "Base44 Push Notifications, Done Natively"
 seoTitle: "Base44 Push Notifications, Done Natively"
-seoDescription: "Base44 cannot send native push on its own. Here is the full APNs, FCM, and OneSignal setup to add iOS and Android push to a Base44 app with Despia."
+seoDescription: "Set up OneSignal for a Base44 mobile app with Despia. Connect Apple and Firebase credentials, associate subscribers with accounts and check delivery."
 datePublished: 2026-07-24T11:23:40.420Z
 cuid: cmryuqrjh00000ajjgu4q4xo5
 slug: base44-push-notifications-done-natively
@@ -10,13 +10,13 @@ tags: push-notifications, onesignal, base44
 
 ---
 
-Base44 builds the web app, but it cannot send a push notification to a phone that has the app closed. It is one of the most requested features on their feedback board, and Base44's own guidance says plainly that push is not currently supported. The reason is not a Base44 oversight, it is that push lives below the web layer, in the part of the app a browser never touches. Ship your Base44 app with Despia and that layer is there: real APNs and FCM push, targeted at a specific user, from the same codebase you already built.
+Base44 supports native push. If you want to send notifications from your own OneSignal account, this guide covers the Apple and Firebase credentials and how to associate an installation with a signed-in Base44 user.
 
-## Why Base44 cannot send push on its own
+## Which service sends your notifications?
 
-Base44 is good at the thing it does. You describe an app, it generates a React and Tailwind web app with a database, auth, and backend functions, and it runs in a browser. The catch is that notifications live below the browser. Web push, the browser version, needs a Service Worker registered at the root of your domain, and Base44 gives you no root-level static file access: no `public/` directory and no way to serve `/sw.js`. A service worker can only be loaded through a `blob:` URL or a backend function, which is unreliable and out of scope for real background push, and Base44's own guidance says push is not currently supported. Native push is a separate mechanism again, and Base44 has no native layer to receive an APNs or FCM device token in the first place.
+With [Base44’s built-in flow](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores), enable push when generating store files and configure the credentials for each platform. If you already use that flow, check the installed build before troubleshooting OneSignal.
 
-Even where web push does register, it does nothing useful on a real phone. iOS only delivers it to a PWA the user added to the home screen by hand, and once any app is fully closed a web page receives nothing, which is exactly when a notification earns its place. Native push is a different mechanism. It runs over APNs on iOS and FCM on Android, wakes the device, and reaches the lock screen whether the app is open or not.
+For this guide, publish your web app in a Despia build with OneSignal enabled. Your OneSignal dashboard should show that installation after setup.
 
 ## What native push actually requires
 
@@ -177,6 +177,6 @@ Push is a native capability, so it works in the store build and not in a plain b
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing Base44 codebase. No Xcode, no native project to maintain.
+[Configure OneSignal in Despia](https://setup.despia.com/native-features/onesignal/introduction) and send a test notification to one subscribed device before targeting a wider audience.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
