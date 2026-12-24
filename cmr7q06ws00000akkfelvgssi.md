@@ -1,7 +1,7 @@
 ---
 title: "Vue.js In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "Vue.js In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "Vue.js in-app purchases without webhooks: restore entitlements on the frontend and verify server-side with a RevenueCat check when it matters."
+seoDescription: "Use RevenueCat with Despia in a Vue.js mobile app. Learn how to retain customer state across Vue routes without relying on a webhook for each request."
 datePublished: 2026-07-05T11:41:15.397Z
 cuid: cmr7q06ws00000akkfelvgssi
 slug: vue-js-in-app-purchases-without-webhooks-revenuecat
@@ -10,11 +10,11 @@ tags: vuejs, webview, vue, revenuecat
 
 ---
 
-Despia runs your Vue app on iOS and Android as a native binary with RevenueCat's native billing built in, so you can add subscriptions without wiring up webhook delivery, signature verification, and a mirrored subscription table. You can skip the whole event pipeline. A composable restores entitlements to gate the interface, and a server-side check secures your endpoints. RevenueCat holds the truth, and you read it in the only two places that depend on it.
+If your Vue mobile app shows a paywall again after a route change, check where you keep your subscription state. Despia can request the RevenueCat customer from the installed app so Vue can refresh the account view on demand.
 
 ## Two decisions, no event pipeline
 
-A webhook is there to keep a copy of subscription state in your own database. The copy is the cost: retries, out-of-order events, verification, and drift when a delivery is missed. Drop the copy and you drop the cost. Your app makes exactly two decisions off subscription state. What the UI shows, which the device answers on its own, and whether a protected request runs, which the server has to answer. A restore covers the first, a direct call covers the second, and there is no event left to handle.
+Use an on-demand check when your app only needs a decision as a screen opens or a protected request arrives. If you need to react to changes while the phone is offline, plan a server-side event flow too.
 
 ## Create the paywall in RevenueCat and connect Despia
 
@@ -45,74 +45,31 @@ import despia from 'despia-native'
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
+  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
 }
 ```
 
 Prefer RevenueCat's native paywall over building your own in Vue. The native paywalls show localized prices in each user's currency, ship as templates designed for conversion, and can be changed from the RevenueCat dashboard without a rebuild. See the [reference](https://setup.despia.com/payments/revenuecat/reference) for alternative setups.
 
-## A restore composable for the UI
+## Keep Vue purchase state current across routes
 
-Vue's composition API makes this a clean composable that returns a reactive flag and re-checks after any purchase.
+Register the callback in client code that survives route changes. Write the result to your existing reactive account state instead of logging it. Clear the displayed grant when the account changes. Test by leaving the payment route while the request is pending.
 
-```javascript
-import { ref, onMounted, onUnmounted } from 'vue'
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-export function useEntitlement(entitlementId) {
-  const active = ref(false)
-
-  async function check() {
-    if (!isDespia) return
-    const { restoredData } = await despia('getpurchasehistory://', ['restoredData'])
-    const owned = (restoredData ?? []).filter(p => p.isActive)
-    active.value = owned.some(p => p.entitlementId === entitlementId)
-  }
-
-  onMounted(() => {
-    check()
-    window.onRevenueCatPurchase = check
-  })
-  onUnmounted(() => { window.onRevenueCatPurchase = undefined })
-
-  return active
-}
-```
-
-A component reads it as `const isPremium = useEntitlement('premium')` and templates react to it. Configure one entitlement in RevenueCat with both platform products attached, so iOS and Android return the same id and your templates never branch on platform. Let `onRevenueCatPurchase` trigger a re-check rather than grant access directly, so the flag always tracks the store.
-
-Reactive gating is the right tool for the interface. It follows what the client claims, which is fine for rendering and not enough for protecting anything a tampered client could take.
-
-## A server-side check for your endpoints
-
-For an endpoint that spends money or returns protected data, verify when the request lands. The client sends its RevenueCat app user id, and your handler asks RevenueCat before doing the work.
+Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
 
 ```javascript
-// server-side only, secret key never reaches the client bundle
-async function hasActiveEntitlement(appUserId, entitlementId) {
-  const id = encodeURIComponent(appUserId) // anon ids carry a $RCAnonymousID: prefix
-  const res = await fetch(
-    `https://api.revenuecat.com/v2/projects/${PROJECT_ID}/customers/${id}/active_entitlements`,
-    { headers: { Authorization: `Bearer ${RC_SECRET_KEY}` } }
-  )
-  if (res.status === 404) return false        // customer RevenueCat has never seen
-  if (!res.ok) throw new Error(`RevenueCat ${res.status}`)
-  const { items = [] } = await res.json()
-  return items.some(e => e.entitlement_id === entitlementId)
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
-
-// in your API handler
-if (!(await hasActiveEntitlement(userId, 'premium'))) {
-  return new Response('subscription required', { status: 402 })
-}
-// entitled, run the protected work
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-Use the same stable `userId` here that you passed as `external_id` when launching the paywall. If those ids differ, RevenueCat looks up a different customer and the check correctly returns no entitlement.
+[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
 
-If your app has an AI feature, its backend already exists to keep the model key private, and that is where the gate goes. Keep the secret key on the server, url-encode the id, and expect entitlements with an id and an expiry (null for lifetime) but no product detail. A short per-user cache is worth it if you check on every request. In sandbox the endpoint can read empty even when the entitlement is active, so cross-check the older subscriber lookup while you test. The API also differs across endpoints and versions, so verify the active-entitlements route against the current RevenueCat docs before you ship.
+## Verify paid access on the server
+
+On your Vue app’s backend, authenticate each protected request and map that account to the RevenueCat customer. Hiding a component with `v-if` only changes what the page renders. Check the response from the protected endpoint after signing out.
 
 ## What you trade off
 
