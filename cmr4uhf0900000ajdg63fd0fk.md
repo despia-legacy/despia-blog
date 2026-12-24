@@ -10,19 +10,19 @@ tags: webview, webapp, pwa, appreview
 
 ---
 
-You changed your App Start URL and now you are stuck on the question every hybrid builder hits eventually: do I have to rebuild and resubmit to both stores, or does this just ship? The answer is not hand-waving. There is a clean line, and once you see it you will know for every change you make on iOS and Android.
+Can you update your Despia mobile app without a new store submission? For a copy fix on an existing web screen, you can usually publish at your production URL. Changing what the signed app contains is a different release.
 
-Here is the short version. Most changes to a Despia app update over the air with no App Store or Google Play review. A small set require a new binary and a full resubmission. The App Start URL is one of the few that does. The rest of this post is the exact rule that tells the two apart.
+Check both the installed build and the applicable store rules before deployment. A technical ability to deliver an update doesn’t establish permission to ship it.
 
 ## What ships over the air and what needs a resubmission
 
 Every change to a Despia app is one of two things: a web layer change or a native binary change.
 
-Web layer changes ship over the air. Your JavaScript, your UI, your API calls, your routing, your styling, your business logic. Deploy it and users get it on next launch. No rebuild, no review, no waiting on a reviewer in either store.
+A connected app gets updated web content when it loads a fresh version. Cache settings, offline operation and service workers can delay that change. See [Despia’s OTA guidance](https://setup.despia.com/best-practices/updates/overview).
 
 Native binary changes require a new build submitted to Apple and Google. New permissions, new entitlements, new native SDKs, and anything compiled into the container itself.
 
-The test is a single question: does this change need a new permission, a new entitlement, or a new native capability baked into the binary? If yes, it is a binary change and needs a resubmission. If no, it ships OTA.
+Ask whether the installed build already supports the change and whether the feature stays within the app’s reviewed behavior. Check both before treating it as a web-only release.
 
 ## Why does changing the App Start URL need a resubmission?
 
@@ -39,7 +39,7 @@ That means the same process on both platforms:
 4.  Submit both builds for review.
     
 
-Your existing listing, ratings, reviews, and metadata are untouched. Only the binary is replaced. Users on the current version keep running it until the new build is approved and released, then they get it as a normal app update.
+Keep the current version working while the update rolls out. Existing installations can remain on older binaries.
 
 ## Which changes need a new App Store and Google Play build?
 
@@ -47,25 +47,25 @@ Your existing listing, ratings, reviews, and metadata are untouched. Only the bi
 | --- | --- | --- |
 | Layout, styling, copy, components | Web layer | OTA |
 | New API call or data transformation | Web layer | OTA |
-| Web-based auth flow | Web layer | OTA |
-| Adding PostHog, Segment, Mixpanel | Web layer | OTA |
-| A feature using an already-declared permission (camera, location, contacts) | Web layer | OTA |
+| Change to login flow | Depends on provider | Check callbacks, entitlements and store login rules |
+| New analytics integration | Web script or native SDK | Review consent and disclosures. Rebuild for native SDKs |
+| New use of an existing permission | Depends on scope | Check purpose strings, actual behavior and review requirements |
 | **App Start URL** | **Native binary** | **App store submission** |
 | New permission | Native binary | App store submission |
 | New native SDK (payments, biometrics) | Native binary | App store submission |
 | Changing entitlements | Native binary | App store submission |
 
-One thing that trips people up: using a native capability is not the same as adding one. Despia declares a broad set of permissions in every binary by default, including camera, microphone, contacts, and location. If your new screen uses the camera and the camera is already declared, that screen ships OTA. You only need a new binary when you add a native integration that was not there before.
+Inspect the signed binary and its current permissions. Check purpose strings and privacy disclosures for the proposed use. A camera permission by itself doesn’t mean a new feature is ready to ship.
 
 ## Keep OTA updates within App Store and Play Store rules
 
-Both stores permit web-layer and interpreted-code updates when they stay within the reviewed app's purpose and add no undisclosed native capabilities. On Apple's side the reviewer-facing rule is Guideline 2.5.2, and the underlying contract clause is section 3.3.1(B) of the Developer Program License Agreement, the one long-time developers still call 3.3.2. It allows interpreted code, meaning your JavaScript running in the system WebView, to be downloaded and executed, as long as it does not change the app's primary purpose or add functionality inconsistent with what you submitted. Google Play takes the same position: updating WebView content is expected, provided the app keeps delivering the experience it was reviewed for and stays above the minimum-functionality bar Google tightened for hybrid apps in 2026.
+Read [Apple’s guidelines 2.3 and 2.5.2](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s device and network abuse rules](https://support.google.com/googleplay/android-developer/answer/16559646?hl=en). A WebView does not exempt your app from store policy.
 
-So the line is not "web changes are risky." It is "do not change what the app fundamentally is." Bug fixes, copy, layout, new screens within your app's stated purpose, and gradual rollouts are all fine and expected. Turning a reviewed app into a different product is what the primary-purpose clause exists to stop, and Apple enforces it hard.
+If the change affects the main purpose, payment flow, data collection or access to device capabilities, check the relevant policy and release requirements before enabling it.
 
-Three rules keep you clear of a rejection.
+Three checks before release
 
-**Do not ship "coming soon" placeholders.** A locked feature with an unlock date, a greyed-out section, or a beta badge on unreleased functionality is direct evidence to a reviewer that you withheld a feature to bolt on later. Apple treats hidden or undisclosed features under Guideline 2.3.1, which is an account-level problem, not just a rejected build. If a feature is not ready, do not show it. Ship it fully via OTA when it is, and gate the transition with VersionGuard so reviewers on the latest binary always land on the live feature.
+**Explain the available features.** Make the submitted experience reviewable and disclose functionality in your review notes.
 
 **Be conservative with a full redesign.** An overhaul that makes the app look and behave like a different product can attract review questions even when it is technically web-layer only. If a change substantially alters the experience, ship it as a binary so the version bump is honest and the intent is unambiguous.
 
@@ -110,7 +110,7 @@ import { VersionGuard } from 'despia-version-guard';
 </VersionGuard>
 ```
 
-Each user sees exactly one path, and users on an older binary never hit code that calls a native API their device does not have. Reviewers always run the latest binary, so they land on the new path every time. Once the old version is deprecated enough, drop the second guard.
+Test the older and newer binaries against the same deployment. Verify that an unsupported device can continue the existing workflow without calling a missing API.
 
 ## Test before it reaches users
 
@@ -122,7 +122,7 @@ Display a build timestamp or version hash somewhere in your UI during developmen
 
 ### Can you update an app without resubmitting to the App Store?
 
-Yes, for web layer changes. UI, logic, content, and any feature that uses an already-declared permission ship over the air with no App Store or Google Play review. You only resubmit when a change touches the native binary.
+Often, for routine fixes to existing web content. New native capabilities require a new build. Changes to the app’s behavior may need review even when implemented on the web.
 
 ### Does changing the App Start URL require a new build?
 
@@ -130,15 +130,15 @@ Yes. The App Start URL is compiled into the native binary as the launch entry po
 
 ### Do OTA updates need App Store review?
 
-No, as long as they stay within the reviewed app's purpose and add no undisclosed native capabilities. Both Apple and Google permit web-layer and interpreted-code updates on that basis, and they reach users on next launch with no review step. Native changes, and any change to what the app fundamentally is, still go through normal store review.
+Check the proposed change. Correcting a typo in an existing screen and adding a new payment flow carry different review obligations.
 
 ### Will Apple or Google reject an OTA update?
 
-Not for normal web-layer work. Apple's Guideline 2.5.2 and License Agreement section 3.3.1(B) allow interpreted code to update in the WebView as long as it does not change the app's primary purpose, and Google Play expects WebView content to update. You get into trouble by using OTA to change what the app fundamentally is, or by shipping "coming soon" placeholders that signal a withheld feature.
+Stores can take action if an update violates their rules. Avoid introducing undisclosed functionality and keep the store listing accurate.
 
 ### Is the process different on iOS and Android?
 
-The rule is identical on both. Web layer changes ship OTA on both platforms, and native changes require a resubmission on both. Android review is usually faster than iOS, but which changes need a build does not differ.
+Both can load updated web content. Evaluate each store’s requirements separately before shipping.
 
 ## Get it on the stores
 
