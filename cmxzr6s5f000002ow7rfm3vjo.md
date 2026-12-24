@@ -73,6 +73,10 @@ official API directly.
 
 Some features work differently. [Bluetooth](https://setup.despia.com/connectivity/web-bluetooth), for example, uses `navigator.bluetooth` directly after you enable it in the native build. Looking up the feature first prevents Lovable from inventing a URL command for an API that doesn’t use one.
 
+## How do I check whether Lovable used the right reference?
+
+Ask it to cite the setup page and list the steps that happen outside your web project. For example, the [Lovable NFC integration](https://blog.despia.com/lovable-nfc-mobile-app) needs a compatible native build as well as JavaScript. If the answer describes only a button and an import, ask which capability must be present on the phone before accepting the change.
+
 ## Connect your Lovable project
 
 [Follow the Despia MCP setup](https://setup.despia.com/lovable/connect-mcp) or [turn your Lovable web app into an iOS and Android app](https://despia.com/).
