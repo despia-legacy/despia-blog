@@ -1,7 +1,7 @@
 ---
-title: "Web App Google Login (Native Sign-In)"
-seoTitle: "Web App Google Login (Native Sign-In)"
-seoDescription: "Web app Google login done natively: open a secure browser with the Despia OAuth bridge, handle the callback, and set the session on iOS and Android."
+title: "Google Sign-In for iOS and Android WebView Apps"
+seoTitle: "Google Sign-In for iOS and Android WebView Apps"
+seoDescription: "Add Google sign-in to a WebView mobile app with Despia. Configure the provider callback, open the system browser and verify the returning session."
 datePublished: 2026-07-11T15:12:03.908Z
 cuid: cmrgi6ek200000aizgq8oak32
 slug: web-app-google-login-native-sign-in
@@ -10,167 +10,76 @@ tags: html, webview, webapp, google-login
 
 ---
 
-* * *
+A Google login that works on your website can fail in an embedded browser. Despia can send the login to the platform’s authentication browser and return to your app.
 
-Whatever your web app is built with, plain HTML and JavaScript included, a Google sign-in button that works in the browser fails once the app ships to the stores. Google blocks its OAuth screen in an embedded WebView, and the App Store expects a real browser session. Despia gives you the native `oauth://` bridge, which opens the secure system browser, ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android, and returns the tokens to your app. One flow covers both platforms, with a normal redirect on web.
+## Map the two redirects before you write code
 
-## Why the web Google button fails in a mobile app
+Start at your Google OAuth client. Register the exact callback address required by your authentication backend. For hosted authentication, this is often a provider URL. Next, configure where that provider should send the person after it finishes. That second destination needs to return control to your installed app.
 
-Google refuses its consent screen inside an embedded WebView, the `disallowed_useragent` error, because an embedded view could read the user's credentials. Apple's guidelines say the same: OAuth has to run in a browser the app cannot inspect. So the plain web button either errors or is rejected at review. The fix is to step out of the WebView for the sign-in. Despia's `oauth://` bridge opens the system browser, the user authenticates, and Despia closes it and returns the tokens. Unlike Apple Sign In, Google uses the same bridge on iOS and Android, so there is no platform branch in your code.
+With the documented Despia callback-page flow, publish `native-callback.html` on the intended host. Check that the URL serves the actual file instead of your site’s home page. Configure the application scheme and receiving route to match the build. Keep provider secrets on the server and never record full callback URLs in analytics.
 
-## How the flow works
+## Which step failed?
 
-1.  The user taps Sign in with Google.
-    
-2.  In Despia, your backend builds a Google OAuth URL that redirects to a small file, `native-callback.html`, and returns it.
-    
-3.  `despia('oauth://?url=...')` opens that URL in the secure browser.
-    
-4.  The user signs in. Tokens arrive at `native-callback.html`.
-    
-5.  That file fires `myapp://oauth/auth?access_token=...`. The `oauth/` prefix tells Despia to close the browser and navigate the WebView to `/auth`.
-    
-6.  Your `/auth` page reads the token and creates the session.
-    
+| Symptom | Check |
+| --- | --- |
+| Google reports a redirect mismatch | Compare the exact registered provider callback, including scheme and path |
+| Browser finishes but remains open | Verify the callback page and the installed app’s configured return scheme |
+| App opens on the login page | Inspect whether the auth client completed session recovery before the router redirected |
 
-On web the button runs your provider's normal redirect and lands on the same `/auth`.
+Use the [OAuth overview](https://setup.despia.com/native-features/oauth/introduction) to select the return mechanism for your provider. Preserve the provider’s state and PKCE checks.
 
-## Wire the sign-in button
+## Open Google from the installed app
 
-Before any code, register your deeplink scheme in the Despia dashboard under Publish > Deeplink, that is the value `myapp` stands for below. Then install the SDK with `npm install despia-native`, or load it from the CDN, and branch:
+Despia uses ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android for this flow.
+
+Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
 
 ```javascript
 import despia from 'despia-native'
-
-const isDespia = typeof navigator !== 'undefined' &&
-  navigator.userAgent.toLowerCase().includes('despia')
-
-document.getElementById('google-signin').addEventListener('click', async () => {
-  if (isDespia) {
-    // get the OAuth URL from your backend and open it in the secure browser
-    const res = await fetch('/api/auth/google-url', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ deeplink_scheme: 'myapp' }), // Despia > Publish > Deeplink
-    })
-    const { url } = await res.json()
-    despia('oauth://?url=' + encodeURIComponent(url))
-  } else {
-    // web: normal redirect, supabase-js installs the session itself on return
-    await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/auth' } })
-  }
-})
 ```
 
-Replace `myapp` with your scheme from Despia > Publish > Deeplink, and swap the web call for your provider if you are not on Supabase.
-
-## Generate the OAuth URL on the backend
-
-Your endpoint builds the URL with `native-callback.html` as the redirect. On Supabase the implicit redirect returns the tokens in the URL hash:
+In the existing sign-in action, `url` is the Google authorization URL generated for this attempt by your trusted auth provider or backend. Keep your existing browser flow for the website.
 
 ```javascript
-// server-side handler, builds the Google OAuth URL
-const { deeplink_scheme } = await req.json()
-const redirectUrl = `https://yourapp.com/native-callback.html?deeplink_scheme=${encodeURIComponent(deeplink_scheme)}`
-
-const url = `${process.env.SUPABASE_URL}/auth/v1/authorize?` + new URLSearchParams({
-  provider: 'google',
-  redirect_to: redirectUrl,
-  scopes: 'openid email profile', // optional, Supabase requests these by default
-  flow_type: 'implicit', // implicit is the default without a code_challenge, kept to document intent
-})
-
-return Response.json({ url })
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('oauth://?url=' + encodeURIComponent(url))
 ```
 
-Why implicit in this example? Client-session setups, Supabase-style, need the OAuth result to land in the browser context that will call `setSession()`. In that setup, the secure browser receives the hash tokens, `native-callback.html` forwards them through Despia's `oauth://` bridge, and `/auth` installs the session in the app. The deeper reason the handoff exists: the OAuth screen runs in a separate secure-browser context, ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android, whose cookies and storage cannot cross into the WebView by design. A PKCE verifier stored where the flow starts can never meet the code where the session must be installed, so passing the tokens through the deeplink is the bridge between the two worlds. And because the hash carries Supabase's own access and refresh token pair, not a raw Google grant, `setSession()` yields a full session that supabase-js keeps refreshing, users are not signed out when the access token expires.
+The SDK opens the system authentication session. Your provider still has to finish the exchange and your app must confirm a valid session before showing protected data.
 
-If you own the backend, or your provider supports a clean PKCE exchange in the app, prefer authorization-code with PKCE instead of this client-token handoff. Supabase supports that with `exchangeCodeForSession()`, and custom backends should generally use code plus PKCE rather than passing long-lived tokens through the URL. The Despia side is identical either way: the same `oauth://` open, the same callback file, the same `oauth/` deeplink home.
+Test cancellation and a successful return with a non-production account. 
 
-## Add public/native-callback.html
+## Map the Google Cloud settings to your provider
 
-This small page runs inside the secure browser. It reads the tokens from the URL hash and fires the deeplink that closes the browser and passes them to your app. It is a plain HTML file either way, which is the point: nothing between the redirect and your read can touch the hash.
+For the web OAuth client flow, choose the client used by your authentication backend. Confirm that its authorized redirect URI matches the one the backend actually sends to Google. If the provider console displays a callback address, copy that value instead of constructing a URL from your app’s page name.
 
-```html
-<!-- public/native-callback.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8" /><title>Completing sign in...</title></head>
-<body>
-<p>Completing sign in...</p>
-<script>
-  (function () {
-    var params = new URLSearchParams(location.search)
-    var scheme = params.get('deeplink_scheme')
-    if (!scheme) return
+A hosted provider may have a second list of permitted destinations. Add the production return address there. Never place the provider secret in an NPM environment value that is exposed in the browser bundle.
 
-    var hash = new URLSearchParams(location.hash.slice(1))
-    var accessToken = hash.get('access_token')
-    var refreshToken = hash.get('refresh_token') || ''
-    var error = hash.get('error') || params.get('error')
+## Example for a hosted authentication backend
 
-    // oauth/ tells Despia to close the browser and navigate the WebView to /auth
-    location.href = accessToken
-      ? scheme + '://oauth/auth?access_token=' + encodeURIComponent(accessToken) + '&refresh_token=' + encodeURIComponent(refreshToken)
-      : scheme + '://oauth/auth?error=' + encodeURIComponent(error || 'no_access_token')
-  })()
-</script>
-</body>
-</html>
-```
+For a Supabase project, the Google return address typically takes the form `https://YOUR-PROJECT.supabase.co/auth/v1/callback`. Use the exact address supplied in your project settings, especially if you use a custom domain. Register that address as an authorized redirect URI in the Google web client.
 
-The `oauth/` prefix is not optional. `myapp://oauth/auth` closes the session and opens `/auth`. `myapp://auth` without it does nothing, and the user is stuck in the browser.
+Then configure the destination after Supabase finishes. If you use the callback file from the Despia guide, include its exact deployed URL in the provider’s allowed return addresses. Keep client secrets in the provider configuration. Do not substitute the application’s custom scheme for Google’s registered HTTPS endpoint.
 
-## Read the token on /auth
+## What belongs in the frontend?
 
-Both flows end here: the native deeplink puts the token in the query string, the web redirect puts it in the hash. Read both on load, and again on `popstate` so a deeplink into an already-open page still runs:
+The page requests a new authorization URL for the current attempt and opens the system browser. Use your provider’s supported method to prevent it from automatically navigating the WebView at the same time. On a regular website, keep its normal browser redirect.
 
-```html
-<p id="status">Signing you in...</p>
+When the operating system returns to the installed application, handle the provider response once. A router that removes query parameters or fragments before the provider reads them can make the login appear to succeed in the browser and fail in the app.
 
-<script>
-  function handleAuth() {
-    var p = new URLSearchParams(location.search)
-    var hash = new URLSearchParams(location.hash.slice(1))
-    var accessToken = p.get('access_token') || hash.get('access_token')
-    var refreshToken = p.get('refresh_token') || hash.get('refresh_token') || ''
-    var error = p.get('error') || hash.get('error')
+## Check the page in production
 
-    if (error) { document.getElementById('status').textContent = 'Sign in failed: ' + error; return }
-    if (!accessToken) return
+If your setup uses a standalone callback page, inspect the deployed URL after each host migration. A successful HTTP response can still contain your frontend’s generic entry page. Check the content. Confirm the web server doesn’t replace the callback page with a router fallback.
 
-    // setSession is your provider's call, e.g. supabase.auth.setSession()
-    setSession({ access_token: accessToken, refresh_token: refreshToken })
-      .then(function () { location.href = '/' })
-  }
+On the app side, complete the provider exchange before the first authenticated route loads. If your app has several return paths, restrict navigation to supported internal destinations and check authorization for the target resource. Follow the current provider SDK’s validation flow. Don’t pass private callback data to analytics.
 
-  handleAuth()
-  window.addEventListener('popstate', handleAuth)   // deeplink changed the URL in place
-  window.addEventListener('hashchange', handleAuth) // hash-only change, popstate does not fire
-</script>
-```
+## Test one failure at a time
 
-Running only on load misses a deeplink that arrives while `/auth` is already open. The `popstate` and `hashchange` listeners are what make it fire on the in-place URL change Despia performs, since a hash-only change does not raise `popstate`.
+- Cancel at the Google account chooser. Check that the original page can start a new attempt.
+- Choose a returning customer. Check that the existing profile opens instead of onboarding.
+- Open a protected link while signed out. Confirm the app returns to the intended record only after sign-in.
+- Repeat on an Android device and an iPhone. Record which stage fails without capturing credentials.
 
-## Set up Google in the Cloud Console
+The [Lovable](https://blog.despia.com/lovable-google-login-native-sign-in), [Vue](https://blog.despia.com/vue-js-google-login-native-sign-in) and [React](https://blog.despia.com/react-google-login-native-sign-in) guides cover return-path problems specific to those projects.
 
-1.  In console.cloud.google.com, open APIs and Services, then Credentials, and create an OAuth 2.0 Client ID of type Web application.
-    
-2.  Add your app domain under Authorized JavaScript origins.
-    
-3.  Under Authorized redirect URIs, add your provider's callback. For Supabase that is `https://YOUR-PROJECT.supabase.co/auth/v1/callback`; for a custom backend, your backend callback URL.
-    
-4.  Copy the Client ID and Client Secret into your provider's Google settings.
-    
-5.  Set your deeplink scheme from Despia > Publish > Deeplink and replace `myapp` in the code.
-    
-
-## The four things that cause almost every failure
-
-The `oauth/` prefix must be in the deeplink, or Despia never closes the browser. `native-callback.html` must be a real static file served at that path. `/auth` must read tokens from both the query string and the hash, since native and web deliver them differently. And `/auth` must re-run its token logic on a URL change, which is why the handler runs on load, on `popstate`, and on `hashchange`.
-
-## Ship it with native sign-in built in
-
-Take your web app to iOS and Android with Google sign-in built for review, from the single codebase you already ship. Code signing and submission run from the browser, no Mac and no CLI.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com/native-features/oauth/google)
+Follow the [Despia Google OAuth reference](https://setup.despia.com/native-features/oauth/google). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
