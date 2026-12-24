@@ -12,7 +12,7 @@ tags: android-app-development, mobile-app-development, android, google-play, mob
 
 Google Play is usually described as the easier store. For a Base44 builder shipping their first app it now takes longer than iOS, and not for technical reasons. A rule for new personal accounts adds a fixed two-week wait that no amount of preparation removes, and almost nobody finds out until they are ready to launch.
 
-**Short answer.** Base44 can generate a Google Play ready AAB from the Mobile app tab, but what it generates is a secure WebView wrapper that opens only your app's URL, with no native push, no full offline mode, no HealthKit and no built-in Play Billing yet. If you need those while keeping Base44 as the source of truth, converting means running the same Base44 frontend inside a native runtime that ships a signed bundle with the capabilities added underneath. Either way a Play Console account is $25 once, you complete a store listing, content rating, target audience and Data safety declarations, and you run a closed test. If your account is a personal one created after 13 November 2023, you need 12 testers opted in for 14 consecutive days before you can even apply for production access.
+You can generate an Android App Bundle in Base44. If you need Google Play Billing or want to use OneSignal, this guide walks through building the same published app with Despia.
 
 This guide covers both halves: the conversion, then the submission. Start the tester clock first and finish the app while it runs.
 
@@ -42,9 +42,9 @@ Your package name is permanent once an app exists under it, and it must match wh
 
 Base44 does generate store files. From the Mobile app tab you can produce a Google Play ready AAB, download it, and upload it to a Play Console release. So the question is not whether you can get a bundle. It is what is inside it.
 
-Per [Base44's own documentation](https://docs.base44.com/documentation/building-your-app/uploading-to-app-stores), that bundle runs your published app inside a secure web view, a lightweight native wrapper that opens only your app's URL, and it does not currently support native-only features such as push notifications or full offline mode. HealthKit and built-in Play Billing are not there yet either. The upside their docs also name is real: publish a content or design change in Base44 and it appears in the app without a new store version.
+[Base44 documents Android push through Firebase](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). Its own Android build does not currently include Google Play Billing.
 
-If your app takes no payments, sends no notifications and touches no hardware, that is free and already in your dashboard. Everything below is for the other case: a signed app bundle with native capability, built from the same Base44 project through a native runtime.
+Decide whether the native integrations you need are in that bundle before uploading your first release.
 
 **What converting actually means here.** Nothing is regenerated and nothing is rewritten. Your Base44 project stays exactly where it is and keeps being the thing you edit. The runtime ships it as a signed Android bundle and hands the web layer the device, so push, fingerprint unlock and Play Billing become available from the code you already have. One codebase, not two, and web changes keep going out over the air with no new upload.
 
@@ -76,7 +76,7 @@ async function onAuthenticatedLoad() {
 }
 ```
 
-The Android half of push setup is Firebase: an Android app with the same package name, then the Server Key and Sender ID pasted into OneSignal. Full sequence in [the Base44 push guide](https://blog.despia.com/base44-push-notifications-with-onesignal-native).
+Use the same Android package name in Firebase and Despia. Follow [OneSignal’s Firebase setup](https://documentation.onesignal.com/docs/en/android-firebase-credentials) to upload the service account JSON to OneSignal. Keep that private file out of the web app.
 
 Never leave an awaited bridge call uncapped. With no guaranteed callback it can hang for 15 to 30 seconds, which reads as a frozen app and shows up in your pre-launch report as an ANR.
 
@@ -150,7 +150,7 @@ That matters more on Android than people expect: Samsung, Huawei, Xiaomi and One
 
 ## Common questions
 
-**Can Base44 publish to Google Play on its own?** Yes. The Mobile app tab generates a Google Play ready AAB. What it does not give you, per Base44's own docs, is native push, full offline mode, HealthKit or built-in Play Billing, so the question is whether your app needs any of those.
+**Can Base44 publish to Google Play on its own?** Base44 generates the AAB. You upload it to Play Console and complete the required testing and release steps.
 
 **Do I really need 12 testers?** Only for personal accounts created after 13 November 2023. D-U-N-S-verified organization accounts are exempt, and internal testing does not count.
 
