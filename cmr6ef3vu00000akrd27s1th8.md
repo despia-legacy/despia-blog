@@ -109,21 +109,19 @@ Set up a webhook in RevenueCat pointing at your backend to receive purchase, ren
 
 ## Step 7: Check entitlements and restore purchases
 
-On load, and when a user reinstalls or switches devices, read their active entitlements from the native layer. Despia returns restore data you can filter for what is active.
+For new integrations, register the customer callback before requesting access information. Replace `premium` with your entitlement ID.
 
 ```javascript
-async function checkEntitlements() {
-  const data = await despia('getpurchasehistory://', ['restoredData'])
-  const active = (data.restoredData ?? []).filter(p => p.isActive)
-  if (active.some(p => p.entitlementId === 'premium')) unlockPremium()
+window.onRevenueCatCustomer = customer => {
+  if (customer.ok) console.log(customer.entitlements.active.includes('premium'))
 }
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 
-checkEntitlements()
 ```
 
-This doubles as your Restore Purchases handler, which Apple requires any app with non-consumable purchases to provide. Wire it to a visible button so a returning user can recover access without paying again. If you would rather not build the manage-and-restore UI yourself, `despia("revenuecat://center?external_id=" + userId)` opens RevenueCat's native Customer Center, where users can restore, manage, or cancel from one sheet.
+For user-initiated restoration, open Customer Center with `despia('revenuecat://center')` in a separate native click action. [Connect the restore events](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) before opening it.
 
-One caveat that matters for this exact setup: `getpurchasehistory://` only sees purchases made through the native stores. A subscription the same user bought on your website through Stripe will not appear here. So when you have both surfaces, check your backend for entitlement first, and treat the native store query as the fallback for app-side purchases, not the primary source of truth.
+A customer refresh can return cached state. Verify protected access on the server. See the [RevenueCat reference](https://setup.despia.com/payments/revenuecat/reference).
 
 ## The custom paywall alternative
 
