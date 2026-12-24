@@ -1,7 +1,7 @@
 ---
 title: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "Base44 in-app purchases without webhooks: restore entitlements on the frontend and verify server-side with a RevenueCat check when it matters."
+seoDescription: "Use RevenueCat with Despia in a Base44 mobile app. Learn how to check access inside a Base44 backend function without relying on a webhook for each request."
 datePublished: 2026-07-05T11:00:18.512Z
 cuid: cmr7ojj5c00000akq3sqghp91
 slug: base44-in-app-purchases-without-webhooks-revenuecat
@@ -10,18 +10,18 @@ tags: mobileapp, revenuecat, base44
 
 ---
 
-You built the app in Base44, and the paywall is probably just an interface: a few buttons and a tier flag that were never wired to real billing. To sell subscriptions on the App Store and Google Play you need genuine in-app purchases, and most guides route you straight into webhook handlers, signature checks, and a subscription table you have to keep in sync. You can ship without any of it. Keep the Base44 screens you already built, let Despia add the native RevenueCat layer to the iOS and Android binaries, and answer the only two questions that matter.
+Want to sell subscriptions in a Base44 mobile app without maintaining a copy of every purchase? With Despia and RevenueCat, you can display the current plan in your Base44 project and verify paid requests in a backend function. This uses the Despia build, separate from Base44’s own iOS purchase integration.
 
 ## The two questions, and why neither needs a webhook
 
-A webhook exists to copy subscription changes into your own database the moment they happen. That copy is a second source of truth, and keeping it honest means handling retries, replays, and out-of-order events forever. RevenueCat already tracks who is subscribed, so instead of mirroring it you ask it, in the two places that care:
+For on-demand access, separate the two decisions below. If a plan change must trigger work while the app is closed, consider [server-side webhooks](https://setup.despia.com/best-practices/backend/revenuecat/webhooks).
 
 *   What should the app show this user. A display decision the device can answer on its own.
     
 *   Should the server run this protected action. A trust decision only the server can make safely.
     
 
-Restore answers the first. A direct API call answers the second. No events, no mirror.
+Use customer state for display and verify authorization on the server.
 
 ## Build the paywall in RevenueCat, then add the keys in Despia
 
@@ -52,59 +52,31 @@ import despia from 'despia-native'
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
+  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
 }
 ```
 
 Use RevenueCat's native paywall rather than building one in Base44. It renders each user's price in their own currency, ships as conversion-focused templates, and can be restyled from the RevenueCat dashboard without another build. If you have a reason to run a custom purchase flow instead, the [reference](https://setup.despia.com/payments/revenuecat/reference) covers the alternatives.
 
-## Gate premium on the real entitlement
+## Check the Base44 account behind a subscription
 
-With the paywall handled by RevenueCat, your job in the app is the gate: deciding what a subscriber actually sees. Base it on a real entitlement, not a tier flag your UI set, which is a guess the store never confirmed. Read it with a restore.
+Keep the Base44 user and RevenueCat identity aligned. Run the check after login finishes. If a restored customer sees the free plan, compare the ID associated with the original purchase and the identity active in the installed build.
 
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// unlock on what the store reports, not on a UI flag we set
-async function refreshAccess() {
-  if (!isDespia) return
-  const { restoredData } = await despia('getpurchasehistory://', ['restoredData'])
-  const active = (restoredData ?? []).filter(p => p.isActive)
-  applyPremium(active.some(p => p.entitlementId === 'premium'))
-}
-
-refreshAccess()                              // on load
-window.onRevenueCatPurchase = refreshAccess  // and after a purchase completes
-```
-
-Create one entitlement in RevenueCat, attach your iOS and Android products to it, and both platforms return the same `entitlementId`. Run the restore on load and after `onRevenueCatPurchase` fires. Treat that callback as a signal to re-check, not a reason to grant access outright, so the gate always follows the store.
-
-This restore is the right call for the interface. It reflects what the client claims, which is fine for showing and hiding screens and wrong for protecting anything valuable. That part moves to the server.
-
-## Secure the real thing with a Base44 function
-
-For anything a tampered client could take, a paid export, an action that costs you money, a premium-only endpoint, verify when the request arrives. Base44 can run server-side functions, and that is where the check belongs. The client sends the app user id it uses with RevenueCat, and the function asks RevenueCat whether that user is entitled before doing the work.
+Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
 
 ```javascript
-// runs server-side in a Base44 function, secret key never ships to the client
-async function hasActiveEntitlement(appUserId, entitlementId) {
-  const id = encodeURIComponent(appUserId) // anon ids carry a $RCAnonymousID: prefix
-  const res = await fetch(
-    `https://api.revenuecat.com/v2/projects/${PROJECT_ID}/customers/${id}/active_entitlements`,
-    { headers: { Authorization: `Bearer ${RC_SECRET_KEY}` } }
-  )
-  if (res.status === 404) return false        // customer RevenueCat has never seen
-  if (!res.ok) throw new Error(`RevenueCat ${res.status}`)
-  const { items = [] } = await res.json()
-  return items.some(e => e.entitlement_id === entitlementId)
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-One thing to get right: the `userId` you pass here must be the same `external_id` you used when launching the paywall. If they differ, RevenueCat resolves a different customer and the check correctly returns no entitlement.
+[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
 
-Gate the protected path on it and reject anyone without an active entitlement. A few practicals: the secret key stays on the server, url-encode the app user id, and expect a list of entitlements each carrying an id and an expiry timestamp (null for lifetime), not any product detail. Most users fit one page of results. In sandbox the check can read empty even when the entitlement is live, so confirm against RevenueCat's older subscriber lookup while testing. The API also differs across endpoints and versions, so verify the active-entitlements route against the current RevenueCat docs before you ship.
+## Verify paid access on the server
+
+In the Base44 backend function, derive the customer from the authenticated caller. Look up the active grant before returning paid data. Test a signed-out request, an expired plan and a valid subscriber separately.
 
 ## What you trade away
 
