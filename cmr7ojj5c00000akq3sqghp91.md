@@ -1,7 +1,7 @@
 ---
 title: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "Use RevenueCat with Despia in a Base44 mobile app. Learn how to check access inside a Base44 backend function without relying on a webhook for each request."
+seoDescription: "Check RevenueCat access in a Base44 mobile app with Despia. Verify paid requests in a backend function without waiting for a webhook."
 datePublished: 2026-07-05T11:00:18.512Z
 cuid: cmr7ojj5c00000akq3sqghp91
 slug: base44-in-app-purchases-without-webhooks-revenuecat
