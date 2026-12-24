@@ -1,7 +1,7 @@
 ---
 title: "Lovable In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "Lovable In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "Lovable in-app purchases without webhooks: restore entitlements on the frontend and verify server-side with a RevenueCat check when it matters."
+seoDescription: "Use RevenueCat with Despia in a Lovable mobile app. Learn how to verify access in a Supabase Edge Function without relying on a webhook for each request."
 datePublished: 2026-07-05T11:08:58.461Z
 cuid: cmr7ouod5000109jedgf43tvj
 slug: lovable-in-app-purchases-without-webhooks-revenuecat
@@ -10,11 +10,11 @@ tags: mobile-app, revenuecat, lovable
 
 ---
 
-Ask Lovable for subscriptions and it will scaffold a RevenueCat file and a webhook handler into your project, because its native path runs on Capacitor. If you are shipping the same app with Despia, most of that boilerplate is dead weight. The `revenuecat.ts` and webhook files it generates describe Capacitor's setup, not what you actually need. Keep the React and Supabase your Lovable app already produced, let Despia ship it as native iOS and Android binaries with RevenueCat's native billing built in, and wire real in-app purchases with a frontend restore and a single server-side check.
+If you built your app with Lovable, a premium badge and a protected Supabase function have different jobs. Despia can read RevenueCat customer state for the badge. Your Edge Function still needs to verify the user before spending credits.
 
 ## Why the webhook handler is optional
 
-A webhook mirrors RevenueCat's subscription state into your own database so you always hold a local copy. That copy is the maintenance: retries, replays, signature verification, and drift when a delivery fails. RevenueCat is already the source of truth, so rather than keeping a second one in sync you query it directly, in exactly two spots. What the app shows a user is a display decision the phone can make instantly. Whether a protected server action runs is a trust decision the server has to make. The first is a restore, the second is one API call, and neither is an event you have to catch.
+Use an on-demand check when your app only needs a decision as a screen opens or a protected request arrives. If you need to react to changes while the phone is offline, plan a server-side event flow too.
 
 ## Set up the paywall in RevenueCat and enable it in Despia
 
@@ -45,67 +45,31 @@ import despia from 'despia-native'
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
+  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
 }
 ```
 
 Stick with RevenueCat's native paywall instead of building one in Lovable. The native paywalls handle localized pricing and currency automatically, come as templates built to convert, and update from the RevenueCat dashboard without a rebuild. For other setups, see the [reference](https://setup.despia.com/payments/revenuecat/reference).
 
-## Frontend: restore to gate the interface
+## Connect Lovable’s paywall to the signed-in account
 
-Lovable generates React, so the restore lives in a small effect. Gate on the live entitlement, never on a local flag.
+Check the generated client code for multiple assignments to the customer callback. Use the same account identity for the paywall and the subsequent read. Test with two accounts on one phone, clearing the old UI state as soon as the first account signs out.
 
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-useEffect(() => {
-  // reflect the store's entitlement in state, then re-check after purchases
-  async function check() {
-    if (!isDespia) return
-    const { restoredData } = await despia('getpurchasehistory://', ['restoredData'])
-    const active = (restoredData ?? []).filter(p => p.isActive)
-    setPremium(active.some(p => p.entitlementId === 'premium'))
-  }
-  check()
-  window.onRevenueCatPurchase = check
-  return () => { window.onRevenueCatPurchase = undefined }
-}, [])
-```
-
-Set up one entitlement in RevenueCat with both platform products attached, so iOS and Android hand back the same `entitlementId`. The `onRevenueCatPurchase` callback is a cue to re-run the check, not a green light to unlock on its own. The restore reflects what the client reports, which is right for toggling UI and not enough for guarding anything a modified client could steal.
-
-## Backend: one check in a Supabase edge function
-
-Lovable ships Supabase (Lovable Cloud), so the server-side gate slots straight into an edge function. The client passes the app user id it uses with RevenueCat, and the function asks RevenueCat whether that user is entitled before it does anything costly.
+Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
 
 ```javascript
-// Supabase edge function, the secret key stays on the server
-import { serve } from 'https://deno.land/std/http/server.ts'
-
-serve(async (req) => {
-  const { userId } = await req.json()
-  const id = encodeURIComponent(userId) // anon ids carry a $RCAnonymousID: prefix
-  const rc = await fetch(
-    `https://api.revenuecat.com/v2/projects/${PROJECT_ID}/customers/${id}/active_entitlements`,
-    { headers: { Authorization: `Bearer ${RC_SECRET_KEY}` } }
-  )
-  // treat an unknown customer as not subscribed
-  if (rc.status === 404) return new Response('subscription required', { status: 402 })
-  if (!rc.ok) return new Response('upstream error', { status: 502 })
-  const { items = [] } = await rc.json()
-  if (!items.some(e => e.entitlement_id === 'premium')) {
-    return new Response('subscription required', { status: 402 })
-  }
-  // entitled, run the protected work
-  return new Response('ok')
-})
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
+}
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-Make sure the `userId` you send here is the same `external_id` you launched the paywall with. If they do not match, RevenueCat looks up a different customer and the check correctly comes back with no entitlement.
+[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
 
-This fits Lovable apps especially well, because most of them already proxy an AI call through a Supabase function to keep the key off the client. That function is where the subscription gate belongs, answered with one RevenueCat request. Keep the secret key server-side, url-encode the id, and expect entitlements with an id and an expiry (null for lifetime) rather than product data. In sandbox the check can read empty even when the entitlement is active, so verify against the older subscriber endpoint while testing. The API also differs across endpoints and versions, so verify the active-entitlements route against the current RevenueCat docs before you ship.
+## Verify paid access on the server
+
+If Lovable uses a Supabase Edge Function, validate the caller there. Map the verified user to the RevenueCat identity and check the required entitlement before spending credits. Store provider secrets only on the server.
 
 ## What you give up
 
