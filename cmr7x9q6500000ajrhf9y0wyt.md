@@ -1,7 +1,7 @@
 ---
-title: "Base44 Push Notifications: The Native Fix"
-seoTitle: "Base44 Push Notifications: The Native Fix"
-seoDescription: "Base44 has no native push, so builders hit a wall on iOS. Here is why web and Firebase push fall short, and how Despia adds native push in one call."
+title: "Base44 Push Notifications Not Working? Check Your Mobile Build"
+seoTitle: "Base44 Push Notifications Not Working? Check Your Mobile Build"
+seoDescription: "Diagnose missing Base44 push notifications on iOS and Android. Check the installed build, device permissions and OneSignal subscription in Despia."
 datePublished: 2026-07-05T15:04:37.593Z
 cuid: cmr7x9q6500000ajrhf9y0wyt
 slug: base44-push-notifications-the-native-fix
@@ -10,15 +10,15 @@ tags: firebase, ios, android, webview, push-notifications, pwa, onesignal, appst
 
 ---
 
-Someone on the Base44 subreddit built a few apps, got ready to ship, and only then realized there is no native push notification feature. The [thread is here](https://www.reddit.com/r/Base44/comments/1trh5da/no_push_notifications_with_base44/), and the replies are a mess of conflicting advice. One person says use a third party. One says it is not possible. One says wrap it in Capacitor and integrate native push, but that requires professional help. One says nothing works, FCM will not wire up and OneSignal does not work. And one says it works fine over Firebase. They are all partly right, in different contexts, which is exactly why this is confusing. Here is the actual picture.
+Can Base44 send native push notifications? Yes. To diagnose a missing notification, start by checking whether the phone is running a browser installation, a Base44 store build or a Despia build with OneSignal.
 
-## Why the advice contradicts itself
+## Where to look for the subscription
 
-Base44 exports an App Store build that runs your web app inside a WebView. There is no native binding to Apple Push Notification service or to Firebase Cloud Messaging in that export, which is why there is nothing for a native push SDK to attach to. That is the "nothing works" reality when people try to wire OneSignal's or FCM's native SDK into a raw Base44 build by hand.
+For a [Base44 store build](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores), confirm that push was enabled when generating files. Check the APNs key on iOS or the Firebase project on Android. Install the updated build before retesting.
 
-The person who says Firebase works is also telling the truth, just about a different thing. Web push, delivered through Firebase or any web push service, does work, but with a hard platform split. On Android it is reasonably reliable. On iOS, web push only works when the site is installed as a Progressive Web App from Safari, added to the home screen, on iOS 16.4 or later. It does not work in a normal Safari tab, and it does not work inside an in-app browser or a wrapped WebView. So a Base44 app shipped to the App Store cannot use web push the way an installed Safari PWA can, because it is not that. This is Apple's restriction, not a Base44 or Firebase bug.
+For web push, verify browser support and site permission. On iPhone, test from the installed Home Screen web app. Permission granted there doesn’t register a separate store app.
 
-That leaves the honest summary: for Android only, web push can be enough. For a real iOS App Store app, you need native push, and Base44 does not provide the native binding to make that work on its own.
+For Despia, check the app ID and subscription in OneSignal. Send to one test device directly. If that works but sending by account fails, check how you link the subscription to the user.
 
 ## The Capacitor route, and its real cost
 
@@ -26,7 +26,7 @@ The "wrap it in Capacitor" advice is legitimate. Capacitor gives you a full nati
 
 ## The Despia difference: native push is already in the runtime
 
-Despia takes the Base44 app you already built and ships it as a native binary for iOS and Android, with the OneSignal SDK bundled into the runtime. There is no plugin to install, no native project to maintain, and no APNs or FCM wiring to do by hand. Native push is already compiled in and connected to the app lifecycle. The web app stays the source of truth.
+The Despia build includes native OneSignal integration. You still need to configure APNs and Firebase credentials in OneSignal and connect the correct OneSignal app to your build.
 
 Because the SDK is already in the binary, the device registers with OneSignal automatically at launch. You link the signed-in user to their device with one call, on every authenticated load:
 
@@ -102,11 +102,11 @@ The mistake is not a missing register step. Registration is automatic, so anythi
 | Works on iOS App Store app | No, needs a Safari home-screen PWA | Yes, once wired | Yes, native |
 | Projects to maintain | Web app only | Web app plus a native project | Web app only |
 | Native push SDK | None available in the WebView | You install and link it | Built into the runtime |
-| Effort | Low, but iOS falls short | High, "professional help" | One JavaScript call |
+| Setup | Browser permission and service worker | Native plugin and platform setup | OneSignal project and configured build |
 
 ## When each path is right
 
-If your app is Android only, or you are shipping an installed Safari PWA rather than an App Store app, web push through Firebase can be enough, and you do not need any of this. If you want a full native project to live in and you are comfortable owning it, Capacitor is a legitimate choice. For everyone who built on Base44 to avoid native tooling and still wants native push on both stores, Despia keeps the app you built and gives it the native path in one call.
+Use Base44’s built-in notifications when they cover your needs. Choose Despia when you want a OneSignal audience you can manage across your mobile builds. [See the credential setup](https://blog.despia.com/base44-push-notifications-done-natively).
 
 ## Get push working on the app you already built
 
