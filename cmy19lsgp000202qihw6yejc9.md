@@ -1,0 +1,93 @@
+---
+title: "How to Add Native NFC to a Mobile App Built with v0"
+seoTitle: "How to Add Native NFC to a v0 Mobile App"
+seoDescription: "Add NFC to a v0 mobile app with Despia. Keep your Vercel deployment, replace simulated scans and read or write real NFC tags on iOS and Android."
+datePublished: 2026-12-24T07:53:28.907Z
+cuid: cmy19lsgp000202qihw6yejc9
+slug: v0-nfc-mobile-app
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20d2b370-d66c-4d95-ac25-666624e8e396.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20d2b370-d66c-4d95-ac25-666624e8e396.png
+tags: javascript, ios, android, nfc, v0
+
+---
+
+If you’ve asked v0 to add NFC to your app, you may already have a Scan button and a screen that shows what a successful scan looks like. How do you get that button to open the actual NFC reader on an iPhone or Android phone?
+
+You can leave your project hosted on Vercel. Despia builds the mobile apps with native NFC support, and v0 can connect your existing interface to two JavaScript commands.
+
+## Which v0 deployment do you connect to Despia?
+
+[Publish the project to Vercel](https://v0.app/docs/deployments) and open the production URL on your phone. Check that you can reach your app without first signing in to the Vercel team. Use that production address in Despia.
+
+There’s a practical reason to do this before asking v0 to change the code. The v0 preview, a Vercel preview deployment and your production domain can all be showing different revisions. Your installed app needs to load the deployment you’re updating.
+
+## Enable native NFC for iOS and Android
+
+In [Apple Developer](https://developer.apple.com/account/), open **Certificates, Identifiers & Profiles → Identifiers**. Select the main iOS App ID you use in Despia, enable **NFC Tag Reading** and save.
+
+In Despia, enable **NFC** under **App → Addons**. Generate and install new builds for the platforms you support. Deploying the site to Vercel doesn’t change the capabilities of the app on your phone.
+
+## What should I ask v0 to change?
+
+Paste this prompt into the existing project along with the SDK calls below.
+
+```plaintext
+Keep my existing interface. Install despia-native from NPM.
+Remove any simulated scan timeout and placeholder tag data.
+Register window.onNFCEvent once in the browser before a scan.
+Call the native commands directly from the existing Scan and
+Write buttons. Only show success when the matching event arrives.
+```
+
+The only import needed for NFC is the following.
+
+```javascript
+import despia from 'despia-native'
+```
+
+If your v0 project uses the Next.js App Router, keep this in the Client Component responsible for the controls. [The Next.js NFC guide](https://blog.despia.com/nextjs-nfc-mobile-app) explains where the client boundary belongs.
+
+## Connect the reader to your existing interface
+
+Register this callback before the buttons become available.
+
+```javascript
+window.onNFCEvent = event => {
+  console.log(event.type)
+}
+```
+
+Use the following in the Scan button’s click handler.
+
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('nfc://read')
+```
+
+When the result is `read`, replace the placeholder with `event.data`. That’s the NDEF content. If you display `event.id` instead, you’ll get the tag identifier when available.
+
+To write, use this separate action with a test tag you can overwrite.
+
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+const value = 'https://example.com/?source=nfc&lang=en'
+if (isDespia) despia('nfc://write?value=' + encodeURIComponent(value))
+```
+
+Your interface should confirm the write on `write`. If the user cancels, `dismissed` should take them back without displaying a success message. For `error`, check `event.error`.
+
+## How do I know the v0 mockup is gone?
+
+Open the web preview with no native app running. Waiting a few seconds should never produce a tag value. Then install the Despia build, scan two tags with different known contents and cancel a third scan. Check that the interface shows each new value only after the phone reads it.
+
+Once the native capability is installed, you can revise the layout and publish through Vercel without generating a new binary for every visual change.
+
+## How can I check the change v0 generated?
+
+Review the diff around the button and the route that contains it. The reader belongs in the tap handler. The scan result belongs in the callback. Ask v0 to show exactly where each is registered. Then check that publishing a preview hasn’t changed the production URL your native build loads.
+
+## Turn your v0 project into a mobile app
+
+If you only have a v0 preview, [choose a stable production URL for your build](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) before testing the scanner on a phone.
+
+[Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/).
