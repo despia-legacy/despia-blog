@@ -30,4 +30,4 @@ Test a second build over the first when possible. Check that saved work is avail
 
 Before production, check [Google’s closed test requirements](https://blog.despia.com/base44-google-play-closed-testing-12-testers-14-days) and the [iPhone review checklist](https://blog.despia.com/base44-app-store-approval-the-rejection-checklist).
 
-See [Despia for Base44](https://setup.despia.com/platform-support/base44). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Record the installed version and the account that owns each listing. Use those details to check the next update reaches the same customers. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/).
