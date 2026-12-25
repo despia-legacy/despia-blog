@@ -33,4 +33,4 @@ if (isDespia) despia('lighthaptic://')
 
 Test once before and once after a state update. A state change by itself should never trigger the haptic. For an example that needs an active connection across renders, see [Bluetooth in a React mobile app](https://blog.despia.com/react-web-bluetooth-gatt-reconnect).
 
-See [Despia’s haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Build your iOS and Android app with Despia](https://despia.com/).
+If rendering the React component sends a second tap, move the [haptic request](https://setup.despia.com/native-features/haptic-feedback) to the event that accepted the selection. For the App Router, [check the first server render](https://blog.despia.com/nextjs-mobile-app-server-rendering). [Build the React app with Despia](https://despia.com/).
