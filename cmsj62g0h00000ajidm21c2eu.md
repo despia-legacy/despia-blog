@@ -26,7 +26,7 @@ If those integrations cover the app, test that build in TestFlight first.
 
 For the Despia route, keep the same published project and configure the native services in your Despia build.
 
-**What converting actually means here.** Nothing is regenerated and nothing is rewritten. Your Base44 project stays exactly where it is and keeps being the thing you edit. The runtime ships it as a signed iOS binary and hands the web layer the device, so push, biometrics and purchases become available from the code you already have. You end up with one codebase, not two, and web changes keep going out over the air with no resubmission.
+**What changes for iOS?** You continue editing the hosted Base44 project. Keep the current bundle identifier and signing arrangements if you are updating an existing listing. Changes to native entitlements or bundled SDKs require a new build.
 
 The alternative, having an AI regenerate your frontend as a React Native project, is a real option and it is also a second codebase to maintain alongside Base44. That trade is covered in [the full conversion guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
