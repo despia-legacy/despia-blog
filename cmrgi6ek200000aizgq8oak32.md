@@ -32,13 +32,13 @@ Use the [OAuth overview](https://setup.despia.com/native-features/oauth/introduc
 
 Despia uses ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android for this flow.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the client entry that handles the Google button. Keep any server-only credentials outside this module.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-In the existing sign-in action, `url` is the Google authorization URL generated for this attempt by your trusted auth provider or backend. Keep your existing browser flow for the website.
+Compare the expected callback host with the one used in this sign-in attempt. Use the fresh Google authorization URL supplied by your trusted provider or backend as `url`. Preserve the website’s own sign-in path.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
