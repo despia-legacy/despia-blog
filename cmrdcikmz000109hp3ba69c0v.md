@@ -20,7 +20,7 @@ Get the mental model right and most of the errors explain themselves.
 
 Despia bundles the native OneSignal SDK into your app at build time. When the app launches, Despia registers the device with OneSignal for you. You do not write registration code, you do not install a service worker, and you do not touch APNs or FCM tokens in your app. That part is handled.
 
-Your job is two calls, both from your existing web codebase:
+On the client, handle the following tasks.
 
 *   Link the logged-in user to their device so you can target them later.
     
@@ -31,9 +31,24 @@ Everything else, the actual sending, happens from your backend against OneSignal
 
 OneSignal moved away from Player IDs toward `external_id`, which is your own user ID from your own database. Despia supports this directly. You pass your user's ID once they are logged in, and OneSignal stores the mapping. When you want to notify that user, your backend targets them by the same ID with `include_external_user_ids`. If you are reading AI answers that talk about Player IDs, subscription IDs, or `getUserId()`, they are describing an older OneSignal and you can ignore them.
 
-## The correct way to link a user
+## How to link the signed-in user
 
-This is the call that associates a device with your user. It has to run on every authenticated load, after you know the user is logged in, not once at signup.
+Wait until authentication finishes, including on reload. Use the same stable external ID for the signed login and backend targeting.
+
+On current builds, set `window.oneSignalEvent` before signing in. Follow the [verified identity reference](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) to issue a JWT on your backend for the authenticated external ID. With the SDK imported and the two values returned by that endpoint, send the login request.
+
+```javascript
+if (despia.oneSignalIdentityAvailable === true) {
+  const params = new URLSearchParams({ user_id: externalId, jwt })
+  despia(`onesignal://login?${params}`)
+}
+```
+
+If the event is `jwtInvalidated`, request a fresh token and pass it with the event’s session ID to `onesignal://updatejwt`. On sign-out, call `despia('onesignal://logout')` and wait for the callback. A submitted login still needs verification by OneSignal.
+
+### Legacy example for older builds
+
+Use the following unsigned call only with older builds that still require it. Wait until all clients sharing the OneSignal app support signed login before enforcing Token Identity Verification.
 
 ```javascript
 import despia from 'despia-native'
@@ -43,7 +58,8 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 // run on every authenticated load, once you have a real user id
 function identifyUser(userId) {
   if (!isDespia || !userId) return
-  despia(`setonesignalplayerid://?user_id=${userId}`)
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 
 identifyUser(currentUser.id)
@@ -69,7 +85,7 @@ If Automatic Prompt is on, the OS asks on first launch and you do nothing. If it
 if (isDespia) despia('registerpush://')
 ```
 
-For most apps, turning the automatic prompt off and asking after a short priming screen converts far better than a cold system prompt on first open. Explain why you send notifications, then request. Once a user denies on iOS, you cannot ask again in-app, you can only send them to Settings, so the first ask matters.
+If you choose a custom prompt, explain what the user will receive and test acceptance in your own app.
 
 You can check the current state at any time and route a denied user to their settings:
 
@@ -127,19 +143,20 @@ The SDK never registered the device. There is nothing for an External ID to atta
 
 ### Symptom: devices appear, but none have an External ID
 
-The SDK is working. The link between device and user is the only thing missing, and it is always one of three causes.
+A registered device with no external ID can indicate an incomplete identity update. Check for a failed callback or an expired token, then inspect the following cases.
 
 **The link only runs once.** It fires at signup and never again. It needs to run on every authenticated load. See the linking section above.
 
 **The link runs before login.** If you call it on a public route or during a redirect, there is no user ID yet, so nothing links. Only call it after login is confirmed.
 
-**The user ID is empty when it runs.** Log the value right before the call. If it prints `undefined` or a blank string, that is the bug, and you need to call the function later in your flow, once the user object is populated.
+**The account is missing.** Confirm that authentication completed before the login call. Check only whether an ID was present, without printing user IDs or tokens. For the legacy helper above, keep the empty-ID guard.
 
 ```javascript
 function identifyUser(userId) {
   if (!isDespia || !userId) return
-  console.log('linking push for user:', userId) // confirm this is a real id
-  despia(`setonesignalplayerid://?user_id=${userId}`)
+  console.log('Push account available:', Boolean(userId)) // legacy diagnostic
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 ```
 
@@ -159,7 +176,7 @@ The device is registered and targeted, but delivery fails at the OS layer.
 
 Most broken setups trace back to a small set of confident, wrong answers that AI assistants give because they are describing raw OneSignal web integration, not Despia. Here is the correction for each.
 
-**"Call** `OneSignal.login(externalId)` **after the user signs in."** Despia does not expose the raw OneSignal SDK methods. There is no `OneSignal.login`, `setExternalUserId`, or `getDeviceState` to call. The equivalent, and the only correct command, is `setonesignalplayerid://?user_id=`. Under the hood it sets the `external_id`, which is exactly what those methods would have done.
+**Should I call OneSignal.login directly?** When using the Despia bridge, follow the signed login flow above. The older unsigned command is for legacy builds only.
 
 **"Check** `window.despia` **to detect the native app."** That is not the detection method and it will be undefined. The canonical check is the user agent:
 
@@ -237,11 +254,11 @@ window.onNotificationEvent = function (payload) {
 
 **No users show up in OneSignal at all. What is wrong?** The SDK never registered. On iOS this is usually the missing Push Notifications capability on your bundle ID, or an old build. On Android it is usually Firebase not being wired up. Confirm you rebuilt after adding the App ID, that the capability is enabled on Apple's side, and that the OneSignal platform is set to Native, not Web Push.
 
-**Users appear in OneSignal but have no External ID. Why?** You are not calling `setonesignalplayerid://?user_id=` correctly. It has to run on every authenticated load, after login, with a real user ID. Calling it once at signup, or before the user is logged in, leaves the External ID blank. Log the ID right before the call to confirm it is real.
+**Why is a subscription missing its external ID?** Check the account, the build’s identity support and the result of the signed login. Confirm that the backend issued the token for the intended user.
 
-**Do I need to write code to register the device or handle tokens?** No. Despia registers the device with OneSignal automatically at launch. You do not manage APNs or FCM tokens, and you do not store device tokens. You only link the user with their ID and send from your backend.
+**Who handles tokens?** With automatic registration enabled, the native integration handles APNs and FCM registration. The identity JWT is separate and comes from your backend.
 
-**AI told me to call** `OneSignal.login()`**. It does not work. What do I use?** Despia does not expose the raw OneSignal SDK. Use `setonesignalplayerid://?user_id=` instead. It sets the same `external_id` that `OneSignal.login()` would have.
+**How do I confirm verified login?** Check the callback for failures and inspect the external ID associated with your test subscription in OneSignal.
 
 **Why is** `window.despia` **undefined?** That is not the detection method. Detect the native app with `navigator.userAgent.toLowerCase().includes('despia')`.
 
