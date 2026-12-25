@@ -56,6 +56,8 @@ Play's relevant policy is Spam and Minimum Functionality, plus a webviews rule t
 
 Base44 has no terminal, so ask the Builder AI to install `despia-native`, approve the prompt, and publish.
 
+First confirm the Android test device appears in the intended OneSignal project. For current builds, use [`onesignal://login` with a backend-signed JWT](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) after Base44 restores the session. The older unsigned command below is for legacy builds only.
+
 ```javascript
 import despia from 'despia-native'
 
@@ -69,7 +71,8 @@ async function onAuthenticatedLoad() {
   const user = await base44.auth.me()
   if (!isDespia) return
 
-  despia(`setonesignalplayerid://?user_id=${user.id}`)
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(user.id)}`)
 
   const push = await capped(despia('checkNativePushPermissions://', ['nativePushEnabled']))
   if (push && !push.nativePushEnabled) despia('settingsapp://')
