@@ -30,7 +30,7 @@ The prompt changes your frontend. Connect the iOS and Android products to a Reve
 
 Connect the Lovable deployment to Despia, configure the store offering and install a build with RevenueCat enabled.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the Lovable client that displays the plan selector. Check the generated diff for a second purchase path.
 
 ```javascript
 import despia from 'despia-native'
