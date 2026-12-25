@@ -71,7 +71,7 @@ The test of a philosophy like this is whether it holds when you need something u
 
 ## Does it matter that Despia only does this?
 
-**It matters at the edges, and store submissions fail at the edges. Base44 is an AI builder where the mobile wrapper is one feature among many. Despia's runtime has done nothing but this since 2011.**
+For a Base44 project, compare the same task in each release path. If the decision depends on billing, list the exact digital product and the stores where you need to sell it. Verify support on each platform before you commit.
 
 Both are legitimate positions, and they produce different release cadences. The runtime began as Advanced WebView in 2011 for agency client apps, and over 7,500 apps shipped on it before it became Despia in 2023. That window covers the introduction of guideline 4.2, several rewrites of the review rules, App Tracking Transparency, privacy manifests and two generations of submission tooling on both platforms. Keeping shipped apps compliant through each of those is not a feature you add to a roadmap.
 
