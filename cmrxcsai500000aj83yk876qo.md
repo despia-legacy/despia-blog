@@ -28,7 +28,7 @@ After it installs, import the default export wherever you call native features:
 import despia from 'despia-native'
 ```
 
-Installing `despia-native` adds the JavaScript bridge. Features that need native SDKs, such as OneSignal, RevenueCat, or Stripe, still need the matching Despia integration enabled and a fresh native build.
+After the Base44 builder adds `despia-native`, confirm the matching integration is enabled in Despia. Rebuild for a newly added native SDK, then compare the installed version with the one that includes the integration.
 
 ## Detect the Despia runtime
 
