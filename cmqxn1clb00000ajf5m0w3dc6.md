@@ -351,6 +351,6 @@ Keeping one codebase is the point. Your web app stays the source of truth, the n
 
 ## Get it on the stores
 
-Take the website you already have, fix the shell, add the two or three native features that clear Guideline 4.2, and ship it to iOS and Android without a CLI or a Mac. Code signing and submission run from the browser, and you keep one codebase the whole way.
+Walk through your submission with a fresh account. Record where the mobile experience differs from the public site and give App Review a short route to the most useful task. Remove any review instructions that depend on an administrator session.
 
 [See the setup docs at setup.despia.com](https://setup.despia.com) or [start building at despia.com](https://despia.com).
