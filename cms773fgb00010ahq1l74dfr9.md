@@ -26,4 +26,4 @@ Keep the Apple and Google developer accounts under the intended owner. Decide on
 
 If you’ve chosen the web route, follow the [Lovable build walkthrough](https://blog.despia.com/convert-lovable-to-a-mobile-app-for-ios-and-android).
 
-See [Despia for Lovable](https://setup.despia.com/platform-support/lovable). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Start with the release that has the more demanding integration. Check its account and device requirements before copying the setup to the second store. See [Despia for Lovable](https://setup.despia.com/platform-support/lovable). [Test the installed app with Despia](https://despia.com/).
