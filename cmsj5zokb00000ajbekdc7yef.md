@@ -136,7 +136,7 @@ If you own the native project, both are your job every year. If the runtime is m
 
 Base44's built-in Google login is browser-based. It works, but on a phone users expect the system sheet, and a web sign-in page inside your own app is where your product stops feeling like an app.
 
-Native sign-in means owning your auth: your own `Account` entity, your own JWTs signed in a Base44 backend function, and the system browser handling consent with a single-use code coming back over your deep link. Start from [the open source boilerplate](https://github.com/despia-native/base44-native-oauth), which ships it along with guest device accounts, in-app account deletion and deny-all row-level security. The [full guide](https://blog.despia.com/convert-base44-to-mobile-app) covers it.
+Native sign-in means owning your auth: your own `Account` entity, your own JWTs signed in a Base44 backend function, and the system browser handling consent with a single-use code coming back over your deep link. Start from [the open source boilerplate](https://github.com/despia-native/base44-native-oauth), which ships it along with guest device accounts, in-app account deletion and deny-all row-level security. The [full guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) covers it.
 
 ## Timeline and rollout
 
