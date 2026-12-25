@@ -135,7 +135,7 @@ Paste the relevant pages from [setup.despia.com](https://setup.despia.com) into 
 
 Connecting a server and having the agent use it are two different things. Before you spend another build, ask it:
 
-> How do I detect that my app is running inside Despia, and what package do I import for native features?
+> Find the Despia SDK import and the exact command for the feature I requested. Which native setting does it depend on, and what should the browser do?
 
 You want the user agent check and `despia-native`. If it says `window.despia`, or reaches for a Capacitor plugin, it is not reading the server. Reconnect it, and on tools where the agent picks its own tools, name it in the prompt: use the Despia MCP.
 
