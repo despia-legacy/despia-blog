@@ -1,7 +1,7 @@
 ---
 title: "Despia Offline Not Working: Local Server vs PWA"
 seoTitle: "Despia Offline Not Working: Local Server vs PWA"
-seoDescription: "Despia offline not working after you enabled offline support? Here is why Local Server and PWA both fail, and how to test offline before you ship."
+seoDescription: "Diagnose offline loading in Despia. Test the Local Server manifest, service worker cache and network-dependent routes on an installed mobile app."
 datePublished: 2026-07-03T09:42:26.402Z
 cuid: cmr4qvose00000aj8969gcgcs
 slug: despia-offline-not-working-local-server-vs-pwa
@@ -12,19 +12,19 @@ tags: webview, webapp, pwa
 
 You watched the setup video, filled in every field, pushed a build, and now TestFlight opens to "Unable to connect to server. Please check your internet." Your internet is fine. The build is fine. What happened is that you turned on offline support, skipped the warning the dashboard showed you, and the app is now trying to serve itself from a place that has nothing in it.
 
-Despia has two offline modes, Local Server and PWA, and the thing to understand is that they fail in opposite directions. Local Server fails closed: set it up wrong and the app will not load even when the device is online. PWA fails open: set it up wrong and the app loads fine online, then drops to a default offline screen the moment the network is gone. This post is how to tell them apart, which one you actually want, and the one test that tells you the truth before you ship.
+Start with the route you expect to work offline. Does the app shell load? Does the screen have any data? A successful launch and a successful request for fresh data are separate tests.
 
 ## The two offline modes, and what each one really does
 
-Under Despia > Settings > Offline Support you get two choices. They are not interchangeable, and picking the wrong one for your stack is the most common reason a first build won't load.
+Under Despia > Settings > Offline Support, check which mode the installed build uses.
 
-**Local Server (Native)** copies your web app onto the device's native file system and serves it from there. The WebView loads assets off local storage instead of hitting your origin. This is a real offline-first setup: the app boots with no network at all, because everything it needs is already on the phone.
+**Local Server (Native)** serves downloaded web assets from the device. After the assets are available locally, a compatible frontend can start without a network connection. Remote API calls still need a fallback.
 
 **PWA** leaves your app hosted where it already is and relies on a service worker you wrote to cache assets in the browser and serve them when the network is gone. Despia does not write the service worker for you. Your web app owns that logic, exactly as it would in Safari or Chrome.
 
 The difference that trips people up is not just what each mode needs, it is how each one behaves when it is set up wrong.
 
-PWA fails open. If the service worker is missing or broken, the app still loads normally as long as the device is online, because Despia is serving it straight from your live origin. It only falls over when you go offline with nothing cached, and then Despia shows its default offline screen, the one you can style in the Editor under Settings. That is the trap: online, everything looks correct, so you assume offline is handled. It is not, and you only find out with both radios off, staring at the default screen and wondering why your app will not load.
+In PWA mode, online success can hide an empty cache. A worker can also return stale assets while online. Test a previously visited route and a new route separately.
 
 Local Server fails closed. Once it is enabled, Despia always loads the app from the local cache built off the manifest, online or not. It does not fall back to your live https site when the manifest will not resolve, because in this mode the app is meant to run entirely from the device. So a Local Server that is not set up correctly does not load at all, even on a full network. That is why you can be sitting on Wi-Fi and still get "Unable to connect to server."
 
@@ -32,7 +32,7 @@ Local Server fails closed. Once it is enabled, Despia always loads the app from 
 
 When you enable Local Server, Despia looks for a manifest at `/despia/local.json` on your origin. That file lists the assets to pull onto the device. If that URL does not return a real Despia manifest, there is nothing to bundle, and the local server has nothing to serve. Boot, empty, error.
 
-The failure almost always looks like this. Open the URL directly:
+First, open the manifest URL directly.
 
 ```plaintext
 https://your-app.com/despia/local.json
@@ -75,7 +75,7 @@ Rebuild and redeploy your web app, then confirm `/despia/local.json` returns JSO
 
 ## Local Server runs over HTTP, and that has consequences
 
-Local Server serves from the native file system over `http://`, not `https://`. For most apps that is invisible. But anything that hard-requires a secure origin will refuse to run. Sign in with Apple and other Apple JS flows are the usual casualty: they check for a secure context and bail on HTTP.
+Despia’s Local Server uses a local HTTP origin. Check `window.location.origin` and `window.isSecureContext` in the installed WebView. A provider can require an approved HTTPS return URL even when the browser treats a loopback origin as trustworthy. Test the specific sign-in flow you depend on.
 
 The trade you get for that limitation is the native file system, which comes with much larger storage limits than a browser cache. For a media-heavy app that wants to hold a lot of assets locally, that headroom matters.
 
@@ -88,7 +88,7 @@ So Local Server is a good fit when:
 *   You are not depending on secure-context-only browser APIs.
     
 
-If any of those does not hold, PWA is the better path.
+If the app requires a hosted origin, compare the service worker approach and test its offline fallback.
 
 ## Local Server and SSR: it is the rendering mode, not the framework
 
@@ -107,7 +107,7 @@ A default Next.js app in full server mode is the clearest case that will not wor
 
 Select PWA in Despia's offline settings and the offline behaviour becomes your service worker's job. A service worker is client-side code. Offline handling has to be client-side by nature: the whole point is that there is no connection to the server when it runs, so the logic that decides what to serve has to already be sitting on the device, in the browser, inside the app's own web logic.
 
-Two things break service workers constantly, and both show up more when the code was generated rather than written:
+Check these two service worker issues separately.
 
 1.  **It was never set up correctly.** The worker registers but caches nothing useful, or scopes the cache wrong, so the first offline load has no shell to fall back to.
     
@@ -116,52 +116,52 @@ Two things break service workers constantly, and both show up more when the code
 
 A service worker that looks plausible in code review can still fail both of these. The only way to know is to test it, and there is exactly one test that counts.
 
-## The one test that tells you the truth
+## Compare the browser and installed app
 
-Do not test offline handling inside your Despia app first. Test it as a plain PWA in the phone's browser, because that is the control group. If the service worker does not work there, it will not work in Despia either, and testing in Despia first just hides which layer is broken.
+Use a standalone PWA as a baseline. The installed Despia build can have different storage, service worker support and configuration. Test each environment independently.
 
 The procedure:
 
 1.  Install your web app as a PWA on your phone. Not the Despia build. The web app, added to the home screen from the browser.
     
-2.  Open it with both Wi-Fi and cellular on. Let it sit for about 10 seconds so the service worker installs and caches.
+2.  Open it online. Confirm the worker has installed, controls the page and has cached the assets you need. Close the app.
     
 3.  Turn Wi-Fi **and** cellular off. Both of them, manually.
     
 4.  Open the PWA again.
     
 
-If you see a "page cannot be found" or connection error, your service worker is not set up correctly. Full stop. It will not magically start working once it is wrapped in Despia. Fix the worker until the PWA opens offline, and only then rely on it in your Despia app. Since Despia loads the same origin, a corrected worker shipped to your site is picked up on the next launch, no new build required.
+If the page fails, check the worker scope, cached responses and whether the failing route makes a network request. A cached start screen can still lead to an unavailable detail page.
 
 One trap in the test itself: do not use airplane mode. Airplane mode can leave Wi-Fi on, so the device is still online and you are testing nothing. Turn the two radios off by hand.
 
-The PWA opening cleanly with both radios off is the only real measure of whether offline works. If the control group passes, Despia will pass. If the control group fails, no Despia setting will save it.
+Repeat the same sequence in your installed Despia app. If only one environment fails, compare the origin, cached routes and service worker state before changing the code.
 
 ## The OTA trap: serving stale cache breaks your updates
 
-Despia ships web content updates over the air through remote hydration, so you push a fix and users get it without an App Store resubmission. A service worker that caches aggressively and never revalidates when online will hand your users the old bundle forever, and your OTA updates stop reaching them.
+When Despia loads a hosted app, a service worker can keep returning an old bundle after a deployment. Add a visible version label to a test build, reconnect the device and confirm that the new version eventually replaces the cached one.
 
-The rule is simple and non-negotiable: when the device is online, your service worker must clear the old cache and re-cache the new version. If it keeps serving the old cache while a network is available, you have broken OTA for everyone running that worker. This is the single most common way a working offline setup quietly kills update delivery.
+Choose an update strategy that revalidates the entry page and makes the new assets available together. Test a return from offline mode with a previous version installed. Check that the app does not mix an old page with missing JavaScript files.
 
 You want the worker to serve cache offline, and refresh cache online. Not one or the other.
 
-Local Server handles this differently, and in your favour. The plugin stamps a fresh `deployed_at` timestamp into the manifest on every build. Despia reads that timestamp, notices the build changed, and applies the update atomically. So for Local Server, OTA is not something you hand-code, it is something you get as long as you rebuild your web app and redeploy so a new manifest ships. No new Despia binary, no store round trip. The stale-cache trap is a PWA problem, because on PWA the caching logic is yours.
+With Local Server, inspect the deployed manifest and its `deployed_at` timestamp after a new web build. Verify which version opens after reconnecting. A manifest update cannot add a missing native SDK to an existing binary.
 
 ## Which one to pick
 
-For roughly 99% of apps, PWA offline support is the right call. It is simpler, it stays on `https://` so secure-context APIs keep working, and it fits the stacks people actually build in. It works well with TanStack, Next.js, and anything server-rendered or hybrid.
+Choose PWA mode when your hosted app already has a service worker and you can specify what should remain available offline. A server-rendered Next.js route still needs a cached response or an offline fallback when the server is unreachable.
 
-Reach for Local Server when you specifically want true zero-network boot on a client-rendered SPA, you can live without HTTPS-only browser APIs, and you want the larger native storage limits for a lot of local assets.
+Choose Local Server when you can produce a client-side build with a complete asset manifest. Try launching after the first successful download with networking disabled. Record which screens can render from saved data and which need a connection.
 
 |  | Local Server | PWA |
 | --- | --- | --- |
 | How it serves | From device file system | From your origin, cached by your service worker |
 | Protocol | HTTP | HTTPS |
-| Rendering mode | Static, prerendered, or client-rendered build | Any, including runtime SSR |
-| Secure-context APIs (Apple JS) | No | Yes |
+| Rendering mode | Static assets or a client-rendered build | Hosted routes with a deliberate offline response |
+| Authentication | Verify local origin and redirect support | Verify hosted origin and offline session behavior |
 | Storage headroom | Large, native file system | Browser cache limits |
 | Who owns the offline logic | Despia manifest at `/despia/local.json` | Your service worker |
-| Best fit | Client-rendered SPA, zero-network boot | Almost everything else |
+| Best fit | Locally available frontend assets | Existing service worker and cache strategy |
 
 Whichever you pick, the environment check inside your app stays the same:
 
@@ -172,6 +172,6 @@ if (isDespia) despia('successhaptic://')
 
 ## Add offline support to your app
 
-Offline support in Despia is a setting, but the thing that makes it actually work is on your side. For Local Server, that means the `@despia/local` plugin in your build so `/despia/local.json` is a real manifest and not a 404. For PWA, it means a service worker that passes the plain-PWA offline test. Get that green first. Neither one needs a fresh Despia build to take effect: redeploy the corrected manifest or worker to your origin, reopen the app, and it resolves.
+For [Local Server](https://setup.despia.com/local-server/introduction), validate the deployed manifest. For [service workers](https://setup.despia.com/native-features/service-workers), inspect the cached routes. Repeat the offline launch on an installed [Despia build](https://despia.com/) after a deployment.
 
 [Read the full docs at setup.despia.com](https://setup.despia.com)
