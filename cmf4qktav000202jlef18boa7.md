@@ -313,6 +313,8 @@ When something isn't working:
 4. Make sure the SDK is properly imported
     
 
+If you want to continue development locally, [move your Lovable project to Claude Code](https://blog.despia.com/move-off-lovable) and verify the existing deployment before switching hosts.
+
 ## Next Steps
 
 Once you're comfortable with the basic integration:
