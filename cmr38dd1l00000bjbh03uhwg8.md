@@ -224,6 +224,6 @@ The pattern behind most of these is the same: the native layer was never the pro
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing web codebase. No Xcode, no native project to maintain.
+Compare a failed product lookup with a completed sandbox transaction. If the purchase went through, inspect the customer entitlement before editing the product identifiers again. [Check your Despia integration](https://despia.com/).
 
 [Read the full reference at setup.despia.com](https://setup.despia.com) or [sign up and start building at despia.com](https://despia.com).
