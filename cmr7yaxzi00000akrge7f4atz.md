@@ -24,7 +24,7 @@ Delete nothing from production. Use an intentionally unavailable test destinatio
 
 ## Request permission from the phone
 
-Keep the button in notification settings. A cached view becoming active should never trigger a permission request on its own.
+For manual registration, keep the button in notification settings. A cached view becoming active should never trigger a permission request on its own.
 
 Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
 
@@ -32,7 +32,7 @@ Install the NPM package with `npm install despia-native`. Import it once in the 
 import despia from 'despia-native'
 ```
 
-Inside the notification opt-in button, request permission with the documented command.
+Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
