@@ -33,4 +33,4 @@ If your web interface works well and the missing action is supported, connect th
 
 Use the [Base44 cost worksheet](https://blog.despia.com/base44-app-store-cost-the-real-10-year-math) to compare a working build with the alternative.
 
-See [Despia for Base44](https://setup.despia.com/platform-support/base44). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Choose the first native feature by testing the task your Base44 users can’t complete comfortably in the browser. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/).
