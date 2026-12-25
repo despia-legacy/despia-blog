@@ -14,7 +14,7 @@ If your React mobile app keeps asking for notifications during sign-in, separate
 
 ## What belongs in the React component?
 
-The settings screen explains why notifications are useful. A tap requests permission. Account initialization connects OneSignal to the signed-in user. Keep those paths separate so a re-render can refresh account state without requesting permission again.
+The settings screen explains why notifications are useful. In the manual registration flow, a tap requests permission. Account initialization connects OneSignal to the signed-in user. Keep those paths separate so a re-render can refresh account state without requesting permission again.
 
 ## What belongs outside the route?
 
@@ -32,7 +32,7 @@ Install the NPM package with `npm install despia-native`. Import it once in the 
 import despia from 'despia-native'
 ```
 
-Inside the notification opt-in button, request permission with the documented command.
+Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
