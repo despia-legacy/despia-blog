@@ -89,6 +89,6 @@ Either way, the decision that matters is not the runtime. It is dropping the wor
 
 ## Ship one app, not two
 
-If you are going to keep building in your web stack, keep building there. Despia ships that app to the App Store and Google Play, gives it native device access, and updates it over the air, from the one codebase you already have.
+Choose a screen that depends on both the website and the phone. On a test build, sign in, complete the task and reopen the app after closing it. If the same user loses their place, investigate the session and navigation before budgeting a rewrite.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
