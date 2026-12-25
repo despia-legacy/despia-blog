@@ -26,13 +26,13 @@ Open a protected internal page while signed out. Complete sign-in and check that
 
 For React DOM, use the Despia web SDK in the client bundle. A React Native package targets a different runtime.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the React sign-in button’s module. A session restoration effect should not open Google again.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-In the existing sign-in action, `url` is the Google authorization URL generated for this attempt by your trusted auth provider or backend. Keep your existing browser flow for the website.
+Keep the authorization request with the React button event so a re-render cannot restart login. Use the fresh Google authorization URL supplied by your trusted provider or backend as `url`. Preserve the website’s own sign-in path.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
