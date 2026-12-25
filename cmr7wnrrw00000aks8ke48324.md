@@ -1,7 +1,7 @@
 ---
 title: "OneSignal Push on a Lovable App: The Simpler Path"
 seoTitle: "OneSignal Push on a Lovable App: The Simpler Path"
-seoDescription: "Adding OneSignal to a Lovable Capacitor app can break with linking errors and white screens. Here is why, and how Despia ships push in one call."
+seoDescription: "Troubleshoot OneSignal in a Lovable mobile app. Separate native build errors, blank screens and missing subscriptions before choosing a fix."
 datePublished: 2026-07-05T14:47:33.236Z
 cuid: cmr7wnrrw00000aks8ke48324
 slug: onesignal-push-on-a-lovable-app-the-simpler-path
@@ -10,75 +10,35 @@ tags: webview, push-notifications, capacitor, onesignal, lovable
 
 ---
 
-A solo founder building a wellness app on Lovable posted a familiar plea on Reddit: multiple iOS builds already on TestFlight, Stripe and Supabase auth working, and then push notifications turned into a wall. The [full thread is here](https://www.reddit.com/r/lovable/comments/1tswg49/lovable_capacitor_onesignal_ios_push/). Two OneSignal plugins, two different failures, and a white screen that only appears in the native build. This is not a skills problem. It is the cost of the path, and there is a shorter one.
+If OneSignal works in your Lovable development workflow but a mobile build fails, first identify where it stops. A linker error before installation, a white screen at launch and an undelivered notification each need a different test.
 
-## What actually broke, and why it is not the founder's fault
+A [developer reported two different symptoms](https://www.reddit.com/r/lovable/comments/1tswg49/lovable_capacitor_onesignal_ios_push/) while adding OneSignal to a Capacitor project. This guide covers that optional integration route and an alternative using Despia. [Lovable’s own App Store workflow](https://docs.lovable.dev/features/mobile-apps-app-store) is a separate choice.
 
-The Lovable app runs through Capacitor 8, which produces a real native iOS project. That is the official, capable path. The trouble starts at the native plugin boundary.
+## Does the app fail to build or fail to open?
 
-First attempt: `onesignal-cordova-plugin`. On Capacitor 8 it gets pulled in as a Swift Package, which cannot link against the OneSignalXCFramework native SDK even with the pod declared. The build dies on `'OneSignalFramework/OneSignalFramework.h' file not found`. That is a native linking mismatch between how the plugin ships and how Capacitor 8 resolves native dependencies. Nothing in the web code causes it and nothing in the web code fixes it.
+**The native build fails.** Start with the first compiler or linker error. Record the Capacitor major version, the OneSignal plugin version and the dependency manager. Compare them with the [OneSignal Capacitor setup](https://documentation.onesignal.com/docs/en/capacitor-sdk-setup). Check for conflicting integrations before changing JavaScript. A missing native header alone cannot tell you whether your OneSignal app ID is correct.
 
-Second attempt: `@onesignal/capacitor-plugin`. The build succeeds, the app launches, and it white-screens. React never mounts. This is the more insidious failure, because it passes CI. The likely cause sits somewhere in the native, plugin, and bootstrap boundary: the WebView crashes or JavaScript fails before the app boots, while the browser preview keeps working fine. So the one environment where you can reproduce it is the one that takes a full native build and device inspection to see.
+**The installed app opens to a blank screen.** Compare with the last working build on the same device. Look for a startup exception in the device logs and an error loading the web bundle. Check whether the first screen renders with notification initialization deferred in a test build. A blank screen alone does not identify the plugin as the cause.
 
-Both failures are the same shape: you are now debugging native plugin linking and native bundling, on a project you did not write, for a feature that is supposed to be a checkbox.
+**The app opens but no notification arrives.** Check permission and confirm that the device appears as a subscribed mobile recipient in the intended OneSignal app. Send a test directly to that subscription before troubleshooting user targeting.
 
-## The Despia difference: push is already in the runtime
+## Check permission in a Despia build
 
-Despia takes the Lovable web app you already built and ships it as a native binary, with the OneSignal SDK bundled into the runtime. There is no plugin to install, no pod or Swift Package to link, no XCFramework to resolve, and no second native project to maintain. The web app stays the source of truth.
-
-Because the SDK is already compiled in, the device registers with OneSignal automatically at launch. You do not install a plugin and you do not call a register function. You link the signed-in user to their device with one call, on every authenticated load:
+With the Despia SDK imported and OneSignal enabled in the installed build, run this inside an async button handler.
 
 ```javascript
-import despia from 'despia-native'
-
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// Link the signed-in user to this device on every authenticated load.
-function linkPushUser(userId) {
-  if (isDespia) {
-    despia(`setonesignalplayerid://?user_id=${userId}`)
-  }
+if (isDespia) {
+  const result = await despia('checkNativePushPermissions://', ['nativePushEnabled'])
+  console.log(result.nativePushEnabled)
 }
 ```
 
-Check whether push is actually enabled and route the user to settings if it is not:
+A value of `false` can mean the user has yet to be asked or has declined. An undefined value is inconclusive. A value of `true` confirms permission, but you still need a valid subscription and provider credentials.
 
-```javascript
-async function ensurePushEnabled() {
-  if (!isDespia) return
+## Configure the Despia integration
 
-  const res = await despia('checkNativePushPermissions://', ['nativePushEnabled'])
-  if (!res.nativePushEnabled) {
-    // Denied or never asked. Send them to settings to turn it on.
-    despia('settingsapp://')
-  }
-}
-```
-
-Then send from your backend, targeting the same user ID you linked:
-
-```javascript
-// Backend: target the user by the external ID you linked on the client.
-await fetch('https://onesignal.com/api/v1/notifications', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': 'Basic YOUR_REST_API_KEY',
-  },
-  body: JSON.stringify({
-    app_id: 'YOUR_ONESIGNAL_APP_ID',
-    include_external_user_ids: [userId],
-    headings: { en: 'Title' },
-    contents: { en: 'Message body' },
-  }),
-})
-```
-
-No `.h` file to find, no bundle that white-screens when you add a plugin, because you are not adding a native plugin to a native project. The runtime already has it.
-
-## Setup, start to finish
-
-The OneSignal side is standard. The Despia side is one field.
+Despia bundles the native integration when you enable OneSignal and rebuild. You can keep your hosted Lovable project and avoid adding a Capacitor plugin to it.
 
 1.  In OneSignal, select the app for this Lovable deployment and configure the native iOS and Android platforms. A website subscription is a different delivery path.
     
@@ -91,31 +51,25 @@ The OneSignal side is standard. The Despia side is one field.
 
 Use the [OneSignal setup instructions](https://setup.despia.com/native-features/onesignal/introduction) to confirm both platforms point to the same intended OneSignal app before testing a second user.
 
-## The one thing people get wrong
+## Direct test works but the signed-in user gets nothing
 
-The mistake is not a missing register call. Registration is automatic, so anything you find that tells you to hand-roll a `registerpush://` step is wrong and does nothing. The real requirement is calling `setonesignalplayerid://` on every authenticated load. If you link the user once at signup and never again, a reinstall or a new device leaves OneSignal with no external ID to target, and your backend sends land nowhere. Treat it like an identify call: run it whenever you know who the user is.
+Under the default configuration, Despia registers the device on launch. Associating a signed-in customer is a separate step. Check the external ID in OneSignal against the account your backend targets. Follow [verified OneSignal login](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) and repeat the test after sign-out and sign-in with another account.
 
 ## Lovable plus Capacitor push versus Despia push
 
 |  | Lovable + Capacitor + OneSignal | Despia + OneSignal |
 | --- | --- | --- |
 | Native plugin install | Yes, and it must link correctly | None, SDK is in the runtime |
-| Projects to maintain | Web app plus a native Capacitor project | Web app only |
-| Where push failures surface | Native build, after CI and upload | Web call, testable directly |
-| Device registration | Plugin lifecycle you configure | Automatic at launch |
+| Project configuration | Web app and native platform projects | Web app and Despia build settings |
+| First diagnostic | Plugin compatibility and build logs | Integration settings and installed build version |
+| Device registration | Depends on plugin configuration | Automatic at launch by default |
 | Send a notification | OneSignal REST API | OneSignal REST API, same |
-| Updating app logic | Rebuild and resubmit | Over the air, no resubmission |
+| Native dependency changes | Rebuild the native project | Rebuild with the integration enabled |
 
 ## When Capacitor is the right call
 
-This is the honest part. Capacitor hands you the whole native project, so if your app needs custom native code with non-standard wiring, a hand-edited AppDelegate, or a native SDK that has to be injected at a specific point in launch, you have the files to do it. That control is a real strength, and some apps need it.
+If your team needs to modify native startup code directly, maintaining a Capacitor project may be worthwhile. For a hosted Lovable app whose main requirement is OneSignal delivery, Despia manages the native integration while your team controls the messages and account logic.
 
-Most do not. Despia's 50+ native features cover roughly 99% of what real apps reach for, and push is one of them, already wired into the app lifecycle so you do not have to do that wiring yourself. That is the exact AppDelegate work the Capacitor path leaves on your plate. And when you do hit the rare case that needs a hand-edited delegate, the escape hatch is there: export the full Xcode and Android Studio projects and go native the day you actually need to.
-
-For a solo non-technical founder who just wants push notifications on the wellness app they already built, that control is a cost, not a benefit. The whole point is to not spend a weekend reading Xcode linker errors.
-
-## Get push working on the app you already built
-
-Keep the Lovable app. Despia ships it to the App Store and Google Play as a native binary, gives it OneSignal push and 50+ other native features through one JavaScript call, and updates the web layer over the air without a resubmission.
+[Build a test version with Despia](https://despia.com/) and verify direct delivery before connecting the backend sender.
 
 [Read the OneSignal setup in the docs](https://setup.despia.com/native-features/onesignal/introduction) or see [Despia for Lovable](https://setup.despia.com/platform-support/lovable).
