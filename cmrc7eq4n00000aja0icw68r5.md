@@ -28,4 +28,6 @@ Budget for feature parity, migration of existing accounts, handling old app link
 
 Compare [Capacitor maintenance costs with the Despia license](https://blog.despia.com/despia-vs-capacitor-the-real-cost-over-10-years).
 
+For a visual builder example, compare a [WeWeb PWA and an installed mobile build](https://blog.despia.com/weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know) using the same button workflow.
+
 Check [Despia’s update model](https://setup.despia.com/best-practices/updates/overview). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
