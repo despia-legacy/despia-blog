@@ -80,16 +80,16 @@ No `.h` file to find, no bundle that white-screens when you add a plugin, becaus
 
 The OneSignal side is standard. The Despia side is one field.
 
-1.  Create a OneSignal app and choose Native iOS and Native Android as the platforms.
+1.  In OneSignal, select the app for this Lovable deployment and configure the native iOS and Android platforms. A website subscription is a different delivery path.
     
-2.  Upload your Apple `.p8` Auth Key for iOS, and your Firebase credentials for Android.
+2.  Match the iOS app with its APNs authentication key and Android with its Firebase project. Enter credentials in the provider dashboard and keep them out of Lovable prompts.
     
 3.  Copy your OneSignal App ID.
     
 4.  In Despia, open App > Settings > Integrations > OneSignal and paste the App ID, then build.
     
 
-The [full OneSignal setup is in the docs](https://setup.despia.com/native-features/onesignal/introduction), including the permission check, deep linking from a notification, and segmentation.
+Use the [OneSignal setup instructions](https://setup.despia.com/native-features/onesignal/introduction) to confirm both platforms point to the same intended OneSignal app before testing a second user.
 
 ## The one thing people get wrong
 
