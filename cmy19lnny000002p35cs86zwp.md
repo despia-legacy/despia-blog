@@ -82,4 +82,6 @@ Navigate to the NFC page from another route. Then load the same page directly. I
 
 ## Add native NFC to Next.js
 
+Using a coding agent? [Connect the Despia documentation server](https://blog.despia.com/despia-mcp-server-stop-burning-credits-on-bad-code) and ask it to check the reader command before it changes your client component.
+
 [See the supported NFC events](https://setup.despia.com/connectivity/nfc) or [build your Next.js mobile app with Despia](https://despia.com/).
