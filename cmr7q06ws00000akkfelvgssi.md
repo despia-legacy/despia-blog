@@ -14,7 +14,7 @@ If your Vue mobile app shows a paywall again after a route change, check where y
 
 ## Two decisions, no event pipeline
 
-Use an on-demand check when your app only needs a decision as a screen opens or a protected request arrives. If you need to react to changes while the phone is offline, plan a server-side event flow too.
+A route guard can request current access when a screen opens. For work that must run before anyone returns to Vue, use a backend event handler.
 
 ## Create the paywall in RevenueCat and connect Despia
 
@@ -55,7 +55,7 @@ Prefer RevenueCat's native paywall over building your own in Vue. The native pay
 
 Register the callback in client code that survives route changes. Write the result to your existing reactive account state instead of logging it. Clear the displayed grant when the account changes. Test by leaving the payment route while the request is pending.
 
-Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
+Read `premium` in a persistent Vue client module so the response can reach both the paywall and the account view. Reuse your SDK import.
 
 ```javascript
 window.onRevenueCatCustomer = customer => {
@@ -65,7 +65,7 @@ window.onRevenueCatCustomer = customer => {
 if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
+Switch accounts with a cached Vue route open. Ensure the prior customer’s plan disappears from that route. Keep [customer information](https://setup.despia.com/payments/revenuecat/reference) separate from route state. Let users retry a failed check without triggering [a restore](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). The SDK may return cached data.
 
 ## Verify paid access on the server
 
