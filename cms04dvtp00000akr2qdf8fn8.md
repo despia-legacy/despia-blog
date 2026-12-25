@@ -1,7 +1,7 @@
 ---
 title: "Lovable Push Notifications, Done Natively"
 seoTitle: "Lovable Push Notifications, Done Natively"
-seoDescription: "Lovable ships a web app, not native push. Here is the full OneSignal, APNs, and FCM setup to add iOS and Android push to a Lovable app with Despia."
+seoDescription: "Connect a Lovable and Supabase app to native OneSignal push in Despia. Configure APNs and FCM, verify user identity and test a notification tap."
 datePublished: 2026-07-25T08:41:21.777Z
 cuid: cms04dvtp00000akr2qdf8fn8
 slug: lovable-push-notifications-done-natively
@@ -10,17 +10,17 @@ tags: android-app-development, webapp, pwa, ios-app-development, onesignal, lova
 
 ---
 
-Lovable and Supabase get you a working product fast: a React app with real auth, a database, and backend functions. What they do not get you is a push notification landing on a phone that has the app closed, which is usually the entire reason to have a mobile app. Ship your Lovable app with Despia and that layer is there: real APNs and FCM push, targeted at the same Supabase users you already have, sent from a Supabase Edge Function.
+If your Lovable web app uses Supabase, how do you send an order update to the right customer’s phone? Start by separating two jobs. The installed app needs a push subscription. Your backend needs a reliable way to associate that subscription with the signed-in customer.
 
-## Why Lovable cannot send push on its own
+## Where does Despia fit?
 
-Lovable builds a web app. Its native option is a Capacitor export, and that is a real native project, but it comes with a tax. You need a Mac, Xcode, and signing certificates to build it, the export ships with no billing and no push pipeline, and Capacitor serves your app offline from the `file://` protocol. That last one is the quiet problem: `file://` breaks Supabase auth, OAuth redirects, and Sign in with Apple, because those flows expect an http origin. So the moment you go native the Capacitor way, the auth you built on Supabase starts failing in the exact place users notice.
+[Lovable’s OneSignal connector](https://docs.lovable.dev/integrations/onesignal) supports sending messages. [Lovable also offers native App Store publishing](https://docs.lovable.dev/features/mobile-apps-app-store), including build signing without a Mac. You can choose Despia when you want to keep your hosted web project and use its native OneSignal integration for iOS and Android.
 
-A progressive web app is the other route, and it is worse for push. iOS only delivers web push to a PWA the user added to the home screen by hand, and no web page receives anything once the app is fully closed. Native push is a different mechanism. It runs over APNs on iOS and FCM on Android, wakes the device, and reaches the lock screen whether the app is open or not. That is what Despia adds, without the `file://` problem, because it loads your live Lovable URL through remote hydration and keeps Supabase auth working exactly as it does on the web.
+This guide uses a Despia build, a Supabase session and your OneSignal project. Test with a dedicated account and a non-sensitive notification before sending customer data.
 
 ## What native push needs
 
-Three things have to line up. APNs and FCM have to accept your app and issue a device token. Something has to map that token to a user you can name. And a backend has to call the push service to send. Despia compiles the OneSignal SDK into the binary and registers the device at launch, so the token side is handled. The user you target is your Supabase user, and the backend that sends is a Supabase Edge Function. You already own both.
+Match your iOS bundle ID and Android package to the corresponding provider configuration. Then check device permission and subscription status. A successful send request alone cannot tell you whether the customer saw the message.
 
 ## The setup, in order
 
@@ -28,7 +28,7 @@ This is mostly one-time credential wiring across OneSignal, Apple, Firebase, and
 
 ### 1\. Create the OneSignal app
 
-Sign up at onesignal.com and create an app. The free plan covers mobile push, so it does not gate development. When it asks for platforms, choose Native iOS and Native Android, not Web Push. Despia produces a native binary even though your code is web, so the native platforms are correct.
+Create or select your OneSignal app. Configure the mobile platforms you plan to ship. Keep test and production identifiers separate.
 
 ### 2\. iOS: the APNs key and bundle id capabilities
 
@@ -62,66 +62,44 @@ Under OneSignal Settings, Keys and IDs, copy the OneSignal App ID for the client
 
 In the Despia Editor, under App, Settings, Integrations, OneSignal, toggle the integration on and paste the OneSignal App ID. If you created the App Group, paste `group.com.acme.myapp.onesignal` as well. Save, then trigger a fresh build.
 
-One failure is worth stating on its own. The OneSignal SDK compiles into the binary, so until you rebuild after saving the App ID, OneSignal stays inactive. The client call resolves silently and backend sends return success but reach no device, with no build error and no crash. If push stops right after a settings change, rebuild before you debug anything else.
+Install the new build before testing. On a build that supports verified identity, check that `despia.oneSignalIdentityAvailable === true`. If it is missing, check the integration settings and installed build version before troubleshooting your backend.
 
 ## Link the device to your Supabase user
 
-This is where Lovable is simpler than most stacks. You already have a real authenticated user, so there is no separate account layer to build. Read the Supabase user and pass its id to OneSignal on every authenticated load, gated behind the runtime check so it never runs in a normal browser.
+After the Supabase session is restored, have your backend verify the session and issue a OneSignal identity token for that user. Use [Despia’s verified login instructions](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) for signing, refresh and logout. The signing key stays on the backend.
+
+In your authenticated client flow, register `window.oneSignalEvent` first as shown in the reference. With the NPM package installed, use the `externalId` and `jwt` returned by your endpoint for the current session.
 
 ```javascript
 import despia from 'despia-native'
-import { supabase } from '@/integrations/supabase/client'
 
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// Run after auth resolves, on every authenticated load.
-async function linkPush() {
-  if (!isDespia) return
-  const { data: { user } } = await supabase.auth.getUser()
-  if (user) despia(`setonesignalplayerid://?user_id=${user.id}`)
+if (despia.oneSignalIdentityAvailable === true) {
+  const params = new URLSearchParams({ user_id: externalId, jwt })
+  despia(`onesignal://login?${params}`)
 }
 ```
 
-The Supabase `user.id` becomes the user's `external_id` in OneSignal, and it is the same id your Edge Function targets when sending. It is stable across reinstalls and new devices, because it is the account, not the device.
+A submitted event means Despia handed the request to OneSignal. Confirm the external ID on the test subscription. Handle token invalidation with a fresh token and the session ID from the event. On sign-out, send `despia('onesignal://logout')` and wait for the logout callback.
 
 ## Send from a Supabase Edge Function
 
-Sends run server-side so the REST API Key stays private, and a Supabase Edge Function is the natural home. Target the same Supabase user id you linked on the client.
+For an order update, authorize the triggering event on the server, look up the order owner and use the same external ID you verified above. Keep the OneSignal API key in backend secrets. A client-supplied recipient ID is insufficient authorization.
 
-```javascript
-// supabase/functions/send-push/index.ts
-import { serve } from 'https://deno.land/std/http/server.ts'
+Use the [OneSignal push API](https://documentation.onesignal.com/reference/push-notification) with a test recipient. For example, include this data object in the notification body alongside the required targeting and message fields.
 
-serve(async (req) => {
-  // Verify the caller before sending, so a user cannot push to someone else
-  const { userId, title, message, path } = await req.json()
-
-  const res = await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${Deno.env.get('ONESIGNAL_REST_API_KEY')}`,
-    },
-    body: JSON.stringify({
-      app_id: Deno.env.get('ONESIGNAL_APP_ID'),
-      include_external_user_ids: [userId],
-      headings: { en: title },
-      contents: { en: message },
-      data: { path },
-    }),
-  })
-
-  return new Response(await res.text(), { status: res.status })
-})
+```json
+{
+  "data": { "path": "/orders/123" }
+}
 ```
 
-Set the two secrets with `supabase secrets set ONESIGNAL_REST_API_KEY=... ONESIGNAL_APP_ID=...` and deploy. Because targeting is by your own Supabase id, there are no device tokens to store. A common pattern is to call this function from a database trigger or webhook, for example sending a confirmation after a RevenueCat purchase writes to Supabase.
+Sign out and switch accounts on the same device. Check that the second account cannot open the first account’s order. The destination screen must enforce access even when a notification contains a valid path.
 
 ## Open the right screen when they tap
 
-Send the route inside the `data` object as `path`, and Despia applies it through the History API on tap, calling `pushState` and firing `popstate`. Because Lovable builds a React single-page app, React Router reacts to that `popstate` and navigates on its own, with no client code.
+Despia handles `data.path` by updating browser history and firing `popstate`. Test your router with the app already open and again after a cold start.
 
-The mistake to avoid is the top-level `url` field. OneSignal offers it for web push, and it is the first thing people reach for, but a native Despia app never reads routing from it. Put a route there and the app opens at your start URL every time, which is the home-screen symptom people report as broken push. Nothing is broken, the route is just in a field the runtime does not read. Keep it in `data.path`.
+For in-app navigation use the nested path shown above. If you land on the home screen instead, inspect the notification data and check whether authentication redirects run before the router restores the requested path.
 
 For routers that ignore a synthetic `popstate`, or to restore state from a `metadata` object, define `window.onNotificationEvent`, a global callback assigned outside the `isDespia` gate.
 
@@ -134,20 +112,20 @@ window.onNotificationEvent = (payload) => {
 
 ## Let Lovable's AI write the calls
 
-Lovable builds by prompt, and left alone it will try to scaffold web push that does not survive the store. Add the Despia MCP as a custom chat connector instead, using the New MCP server entry in Lovable's chat surface, and point it at:
+Give Lovable the [Despia OneSignal reference](https://setup.despia.com/native-features/onesignal/reference). If your workspace supports MCP, use this documentation endpoint.
 
 ```text
 https://setup.despia.com/mcp
 ```
 
-With that context, a prompt like "register the logged-in Supabase user for push on load and send them a welcome notification from an Edge Function" produces the gated client call and the Edge Function against the real API, rather than a guess.
+Ask Lovable to trace the Supabase sign-in and sign-out paths and identify where the app sets and clears the OneSignal identity. Verify the result with two test users.
 
 ## What ships, and what you resubmit
 
-Push is a native capability, so it works in the store build and not in a plain browser tab. The OneSignal SDK compiles into the binary, so enabling it is the one step here that needs a rebuild. Everything on the web side of your Lovable app still updates over the air through remote hydration, with no App Store resubmission and with Supabase auth intact, because Despia never touches `file://`. After the wiring is in, sending is one Edge Function call.
+Enabling OneSignal in Despia requires a fresh native build. You can deploy a change to a hosted order page separately. Retest the installed build whenever the route or authentication flow changes.
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing Lovable codebase. No Xcode, no native project to maintain.
+[Build your Lovable app with Despia](https://despia.com/) and check the test subscription before enabling production sends.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
