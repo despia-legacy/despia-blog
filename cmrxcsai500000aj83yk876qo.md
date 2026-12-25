@@ -49,10 +49,13 @@ Put this in one shared helper and import it. Base44 regenerates component code a
 
 The three call shapes cover everything, and the features worth shipping first are push, purchases, and biometric storage.
 
-Fire-and-forget, no return value. Register the signed-in user for push on every authenticated load:
+For push, identify the account after the session has been restored on each authenticated load.
+
+Use [verified identity](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) for a new mobile app. The backend supplies a JWT for the current Base44 user, then the client calls `onesignal://login`. Only use the unsigned example below for an older build with legacy login enabled.
 
 ```javascript
-if (isDespia) despia(`setonesignalplayerid://?user_id=${userId}`)
+// Legacy unsigned login only
+if (isDespia) despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 ```
 
 Promise, for calls that read device state. Check entitlements straight from the native store, no backend:
