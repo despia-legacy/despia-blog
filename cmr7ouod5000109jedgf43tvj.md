@@ -14,7 +14,7 @@ If you built your app with Lovable, a premium badge and a protected Supabase fun
 
 ## Why the webhook handler is optional
 
-Use an on-demand check when your app only needs a decision as a screen opens or a protected request arrives. If you need to react to changes while the phone is offline, plan a server-side event flow too.
+Ask Lovable when the check runs. A check tied to opening the app cannot send a cancellation email while the customer stays away. Use a server event for that task.
 
 ## Set up the paywall in RevenueCat and enable it in Despia
 
@@ -55,7 +55,7 @@ Stick with RevenueCat's native paywall instead of building one in Lovable. The n
 
 Check the generated client code for multiple assignments to the customer callback. Use the same account identity for the paywall and the subsequent read. Test with two accounts on one phone, clearing the old UI state as soon as the first account signs out.
 
-Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
+In Lovable, compare `premium` with the actual entitlement ID configured in RevenueCat. Add the check where the generated client already imports Despia.
 
 ```javascript
 window.onRevenueCatCustomer = customer => {
@@ -65,7 +65,7 @@ window.onRevenueCatCustomer = customer => {
 if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
+Ask Lovable to trace which client value selects the plan screen and which backend check allows access. Ask the builder to distinguish a failed [customer request](https://setup.despia.com/payments/revenuecat/reference) from an inactive plan. A retry should never launch [Restore Purchases](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). The SDK may return cached data.
 
 ## Verify paid access on the server
 
