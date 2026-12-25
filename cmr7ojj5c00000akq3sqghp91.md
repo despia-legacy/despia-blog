@@ -62,7 +62,7 @@ Use RevenueCat's native paywall rather than building one in Base44. It renders e
 
 Keep the Base44 user and RevenueCat identity aligned. Run the check after login finishes. If a restored customer sees the free plan, compare the ID associated with the original purchase and the identity active in the installed build.
 
-Use the client module where you imported `despia` from `despia-native`. The example checks the `premium` entitlement.
+Reuse the SDK import in the Base44 client. This lookup checks `premium` for the current customer. Verify protected data separately on the server.
 
 ```javascript
 window.onRevenueCatCustomer = customer => {
@@ -72,7 +72,7 @@ window.onRevenueCatCustomer = customer => {
 if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
+Try a protected Base44 action as a second account after restoring the first account’s purchase. On a failed [customer lookup](https://setup.despia.com/payments/revenuecat/reference), let the user try again. Keep [the restore control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) independent of the Base44 access check. The SDK may return cached data.
 
 ## Verify paid access on the server
 
