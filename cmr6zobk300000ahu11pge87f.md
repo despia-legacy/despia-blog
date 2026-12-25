@@ -85,6 +85,6 @@ This is not a PayPal-specific trick, and it is not a per-platform one. Any provi
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing web codebase. No Xcode, no native project to maintain.
+Cancel one checkout and complete another with a test account. Verify the order on the server in each case before changing access. [Test your mobile checkout in Despia](https://despia.com/).
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/oauth/introduction)
