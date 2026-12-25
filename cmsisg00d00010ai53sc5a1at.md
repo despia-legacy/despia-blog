@@ -127,6 +127,6 @@ Step four is the one people skip. If your listing supports iPad, Apple will test
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing web codebase. No Xcode, no native project to maintain.
+Test the same screen in portrait and landscape on the affected iPad. In [Despia](https://despia.com/), check the installed build before treating a layout issue as an iPhone-only feature.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com)
