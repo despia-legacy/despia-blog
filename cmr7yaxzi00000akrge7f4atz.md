@@ -26,13 +26,13 @@ Delete nothing from production. Use an intentionally unavailable test destinatio
 
 For manual registration, keep the button in notification settings. A cached view becoming active should never trigger a permission request on its own.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the Vue notification settings component. Returning to a cached view should not trigger another prompt.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
+A Vue route becoming active is not an opt-in gesture. Despia registers automatically at launch by default. Use this button handler only if you disabled [automatic registration](https://setup.despia.com/native-features/onesignal/reference) in Despia.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
