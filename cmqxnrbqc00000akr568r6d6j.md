@@ -30,12 +30,15 @@ Critically, it is still one codebase. Your Base44 app stays the source of truth.
 
 The native features Despia gates behind a one-line user agent check are exactly the ones Mobile Submit lists as unsupported. Push, for example:
 
+For a new App Store build, budget for [verified OneSignal login](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) as well as app signing. Your backend issues the identity token and the installed client sends `onesignal://login`. This shorter example applies to legacy unsigned builds only.
+
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 // link the device to your Base44 user on every authenticated load
 if (isDespia) {
-    despia(`setonesignalplayerid://?user_id=${userId}`)
+    // Legacy unsigned login only
+    despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 ```
 
