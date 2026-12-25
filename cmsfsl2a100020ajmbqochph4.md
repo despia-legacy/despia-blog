@@ -28,4 +28,4 @@ Keep the version installed from Play and the Base44 deployment together in your 
 
 Check your current eligibility in [Play Console’s testing guide](https://support.google.com/googleplay/android-developer/answer/14151465).
 
-Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Ask one Base44 tester to join the track, install through Play and complete a task with a regular app account. Record any difference between tester enrollment and app sign-in. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/).
