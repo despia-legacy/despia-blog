@@ -30,7 +30,7 @@ Map the store products to an entitlement and attach the packages to your Revenue
 
 Use your existing React DOM button. If the button sits inside a form, give it `type="button"` so a form submission doesn’t interrupt the native interaction.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the React component with the click handler. Keep the checkout call out of render.
 
 ```javascript
 import despia from 'despia-native'
