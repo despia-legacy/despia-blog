@@ -32,4 +32,6 @@ Median can suit a project whose required plugins fit the chosen plan. Despia is 
 
 Check [who will own the project and signing assets](https://blog.despia.com/move-off-lovable) when a contractor hands the app back.
 
-Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage. Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+Compare support for the specific integration you use in Lovable. A lower base price can be misleading if that integration requires an extra service. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+
+Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
