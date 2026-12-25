@@ -24,7 +24,7 @@ Compare the account identifier returned by your backend on web and mobile using 
 
 ## Connect the existing Apple button
 
-Follow the [Apple setup for the iOS build and web client](https://blog.despia.com/web-app-apple-login-native-sign-in). For the initialized Apple JS popup integration, call the following inside the existing async click handler.
+Follow the [Apple setup for the iOS build and web client](https://blog.despia.com/web-app-apple-login-native-sign-in). Once Apple JS is initialized for a popup, start it in the existing async React click handler. Avoid launching it from a render or account restoration effect.
 
 ```javascript
 const response = await window.AppleID.auth.signIn()
