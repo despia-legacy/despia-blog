@@ -28,4 +28,4 @@ If your build came from a different publisher workflow, confirm which package yo
 
 See the [Base44 release sequence](https://blog.despia.com/convert-base44-to-a-mobile-app-and-publish-it) when a replacement binary is required.
 
-See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Use the Base44 role assigned to the review account. If your walkthrough depends on administrator data, supply suitable sample records for that role. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
