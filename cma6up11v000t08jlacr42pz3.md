@@ -29,4 +29,6 @@ A return URL can be opened independently of payment. Check the payment providerâ
 
 Try a completed payment, a cancelled checkout and a return link opened without paying. Only the confirmed purchase should unlock access. Test the fallback when the app isnâ€™t installed and verify which purchase options each storefront displays.
 
+If you offer store billing alongside web checkout, [prepare your in-app purchases for review](https://blog.despia.com/how-to-get-web-app-in-app-purchases-approved) and test each purchase route with a separate account.
+
 Describe your checkout route in App Review notes. [Build your iOS app with Despia](https://despia.com/) and test the complete return path before submitting.
