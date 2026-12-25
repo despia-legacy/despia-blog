@@ -84,6 +84,6 @@ Consider Despia when your launch requires additional native integrations, such a
 
 ## Ship one app, not two
 
-If you are going to keep building in Base44, keep building there. Despia ships that app to the App Store and Google Play, gives it native device access, and updates it over the air, from the one codebase you already have.
+Before choosing the Base44 or Despia release path, confirm that your team controls the developer accounts and can update the listing. For a paid product, test a transaction in the relevant store sandbox before making a launch commitment.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
