@@ -1,7 +1,7 @@
 ---
 title: "React In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "React In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "React in-app purchases without webhooks: restore entitlements on the frontend and verify server-side with a RevenueCat check when it matters."
+seoDescription: "Use RevenueCat with Despia in a React mobile app. Learn how to handle component remounts without relying on a webhook for each request."
 datePublished: 2026-07-05T11:36:42.094Z
 cuid: cmr7puc0q000009kvhm7l3dwl
 slug: react-in-app-purchases-without-webhooks-revenuecat
@@ -10,11 +10,11 @@ tags: reactjs, webview, mobile-app, webtoapp, react-web
 
 ---
 
-Despia ships your React app to iOS and Android as a native binary and gives it RevenueCat's native billing, so you can add subscriptions without standing up a webhook endpoint, verifying signatures, and reconciling RevenueCat into your own tables. None of that is required to take money. A small hook restores entitlements to gate the UI, and a check on your API routes secures the server. RevenueCat stays the single source of truth, and you read it in the two places that need an answer.
+When a React paywall works on the first visit but stops updating after navigation, check which component owns the RevenueCat callback. In a Despia build, you can request paid access information without waiting for a webhook to update your database.
 
 ## Skip the mirror, ask the source
 
-The reason a webhook feels mandatory is that it keeps a local copy of subscription state. But a copy is precisely what creates the work: delivery failures, replays, ordering, and a table that drifts from RevenueCat the first time an event goes missing. If you never keep the copy, none of that exists. There are only two decisions in your app that depend on subscription state. What the interface renders, which the device can settle instantly, and whether a protected server route runs, which only the server can settle. Handle them independently and the webhook has nothing left to do.
+React can render a pending view while the client waits for RevenueCat. Keep an error state separate from a successful read with no active plan. Otherwise a network problem can send paying customers back to checkout. Use webhooks if your backend needs to react independently of a user visit.
 
 ## Configure the paywall in RevenueCat and turn it on in Despia
 
@@ -45,77 +45,31 @@ import despia from 'despia-native'
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
+  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
 }
 ```
 
 Reach for RevenueCat's native paywall before hand-building one in React. It localizes pricing into the user's currency, uses templates designed to convert, and is editable from the RevenueCat dashboard without shipping an update. The [reference](https://setup.despia.com/payments/revenuecat/reference) documents the alternatives if you need them.
 
-## A restore hook for the UI
+## Avoid stale React state after a purchase
 
-Wrap the restore in a hook so any component can gate on the entitlement, and let it re-check itself when a purchase completes.
+Keep one owner for the global callback. Register it in browser code before requesting the customer. If you attach it in a React effect, clean up only your own handler on unmount. Test development remounts and navigation back to the paywall.
 
-```jsx
-import { useState, useEffect, useCallback } from 'react'
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-export function useEntitlement(entitlementId) {
-  const [active, setActive] = useState(false)
-
-  const check = useCallback(async () => {
-    if (!isDespia) return
-    const { restoredData } = await despia('getpurchasehistory://', ['restoredData'])
-    const owned = (restoredData ?? []).filter(p => p.isActive)
-    setActive(owned.some(p => p.entitlementId === entitlementId))
-  }, [entitlementId])
-
-  useEffect(() => {
-    check()
-    window.onRevenueCatPurchase = check
-    return () => { window.onRevenueCatPurchase = undefined }
-  }, [check])
-
-  return active
-}
-```
-
-Then a component just reads a boolean: `const isPremium = useEntitlement('premium')`. Define one entitlement in RevenueCat with both platform products attached, so iOS and Android return the same id and your components never branch on platform. The `onRevenueCatPurchase` global is a trigger to re-run the check, not an unlock in itself, which keeps the UI tied to what the store reports rather than to the fact a button was tapped.
-
-This hook trusts the client, which is exactly what you want for rendering and exactly what you cannot rely on for anything a user could fake.
-
-## Guard your API routes on the server
-
-For a route that costs money or serves protected data, verify at request time. The client sends the app user id, and your route asks RevenueCat before running.
+Keep the existing import in the React client. In this example `premium` is the entitlement ID, which can differ from the plan’s display name.
 
 ```javascript
-// server-side helper, secret key stays out of the bundle
-async function hasActiveEntitlement(appUserId, entitlementId) {
-  const id = encodeURIComponent(appUserId) // anon ids carry a $RCAnonymousID: prefix
-  const res = await fetch(
-    `https://api.revenuecat.com/v2/projects/${PROJECT_ID}/customers/${id}/active_entitlements`,
-    { headers: { Authorization: `Bearer ${RC_SECRET_KEY}` } }
-  )
-  if (res.status === 404) return false        // customer RevenueCat has never seen
-  if (!res.ok) throw new Error(`RevenueCat ${res.status}`)
-  const { items = [] } = await res.json()
-  return items.some(e => e.entitlement_id === entitlementId)
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
-
-// e.g. app/api/generate/route.js
-export async function POST(req) {
-  const { userId } = await req.json()
-  if (!(await hasActiveEntitlement(userId, 'premium'))) {
-    return new Response('subscription required', { status: 402 })
-  }
-  // entitled, do the protected work
-}
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-The `userId` you check here has to be the same value you passed as `external_id` at paywall launch. Mismatched ids resolve to a different RevenueCat customer, and the check correctly returns no entitlement.
+Delay the first lookup and switch users. Ignore a late response for the previous React session. If the [customer check](https://setup.despia.com/payments/revenuecat/reference) fails, show a retry state in React. Keep [restoration](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) on a separate button. The SDK may return cached data.
 
-If your app proxies an AI model, that route already exists to hide the key, which makes it the obvious home for the gate. Keep the secret key server-side, url-encode the id, and read entitlements that carry an id and an expiry (null for lifetime) but no product info. Cache the result per user for a couple of minutes if you call it on every request, so latency and rate limits stay comfortable without letting access go noticeably stale. In sandbox the endpoint can read empty even when the entitlement is active, so cross-check the older subscriber lookup while testing. The API also differs across endpoints and versions, so verify the active-entitlements route against the current RevenueCat docs before you ship.
+## Verify paid access on the server
+
+Inside your API route, verify the signed-in session and derive the RevenueCat customer from that session. Ignore any account selector supplied by the browser when deciding which user owns this request. Return paid data only after confirming the required grant.
 
 ## The honest tradeoff
 
