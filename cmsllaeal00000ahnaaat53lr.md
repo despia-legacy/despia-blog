@@ -53,4 +53,8 @@ Only add offline editing after you can explain what happens when two people chan
 
 For web releases, compare the deployed version with the installed app using [Despia’s update guide](https://setup.despia.com/best-practices/updates/overview).
 
+## What happens when two accounts share a phone?
+
+Save one test record while signed in, sign out and open the app without a connection. Confirm a second account cannot see the first account’s cached data. Reconnect and check that a pending write still belongs to the original account. The [Local Server manifest](https://setup.despia.com/local-server/reference) describes build assets. It does not supply these account rules.
+
 Use the [local server configuration reference](https://setup.despia.com/local-server/reference) for supported build tools and asset paths. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
