@@ -28,4 +28,4 @@ Rebuild after changing the native declaration. Test a new permission request, a 
 
 Use the [Lovable update checklist](https://blog.despia.com/lovable-ota-updates) to decide which changes require a new binary.
 
-See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Ask Lovable to identify where the feature is invoked. Then check the permission wording on a fresh installation of the signed build. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
