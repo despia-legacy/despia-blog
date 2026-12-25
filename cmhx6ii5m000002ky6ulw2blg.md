@@ -180,6 +180,8 @@ Imagine building:
 
 All of this, starting from a chat interface in Lovable, then shipping to millions of users via app stores - in a fraction of the time traditional development would take.
 
+Already using Lovable with GitHub? [Continue the same project in Claude Code](https://blog.despia.com/move-off-lovable) and check which instructions should follow the repository.
+
 ## The Bottom Line
 
 The combination of Lovable + Despia + this custom knowledge prompt is genuinely revolutionary. You get:
