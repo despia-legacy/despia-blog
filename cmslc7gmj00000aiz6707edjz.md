@@ -46,8 +46,8 @@ Your backend has to recognize a repeated operation ID. Otherwise a request that 
 
 Edit the same test record from a second device while the first phone is offline. Reconnect the first phone. If the server version has changed, offer the person a chance to compare both versions. Don’t silently overwrite a newer edit. Also test an expired session. Pause synchronization until the original account is authenticated again.
 
-For web releases, compare the deployed version with the installed app using [Despia’s update guide](https://setup.despia.com/best-practices/updates/overview).
+When a Lovable deployment changes an offline screen, compare the assets on a previously installed phone with the [web release you deployed](https://setup.despia.com/best-practices/updates/overview).
 
 Planning to switch tools as well? [Move the Lovable repository to a Claude Code workflow](https://blog.despia.com/move-off-lovable) first and retest pending edits before changing the site origin.
 
-Use the [local server configuration reference](https://setup.despia.com/local-server/reference) for supported build tools and asset paths. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Use the [Local Server build reference](https://setup.despia.com/local-server/reference) to check the deployed entry point. [Test your Lovable build in Despia](https://despia.com/) and reconnect after making one pending edit.
