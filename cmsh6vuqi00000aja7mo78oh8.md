@@ -30,4 +30,6 @@ Try the [Base44 store workflow](https://docs.base44.com/documentation/building-y
 
 See the [Base44 feature checklist](https://blog.despia.com/base44-mobile-app-where-the-wrapper-stops) for a way to test that decision.
 
-Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage. Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+Model iOS and Android as separate lines before adding the shared Base44 plan. Include the second store only for the years you actually intend to support it. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+
+Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
