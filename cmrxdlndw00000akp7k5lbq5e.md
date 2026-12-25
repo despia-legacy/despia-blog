@@ -35,4 +35,4 @@ if (isDespia) despia('lighthaptic://')
 
 If your page uses [KeepAlive](https://vuejs.org/guide/built-ins/keep-alive.html), navigate away and return before testing again. Check that one tap still produces one request. For actions that return a result, the [Vue NFC example](https://blog.despia.com/vue-js-nfc-mobile-app) shows how to decide which view should receive the callback.
 
-See [Despia’s haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Build your iOS and Android app with Despia](https://despia.com/).
+Reopen the Vue route after a selection. If feedback repeats when the cached component becomes active, trace the event that sent the command. Check the [haptic patterns](https://setup.despia.com/native-features/haptic-feedback) and [test your Vue project in Despia](https://despia.com/).
