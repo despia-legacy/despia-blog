@@ -34,4 +34,6 @@ Generate a signed build, trigger each prompt from the intended feature and compa
 
 See the [Base44](https://blog.despia.com/base44-app-permissions-fix-the-5-1-1-rejection) and [Lovable](https://blog.despia.com/lovable-app-permissions-fix-the-5-1-1-rejection) walkthroughs for builder-specific troubleshooting.
 
+Working from a web project? Follow the [web app to iOS and Android guide](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) to separate changes to your pages from changes to the installed build.
+
 See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
