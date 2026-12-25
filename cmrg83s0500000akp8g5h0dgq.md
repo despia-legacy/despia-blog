@@ -30,4 +30,4 @@ Return the user to a verified sign-in flow. Keep unsaved work available until th
 
 Use the [guest identity checklist](https://blog.despia.com/loginless-mobile-apps-anonymous-login-iap-and-push) to verify private data, billing and notification ownership independently.
 
-Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+After linking a guest in Lovable, reload the published site and confirm the same subscription still belongs to the signed-in customer. Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. [Test the installed app with Despia](https://despia.com/).
