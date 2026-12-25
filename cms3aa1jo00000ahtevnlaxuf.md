@@ -36,4 +36,4 @@ See the [Base44](https://blog.despia.com/base44-app-permissions-fix-the-5-1-1-re
 
 Working from a web project? Follow the [web app to iOS and Android guide](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) to separate changes to your pages from changes to the installed build.
 
-See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Save a screenshot of the new system prompt beside the build number. If the old wording still appears, confirm which binary is installed. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
