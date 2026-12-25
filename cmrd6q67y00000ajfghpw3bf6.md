@@ -46,7 +46,7 @@ Any one of these leaves the loop running its full length and giving up, seconds 
 
 Check the purchase outcome, customer identity and entitlement mapping independently. A waiting screen doesn’t prove that checkout succeeded. Inspect the result before retrying a purchase.
 
-Install `despia-native` from NPM and add `import despia from 'despia-native'` once in the client module of your configured Despia build. The example checks the `premium` entitlement.
+Install `despia-native` with NPM. Use `import despia from 'despia-native'` in the configured client and check that `premium` exactly matches the entitlement attached to the product you purchased.
 
 ```javascript
 window.onRevenueCatCustomer = customer => {
@@ -56,7 +56,7 @@ window.onRevenueCatCustomer = customer => {
 if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
+Compare the account ID in the purchase flow with the account used for the lookup. A failed [customer lookup](https://setup.despia.com/payments/revenuecat/reference) is inconclusive. Offer a retry before suggesting [Restore Purchases](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). The SDK may return cached data.
 
 ## Verify paid access on the server
 
