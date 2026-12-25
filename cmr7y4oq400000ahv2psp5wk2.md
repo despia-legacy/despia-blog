@@ -14,7 +14,7 @@ If Lovable has already built a notification inbox, you can keep it and add nativ
 
 ## Give Lovable two separate jobs
 
-> Keep each user’s inbox behind the existing access checks. Add an opt-in button to Settings. Send a test notification from a backend action to the current account only. Never expose provider credentials to the page.
+> Keep each user’s inbox behind the existing access checks. Only add a manual permission button if automatic registration is disabled. Send a test notification from a backend action to the current account only. Never expose provider credentials to the page.
 
 Use your published [Lovable web project](https://setup.despia.com/platform-support/lovable) in Despia. Configure OneSignal before generating the native builds. The editor preview can show the inbox while the installed app tests delivery.
 
@@ -32,7 +32,7 @@ Install the NPM package with `npm install despia-native`. Import it once in the 
 import despia from 'despia-native'
 ```
 
-Inside the notification opt-in button, request permission with the documented command.
+Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
