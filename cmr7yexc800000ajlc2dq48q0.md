@@ -1,7 +1,7 @@
 ---
-title: "Web App Push Notifications with OneSignal (Native)"
-seoTitle: "Web App Push Notifications with OneSignal (Native)"
-seoDescription: "Web app push notifications, done natively: full OneSignal, Apple, and Firebase setup with Despia, then link users and send from any backend."
+title: "Set Up Native OneSignal Push in a WebView Mobile App"
+seoTitle: "Set Up Native OneSignal Push in a WebView Mobile App"
+seoDescription: "Set up native OneSignal push notifications in a WebView app with Despia. Test phone delivery, permission requests and verified account targeting."
 datePublished: 2026-07-05T15:36:39.779Z
 cuid: cmr7yexc800000ajlc2dq48q0
 slug: web-app-push-notifications-with-onesignal-native
@@ -10,152 +10,93 @@ tags: website, webview, webapp, push-notifications, onesignal
 
 ---
 
-* * *
+If your website already sends web push, you may wonder whether those subscriptions carry into an installed WebView app. Set up the native delivery channel separately.
 
-Whatever your web app is built with, plain HTML and JavaScript included, a web page cannot deliver a push to a closed phone, and on iOS web push barely works. Despia ships your web app as a native iOS and Android binary with the OneSignal SDK compiled in, so you get real notifications through Apple and Google, delivered even when the app is not running. This is the full path: OneSignal, Apple, Firebase, and Despia, then linking users and sending.
+## Connect the right apps
 
-## Why web push does not cut it on mobile
+Create or select your OneSignal app. Configure Apple Push Notification service credentials for the iOS bundle and Firebase Cloud Messaging for the Android project. Check the production app identifiers before connecting OneSignal in Despia. Generate and install the mobile build with those settings.
 
-Browser push has two dead ends on a real mobile app. iOS only delivers it to a PWA the user added to the home screen by hand, it did not exist before iOS 16.4, and it stays unreliable. And once the app is fully closed, a web page receives nothing, which is exactly when a notification earns its place. Native push runs over APNs on iOS and FCM on Android, wakes the device, and reaches the lock screen whether the app is open or not. Despia compiles OneSignal's native SDK into the binary, so any web app gets native delivery without changing stacks.
+## Where do the keys go?
 
-## The full setup: OneSignal, Apple, Firebase, Despia
+1. In OneSignal, configure the native iOS and Android platforms for your app. Web Push alone won’t configure delivery to the native builds.
+2. On Apple Developer, enable Push Notifications for the app’s identifier. Set up the OneSignal notification service extension identifier using the app’s bundle ID followed by `.OneSignalNotificationServiceExtension`. Check the [extension and App Group steps](https://setup.despia.com/native-features/onesignal/introduction) for rich media and delivery metrics.
+3. Supply the APNs key, Key ID, Team ID and matching bundle information in the iOS platform settings in OneSignal. Keep the private key out of the web app.
+4. For Android, check the Firebase project and package name against the installed app. Complete OneSignal’s current Firebase Cloud Messaging configuration using the credentials requested by its Android setup screen.
+5. In OneSignal, open **Settings → Keys & IDs**. In Despia, go to **App → Settings → Integrations → OneSignal**, enable it and enter the OneSignal App ID. Keep the REST API key on your backend.
+6. Build and install the updated app. Changing the OneSignal configuration in the editor can’t add the missing native SDK to a copy already on your phone.
 
-Mostly one-time credential wiring. Take it in order.
+## Split the first test by platform
 
-### Create the OneSignal app
+If an Android test works but the iPhone receives nothing, check the Apple configuration before changing the app’s shared user mapping. If the reverse happens, verify the Android project and delivery credentials. When both devices receive a direct test, move to account targeting.
 
-1.  Sign up at onesignal.com and create an app. Free up to 10,000 subscribers, so it does not gate development.
-    
-2.  Choose Native iOS and Native Android for platforms, not Web Push. Despia produces a native binary even though your code is web.
-    
+## Test delivery before targeting an account
 
-### iOS: Apple Push Key and bundle IDs
+First send a test message to one opted-in device from OneSignal. If the phone receives it but an account-targeted message fails, the likely problem is identity mapping. If the phone receives nothing, check system permissions, the subscription record and the platform credentials before changing your login code.
 
-3.  In Apple Developer, under Certificates, Identifiers and Profiles, Keys, create a key with Apple Push Notifications service (APNs) enabled. Download the `.p8` once, and note its Key ID and your Team ID.
-    
-4.  Under Identifiers, open your core bundle id (for example `com.despia.myapp`) and enable Push Notifications. Apple rejects registration without it.
-    
-5.  Register the notification service extension bundle id: core id plus `.OneSignalNotificationServiceExtension`, so `com.despia.myapp.OneSignalNotificationServiceExtension`, and enable Associated Domains and Push Notifications. The name is exact, Despia provisions this target at build time.
-    
-6.  Optional, for metrics or rich push with images and buttons: create App Group `group.com.despia.myapp.onesignal` and add it to both bundle ids. Basic push works without it.
-    
-7.  In OneSignal, Settings, Push and In-App, Apple iOS: upload the `.p8`, enter Key ID, Team ID, and iOS bundle id, and save.
-    
+## What happens after sign-in?
 
-### Android: Firebase
+Use an external ID belonging to the signed-in customer. With identity verification, your backend issues the short-lived token. Register `window.oneSignalEvent` before login. A submitted request can still need a token refresh. Test account switching as well as the first login.
 
-8.  Create a Firebase project at console.firebase.google.com, add an Android app with the same package name as your Despia app, and read the Server Key and Sender ID from Project settings, Cloud Messaging. Enable the Cloud Messaging API in Google Cloud first if the legacy key is hidden.
-    
-9.  In OneSignal, Settings, Push and In-App, Google Android: paste the Server Key and Sender ID and save.
-    
+## Request permission from the phone
 
-### Keys and Despia
+Run this after explaining what users can expect to receive. Leave the app usable if they decline.
 
-10.  In OneSignal, Settings, Keys and IDs: copy the OneSignal App ID for the client and the REST API Key for the backend. The REST API Key stays server-side, never in page scripts.
-     
-11.  In the Despia Editor, App, Settings, Integrations, OneSignal: add the OneSignal App ID in the iOS and Android fields (the same value in most setups), save, and trigger a fresh build. The OneSignal SDK and the notification service extension compile into the binary and are signed against your registered bundle ids, so this cannot ship over the air.
-     
-
-Until the rebuild, OneSignal stays inactive with the App ID saved: `setonesignalplayerid://` resolves silently, and backend sends return success from the API but never reach the device. If push stops after a settings change, rebuild first.
-
-## Link the device to your user
-
-Despia registers the device with OneSignal at launch. Your job is to tell OneSignal which user this device belongs to, on every authenticated load, so you can target that user by your own id later.
+Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
 
 ```javascript
 import despia from 'despia-native'
+```
 
+Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
+
+```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// after login, link the device to the user
-function linkPush(userId) {
-  if (!isDespia) return
-  despia(`setonesignalplayerid://?user_id=${userId}`)
-}
+if (isDespia) despia('registerpush://')
 ```
 
-The `user_id` becomes the user's `external_id` in OneSignal, and it is exactly what you target with `include_external_user_ids` when sending. Keep it stable and identical on both ends, or the send reaches no one.
+Permission and account identity are separate. For targeted delivery, follow the [verified OneSignal login and logout flow](https://setup.despia.com/native-features/onesignal/reference). Never put a signing key or a send credential in browser JavaScript.
 
-## Ask for permission without nagging
+Test on the installed build using a harmless message. Check [how your app routes incoming links](https://setup.despia.com/native-features/deeplinking).
 
-Check whether push is enabled, and send the user to their settings instead of blocking them if it is off.
+## Connect an opted-in device to an account
+
+First identify the correct OneSignal app for the installed build. The public app ID used for configuration is different from the private credential your server uses to send notifications. Keep development and production audiences separate.
+
+On builds supporting OneSignal identity verification, have an authenticated backend endpoint return `externalId` and a short-lived `jwt` for the current account. Register the native callback before signing in. This diagnostic records only the event and its status.
 
 ```javascript
-async function promptIfPushOff() {
-  if (!isDespia) return
-  const { nativePushEnabled } = await despia('checkNativePushPermissions://', ['nativePushEnabled'])
-  if (!nativePushEnabled) despia('settingsapp://')  // opens this app's system settings
+window.oneSignalEvent = event => {
+  console.log(event.type, event.status)
 }
 ```
 
-## Send from your backend
-
-Sends run server-side so the REST API key stays private. Target the same id you linked.
+In your existing signed-in path, use the two values supplied by your server and the SDK import above. Run this after restoring the session on a reload too.
 
 ```javascript
-// server-side, REST API key never reaches the client
-async function sendPush(userId, title, message) {
-  await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${process.env.ONESIGNAL_REST_API_KEY}`,
-    },
-    body: JSON.stringify({
-      app_id: process.env.ONESIGNAL_APP_ID,
-      include_external_user_ids: [userId],
-      headings: { en: title },
-      contents: { en: message },
-    }),
-  })
-}
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+const params = new URLSearchParams({ user_id: externalId, jwt })
+if (isDespia) despia('onesignal://login?' + params)
 ```
 
-## Open the right screen when they tap
-
-A tap should land the user somewhere specific. OneSignal sends a `data` object with each notification, and Despia reads three fields on tap. `path` updates the URL through the History API and fires a `popstate` with no reload, which is what you want almost always. `metadata` is any JSON for restoring state. `url` is the legacy full-reload option, only when a reload is genuinely needed.
-
-Send the deep link from the same backend call:
+A `submitted` response means the request reached the OneSignal SDK. For `jwtInvalidated`, request a fresh token for that session. Inside that event’s branch, use the refreshed `jwt` and the original event’s session ID.
 
 ```javascript
-// server-side send with a deep link
-async function sendPush(userId, title, message, path, metadata) {
-  await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${process.env.ONESIGNAL_REST_API_KEY}`,
-    },
-    body: JSON.stringify({
-      app_id: process.env.ONESIGNAL_APP_ID,
-      include_external_user_ids: [userId],
-      headings: { en: title },
-      contents: { en: message },
-      data: { path, metadata },
-    }),
-  })
-}
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+const params = new URLSearchParams({ jwt, session_id: event.session_id })
+if (isDespia) despia('onesignal://updatejwt?' + params)
 ```
 
-If your app reacts to `popstate`, through a small router or a listener you add, `path` navigates on its own. A plain page with no such listener will not move on a `pushState` alone, so navigate from `payload.path` in `window.onNotificationEvent`, assigned outside the `isDespia` gate. The same callback restores any `metadata` you sent:
+During sign-out, disconnect the account from notifications. Wait for the logout callback before navigating away.
 
 ```javascript
-window.onNotificationEvent = (payload) => {
-  if (payload.path) window.location.assign(payload.path)
-  if (payload.metadata) {
-    // object from the REST API, string from the OneSignal dashboard
-    const meta = typeof payload.metadata === 'string' ? JSON.parse(payload.metadata) : payload.metadata
-    restoreState(meta)
-  }
-}
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('onesignal://logout')
 ```
 
-If you do listen to `popstate`, drop the `path` line so you do not navigate twice.
+Test a second account on the same phone before enabling enforcement for every user. Older builds using unsigned identity need a migration path. Keep the [OneSignal reference](https://setup.despia.com/native-features/onesignal/reference) open for the supported callback states.
 
-Taps resolve from any state: foreground changes the URL immediately, background applies on resume, and a cold start buffers the payload until the page loads.
+## When the phone receives the message but opens the wrong page
 
-## Get it on the stores
+Send one notification with a simple internal path you already support. Test it from a cold start and again while the app is open. If the destination is correct only in the second case, inspect when your router finishes loading and when the account becomes available. See the [Vue routing example](https://blog.despia.com/vue-js-push-notifications-with-onesignal-native) or the [React account lifecycle](https://blog.despia.com/react-push-notifications-with-onesignal-native).
 
-Take your web app to iOS and Android with native push already wired in. Code signing and submission run from the browser, no Mac and no CLI.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
+Start with [OneSignal setup in Despia](https://setup.despia.com/native-features/onesignal/introduction). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
