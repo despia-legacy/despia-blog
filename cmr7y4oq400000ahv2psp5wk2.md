@@ -26,13 +26,13 @@ Choose a test message with a destination inside the app. If it opens the homepag
 
 Ask Lovable to keep a previously declined request from running automatically on the next visit.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the Lovable client that owns the notification preference. Ask the builder to keep inbox access independent of permission.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
+Ask Lovable to inspect whether the app already registers at startup. Despia registers automatically at launch by default. Use this button handler only if you disabled [automatic registration](https://setup.despia.com/native-features/onesignal/reference) in Despia.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
