@@ -141,6 +141,8 @@ You want the user agent check and `despia-native`. If it says `window.despia`, o
 
 Then run one search of your project for the function you expect to be called. Not the log line describing it, the call itself. That grep takes five seconds and catches most of what would otherwise cost you a build.
 
+Coming from Lovable? [Check the repository and production URL](https://blog.despia.com/move-off-lovable) before asking Claude Code to make its first edit.
+
 ## Get it on the stores
 
 Take the app you just built and ship it to iOS and Android without a CLI or a Mac. Code signing and submission run from the browser.
