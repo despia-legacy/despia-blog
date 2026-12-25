@@ -81,6 +81,6 @@ The choice is not free versus paid. It is a metered bill that grows with your us
 
 ## Ship one app, not two
 
-If you are going to keep building in your web stack, keep building there. Despia ships that app to the App Store and Google Play, gives it native device access, and updates it over the air from your own hosting, out of the one codebase you already have.
+Run your estimate twice. First assume your team can maintain the native projects within existing engineering hours. Then include the cost of upgrades and plugin changes that would delay another release. The difference tells you where managed builds might be worth paying for.
 
 [Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com).
