@@ -1,7 +1,7 @@
 ---
 title: "Turn a Lovable Web App into a Mobile App"
 seoTitle: "Turn a Lovable Web App into a Mobile App"
-seoDescription: "Convert your Lovable web app into a native mobile app and publish it to the App Store and Google Play, on TanStack Start or the older Vite stack."
+seoDescription: "Use your hosted Lovable web app in a Despia iOS or Android build. Test the native bridge, configure a RevenueCat paywall and choose the right checkout."
 datePublished: 2026-07-23T10:23:03.455Z
 cuid: cmrxd4yl900040aja34x815gs
 slug: turn-a-lovable-web-app-into-a-mobile-app
@@ -10,14 +10,14 @@ tags: webview, webapp, pwa, lovable
 
 ---
 
-New Lovable projects ship on TanStack Start, older ones on React and Vite, and Despia has full support for both. It converts either into a native mobile app on the App Store and Google Play, no second project to maintain, with native billing, push, and 50+ device features. Here is the path: add the package, detect the runtime, call a native feature, and publish.
+If you have a working Lovable web app, you can connect its published URL to Despia and use JavaScript to call native features in an iOS or Android build. Start by checking which framework your project uses and whether it renders on the server.
 
 ## Add the package
 
-Lovable runs on a real npm project, so you have two ways in. The fast one is the chat, tell Lovable to add it:
+In a Lovable project with NPM dependencies, you can ask the editor to install the package.
 
 ```plaintext
-Install the npm package despia-native and import the default export where I call native features.
+Install the NPM package despia-native and import the default export where I call native features.
 ```
 
 If you have connected the GitHub repo, you can also add it the normal way from your own machine:
@@ -36,7 +36,7 @@ Installing `despia-native` adds the JavaScript bridge. Features that need native
 
 ## Detect the Despia runtime
 
-The `despia()` calls only resolve inside the Despia app. On `yourapp.lovable.app` in a browser they do nothing, so gate every call and the same build runs on web and native without branching your logic.
+A browser preview can run JavaScript without a native receiver. Check the runtime from client code before sending a Despia command.
 
 For Despia apps, use the user agent check:
 
@@ -47,55 +47,31 @@ const isDespiaIOS = isDespia && (ua.includes('iphone') || ua.includes('ipad'))
 const isDespiaAndroid = isDespia && ua.includes('android')
 ```
 
-New Lovable projects run on TanStack Start with SSR, where the server has no `navigator`, so the `typeof navigator` guard keeps detection client-only. On an older Vite project it is simply harmless. Keep this in a single util. Lovable rewrites component code as you prompt, and you do not want your detection logic regenerated out from under you.
+If your project uses server rendering, keep browser access inside a client event or effect. In a Vite project, the same runtime check lets you keep a browser fallback.
 
 ## Call your first native feature
 
-Three call shapes cover everything. Lead with the features you will actually ship: push, purchases, biometric storage.
-
-Fire-and-forget. Register the signed-in user for push on every authenticated load:
+Start with a button that already gives visible feedback. In the client-side click handler, use the runtime flag from the previous section.
 
 ```javascript
-if (isDespia) despia(`setonesignalplayerid://?user_id=${userId}`)
+if (isDespia) despia('successhaptic://')
 ```
 
-Promise. Check entitlements straight from the native store, no backend:
+Try the action in the Lovable preview and then on a supported phone with haptics enabled. The visible action should work in both places. The native feedback depends on the installed build and device settings.
 
-```javascript
-async function checkEntitlements() {
-    const data   = await despia('getpurchasehistory://', ['restoredData'])
-    const active = (data.restoredData ?? []).filter(p => p.isActive)
-    if (active.some(p => p.entitlementId === 'premium')) unlockPremium()
-}
-```
+## How do login and billing work?
 
-Callback. Assigned outside the gate so the runtime can invoke it, re-checking on every purchase:
+[Lovable has its own mobile publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store). Capacitor is another option you can select independently. With Despia loading a hosted site, check the production origin, authorized redirect URLs and return path for your sign-in provider. Test cancellation and a successful sign-in from the installed app.
 
-```javascript
-window.onRevenueCatPurchase = checkEntitlements
-checkEntitlements()
-```
-
-Storage Vault rounds it out. It survives reinstall and can gate a value behind Face ID:
-
-```javascript
-await despia('setvault://?key=sessionToken&value=abc123&locked=true')
-
-// reading a locked key triggers the biometric prompt
-const { sessionToken } = await despia('readvault://?key=sessionToken', ['sessionToken'])
-```
-
-## What Lovable's own export leaves out
-
-Lovable's Capacitor path runs your app from `file://`, which breaks Supabase auth, OAuth, and Sign In with Apple, and it does not include native billing. Despia serves your app from a real web origin instead, your hosting URL over https by default (remote hydration), or `http://localhost` in offline mode, so cookies and every SDK behave like they do on the web, and RevenueCat is built in:
+For a digital subscription, first configure your store product, offering and paywall using the [Despia RevenueCat guide](https://setup.despia.com/payments/revenuecat/introduction). This example assumes an offering named `default` and a signed-in user. Use a stable user ID and verify entitlement before granting access.
 
 ```javascript
 if (isDespia) {
-    despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
+    despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
 }
 ```
 
-That is the rail for digital goods. Physical goods and real-world services are the reverse: Apple and Google take no cut and require Stripe, so anything that ships or gets performed goes through the native Stripe sheet instead of the paywall:
+For a physical product shipped to the customer, use an appropriate payment provider. Stripe is one option. Check [Apple’s payment rules](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) for your product. The example below assumes your backend creates the PaymentIntent and calculates the amount.
 
 ```javascript
 async function checkoutCart() {
@@ -107,20 +83,16 @@ async function checkoutCart() {
 }
 ```
 
-Register push on every authenticated load so notifications map to the right user:
-
-```javascript
-if (isDespia) despia(`setonesignalplayerid://?user_id=${userId}`)
-```
+For push notifications, enable the integration in your build and follow [verified OneSignal login with Supabase](https://blog.despia.com/lovable-push-notifications-done-natively). Test notification targeting again after switching accounts.
 
 ## Let Lovable write correct Despia code
 
-The best way to keep the generated code accurate is to connect the Despia MCP, so the agent reads the real API surface instead of hallucinating calls you have to fix later. Add it as a chat connector once, under Connectors, Chat connectors, New MCP server. Name it Despia, set the URL to `https://setup.despia.com/mcp`, choose no authentication, then add the server.
+If your Lovable workspace supports MCP, connect the Despia documentation endpoint at `https://setup.despia.com/mcp`. Ask the editor to identify the existing client-side action before inserting the SDK call.
 
 If MCP is not an option, the second-best path is to paste the relevant feature pages from `setup.despia.com` into the chat before you prompt. Same source, more manual.
 
 ## Ship one app, not two
 
-Keep building in Lovable. Despia ships that app to both stores, gives it native device access, and pushes web updates over the air, from the single codebase you already have.
+[Create a Despia build](https://despia.com/) from the published URL. Test sign-in, the purchase screen and a return to the app before submitting it to either store.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
