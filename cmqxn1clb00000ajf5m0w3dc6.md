@@ -186,11 +186,14 @@ None of these is a 4.2 blocker on its own, but together they remove the small te
 
 You do not need all of these. Two or three real ones, on top of a proper mobile layout, is the difference between a rejection and an approval. Each is a single call.
 
-Push notifications are the strongest signal, because a website cannot reliably send them on iOS. The runtime registers the device with OneSignal automatically on launch, so you only link that device to your user, on every authenticated load:
+A useful notification should lead to a task the reviewer can complete, such as opening an order update. Adding push alone does not guarantee approval.
+
+When demonstrating account-specific alerts, use [`onesignal://login` with a token issued by your backend](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) on supported builds. The unsigned call below is for older builds only. Verify the review account receives only its own test alerts.
 
 ```javascript
 if (isDespia) {
-  despia(`setonesignalplayerid://?user_id=${userId}`)
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 ```
 
