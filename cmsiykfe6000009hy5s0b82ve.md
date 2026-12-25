@@ -64,6 +64,8 @@ If you do not write code, you do not have to type any of this. Paste it into the
 
 Native calls go inside the gate. Callbacks the runtime invokes are assigned outside it, at the top level, or they vanish when a component unmounts.
 
+Decide which builds your customers still have installed. New integrations should [sign the Base44 identity on the backend](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) and call `onesignal://login`. The legacy push line below applies only to older builds. Enforcing signed tokens while older clients still rely on unsigned login will interrupt their identity updates.
+
 ```javascript
 import despia from 'despia-native'
 
@@ -77,7 +79,8 @@ async function onAuthenticatedLoad() {
   const user = await base44.auth.me()
   if (!isDespia) return
 
-  despia(`setonesignalplayerid://?user_id=${user.id}`)   // link device to user
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(user.id)}`)   // link device to user
 
   const push = await capped(despia('checkNativePushPermissions://', ['nativePushEnabled']))
   if (push && !push.nativePushEnabled) despia('settingsapp://')
@@ -112,7 +115,7 @@ Notice the two second cap above, because it is the one production rule to learn 
 
 The bridge has no guaranteed callback. If the native side does not answer, because the feature is off, the binary is older than the code, or you are in a web preview, an awaited call can sit for 15 to 30 seconds. On screen that is a frozen app, and a reviewer who hits it files a rejection rather than a bug report.
 
-Cap every awaited read and let the work finish in the background. Fire-and-forget calls like haptics, the paywall launch and `setonesignalplayerid://` need none of this.
+Give awaited reads a timeout and keep the screen responsive. If an identity update is required before a workflow can proceed, handle the documented callback instead of assuming a submitted command has been accepted.
 
 ## If you need native Google or Apple sign-in
 
@@ -148,7 +151,7 @@ Both in your own name. Apple's guideline 4.2.6 requires apps built with an app g
 
 Set the app name, bundle ID, icon, splash and addons in the Despia editor, then build. Signing, provisioning and the store upload run from the browser, so there is no Mac, no Xcode and no CLI.
 
-One rule causes more confusion than anything else: web changes ship over the air, native configuration does not. Saving your OneSignal App ID or RevenueCat keys does nothing until you rebuild, and the failure is silent. `setonesignalplayerid://` resolves normally, backend sends return success from the API and never reach the device, entitlement checks come back empty. If either breaks right after a settings change, rebuild before debugging anything.
+When configuring OneSignal or RevenueCat in Despia, rebuild the native app after saving the integration settings. Test the installed version and confirm the subscription or purchase event reaches the intended provider.
 
 ## Step 7: Test on a real device
 
