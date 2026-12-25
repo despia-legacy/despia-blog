@@ -26,13 +26,13 @@ Sign out on a test phone and wait for the native logout callback. Sign in as a d
 
 Attach this to the existing React settings button. Keep it out of the component render path.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the React settings screen. Keep the permission request inside a deliberate tap.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
+Avoid prompting from a React effect that might run a second time. Despia registers automatically at launch by default. Use this button handler only if you disabled [automatic registration](https://setup.despia.com/native-features/onesignal/reference) in Despia.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
