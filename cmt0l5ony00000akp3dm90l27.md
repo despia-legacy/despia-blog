@@ -16,7 +16,7 @@ Base44 apps can send push notifications, and the setup is documented and straigh
 
 **Push notifications for the generated iOS and Android builds, configured in the same window where you generate your store files. It is a real feature and it works.**
 
-It is also, per Base44's own documentation, the only native capability the Base44 mobile app currently supports. The setup runs through your own credentials on both platforms. On iOS you create an APNs auth key under Certificates, Identifiers and Profiles in your Apple Developer account, download the `.p8` file, and upload it with the matching Key ID. This is a different key from the App Store Connect API key you upload in the same flow, and both files end in `.p8`, so label them as you download them. Apple lets you download each one exactly once.
+The setup runs through your own credentials on both platforms. On iOS you create an APNs auth key under Certificates, Identifiers and Profiles in your Apple Developer account, download the `.p8` file, and upload it with the matching Key ID. This is a different key from the App Store Connect API key you upload in the same flow, and both files end in `.p8`, so label them as you download them. Apple lets you download each one exactly once.
 
 On Android you create your own Firebase project, register the Android app against the package name Base44 gives you, then upload two files: `google-services.json`, which is compiled into the build so the device can receive notifications, and a service account key, which lets Base44 send them on your behalf.
 
@@ -93,9 +93,9 @@ Read together, the position is consistent: Apple treats push as an enhancement l
 
 ## What does the Base44 mobile app support today?
 
-**A web view around your published Base44 app, plus push notifications. Base44's documentation is direct about the shape of it and about what is missing, which is worth reading before you plan a submission around it.**
+[Base44’s mobile build](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) supports push on both platforms. It also supports Apple In-App Purchase on iOS.
 
-From Base44's own store submission documentation: - The mobile app runs your published app inside a secure web view, described as a lightweight native wrapper that opens only your app's URL
+Check the generated build against the tasks your users need.
 
 *   Full offline mode and HealthKit are not supported
     
@@ -105,24 +105,22 @@ From Base44's own store submission documentation: - The mobile app runs your pub
     
 *   Bundle ID and signing key are configured automatically and cannot be changed inside the generated IPA or AAB, and the package name follows a documented `com.base[app-id].app` format that is permanent and publicly visible in the Play Store URL
     
-*   For digital goods, Stripe is not permitted inside the mobile app, and a StoreKit and Play Billing integration is described as in progress
+*   For Android subscriptions, Base44 documents that Google Play Billing is unavailable in its generated app.
     
 
-That last one is the sharpest constraint for anyone selling subscriptions. Apple and Google require their own billing systems for digital content, and Base44's documentation states plainly that an app using Stripe for digital content is rejected. Until the native billing integration ships, a Base44 app that sells digital content has no compliant path to the stores through the built-in wrapper.
-
-There is also a known limitation where the iOS build includes a HealthKit entitlement without the matching `NSHealthShareUsageDescription` key, which surfaces as an App Store Connect rejection even for apps that never touch health data.
+Reviewers can decline notification permission. Show them how to complete the main task with alerts turned off. If you sell access, include instructions for reviewing paid features.
 
 Base44's documentation also says the platform continues to expand native feature coverage and points readers to its release notes. That is a fair statement of intent and there is no reason to doubt it. It does mean the practical question for anyone planning a submission is not whether a capability is coming, but whether it is there on the day you need to ship.
 
 ## Does it matter that Despia only does this?
 
-**It matters at the edges, and store submissions fail at the edges. Base44 is an AI app builder where the mobile wrapper is one feature among many. Despia's runtime has done nothing but this since 2011.**
+Test the notification with a signed-out user. If the reviewer declines permission, they should still be able to use the main task. Describe what the alert helps a customer do and where a tap takes them.
 
 Both are legitimate positions, and they produce different release cadences. The runtime started life in 2011 as Advanced WebView, built for agency client apps, and over 7,500 apps shipped on it before it became Despia in 2023. That period covers the introduction of guideline 4.2, several rewrites of the review rules, the arrival of App Tracking Transparency, the privacy manifest requirements, and two full generations of store submission tooling on both platforms. Watching those land, one after another, and keeping shipped apps compliant through each of them is not a feature you can add to a roadmap. It is just time.
 
 That shows up in two places a builder actually feels.
 
-**Coverage.** Over 50 native capabilities against a wrapper that currently supports push notifications. The number matters less than the shape of the gap: in-app purchases, biometrics, persistent credential storage, offline, background audio and health data are the ones that decide whether a specific app can ship at all.
+**Coverage.** If a notification opens a screen that requires additional hardware access, verify the entire task from notification tap to completion in the build you intend to submit.
 
 **Cadence.** On a general-purpose platform, native capability competes for engineering time with the editor, the AI, the hosting, the backend and the billing, and it should, because those are the product. On a specialist runtime it is the product. When a store policy changes or a new platform capability lands, the response time is different, and if you want to be among the first to ship against something new, that difference is the whole reason to pick one over the other.
 
@@ -249,11 +247,11 @@ window.onRevenueCatPurchase = () => checkEntitlements()
 
 ## When is the Base44 wrapper the right call?
 
-**When your app does not sell digital content, does not need to work offline, does not need biometrics or persistent credentials, and notifications genuinely are the only device integration your product design calls for.**
+**When your core workflow is complete in the generated app.** Test the steps with notifications both enabled and disabled.
 
 That is a real category. An internal tool, a members area, a booking front end for a business that already has a website, a content app where the reviewer can see a clear reason to install it. If your app is substantial in its own right and push is a nice addition rather than the whole native story, the built-in path is fewer moving parts and fewer accounts to manage, and it is free of the Stripe constraint if you sell nothing digital in the app.
 
-Where it gets expensive is the case Base44 documents most clearly: you sell subscriptions. There is no compliant route through the built-in wrapper today, and no amount of push configuration changes that.
+A reason to choose Despia is an additional requirement such as using OneSignal for targeting or supporting Google Play Billing via RevenueCat.
 
 ## What is the next step once the app is review-ready?
 
