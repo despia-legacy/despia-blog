@@ -1,7 +1,7 @@
 ---
 title: "Lovable + Capacitor vs Despia for Native Apps"
 seoTitle: "Lovable + Capacitor vs Despia for Native Apps"
-seoDescription: "You built your app in Lovable. Capacitor and Despia both ship it to iOS and Android, but they trade native control against deployment effort."
+seoDescription: "Compare Capacitor and Despia for a hosted Lovable web app. Check native plugin needs, build ownership, deep links and which updates require a rebuild."
 datePublished: 2026-06-30T00:25:04.984Z
 cuid: cmqzwnd8w00010aje62q614g3
 slug: lovable-capacitor-vs-despia-for-native-apps
@@ -10,7 +10,7 @@ tags: webview, webapp, capacitor, wrapper, lovable, lovable-capacitor-vs-despia-
 
 ---
 
-You built the app in Lovable. It works in the browser. Now it has to be on the App Store and Google Play, with push, deep links, and the native features users expect. There are two honest ways to get there from a Lovable web app: wrap it with Capacitor, or ship it with Despia. They solve the same problem and make the opposite tradeoff. One hands you the full native project. The other hands you the result and keeps you out of Xcode.
+If you want to keep a Lovable web project and ship it to iOS and Android, who should maintain the native integrations? This comparison covers two approaches for that web project. [Lovable also offers its own mobile publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store).
 
 ## What Capacitor actually does
 
@@ -24,41 +24,41 @@ The cost is that you are now maintaining two things. The Lovable web app is one 
 
 Despia takes the same Lovable app and ships it as a real native binary for iOS and Android, with your web code running in the platform WebView. It keeps one codebase. The web app stays the source of truth, and you reach native through a single JavaScript function. There is no Xcode, no Android Studio, and no Mac in the loop. Code signing and submission run from the browser.
 
-The native side is 50+ device features behind that one call: haptics, biometrics, push, in-app purchases, GPS, camera, storage, screen control, and more. You gate native calls on the runtime check and call the feature you need.
+For example, after importing the Despia SDK, try a haptic command inside a client-side button handler. Other features such as push and purchases also need provider configuration and a compatible build.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 if (isDespia) despia('successhaptic://')
 ```
 
-Web content updates ship over the air through remote hydration, so a UI or logic change goes live without an App Store resubmission. Deep linking and link handling are configured in the editor as no-code, instead of as Associated Domains entitlements, an `apple-app-site-association` file, and intent filters you edit by hand across two native projects. And the escape hatch is still there: you can export full Xcode and Android Studio projects at any time.
+For a hosted Despia app, web changes can reach the installed app through the published URL. Native SDK changes need a new build. Check store policies for your release and test link handling from a cold launch.
 
 ## Side by side
 
 |  | Lovable + Capacitor | Lovable + Despia |
 | --- | --- | --- |
-| Codebases to maintain | Web app plus two native projects | One web app |
-| Build tooling | CLI, Xcode, Android Studio, a Mac for iOS | Browser, no IDE, no Mac |
-| Native device features | Build or install plugins | 50+ built in, one JS call |
-| Custom native code | Full access, you edit it | Managed for you, export to edit |
-| Deep linking setup | Native config in both projects | No-code in the editor |
-| Over-the-air updates | Via a third-party service | Built in |
-| Most changes need a store review | Often | Web changes ship over the air |
+| Project work | Web app plus iOS and Android projects | Web app plus managed build configuration |
+| Build tooling | Platform toolchains locally or in CI | Despia build service |
+| Native device features | Install or write a plugin | Configure a supported integration and use its API |
+| Custom native code | Edit the platform project directly | Confirm support for the required SDK first |
+| Deep links | Configure platform associations and routing | Configure links in Despia and verify the destination route |
+| Web updates | Depends on how the web assets are delivered | Hosted pages can update from the published site |
+| Native changes | Build and distribute a new version | Build and distribute a new version |
 
 ## When Capacitor is the right call
 
-This is the honest part, and it matters. If your app needs exotic native access, Capacitor has a clear advantage. A custom `AppDelegate` flow, a native SDK with an unusual setup that has to be injected at a specific point in launch, your own native plugin doing something none of the standard features cover: Capacitor gives you the files to do all of it, because it hands you the whole native project. Despia handles and simplifies that layer for you, which is the trade. When you need to reach below the 50+ features into custom native code with a non-standard wiring, having the raw project is the edge.
+Choose Capacitor when you plan to own the native projects and need to edit startup code directly. For example, a vendor might require its SDK to initialize at a specific point in the iOS application lifecycle.
 
-So the real question is not which tool is more powerful in the abstract. It is whether your app is one of the rare ones that needs that.
+List the native behavior your first release must support. Test the most demanding integration before committing to a workflow.
 
 ## But do you actually need a custom delegate?
 
-Most apps do not. The 50+ native features cover roughly 99% of what real apps reach for, and the things people assume require custom native work usually do not. Deep linking and deferred deep linking are handled in the editor with no code. Push, in-app purchases, biometrics, and the rest are one call away and already wired into the app lifecycle for you, which is exactly the `AppDelegate` work you would otherwise be doing by hand in Capacitor. The cases that genuinely need a hand-edited delegate or a bespoke native SDK are the exception, not the norm, and even then the native export is there for the day you hit one.
+Take push notifications as an example. If you need a message to open a specific order screen, try [Despia’s OneSignal routing](https://setup.despia.com/native-features/onesignal/reference) with a test account. Verify that the route opens after a cold launch and that a signed-out customer must authenticate before seeing the order.
 
-Despia exists to make deployment the easy part: native power and web flexibility without Xcode or Android Studio, from the single codebase you already have in Lovable. Capacitor exists to give you the full native project when you truly need to live in it. Pick based on whether your app is the exception.
+If you need a vendor SDK that requires custom application delegate code, check its integration requirements against [Capacitor’s plugin model](https://capacitorjs.com/docs/plugins) and the available Despia integrations.
 
-## Ship one app, not two
+## Which workflow fits your team?
 
-If you are going to keep building in Lovable, keep building there. Despia ships that app to the App Store and Google Play, gives it native device access and no-code deep linking, and updates it over the air, from the one codebase you already have.
+[Try Despia with your hosted Lovable project](https://despia.com/) if the supported integrations cover your release and you want managed builds. Choose direct project ownership when editing native code is part of your day-to-day development.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
