@@ -1,7 +1,7 @@
 ---
-title: "Can You Leave Lovable and Keep Your iOS and Android App?"
-seoTitle: "How to Move Off Lovable Without Losing Your Mobile App"
-seoDescription: "Move off Lovable and keep your mobile app, store listings and installed users. Learn how to move your web project, domain and signing access with Despia."
+title: "Move From Lovable to Claude Code and Keep Your Mobile App"
+seoTitle: "Move From Lovable to Claude Code and Keep Your Mobile App"
+seoDescription: "Move from Lovable to Claude Code with GitHub. Keep your domain, backend and Despia mobile app, then test one change before switching production hosting."
 datePublished: 2026-12-23T11:51:53.501Z
 cuid: cmy02ojat000208jr2tnn1f3t
 slug: move-off-lovable
@@ -11,17 +11,41 @@ tags: android-app-development, ios, android, app-store, lovable
 
 ---
 
-If you’ve built your app in Lovable and published it to the App Store and Google Play, what happens if you decide to move to Cursor, Claude Code or Codex? Do you need to start over and ask everyone to download another app?
+If you started your web app in Lovable and want to continue in Claude Code, you can keep Lovable connected while you try the new workflow. If your iOS and Android apps already use Despia, changing code editors alone doesn’t require a new mobile build.
 
-If you’re using Despia, you can change where you edit and host your web project while keeping the same mobile app. The part to check first is the URL your users already have installed.
+There are three separate decisions here. Where will you edit the code? Where will the website run? Which address does the installed app open? Start with the editor and leave the other two alone.
 
-## Are you leaving the editor or the hosting service?
+## 1. Get the same Lovable project running in Claude Code
 
-If all you want to change is the tool you write code in, start by [connecting Lovable to GitHub](https://docs.lovable.dev/integrations/github). Clone the project, install its dependencies and check that you can build it outside Lovable. Keep deploying to the address the installed app already opens.
+Use [Lovable’s GitHub integration](https://docs.lovable.dev/integrations/github) to sync your existing project. Confirm which repository and branch are connected before making changes. Clone that repository and open a new branch for the first edit.
 
-You don’t need to change domains, create new store listings or move the backend just to use a different editor.
+In the repository root, with [Claude Code installed](https://code.claude.com/docs/en/quickstart), run these commands. Run git status first. If you see unrelated changes, use a fresh clone for this test. Choose another branch name if this one already exists.
 
-Moving the hosting is a separate decision. Open your Despia project and check the exact production URL before making that change.
+```bash
+git status
+git switch -c mobile-handoff
+claude
+```
+
+Give Claude Code a read-only task first.
+
+> Read package.json, the lockfile and deployment configuration. Identify the package manager, build command, production host and any server routes. List the environment variable names required to run the app without printing their values. Show where despia-native is imported. Don’t edit or deploy anything.
+
+Compare its answer with the deployment you use today. [Lovable’s hosting guide](https://docs.lovable.dev/tips-tricks/self-hosting) distinguishes React and Vite projects from newer TanStack Start projects that run server code. A static host may serve a page while leaving the server actions it depends on unavailable.
+
+## 2. Make one change you can verify
+
+Run the project’s documented install and build commands on the branch. Use a test account and open a protected page directly. Check that the page reloads and that a saved change survives a second sign-in.
+
+Ask Claude Code to change one label on that page in your test branch. Review the diff, then deploy to a test URL. Confirm that the label changes there and the live site stays untouched.
+
+If you have an existing Despia test build, check which URL it opens. A build pointed at production won’t automatically follow a Git branch. Test the same signed-in flow against the test deployment before promoting it.
+
+## 3. Keep the mobile app connected
+
+Review the diff and use the existing release workflow when ready. A Git sync can move source changes between tools. Check the deployed site separately. If you keep the same production URL and use native commands already in the binary, moving your editing workflow alone doesn’t change your store identity.
+
+For a change of host, use the [Despia ownership guide](https://setup.despia.com/lovable/ownership). If you’re starting from Lovable’s own React Native mobile project, stop here and check [the mobile project type](https://docs.lovable.dev/features/mobile-apps). These instructions assume a hosted web project used by Despia.
 
 ## If your app loads a domain you own
 
