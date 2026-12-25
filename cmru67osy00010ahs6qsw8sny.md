@@ -10,7 +10,9 @@ tags: oauth, webview, webapp, base44
 
 ---
 
-If your Base44 app offers Google login on iOS, Guideline 4.8 obliges you to offer an equivalent privacy-focused login next to it, one that limits data collection and supports private email, and Sign in with Apple is usually the simplest compliant choice, unless one of Guideline 4.8's exceptions applies. Apple's exceptions include proprietary account systems, enterprise and education accounts, and government identity systems. The good news is that Apple is the easy one. Unlike Google, Apple's JS SDK with `usePopup: true` can present the native Apple sign-in sheet, Face ID, Touch ID, or the device passcode from the WebView in Despia, so there is no browser session to manage on iPhone at all. Android has no equivalent, so it rides the same `oauth://` bridge as Google. And because Base44's built-in auth cannot mint a session for either path, Apple plugs into the same custom JWT system you built for Google login: one more backend function, the same `Account` entity.
+If your Base44 app uses Google to authenticate the user’s main account, check [Apple’s Guideline 4.8](https://developer.apple.com/app-store/review/guidelines/). Unless an exception applies, you need an equivalent login option that satisfies Apple’s privacy requirements. Sign in with Apple is one way to meet them.
+
+The Base44 example below assumes you already manage an Account record and issue your own sessions. Decide how an existing user will link an Apple identity before adding the button. In particular, test what happens when the customer chooses a private relay address instead of the email they previously used.
 
 > **This builds on the custom auth setup.** Everything here assumes the custom JWT system from the Base44 Google login guide: the `Account` entity with deny-all RLS, the `signJwt` helper, and the `JWT_SECRET`. Apple is an addition to that system, not a standalone flow. The full working reference is the template at github.com/despia-native/base44-native-oauth.
 
