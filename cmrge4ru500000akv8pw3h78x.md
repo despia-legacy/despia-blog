@@ -12,7 +12,7 @@ tags: webview, google-login, base44
 
 Base44 builds the app, but two things block Google sign-in on mobile. A Google button that works in the browser fails inside a WebView, because Google refuses OAuth in embedded views and the App Store expects a real browser session. And Base44's built-in auth cannot mint the session token the native flow needs to hand back to your app. The fix for both has the same shape: run your own auth on Base44's backend, and use Despia's native `oauth://` bridge to open the secure system browser, ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android. One flow covers both platforms, with a normal redirect on web.
 
-> **Heads up, this is an advanced setup.** You are replacing Base44's built-in auth with your own: backend functions, your own JWTs, and an `Account` entity you manage. It is the right path for native Google login on Base44, but it is more involved than a typical Base44 feature, so budget the time and lean on the template rather than typing it all from scratch. If you only ship on the web, Base44's built-in Google login is simpler and perfectly fine, you only need this because native apps do.
+> This Google sign-in example assumes a custom Base44 account system with backend functions, an Account entity and sessions that your backend issues. If the existing web login already covers your requirements, test it before taking on a separate identity flow. If you do change providers, first plan how an existing customer will reach the same records.
 
 ## Why the web Google button fails in a mobile app
 
