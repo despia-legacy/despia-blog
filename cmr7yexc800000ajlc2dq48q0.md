@@ -41,13 +41,13 @@ Use an external ID belonging to the signed-in customer. With identity verificati
 
 Run this after explaining what users can expect to receive. Leave the app usable if they decline.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the client file that owns the custom opt-in action. Keep the default registration path separate.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Despia requests permission at launch by default. Skip this call unless you disabled automatic registration in the Despia dashboard. Only in that custom setup, put the following inside your opt-in button. See the [registration settings](https://setup.despia.com/native-features/onesignal/reference) before testing.
+Check the dashboard before adding a permission button. Despia registers automatically at launch by default. Use this button handler only if you disabled [automatic registration](https://setup.despia.com/native-features/onesignal/reference) in Despia.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
