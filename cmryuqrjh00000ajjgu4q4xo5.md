@@ -70,6 +70,8 @@ There is a failure here worth stating on its own, because it costs people a laun
 
 Despia registers the device with OneSignal at launch. Your job is to tell OneSignal which user this device belongs to, on every authenticated load, so you can target that user by your own id later. Gate it behind the runtime check so it never runs in a normal browser.
 
+For a current Base44 integration, derive the external ID from the authenticated account in your backend function and issue a signed JWT. Set `window.oneSignalEvent` before sending [`onesignal://login`](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity). The function below is only for older builds where unsigned identity is still supported.
+
 ```javascript
 import despia from 'despia-native'
 
@@ -79,7 +81,8 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 // Sets this device's OneSignal external_id to your own user id.
 function linkPush(userId) {
   if (!isDespia) return
-  despia(`setonesignalplayerid://?user_id=${userId}`)
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 ```
 
