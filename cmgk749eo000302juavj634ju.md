@@ -1,5 +1,7 @@
 ---
 title: "Lovable to App Store"
+seoTitle: "Lovable to App Store"
+seoDescription: "Take a Lovable web app to the Apple App Store with Despia. Follow the steps from your published project to an iOS build and submission."
 datePublished: 2025-10-10T01:56:47.136Z
 cuid: cmgk749eo000302juavj634ju
 slug: lovable-to-app-store
@@ -177,6 +179,8 @@ Following this checklist helps avoid the common rejection of "this is just a web
 ```
 
 ---
+
+If another developer will maintain the app after review, [move development from Lovable to Claude Code](https://blog.despia.com/move-off-lovable) without changing the deployed URL just to change editors.
 
 ## Next Step
 
