@@ -34,4 +34,4 @@ Try a fresh install and an update from the previous version. Check both with a s
 
 For a product that needs a different interface, compare the [cost of keeping the WebView with rebuilding](https://blog.despia.com/convert-a-web-app-to-a-native-app-wrapper-or-rebuild).
 
-See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Compare a cold launch inside the submitted WebView with a direct visit to the same URL. Tell the reviewer which screen each path reaches. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
