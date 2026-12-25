@@ -38,7 +38,7 @@ window.onRevenueCatCustomer = customer => {
 if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-[Customer information](https://setup.despia.com/payments/revenuecat/reference) can be cached. If the request fails, keep the state unresolved and offer a retry. Use a separate [Restore Purchases control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) for restoration.
+Test a renewal while the client is away, then check what the server sees before the next app launch. A cached [customer response](https://setup.despia.com/payments/revenuecat/reference) is useful for the interface. Keep a separate [restore option](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) and allow a retry if access is unknown.
 
 ## Verify paid access on the server
 
