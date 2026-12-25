@@ -10,7 +10,9 @@ tags: apple, reactjs, webview, auth, webapp, lovable, vibe-coding
 
 ---
 
-If your Lovable app ships to iOS with Google login, Guideline 4.8 obliges you to offer an equivalent privacy-focused login next to it, one that limits data collection and supports private email, and Sign in with Apple is usually the simplest compliant choice, unless one of Guideline 4.8's exceptions applies. Apple's exceptions include proprietary account systems, enterprise and education accounts, and government identity systems. Here is the pleasant surprise: Apple is easier than Google was. Apple's JS SDK with `usePopup: true` can present the native Apple sign-in sheet from the WebView in Despia, so iPhone needs no browser, no bridge, and no callback file. Android has no equivalent, so it uses the same Despia `oauth://` bridge pattern: Chrome Custom Tabs, a static `native-callback.html`, and a deeplink home. Lovable Cloud is Supabase under the hood, so everything here is plain `supabase-js`. This guide targets the current Lovable stack, TanStack Start. If yours is an older Vite and React Router project, the flow is identical but the file paths and the backend differ, jump to the Legacy Lovable section near the end for that wiring.
+Adding Sign in with Apple to a Lovable mobile app starts with two questions. Where does your project finish authentication, and which route is responsible for restoring the signed-in session? A TanStack Start project and an older Vite project can put that logic in different files. The Legacy Lovable section below covers the older routing setup.
+
+When a third-party service authenticates the primary account on iOS, review [Guideline 4.8 and its exceptions](https://developer.apple.com/app-store/review/guidelines/). If it applies, the alternative login must meet Apple’s requirements for limited data collection, email privacy and advertising consent. Check these settings even if you already offer another login button.
 
 ## Three platforms, one token
 
@@ -37,7 +39,7 @@ There are two ways in but one credential. On iOS the SDK opens the native sheet 
 
 ## Load the SDK and detect the platform
 
-Add Apple's script before your app script, in `index.html`. It requires HTTPS, so it will not initialize on plain localhost. The HTTPS rule has one Despia-specific consequence: the Local Server offline mode serves your app over HTTP, so Apple sign-in cannot initialize there. If your app uses it, open the Despia Editor and switch Offline Support from Native to PWA, then add a service worker that caches your assets. That keeps offline support through the service worker while giving Apple's SDK the secure HTTPS origin it requires.
+Before copying the Lovable examples, locate the existing session store and the route that runs after sign-in. Connect the examples to your own database and error handling. They are integration fragments, so test a rejected login as well as a successful one.
 
 The snippets below show the complete authentication flow, but intentionally leave application-specific database, session, routing, and error-handling functions for you to connect to your existing stack.
 
@@ -139,7 +141,7 @@ One Apple rule shapes this route. Apple hard-requires `response_mode: 'form_post
 
 ## The callback layer, three files that work together
 
-One context rule keeps this layer honest: the Chrome Custom Tab and the WebView are separate browsers with separate `sessionStorage`. Everything that crosses between them travels in the URL, the bridge page fires the deeplink from the tab, and the boot capture and `/auth` stash run in the WebView after the deeplink lands. Never try to read the WebView's `sessionStorage` from the callback or bridge page, it is a different browser and the value is not there.
+When debugging the Lovable callback, identify which window loaded it. On Android the Custom Tab and the installed WebView do not share sessionStorage. Let the callback page return control to the app and let the app’s own route restore its state. Keep private credentials out of return URLs and logs.
 
 The Android leg does not hand the token back through one file. It is three cooperating pieces, and missing any one makes the token silently vanish. iOS and web never touch this layer, they exchange the `id_token` inline from the popup. This is the Android return path only.
 
@@ -188,7 +190,7 @@ Apple redirects the in-app browser here with the `id_token` in the hash and the 
 </html>
 ```
 
-The `oauth/` prefix is not optional: `myapp://oauth/auth` closes the in-app browser and reopens your app at `/auth`, while `myapp://auth` without it does nothing and strands the user in the browser.
+Check how the return link is assembled. In this example the app expects `myapp://oauth/auth`. Removing the `oauth/` segment changes the route. Verify the registered scheme and the landing path together when testing the Lovable deployment.
 
 ### 2\. Boot-time capture, before the router mounts
 
