@@ -10,11 +10,11 @@ tags: ios, ios-app-developer, ios-app-development, appstore, appreview
 
 ---
 
-A guideline 5.6 letter accuses you of hiding features and behaving like a fraud. If a legitimate app receives one despite hiding nothing, similarity and reviewability are two of the first things worth investigating. Here is what the Developer Code of Conduct says, and the steps that clear it.
+If Apple sent you a Guideline 5.6 notice after you submitted an AI-built app, start with the behavior described in that message. The number refers to developer conduct. It doesn’t establish that Apple rejected your choice of builder.
 
-The letter reads like an accusation. Apple identified a pattern of unusual behavior commonly associated with fraudulent activity, and your app appears to contain features that were intentionally hidden during review. You did not hide anything. There is no kill switch, no screen that unlocks after approval, no remote flag waiting to flip.
+Save the review message, version and build number together. Reproduce the reviewer’s path on that build with the account you supplied. If the letter doesn’t identify a particular screen, ask App Review which behavior it could not verify.
 
-Apple does not publish how it decides, or how it weights any individual signal. What it does publish is that its systems use AI to analyze app similarity, identify malicious patterns, and flag potentially problematic changes in updates. For a legitimate developer holding this letter, similarity and reviewability are the two concrete things worth investigating, and neither of them is an engineering problem. Everything below is checked against the [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) as last updated on June 8, 2026.
+Use [Apple’s current review guidelines](https://developer.apple.com/app-store/review/guidelines/) to separate conduct, minimum functionality, template submissions and app completeness. Each calls for different evidence.
 
 ## What does guideline 5.6 actually say?
 
@@ -59,7 +59,7 @@ The copycat and spam bucket is roughly 17 times the hidden-features bucket. Thos
 
 Apple is explicit about the mechanism in that same report. Its systems use AI to identify malicious patterns, **analyze app similarity**, and flag problematic changes in updates, so human reviewers can focus their attention. It is equally explicit about the cause: powerful AI development tools are driving a surge in app submissions.
 
-App similarity is not a side detail. It is a stated input to review, and it can turn "my app came from the same starter as thousands of others" into a flag. Guideline **4.3(b)** says the same thing in plain language: do not submit apps that are indistinguishable from what is already widely available.
+These statistics describe Apple’s review program in aggregate. They don’t establish why one app was flagged. A common starting template is a reason to check your submission, not evidence of misconduct.
 
 ## Is building with AI against App Review rules?
 
@@ -75,7 +75,7 @@ Same with generated assets. A model produces an icon in 5 seconds and it looks l
 
 ## Where does a generated app get caught first?
 
-Usually the sign-in screen. It is the screen most likely to be identical across unrelated submissions, and it is the one a reviewer sees before anything else. Apple has not disclosed screen weighting, so treat this as the first place to look rather than a ranking.
+Start with the sign-in screen because an inaccessible account can prevent the reviewer from reaching every other feature.
 
 Apple has not said which screens weigh most, so treat this as the first place to look rather than a ranking. It is the screen most likely to be identical across unrelated submissions, and it is the one a reviewer sees first.
 
@@ -279,7 +279,7 @@ No. A poorly differentiated app written in Swift gets flagged on the same signal
 
 It is easy to read a 5.6 rejection as a verdict on your stack, and it is not.
 
-If you are on a specific platform, the platform-specific versions of this guide go deeper: [Lovable](/blog/lovable-app-store-rejection), [Base44](/blog/base44-app-store-rejection), and [WebView apps generally](/blog/webview-app-store-rejection).
+For a builder-specific review, check [Lovable sign-in and reviewer access](https://blog.despia.com/lovable-app-rejected-under-guideline-5-6-the-fix), [the Base44 review checklist](https://blog.despia.com/base44-app-rejected-under-guideline-5-6-the-fix) or [how to reproduce a WebView rejection](https://blog.despia.com/webview-app-rejected-under-guideline-5-6-the-fix).
 
 The takeaway for anyone building with AI tools is that the tool gets you a working app quickly, and the last 10 percent, where the app stops looking like its scaffolding, is work you have to ask for. If you ship generic output and it gets rejected, the AI was not the problem. The 20 minutes nobody spent on the theme was.
 
