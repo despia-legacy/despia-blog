@@ -31,4 +31,6 @@ Despia lists $249 for one platform or $498 for both. Median has several tiers wi
 
 If your existing Base44 export already meets the brief, [check the built-in route first](https://blog.despia.com/base44-mobile-app-where-the-wrapper-stops).
 
-Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage. Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+Price a one-store Base44 launch first. Then add the second platform and any billing integration you require there. Use equivalent release support for both quotes. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+
+Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
