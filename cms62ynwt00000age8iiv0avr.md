@@ -30,7 +30,7 @@ Create the platform products and connect both apps to the same RevenueCat projec
 
 Use your Vue button’s click action. A watcher that runs when the component reactivates can reopen checkout without a tap.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the Vue component that owns the upgrade button. Keep the result listener available if the route changes.
 
 ```javascript
 import despia from 'despia-native'
