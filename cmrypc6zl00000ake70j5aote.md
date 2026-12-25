@@ -1,7 +1,7 @@
 ---
 title: "Lovable EULA Rejection? Fix Guideline 3.1.2"
 seoTitle: "Lovable EULA Rejection? Fix Guideline 3.1.2"
-seoDescription: "Apple rejected your Lovable subscription under Guideline 3.1.2 for a missing Terms of Use link. Here is the exact fix and where the EULA has to go."
+seoDescription: "Fix a Lovable subscription paywall after Apple flags missing terms. Check the deployed page, the installed build and your App Store metadata."
 datePublished: 2026-07-24T08:52:22.513Z
 cuid: cmrypc6zl00000ake70j5aote
 slug: lovable-eula-rejection-fix-guideline-3-1-2
@@ -10,11 +10,11 @@ tags: ios, ios-app-developer, ios-app-development, eula, lovable, appreview
 
 ---
 
-Your Lovable app has a paywall, Apple rejected it under Guideline 3.1.2(c), and the message talks about required subscription information. The missing piece is almost always the Terms of Use (EULA) link. It takes a few minutes to fix once you know the five things Apple checks and the two places the link belongs.
+If Apple flagged a missing Terms of Use link in your Lovable app, open the subscription screen from the same build and account the reviewer used. A working link in the Lovable preview tells you very little about the page that build loads.
 
 ## What Guideline 3.1.2 requires
 
-An auto-renewable subscription has to show, inside the app: the subscription title, its length, the price, a working privacy policy link, and a working Terms of Use (EULA) link. In App Store Connect, the metadata also needs a privacy policy link and a EULA link. A privacy policy on its own does not satisfy 3.1.2, which is a common source of confusion. You need both.
+[Apple’s subscription guidance](https://developer.apple.com/app-store/subscriptions/) covers the purchase screen and store metadata. Before purchase, make the subscription name, duration, price and any applicable unit price clear. Include working privacy policy and Terms of Use links in the app and in the metadata.
 
 ## The EULA link
 
@@ -26,16 +26,16 @@ Then place it in both spots Apple checks:
 
 1.  App Store Connect: add it to your App Description, or add a custom EULA in the EULA field under App Information.
     
-2.  In the app: on your paywall and on your account screen, next to the privacy policy link.
+2.  In your Lovable paywall, put both links near the purchase controls. An additional copy in account settings makes them easy to find after purchase.
     
 
-On the paywall, show the title, length, and price as text. A price sitting on the buy button is not enough. Apple wants the terms readable before the tap.
+Switch between monthly and annual plans. Check that the billing period and amount update together and that the legal links remain reachable with larger text enabled.
 
-## The Capacitor rebuild trap
+## Is the installed app loading the right Lovable deployment?
 
-This is where the fix gets slow on a plain Lovable build. Lovable exports through Capacitor, so a change to an in-app link means a full native rebuild, a new binary, and another trip through the review queue. For a one-line EULA link, that is a disproportionate amount of work, and it is why this rejection sometimes eats a second full review cycle.
+Compare the preview, your published web domain and the installed build. Add a recognizable label to the footer in preview, publish the change and check which version appears on the phone. If only the preview changed, check the production deployment before editing the native project.
 
-Running the same Lovable app through Despia removes that. The web layer updates over the air, so adding the EULA and privacy links to your paywall reaches the reviewer without a new binary. Only the App Store Connect description edit is needed on Apple's side, and that never required a build to begin with.
+[Lovable offers its own App Store publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store). If you use Despia with a hosted Lovable page, verify the URL configured in your build. A footer on that page can change with the web deployment. A bundled screen or native code change may require a new build. Replace the example privacy URL below and render both values as visible links.
 
 ```javascript
 // Links rendered in the paywall footer, before the purchase button
@@ -47,13 +47,13 @@ const legalLinks = {
 
 ## Confirm and resubmit
 
-Once the links are in the description and on the paywall and account screen, reply to the reviewer confirming it. If the links live only in your UI and you are on plain Capacitor, rebuild and resubmit. On Despia, push the web change and reply, no rebuild.
+Test both links from the paywall with a fresh session. Each should open the expected document without a sign-in redirect. Tell App Review which screen contains the links and follow the resubmission instructions for your case.
 
 ## The checklist
 
-*   Standard EULA link in the App Description
+*   Applicable license terms in App Store Connect
     
-*   EULA and privacy links on the paywall and account screen
+*   Published privacy policy and Terms of Use links accessible from the paywall
     
 *   Title, length, and price shown as text
     
@@ -62,6 +62,6 @@ Once the links are in the description and on the paywall and account screen, rep
 
 ## Get it on the stores
 
-Connect Despia to your Lovable app and ship to iOS and Android from one codebase, with paywall and EULA fixes that go out over the air instead of through a full rebuild.
+[Connect your Lovable project to Despia](https://despia.com/) and check your production paywall on a phone before submitting the build.
 
 [See the setup docs at setup.despia.com](https://setup.despia.com)
