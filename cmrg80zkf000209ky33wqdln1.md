@@ -31,4 +31,4 @@ When offering a paid feature, verify the customer’s entitlement before exposin
 
 Compare the [Base44 billing walkthrough](https://blog.despia.com/how-to-get-base44-in-app-purchases-approved) with the [guest identity model](https://blog.despia.com/loginless-mobile-apps-anonymous-login-iap-and-push).
 
-Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+In Base44, try signing in with an account that already has records. Choose how to resolve a conflict before moving any guest data. Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. [Test the installed app with Despia](https://despia.com/).
