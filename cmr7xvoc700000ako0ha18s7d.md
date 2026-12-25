@@ -10,11 +10,11 @@ tags: webview, push-notifications, onesignal, base44
 
 ---
 
-Base44 builds the app, but a web app cannot deliver a push to a phone that is closed, and on iOS web push barely works at all. Despia includes the native OneSignal SDK in your iOS and Android binaries, so your Base44 app sends real notifications through Apple and Google, delivered even when the app is not running. This is the whole setup: OneSignal, Apple, Firebase, and Despia, then linking users and sending.
+If your Base44 backend needs to send a notification through OneSignal, first check which build your customers installed. Base44 has its own [push service](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). This guide uses the OneSignal SDK in a Despia build so your backend can address signed-in users through OneSignal.
 
-## Why web push does not cut it on a mobile app
+## Choose the right subscription
 
-Web push has two hard limits on a real mobile app. On iOS it only fires for a PWA the user manually added to the home screen, it did not exist before iOS 16.4, and it is unreliable even now. And a web page receives nothing once the browser or app is fully closed, which is exactly the moment a notification earns its keep. Native push goes through APNs on iOS and FCM on Android, wakes the device, and lands on the lock screen whether or not your app is open. Despia compiles OneSignal's native SDK into the binary, so you get that delivery while your Base44 app stays the single codebase.
+A browser subscription belongs to the browser installation. For this native flow, open your Despia app on the test phone, allow notifications and look for its mobile subscription in OneSignal before sending from your server.
 
 ## The full setup: OneSignal, Apple, Firebase, Despia
 
@@ -42,9 +42,9 @@ Most of this is one-time credential wiring. Do it in order, each step feeds the 
 
 ### Android: Firebase
 
-8.  Create a project at console.firebase.google.com and add an Android app with the same package name as your Despia app. In Project settings, Cloud Messaging, grab the Server Key and Sender ID. If the legacy Server Key is hidden, enable the Cloud Messaging API in Google Cloud first.
+8. Register the same Android package name in Firebase. Check that the Firebase Cloud Messaging API is enabled. Create the service account JSON using [OneSignal’s instructions](https://documentation.onesignal.com/docs/en/android-firebase-credentials).
     
-9.  In OneSignal, open Settings, Push and In-App, Google Android, paste the Server Key and Sender ID, and save.
+9. Upload that private JSON in the Android settings of your OneSignal project. Never put the service account key in client code. Confirm that the Firebase project matches the installed app.
     
 
 ### Keys and Despia
@@ -54,11 +54,13 @@ Most of this is one-time credential wiring. Do it in order, each step feeds the 
 11.  In the Despia Editor, open App, Settings, Integrations, OneSignal, add your OneSignal App ID in the iOS and Android fields (the same value in most setups), and save. Then trigger a fresh build. The OneSignal SDK and the notification service extension compile into the binary and are signed against the bundle ids you registered, so this cannot ship over the air.
      
 
-Until you rebuild, OneSignal stays inactive even with the App ID saved. The `setonesignalplayerid://` call resolves silently, and backend sends return success from the API but never reach the device. If notifications stop after a settings change, rebuild before anything else.
+Install the rebuilt app and verify its subscription in OneSignal. A backend request alone cannot establish that the installed build contains the integration.
 
 ## Link the device to your user
 
 Despia registers the device with OneSignal at launch. Your job is to tell OneSignal which user this device belongs to, on every authenticated load, so you can target that user later by your own id.
+
+For new Base44 builds, [verify identity with `onesignal://login`](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) using a backend-issued JWT. Check that the signed external ID matches the account you target from your Base44 function. The next snippet illustrates legacy unsigned login only.
 
 ```javascript
 import despia from 'despia-native'
@@ -68,7 +70,8 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 // link this device to your user on every authenticated load
 function linkPush(userId) {
   if (!isDespia) return
-  despia(`setonesignalplayerid://?user_id=${userId}`)
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 }
 ```
 
