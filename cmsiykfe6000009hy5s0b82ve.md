@@ -1,7 +1,7 @@
 ---
 title: "Convert Base44 to a Mobile App: The Full Guide"
 seoTitle: "Convert Base44 to a Mobile App: The Full Guide"
-seoDescription: "Base44 builds web apps, not native ones. The full path to convert Base44 to a mobile app on both stores, from the project you already have."
+seoDescription: "Compare Base44 store builds, React Native and Despia for iOS and Android. Choose a route based on push notifications, billing and device access."
 datePublished: 2026-08-07T13:06:06.728Z
 cuid: cmsiykfe6000009hy5s0b82ve
 slug: convert-base44-to-a-mobile-app-the-full-guide
@@ -12,7 +12,7 @@ tags: android-app-development, ios, android, ios-app-developer, ios-app-developm
 
 Base44 will generate store files for you. What it generates is a secure WebView wrapper that opens only your app's URL, which is enough for some apps and nowhere near enough for others. The real decision is what you do when it is not enough.
 
-**Short answer.** Base44's built-in mobile app is a WebView wrapper with no native push, no full offline mode, no HealthKit and no built-in StoreKit or Play Billing yet. If your app needs none of those, use it. If it does, you have two options: regenerate your frontend as a React Native project, which leaves you maintaining two codebases, or keep Base44 as the source of truth and run that frontend inside a native runtime, which ships a signed binary with those capabilities added underneath and pushes web changes over the air with no resubmission.
+Base44 can generate store files with native push notifications and supports Apple In-App Purchase on iOS. For Google Play Billing or a shared RevenueCat setup across both stores, use a build that includes those SDKs, such as Despia.
 
 ## What Base44 actually gives you
 
@@ -20,13 +20,13 @@ A Vite React frontend and a hosted backend: entities, auth, Deno functions, file
 
 Two things worth knowing before you build on top of it. The code export is frontend only, so entities and backend logic stay on Base44's servers and the exported `.env` still points back at them. And the CLI (`npx base44`) has an `eject` command and no mobile build target.
 
-Store files are a different matter, and this is where most posts on this topic are out of date. Base44's Mobile app tab scans your app against Apple and Google guidelines and generates what you submit, including a Google Play ready AAB. Per [their documentation](https://docs.base44.com/documentation/building-your-app/uploading-to-app-stores), that build runs your published app inside a secure web view that opens only your app's URL, and it does not currently support native-only features such as push notifications or full offline mode. HealthKit and built-in billing are not there yet either. In exchange, content and design changes you publish in Base44 appear in the app without a new store version.
+[Base44’s mobile guide](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) lists the credentials and build steps for each store. Check both platforms separately.
 
-So if your app takes no payments, sends no notifications and touches no hardware, use it. It is already in your dashboard and it is the right tool for that app.
+If the included integrations cover your launch, test the generated files first.
 
 ## The three routes
 
-**Base44's built-in mobile app.** Generates the store files, including a Play ready AAB, and updates content over the air. A WebView wrapper, so no native push, no full offline, no HealthKit, no built-in billing. Right choice for a simple app.
+**Base44’s built-in mobile app.** Generate the store files in the dashboard. Configure push for each platform and set up Apple purchases separately if needed.
 
 **Rebuild in React Native.** An agent regenerates your frontend as native views. Real native rendering, and a second codebase: your Base44 app still exists, you are still prompting it, and the generated project never hears about it. Right call if rendering is your product, or if you have a developer who wants to own a native codebase.
 
@@ -177,19 +177,19 @@ Android has an extra gate. New personal Play Console accounts need 12 testers op
 |  | Base44 built-in | React Native rebuild | Native runtime |
 | --- | --- | --- | --- |
 | Codebases | One | Two | One |
-| Push notifications | No | Yes | Yes, APNs and FCM |
-| In-app purchases | No | Yes | Yes, StoreKit and Play Billing |
-| Device access | No | Full | 50+ native features |
-| Web updates | Over the air | Rebuild, or JS-only OTA | Over the air, no review |
+| Push notifications | APNs and Firebase | Configure a push provider | OneSignal |
+| In-app purchases | iOS only | Add billing SDKs | RevenueCat for both stores |
+| Device access | Check supported features | Native modules | Despia bridge |
+| Web updates | Published web content | Depends on architecture | Eligible web changes |
 | Annual OS requirements | Their problem | Yours | Handled upstream |
-| Needs a developer | No | Eventually | No |
-| Cost | Free | Subscription plus maintenance | $249 per app per OS, one time |
+| Implementation | Builder and store setup | Native project maintenance | Web code and native configuration |
+| Cost | Check Base44 plan | Development and maintenance | [Current Despia plans](https://despia.com/) |
 
 Where a native runtime is not the answer: a game loop, real-time 3D, AR, per-frame camera processing, Live Activities, or a watch companion. And if deep offline is core to your product rather than a nice-to-have, weigh that honestly before you start.
 
 ## Common questions
 
-**Does Base44 build native mobile apps?** It generates store files, including a Play ready AAB, but what runs inside them is a secure web view of your published app. Its own docs list the gaps: no native push, no full offline mode. HealthKit and built-in billing are not there yet either.
+**Does Base44 build mobile apps?** Yes. Its store builds display the published web project and include supported native integrations. Check Android billing separately from iOS.
 
 **Can I convert a Base44 app to iOS only?** Yes. Licensing is per app per OS. Most people ship both, because the same web codebase already serves both.
 
@@ -209,6 +209,6 @@ If you do need it, two paths, neither instant. Request it at features@despia.com
 
 ## Get it on the stores
 
-Take the Base44 app you already built and ship it to iOS and Android without a CLI or a Mac. Code signing and submission run from the browser.
+Start with a single account and two test installations. Confirm the same saved record opens on iOS and Android. Then sign out on one device and check what the other device can still access.
 
-[See the setup docs at setup.despia.com](https://setup.despia.com) or [start building at despia.com](https://despia.com).
+Use the [Despia setup documentation](https://setup.despia.com) to prepare the integration you selected. [Create your Base44 mobile build](https://despia.com) with the published site address.
