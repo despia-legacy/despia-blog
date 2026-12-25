@@ -26,13 +26,13 @@ With [Vue KeepAlive](https://vuejs.org/guide/built-ins/keep-alive.html), the sig
 
 Attach the command to the Vue button’s click action, after the provider prepares the request.
 
-Install the NPM package with `npm install despia-native`. Import it once in the client file that owns this action.
+Install `despia-native` with NPM (`npm install despia-native`). Import once in the Vue sign-in component. Avoid starting a second request from a route guard.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-In the existing sign-in action, `url` is the Google authorization URL generated for this attempt by your trusted auth provider or backend. Keep your existing browser flow for the website.
+Avoid generating a second authorization URL when the Vue guard resumes. Use the fresh Google authorization URL supplied by your trusted provider or backend as `url`. Preserve the website’s own sign-in path.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
