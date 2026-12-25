@@ -118,7 +118,7 @@ Base44's built-in Google login is browser-based. On a phone that opens a web pag
 
 Two related review requirements catch Base44 builders at the same time. Apple rejects apps that put a signup wall in front of content that does not need an account. And any app with accounts must allow deletion inside the app, not by emailing support.
 
-Native login means owning your auth, which is the hardest thing to build correctly on Base44, so start from [the open source boilerplate](https://github.com/despia-native/base44-native-oauth). It ships native Google Sign-In, Sign in with Apple, guest device accounts and in-app deletion, which is that rejection list closed. The [full guide](https://blog.despia.com/convert-base44-to-mobile-app) covers it.
+Native login means owning your auth, which is the hardest thing to build correctly on Base44, so start from [the open source boilerplate](https://github.com/despia-native/base44-native-oauth). It ships native Google Sign-In, Sign in with Apple, guest device accounts and in-app deletion, which is that rejection list closed. The [full guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) covers it.
 
 ## The listing is part of the review
 
