@@ -32,4 +32,4 @@ Ask testers to report problems in their own words. If a deep link opens the wron
 
 Check your current eligibility in [Play Console’s testing guide](https://support.google.com/googleplay/android-developer/answer/14151465).
 
-Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Ask a tester outside your Lovable workspace to open the Play opt-in link and reach the published app. Check the selected Google account before changing track settings. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/).
