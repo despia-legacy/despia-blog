@@ -70,13 +70,16 @@ Despia removes the second project instead of managing it. Base44 stays the sourc
 
 The features that clear review and make an app feel native are not exotic, and each is one JavaScript call from your existing code, gated behind the runtime check.
 
+When comparing mobile stacks, include the backend identity step in your estimate. Current Despia builds use [`onesignal://login` with a signed token](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) for verified push targeting. Only the legacy push example in this snippet assumes unsigned login.
+
 ```javascript
 import despia from 'despia-native'
 
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 
 // Link the signed-in user to their device on every authenticated load
-if (isDespia) despia(`setonesignalplayerid://?user_id=${userId}`)
+// Legacy unsigned login only
+if (isDespia) despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
 
 // Native billing for digital goods, store-compliant
 if (isDespia) despia(`revenuecat://launchPaywall?external_id=${userId}`)
