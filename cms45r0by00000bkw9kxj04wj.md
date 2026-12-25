@@ -215,6 +215,6 @@ Most tickets that start with a missing object end at step three.
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing web codebase. No Xcode, no native project to maintain.
+Before changing the SDK, repeat the same button action twice. If only the second tap fails, check whether the client still holds the original imported function. [Open Despia](https://despia.com/) to confirm the build you tested.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com)
