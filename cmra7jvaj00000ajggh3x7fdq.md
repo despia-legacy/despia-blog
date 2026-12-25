@@ -145,6 +145,6 @@ Neither needs a native rebuild. This is all payload shape and one callback, runn
 
 ## Add this to your app
 
-Every native capability in this post is one JavaScript call away, inside your existing web codebase. No Xcode, no native project to maintain.
+Tap the same alert with the app closed and with it open. If Back visits the destination twice, check whether both your router and your callback handled the same path. [Test your Despia build](https://despia.com/).
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/reference)
