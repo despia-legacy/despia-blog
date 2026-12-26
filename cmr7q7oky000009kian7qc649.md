@@ -12,23 +12,40 @@ tags: webview, revenuecat, hybridapp, webnative
 
 Can you use RevenueCat in a Despia mobile app without webhooks? Yes, if access is checked on demand. Refresh the interface from customer state and check protected operations on the server. A user-initiated purchase restore is a separate action.
 
-## Why webhooks are the part you get stuck on
+## Which subscription tasks need a webhook?
 
-A webhook carries purchase or subscription events to your backend. That matters when actions such as provisioning access must happen while the app is closed. If you maintain a separate copy of billing state, account for delayed or repeated deliveries.
+| Decision | Where to check |
+| --- | --- |
+| Show a paid feature on the next screen | Request the current RevenueCat customer and handle loading and errors. |
+| Spend a credit or return protected data | Authenticate the caller and verify the grant on the server. |
+| Start work when a plan expires even if the app stays closed | Use events or a backend reconciliation process. |
+| Restore a purchase after reinstalling | Offer a user-initiated restore and refresh the customer. |
 
-Drop the mirror and the question gets simpler. There are only two things you actually need to answer, and neither one needs an event pipeline.
+A customer who turns off renewal can still have access until the end of the paid term. Check the active entitlement before removing access. Read [RevenueCat’s event definitions](https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields) for cancellation, refund and expiration cases.
 
-## The two questions you actually need to answer
+## How to connect the native paywall
 
-First, what should the interface display? Use the customer response and plan for loading, cached data and errors.
+In RevenueCat, connect each store, import your products and attach them to the entitlement that unlocks the feature. Create an offering with the relevant packages and configure a paywall. In Despia, enable RevenueCat, add the platform-specific public SDK keys and install a new build. Follow the [RevenueCat setup guide](https://setup.despia.com/payments/revenuecat/introduction) for each platform.
 
-Two, should this server actually do the expensive or protected thing being asked of it. That is a trust decision, and only the server can answer it safely.
+Install `despia-native` with NPM. Import it once in your client module.
 
-## When you can skip a local subscription database
+```javascript
+import despia from 'despia-native'
+```
 
-For an app that needs a current access decision only when someone opens a screen, start with an on-demand read. A billing event that must trigger fulfilment while the app is closed needs a separate delivery mechanism.
+For a signed-in app, use the stable `userId` that maps to the customer in your backend. Replace `default` with your offering ID. Call the following from the existing Upgrade click handler.
 
-Install `despia-native` from NPM and add `import despia from 'despia-native'` once in the client module of your configured Despia build. The example checks the `premium` entitlement.
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+
+if (isDespia) {
+  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
+}
+```
+
+## Read the customer after the app knows who is signed in
+
+Establish the correct RevenueCat identity before the first read, including after switching accounts. Register the callback before the lookup. The example logs whether `premium` is active. In a production interface, show a retry on lookup failure and keep that state separate from a confirmed free account.
 
 ```javascript
 window.onRevenueCatCustomer = customer => {
@@ -44,8 +61,6 @@ Test a renewal while the client is away, then check what the server sees before 
 
 On your server, resolve the RevenueCat customer from the authenticated account. Check active grants before serving each paid operation. A provider outage needs a retry path. For background account updates, follow [Despia’s webhook guide](https://setup.despia.com/best-practices/backend/revenuecat/webhooks).
 
-## Ship it from your existing codebase
+## What should I test in my framework?
 
-The native paywall, purchase, and restore calls are one `despia()` away, inside the web app you already have. No Xcode, no native project to maintain, no billing SDK on the web layer.
-
-[Read the full RevenueCat setup guide at setup.despia.com](https://setup.despia.com/payments/revenuecat/introduction)
+Test a [WebView document reload](https://blog.despia.com/webview-in-app-purchases-without-webhooks-revenuecat), a [React component remount](https://blog.despia.com/react-in-app-purchases-without-webhooks-revenuecat) or a [cached Vue screen](https://blog.despia.com/vue-js-in-app-purchases-without-webhooks-revenuecat). [Build your mobile app with Despia](https://despia.com/) and check the same paid account after a restart.
