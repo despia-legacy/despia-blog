@@ -12,44 +12,11 @@ tags: mobile-app, revenuecat, lovable
 
 If you built your app with Lovable, a premium badge and a protected Supabase function have different jobs. Despia can read RevenueCat customer state for the badge. Your Edge Function still needs to verify the user before spending credits.
 
-## Why the webhook handler is optional
+## Which Lovable upgrade button actually opens the paywall?
 
-Ask Lovable when the check runs. A check tied to opening the app cannot send a cancellation email while the customer stays away. Use a server event for that task.
+Ask Lovable to trace both the Settings upgrade link and the action on a locked feature. Open the published app with a free account. If only one entry point uses the native offer, update the other before testing entitlement changes.
 
-## Set up the paywall in RevenueCat and enable it in Despia
-
-The products and the paywall are configured once in RevenueCat, and Despia activates the integration on a build. None of it needs the RevenueCat file Lovable may have scaffolded for Capacitor.
-
-Inside RevenueCat at app.revenuecat.com:
-
-1.  Start a project. The free tier runs up to a monthly revenue threshold, so setup never gates your first release.
-    
-2.  Register an App Store app in Project settings, Apps, with your iOS bundle id, an App Store Connect API key that has App Manager rights, and an in-app purchase key, so RevenueCat can validate receipts.
-    
-3.  Register a Play Store app alongside it, using your package name (identical to the bundle id) and your Google Play service account JSON.
-    
-4.  Define entitlements such as `premium` under Entitlements, import your App Store and Play products, and attach each to the entitlement it grants.
-    
-5.  Bundle those products into an offering, for instance a `default` offering with monthly and annual packages, and build the paywall on top of it in RevenueCat's paywall editor.
-    
-6.  Grab the iOS and Android public SDK keys from Project settings, API keys.
-    
-
-Back in the Despia Editor, go to App, Settings, Integrations, RevenueCat, and paste both keys. Run a new build after saving. Because the SDK is compiled in, an over-the-air update will not activate it, and saved keys without a rebuild leave purchases failing silently and entitlement lookups empty.
-
-After the build, add the SDK with `npm install despia-native` and open the paywall from your React code:
-
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
-}
-```
-
-Stick with RevenueCat's native paywall instead of building one in Lovable. The native paywalls handle localized pricing and currency automatically, come as templates built to convert, and update from the RevenueCat dashboard without a rebuild. For other setups, see the [reference](https://setup.despia.com/payments/revenuecat/reference).
+Use the [native paywall configuration](https://blog.despia.com/revenuecat-without-webhooks-restore-and-a-server-check) for the deployed Lovable project. Install the NPM SDK and import it in the client that owns the account state.
 
 ## Connect Lovable’s paywall to the signed-in account
 
@@ -71,12 +38,10 @@ Ask Lovable to trace which client value selects the plan screen and which backen
 
 If Lovable uses a Supabase Edge Function, validate the caller there. Map the verified user to the RevenueCat identity and check the required entitlement before spending credits. Store provider secrets only on the server.
 
-## What you give up
+Ask Lovable to list the Supabase function called when someone spends a credit. Trace the request from a free account and then a subscriber. The function should check the authenticated customer before committing a change. Confirm the stored balance stays the same on denial.
 
-Without a webhook you lose the real-time push: a cancellation will not proactively end a live session or fire a lapse email on the same second. You catch it on the next check, which is normally the user's next request. Add a webhook later if a feature truly needs instant reaction. It belongs on top of this setup, not before it.
+## What happens while the app is closed?
 
-## Ship your Lovable app natively
+A Lovable page can refresh access on the next visit. If a Supabase function needs to start an email sequence when a plan changes, design a backend trigger for that job.
 
-Despia runs your Lovable app as a real iOS and Android binary, with native purchases and restores through one JavaScript call, and no second native project to maintain.
-
-[Read the full RevenueCat setup guide at setup.despia.com](https://setup.despia.com/payments/revenuecat/introduction)
+Open the published Lovable URL in [Despia](https://despia.com/) with the account that actually owns the store purchase.
