@@ -46,7 +46,7 @@ The best part of this setup: **login needs no** `.p8` **key**. This is the OpenI
 
 This is the single most common mistake, so it gets its own step. Backend secrets never reach the browser, and the Apple JS SDK popup runs in the browser, so the Services ID has to live in two spots, kept identical:
 
-The snippets below show the complete authentication flow, but intentionally leave application-specific database, session, routing, and error-handling functions for you to connect to your existing stack.
+Before adapting these examples, identify the Base44 backend function that owns sign-in. Map the verified result to the correct Base44 account and test a second login with an existing user. The examples leave account storage, session creation, error handling and redirects to your project.
 
 ```javascript
 // src/config/app-config.js  (frontend, read by the SDK popup)
