@@ -5,8 +5,8 @@ seoDescription: "Turn a Grok Build app into an iOS and Android app with Despia. 
 datePublished: 2026-12-26T18:41:41.820Z
 cuid: cmy4rn3rd000002pafrddb704
 slug: grok-build-mobile-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a3e0151d-cffe-44d1-b6c0-a2c46e08207c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a3e0151d-cffe-44d1-b6c0-a2c46e08207c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92c4c48a-26de-4da1-8871-7f222faa1f5a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92c4c48a-26de-4da1-8871-7f222faa1f5a.png
 tags: ios, android, mobile-development, grok
 
 ---
