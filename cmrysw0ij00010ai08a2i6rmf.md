@@ -12,6 +12,14 @@ tags: android-app-development, ios, android, webview, pwa, ios-app-development, 
 
 If someone reinstalls your iOS or Android app, how do they recover a subscription without buying it again? In a Despia app using RevenueCat, put a visible **Restore Purchases** control on the paywall or account screen. It opens Customer Center, where the user can start a restore.
 
+## What does Restore Purchases mean?
+
+Restore Purchases checks for eligible purchases you already made through the store so the app can unlock them again. It doesn’t charge you again, cancel a subscription or issue a refund.
+
+An active subscription or a permanent upgrade can qualify. Restoring won’t renew an expired subscription. For consumable items such as credits, keep the remaining balance in your account system. A store restore alone can’t reconstruct how many you’ve spent.
+
+If you paid on the website, sign in with the account that bought the plan. If you paid through the store, check the purchasing store account and the app account. [RevenueCat’s restore guide](https://www.revenuecat.com/docs/getting-started/restoring-purchases) explains how your transfer settings affect a purchase already associated with another customer.
+
 ## Configure the store and Customer Center
 
 Link each store product to the intended RevenueCat entitlement. Enable the restore option in Customer Center and use a Despia build configured with the correct RevenueCat project and platform keys. If you use signed-in accounts, establish the correct RevenueCat identity before opening the sheet.
