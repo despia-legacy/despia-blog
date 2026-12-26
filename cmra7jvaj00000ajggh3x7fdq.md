@@ -1,7 +1,7 @@
 ---
 title: "Push Notification Deep Linking in a WebView App"
 seoTitle: "Push Notification Deep Linking in a WebView App"
-seoDescription: "Push notification deep linking that opens the right screen in a WebView app, using data.path and one JavaScript event. No native rebuild needed."
+seoDescription: "Set up push notification deep linking in a Despia WebView app with OneSignal. Test data.path, trace a cold start and fix taps that open the home screen."
 datePublished: 2026-07-07T05:27:59.304Z
 cuid: cmra7jvaj00000ajggh3x7fdq
 slug: push-notification-deep-linking-in-a-webview-app
@@ -10,141 +10,57 @@ tags: android-app-development, ios, android, push-notifications, ios-app-develop
 
 ---
 
-A user taps a push that says their order shipped. The app opens on the home screen. The notification knew which order, the payload carried the route, and none of it reached the screen the user wanted. This is the most common push bug in a WebView app, and it is almost always one field sitting in the wrong place.
+If your push notification opens the app but leaves you on the home screen, check the destination in two places. First open the route directly in a browser. Then tap a test notification on your phone and check whether the address changes inside the app.
 
-## Where the routing actually lives
+Those two checks tell you whether to look at the deployed page, the OneSignal message or the router in your WebView.
 
-Most push providers give you a top-level `url` field. In OneSignal it exists for web push, and it is the first thing people reach for. Inside a native WebView app it is the wrong field, because the runtime does not read routing from the provider's launch URL. It reads it from the notification's `data` object.
+## How do I open a specific screen from a OneSignal push?
 
-Put your route in `data` and the app can act on it. Leave it at the top level and the app opens at your start URL every time, which is exactly the home-screen symptom people report. Nothing is broken. The payload is just being read from a place the runtime never looks.
+For a Despia app with OneSignal configured, put the relative route in `data.path`. Despia updates the address with `pushState` and fires `popstate`. A router that responds to that event can display the destination without reloading the whole page.
 
-```js
-// Backend: OneSignal Create Notification REST API
-// The route goes inside data, not at the top level
-await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-        'Content-Type':  'application/json',
-        'Authorization': `Basic ${process.env.ONESIGNAL_REST_API_KEY}`,
-    },
-    body: JSON.stringify({
-        app_id:                    process.env.ONESIGNAL_APP_ID,
-        include_external_user_ids: [userId],
-        headings:                  { en: 'Your order shipped' },
-        contents:                  { en: 'Tap to track it' },
-        data: {
-            path: '/account/orders/4567?tab=tracking',
-        },
-    }),
-})
-```
+Here’s a request body for the [OneSignal push API](https://documentation.onesignal.com/reference/push-notification). Replace the app ID, the external ID of a linked test user and the route. Use a test account with a single subscribed device. Send from your backend and keep the REST API key there.
 
-## path versus url
-
-The `data` object gives you two routing fields, and the difference matters.
-
-`path` is a route like `/account/orders/4567`. Despia applies it through the History API and fires `popstate`. No reload. Most SPA routers already listen for `popstate`, so the navigation happens on its own with nothing extra on the web side. This is the field you want.
-
-`url` is the legacy path. It takes a full URL or relative path and forces a full WebView reload before the app is usable again. Reach for it only when you actually need to reload, for example when the target lives outside your SPA. For in-app routes it is slower and worse.
-
-| Field | How it navigates | Reload | Use it for |
-| --- | --- | --- | --- |
-| `path` | History API, fires popstate | No | In-app SPA routes |
-| `url` | Forces WebView reload | Yes | Legacy or cross-origin |
-
-## Reading the payload yourself
-
-Sending `data.path` is enough for a router that reacts to `popstate`. If yours does not, or you want to carry extra state along, read the open event directly. Despia calls `window.onNotificationEvent` on every tap, after it has applied the URL change.
-
-```js
-import despia from 'despia-native'
-
-// Assigned globally so the native runtime can always find it,
-// even before the app has mounted anything.
-window.onNotificationEvent = function (payload) {
-    // payload.path     -> internal route from data.path
-    // payload.url      -> legacy full-reload target from data.url
-    // payload.metadata -> your data.metadata object, if any
-    if (payload.path) {
-        router.navigate(payload.path)
-    }
-
-    if (payload.metadata) {
-        restoreState(payload.metadata) // reopen a modal, preload the record, etc.
-    }
-}
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-if (isDespia) {
-    despia(`setonesignalplayerid://?user_id=${userId}`)
+```json
+{
+  "app_id": "YOUR_ONESIGNAL_APP_ID",
+  "include_aliases": { "external_id": ["YOUR_TEST_USER_ID"] },
+  "target_channel": "push",
+  "headings": { "en": "Camera guide" },
+  "contents": { "en": "Open the setup instructions" },
+  "data": { "path": "/guides/camera/" }
 }
 ```
 
-Two things matter about where this lives. Assign it at the top level, not inside the `isDespia` gate, because the runtime is the one calling it. And assign it somewhere global, not inside a component that can unmount, or the handler disappears the moment that component leaves the screen and taps stop routing. Your `despia()` calls stay inside the gate.
+Use the endpoint `POST https://api.onesignal.com/notifications?c=push` with `Content-Type: application/json` and `Authorization: Key YOUR_APP_API_KEY`. Use your own app’s API key on the server. The example only shows the request body.
 
-On React Router, register it from a component that stays mounted for the app's lifetime, and clean it up on unmount:
+If you use the OneSignal dashboard, add the key `path` with the value `/guides/camera/` in Additional Data. Leave the Launch URL empty for this test so you can isolate the path behavior.
 
-```jsx
-useEffect(() => {
-    window.onNotificationEvent = (payload) => {
-        if (payload.path) navigate(payload.path)
-        if (payload.metadata) restoreState(payload.metadata)
-    }
+## What if the app opens on the wrong screen?
 
-    return () => {
-        delete window.onNotificationEvent
-    }
-}, [navigate])
-```
-
-## Foreground, background, cold start
-
-The same event fires in every app state. Only the timing changes, and that timing is what trips people up when they test one state and assume the rest are broken.
-
-| App state when tapped | When the route applies |
+| What happens | What to check |
 | --- | --- |
-| Foreground (already loaded) | Immediately. The URL changes with no reload. |
-| Background (resumed) | When the WebView is presented, once the page is ready. |
-| Killed / cold start | The native side buffers the payload and applies it once the page finishes loading. |
+| The device receives nothing | Verify subscription, permission and the test user’s external ID. Start with [OneSignal setup](https://blog.despia.com/web-app-push-notifications-with-onesignal-native). |
+| A fresh browser tab returns 404 | Check the deployment. We reproduced a [missing route in a Next.js static export](https://blog.despia.com/nextjs-mobile-app-static-export-404). |
+| The URL changes but the screen stays put | Check whether your router responds to the history event. |
+| The right screen appears and then disappears | Check if session restoration sends the user back to the homepage. Test with an already signed-in account. |
+| Back visits the same screen twice | Check whether your router and a second callback both added a history entry. |
 
-Cold start is the case people fear, because the JavaScript is not running when the tap happens. The runtime holds the payload and replays it after your app boots, so a killed app routes correctly without any special handling. The event delivers once per tap and then clears.
+## How can I check what Despia received?
 
-## Carrying state, not just a route
+In a test build, register this on your main page before tapping the test notification. If you already handle `window.onNotificationEvent`, put the log inside your existing handler so you keep its behavior.
 
-A route tells the app where to go. Sometimes you also want to hand it context, like which record the notification was about or a scroll position to restore. Send `data.metadata` as a JSON object and it arrives on the same payload.
-
-```js
-// Backend: OneSignal Create Notification REST API
-await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-        'Content-Type':  'application/json',
-        'Authorization': `Basic ${process.env.ONESIGNAL_REST_API_KEY}`,
-    },
-    body: JSON.stringify({
-        app_id:                    process.env.ONESIGNAL_APP_ID,
-        include_external_user_ids: [userId],
-        headings:                  { en: 'New reply' },
-        contents:                  { en: 'Tap to read' },
-        data: {
-            path:     '/threads/812',
-            metadata: { highlightMessageId: 4471 },
-        },
-    }),
-})
+```javascript
+window.onNotificationEvent = (payload) => {
+  console.log('Camera path received', payload.path === '/guides/camera/')
+}
 ```
 
-One note worth knowing before it costs you a debugging hour: `metadata` sent through the REST API `data` field arrives as a real object. The same value set through the OneSignal dashboard's additional-data fields arrives as a string and needs `JSON.parse`. Handle both if your sends come from two places.
+A true result confirms the expected path reached your handler. It doesn’t tell you whether the screen rendered. If the router already moves to the correct page, don’t add a second navigation in the callback.
 
-## The two failure modes
+Despia also supports `data.url` for a full navigation and `data.metadata` for additional context. Use one routing field at a time. Keep private data out of the notification and verify account access before displaying a protected record.
 
-Almost every "my push opens the home screen" report is one of these. First, the route is at the top-level `url` instead of inside `data`, so the runtime never sees it. Second, the route is in `data.path` correctly but the SPA router does not react to a synthetic `popstate`, so nothing navigates. The first is a one-line move into `data`. The second is fixed by wiring `window.onNotificationEvent` and calling your router yourself.
+## Does the link work when the app is closed?
 
-Neither needs a native rebuild. This is all payload shape and one callback, running in the web codebase you already have.
+Test the same destination with the app open, in the background and after a cold start. Send a fresh test message each time. Despia buffers a cold-start tap until the page loads. Your account check may finish later, so verify the final screen after sign-in as well.
 
-## Add this to your app
-
-Tap the same alert with the app closed and with it open. If Back visits the destination twice, check whether both your router and your callback handled the same path. [Test your Despia build](https://despia.com/).
-
-[Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/reference)
+Read the [Despia routing and timing reference](https://setup.despia.com/native-features/onesignal/reference) and [test the flow in your iOS and Android app](https://despia.com/).
