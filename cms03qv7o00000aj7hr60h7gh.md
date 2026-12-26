@@ -64,6 +64,8 @@ For the [Grok Build Agents Window](https://docs.grok.com/build/agents-window/mcp
 
 If the lookup works in your editor and fails in a hosted cloud agent, check the servers configured for that cloud environment. The hosted agent doesn’t read the global configuration from your laptop.
 
+A successful lookup confirms that the agent can read documentation. Access to your hosted product is configured separately. If a tester reaches a workspace login before your own welcome screen, [check Grok Build Apps visibility](https://blog.despia.com/grok-build-mobile-app-ios-android) before changing the MCP connection.
+
 ### VS Code
 
 In [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers), the workspace file is `.vscode/mcp.json`. Notice the top-level key is `servers`. If you copied the preceding configuration into VS Code, start here.
