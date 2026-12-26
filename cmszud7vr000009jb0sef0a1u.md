@@ -1,7 +1,7 @@
 ---
 title: "Guideline 5.6 Rejection: Why AI-Built Apps Get Flagged"
 seoTitle: "Guideline 5.6 Rejection: Why AI-Built Apps Get Flagged"
-seoDescription: "Received an Apple Guideline 5.6 rejection for an AI-built app? Identify the conduct issue, document the affected build and respond to App Review with evidence."
+seoDescription: "Apple Guideline 5.6 rejection for an AI-built app? Identify the conduct issue, document the affected build and reply to App Review with evidence."
 datePublished: 2026-08-19T08:40:36.926Z
 cuid: cmszud7vr000009jb0sef0a1u
 slug: guideline-5-6-rejection-why-ai-built-apps-get-flagged
