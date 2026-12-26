@@ -24,6 +24,8 @@ For plain HTML, add the import at the top of a script with `type="module"`. Keep
 import despia from 'https://cdn.jsdelivr.net/npm/despia-native/+esm'
 ```
 
+For file uploads, check the markup before writing a command. A single field that accepts both photos and PDFs can open a different picker from an image-only field. [Compare the native file picker examples](https://blog.despia.com/webview-mobile-app-file-picker-accept) if the upload sheet surprises you.
+
 ## Test the native connection
 
 Inside the button’s click handler, try a light haptic on a compatible device.
