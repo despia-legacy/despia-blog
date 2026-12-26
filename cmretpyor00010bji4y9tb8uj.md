@@ -74,6 +74,10 @@ The edge effect is drawn by the OS, not by CSS, so it looks native on each platf
 
 `none` also suppresses the overscroll effect itself. Set `none` on your scroller by reflex and the native bounce disappears, then you assume the WebView does not support it and go looking for a native plugin that does not exist. Use `none` on the body to lock it down, `contain` on the scroller to keep the feel.
 
+## Why does the last row disappear behind the tabs?
+
+A scroll container can bounce normally while the final item stays covered. Check whether your tab bar occupies a row in the layout or sits on top of the scroll container. A fixed overlay needs space at the end of the scrolling content. Use the [bottom bar clearance test](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to measure the gap before adjusting scroll physics.
+
 ## Short pages will not overscroll
 
 There is nothing to spring back from if the content fits on screen, so a short page shows no effect. That is expected behaviour, not a broken setup. If you want the bounce to be reachable even on a short screen, give the content a hair more height than the viewport:
