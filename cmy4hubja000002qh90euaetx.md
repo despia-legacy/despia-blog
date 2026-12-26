@@ -1,0 +1,87 @@
+---
+title: "Mobile App AGENTS.md for Claude Code, Cursor and Codex"
+seoTitle: "Mobile App AGENTS.md for Claude Code, Cursor and Codex"
+seoDescription: "Share mobile app instructions across Claude Code, Cursor and Codex with AGENTS.md. Keep your Despia setup in Git and catch missing files before handoff."
+datePublished: 2026-12-26T14:07:22.306Z
+cuid: cmy4hubja000002qh90euaetx
+slug: agents-md-mobile-app-claude-code-cursor-codex
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/06bdb97d-0f97-4fde-93e4-3dd75bf9e347.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/06bdb97d-0f97-4fde-93e4-3dd75bf9e347.png
+tags: mobile-development, cursor, codex, claude-code
+
+---
+
+If you started your mobile app in Claude Code and opened the same project in Cursor or Codex, how do you get the next tool to keep using Despia?
+
+Put the mobile setup in a shared `AGENTS.md` at the root of your repository. Then check two things. Does each tool load the instructions? Does the file actually travel with the code?
+
+We tried a handoff where the developer could see both files locally. The next developer would have received a `CLAUDE.md` pointing to a file that Git had left behind.
+
+## What should I put in AGENTS.md for a Despia app?
+
+If you already have a file, add a section to it. Replace the brackets with the paths and commands for your project. Leave credentials out.
+
+```text
+## Mobile app
+
+Our web app lives in [directory]. Run [test command] there.
+The production web address is [public HTTPS origin].
+Despia loads that site in our iOS and Android apps.
+Keep the existing framework, hosting and authentication.
+
+Before adding a native feature, find the current Despia
+documentation for the command and its required build settings.
+Use despia-native in the web project. Keep the browser usable.
+Put user actions in click handlers and keep the server render safe.
+
+In your change summary, list the web files you changed,
+the Despia settings we need to change and which phones still
+need testing. Say whether a fresh native build is required.
+```
+
+If you’re still deciding how to distribute the app, [create a Despia project](https://despia.com/) with the deployed web address. The instructions tell the coding assistant how your project works. You still need to configure and build the apps in Despia.
+
+## Which file will my coding assistant read?
+
+**Codex.** Start at the project root for the first check. [Codex looks for instructions](https://developers.openai.com/codex/guides/agents-md/) along the path to its working directory. Look for a more specific file or an `AGENTS.override.md` if the answer changes inside a package.
+
+**Cursor.** The [Cursor rules page](https://cursor.com/docs/context/rules) now redirects to [Grok Build’s Agents Window documentation](https://docs.grok.com/build/agents-window/rules). It supports a plain AGENTS.md at the project root. If the project already uses `.cursor/rules`, review the rules that apply to your mobile files. Resolve conflicting advice about the framework before asking for an edit.
+
+**Claude Code.** [Anthropic documents direct support](https://code.claude.com/docs/en/memory) starting with version 2.1.277. Under the default setting a project `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above can take precedence. If you already keep a project `CLAUDE.md` next to your shared file, you can include the shared instructions with this line.
+
+```text
+@AGENTS.md
+```
+
+Keep any Claude-specific instructions alongside the import. Check your project instructions setting if you already load both files.
+
+## Will a teammate receive the same instructions?
+
+Run these read-only checks from the repository root in a project with an existing commit.
+
+```bash
+git check-ignore -v AGENTS.md
+git ls-files --stage -- AGENTS.md CLAUDE.md
+git ls-tree --name-only HEAD -- AGENTS.md CLAUDE.md
+```
+
+The first command can identify an ignore rule for an untracked file. The second shows what Git has in its index. The third lists the files in your current commit. A staged file can still be missing from the commit you pushed.
+
+In a local test repository we added an ignore rule for `AGENTS.md` and staged the Claude import. We inspected the tree Git would commit, then added an exception for the root file and staged it.
+
+| Test | Instruction files in the staged tree |
+| --- | --- |
+| Root file ignored | CLAUDE.md only |
+| Root file included | AGENTS.md and CLAUDE.md |
+
+Review the contents before sharing them. Commit the intended files and check that your teammate is on the same revision. This test covered Git file inclusion. It didn’t measure how closely an assistant follows instructions.
+
+## Try one mobile task before letting the agent edit
+
+Open a fresh session in each tool and ask this question.
+
+> Without editing files, identify the web project and the production origin from our instructions. We want offline support for a Next.js account page. Which change belongs in the website, which belongs in Despia and how will we test the installed app?
+
+Compare the answer with [Despia’s service worker documentation](https://setup.despia.com/native-features/service-workers). The website supplies and registers the worker. You select PWA under Offline Support in Despia, increase the version code and install a fresh build. A useful test starts online, loses connectivity and checks what a signed-in customer sees.
+
+For a working example, see [the Next.js reconnect screen and service worker](https://blog.despia.com/v0-mobile-app-offline-nextjs-service-worker). If the assistant suggests caching every account response, settle what can safely be stored before it changes your app.
