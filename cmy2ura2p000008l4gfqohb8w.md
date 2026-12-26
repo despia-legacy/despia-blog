@@ -82,6 +82,8 @@ The negative test matters. You can have a correct command and still lose the res
 
 Give the next person who runs the test two separate results. Record the callback payload that passed in the browser and leave the physical scan marked untested until someone reads a real tag. If you switch coding tools, put that distinction in [the project’s AGENTS.md](https://blog.despia.com/agents-md-mobile-app-claude-code-cursor-codex) so an automated pass doesn’t become a hardware claim.
 
+If the automated test passed in a Codex worktree, confirm that the deployed page contains the new scan handler. Look for a visible change from the same revision on the phone, then check the deployment record. The [Codex mobile build guide](https://blog.despia.com/codex-web-app-ios-android) shows why two local copies can share a commit ID while displaying different screens.
+
 ## What’s left to verify on iPhone and Android?
 
 For iOS, enable **NFC Tag Reading** on the primary App ID in Apple Developer. Enable **App → Addons → NFC** in Despia and install a fresh build on each NFC-capable phone. Check that the build loads the deployment containing your changes.
