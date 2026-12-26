@@ -1,7 +1,7 @@
 ---
-title: "The Secret to Building App Store-Ready Mobile Apps with Lovable + Despia"
-seoTitle: "The Secret to Building App Store-Ready Mobile Apps with Lovable + Desp"
-seoDescription: "How a simple custom knowledge prompt transforms your AI-generated web apps into native mobile experiences that Apple and Google actually approve"
+title: "Lovable to Claude Code: A CLAUDE.md for Mobile Apps"
+seoTitle: "Lovable to Claude Code: A CLAUDE.md for Mobile Apps"
+seoDescription: "Move your Lovable mobile app instructions into CLAUDE.md. Keep Despia calls, browser behavior and release checks consistent when you switch to Claude Code."
 datePublished: 2025-11-13T08:40:34.666Z
 cuid: cmhx6ii5m000002ky6ulw2blg
 slug: the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia
@@ -10,195 +10,63 @@ tags: ios, android, lovable, lovable-ai, lovabledev
 
 ---
 
-If you've been building web apps with [Lovable.dev](http://Lovable.dev), you already know it's incredible for rapid prototyping. But here's what most people don't realize: you can turn those same apps into **real native mobile apps** that ship to the App Store and Google Play Store - without writing Swift or Kotlin.
+If you’re moving a Lovable mobile app to Claude Code, the code is only part of what you need. Your team may also know that the checkout button has a different job on an iPhone, or that changing a return URL breaks sign-in for customers with an older build. Where will the next developer find those decisions?
 
-The secret? [**Despia**](https://despia.com) **\+ a custom knowledge prompt.**
+Put the verified ones in the project. Start with a short `CLAUDE.md` that points to the code and tells Claude Code how to check a change. Keep account credentials and signing material out of it.
 
-## The Problem Most Developers Face
+## What should I take out of my old Lovable prompt?
 
-You build something beautiful in Lovable. You're excited. Then you try to convert it to mobile and... frustration sets in:
+Open the published web app and the version installed on a phone. Pick one action that behaves differently between them. Find its implementation in the repository before writing instructions about it.
 
-* Native features don't work properly
-    
-* Safe areas and notches look broken
-    
-* In-app purchases won't integrate
-    
-* Your app gets rejected by Apple or Google
-    
+| What you remember | What to verify in the project |
+| --- | --- |
+| “We use native login.” | Which button starts it, which URL receives the return and where the signed-in session is restored. |
+| “We already added Despia.” | Which package or script loads the SDK and which client file calls it. |
+| “This feature works on mobile.” | Which iOS and Android builds you tested and what the web page does when the feature is unavailable. |
 
-The issue isn't Lovable or Despia - it's that **Lovable doesn't know how to code specifically for Despia's native runtime** unless you tell it.
+If your source is still in Lovable, use [Lovable’s GitHub sync](https://docs.lovable.dev/integrations/github) and follow the [repository and hosting walkthrough](https://blog.despia.com/move-off-lovable). This guide covers the instructions to keep alongside that code.
 
-## The Solution: Custom Knowledge
+## A CLAUDE.md you can copy into a Despia project
 
-Lovable has a powerful feature called **Custom Knowledge** (found in Settings) where you can teach it domain-specific information. When you add the right prompt about Despia, Lovable suddenly knows exactly how to:
+Use this example for a hosted web app packaged with Despia. A separate Expo project needs its own instructions. If the repository already has project rules, merge the relevant lines after checking for conflicts. Replace the bracketed values with verified paths and commands.
 
-* Structure pages for mobile (with proper scrolling and safe areas)
-    
-* Implement native features using Despia's SDK
-    
-* Handle iOS and Android design patterns
-    
-* Integrate RevenueCat for in-app purchases
-    
-* Access device-specific capabilities
-    
+```text
+# Mobile release checks
 
-## The Magic Prompt
+This web project serves browsers and installed Despia apps.
+Start with [client entry file] and [the screen being edited].
+The existing Despia SDK integration lives in [file path].
 
-Here's the exact custom knowledge prompt you need to add in **Lovable &gt; Settings &gt; Custom Knowledge**:
+Before editing
+- Trace the user action from tap to saved result.
+- Identify the browser behavior and the installed app behavior.
+- Flag any change to login callbacks, billing or the production host.
 
-```markdown
-We are using Despia EXCLUSIVELY for Native Functionalities please refer to: https://lovable.despia.com/default-guide/how-it-works
-You can access all Despia Features via the websites sitemap: https://lovable.despia.com/sitemap.xml
-- Every time you are asked to add a native feature > go to the Despia Sitemap > find the appropriate one > scrape the feature page and then implement it.
+During the change
+- Reuse the existing SDK import and documented Despia command.
+- Keep the browser path usable when a native command is absent.
+- Keep optional device feedback separate from the saved result.
 
-PAGE STRUCTURE (IMPORTANT!)
-Make sure that ALL pages have a main section (most outer element containing the page) with a fixed height of 100vh - the first component of those core pages would be a relative top bar (iOS Style) and under that we have an app container (the app container is the only thing that would scroll) it will be flex grow / shrink and make sure that the scrollbar is width "none" under that add a relative menubar with the menu options.
-
-SAFE AREAS
-Make sure to add Safe Area Insets via the Despia Safe Area Variables (explained below) to the top-bar / top-padding and the menubar / bottom-padding.
-Here is how it works with Despia:
-Use CSS variables for safe area handling in your application. The Despia native runtime automatically provides var(--safe-area-top) and var(--safe-area-bottom) CSS variables.
-Add spacer divs at the top and bottom of your layout
-Set the height of spacer divs to var(--safe-area-top) and var(--safe-area-bottom)
-Use CSS variables in padding or height styles for fixed positioned elements
-Ensure fixed positioned elements respect device boundaries
-Handle device notches, status bars, and home indicators automatically
-This feature is automatically provided by the Despia Native runtime - no npm package installation required!
-Please follow the implementation instructions closely. The CSS variables are injected by the Despia Native runtime environment.
-
-IMPLEMENT REVENUECAT LIKE THIS:
-Add native mobile monetization to my app using the Despia SDK from: https://www.npmjs.com/package/despia-native
-First, install the package: npm install despia-native
-Then import it: import despia from 'despia-native'
-Create a payment system that uses RevenueCat Paywalls by calling: despia(revenuecat://launchPaywall?external_id={USER_ID}&offering={OFFERING})
-This will launch a native paywall interface configured in your RevenueCat dashboard, handling purchases through Apple App Store and Google Play billing.
-Add a button to launch the paywall for your app's offerings, for example:
-"default" - your main offering
-"premium" - premium tier offering
-"annual_sale" - special promotional offering
-If you prefer to design 100% custom paywalls that match your app's unique design and branding, consider our RevenueCat Payments SDK instead: https://lovable.despia.com/default-guide/native-features/revenuecat
-The Despia Native Runtime will call the global function onRevenueCatPurchase() when an in-app purchase or subscription is successfully made on the client side. Although this should not grant access immediately, it's a good time to start polling your backend to check if the RevenueCat webhook has already updated the user's status or plan permissions.
-This feature requires native capabilities which will be fully provided by the "despia-native" npm package, no additional native libraries are needed!
-Payment confirmation will happen via RevenueCat's Webhooks, so make sure to include or instruct me to set up the correct backend structure.
-You can find the documentation about this here: https://www.revenuecat.com/docs/integrations/webhooks
-Read and follow all best practices for Webhook events here: https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields
-Check out the sample Webhook event schemas here: https://www.revenuecat.com/docs/integrations/webhooks/sample-events
-Once the payment is confirmed on the backend, the backend should send a webhook to the frontend to let it know that this user's in-app purchase session was completed.
-Please follow the installation instructions for the "despia-native" npm package closely, and do not modify my instructions. Implementation as mentioned is critical.
+Before handing back
+- Run [project test command] and [production build command].
+- Report which tests ran and which still require a phone.
+- List any native build settings the change depends on.
 ```
 
-## What This Prompt Does
+In an NPM project that already imports `despia-native`, point to that import. If the project loads the SDK through a script, document that instead. The instructions themselves don’t install a dependency or enable a native feature.
 
-Once you add this to Lovable's Custom Knowledge, the AI will:
+## How do I check whether Claude Code read the file?
 
-1. **Structure pages correctly** - Fixed 100vh containers with proper scrolling
-    
-2. **Handle safe areas automatically** - No more content hiding under notches or home indicators
-    
-3. **Implement native features** - By referencing Despia's documentation dynamically
-    
-4. **Set up in-app purchases** - Full RevenueCat integration with proper webhook handling
-    
-5. **Follow mobile-first best practices** - iOS and Android design patterns baked in
-    
+Start Claude Code in the project and run `/memory` to inspect the loaded instructions. Check [Anthropic’s project memory documentation](https://code.claude.com/docs/en/memory) if the file is missing. If you also use Codex, check the existing `AGENTS.md` before copying shared rules. Confirm which files your tools load so two versions of a billing rule don’t drift apart.
 
-## The Workflow: From Idea to App Store
+Ask for a read-only review before handing over the first edit.
 
-Here's how the complete process works:
+> Find the existing Save button. Show the source file, the condition that means a save succeeded, and what a browser user sees. Identify any Despia call on that path. Tell me how you would test an older installed build. Don’t change any files.
 
-### Step 1: Add Custom Knowledge
+Compare the response with the source. If the assistant points to a button click but can’t find the successful save, fix the instructions before asking it to add feedback. A failed request should never feel like a successful save.
 
-Go to Lovable &gt; Settings &gt; Custom Knowledge and paste the prompt above.
+## What belongs in the release checklist?
 
-### Step 2: Build Your App in Lovable
+Have someone open the same test account in a browser and on a phone. Save a change, then reload the record on the other device. Repeat with a failed save. Verify both the stored value and what each screen told the customer.
 
-Tell Lovable what you want to build. Now it knows how to structure everything for mobile:
-
-*"Build me a fitness tracking app with workout logging, progress charts, and a premium subscription"*
-
-Lovable will automatically:
-
-* Create mobile-optimized layouts with safe areas
-    
-* Add proper scrolling containers
-    
-* Structure it ready for Despia conversion
-    
-
-### Step 3: Add Native Features
-
-Ask for specific native capabilities:
-
-*"Add local push notifications to remind users about workouts"* *"Add Face ID authentication"* *"Implement a premium subscription paywall"*
-
-Lovable will reference Despia's documentation and implement these correctly using the despia-native SDK.
-
-### Step 4: Export to Despia
-
-Once your app is ready in Lovable, connect it to Despia to compile it into native mobile apps.
-
-### Step 5: Publish
-
-Submit to the App Store and Google Play. Because everything was built with proper native patterns, your approval chances skyrocket.
-
-## Why This Changes Everything
-
-**Before this prompt:**
-
-* Developers waste hours fixing safe area issues
-    
-* Native features break or don't work
-    
-* Apps get rejected for poor mobile UX
-    
-* Converting web to mobile feels painful
-    
-
-**After this prompt:**
-
-* Pages automatically follow mobile-first structure
-    
-* Native features work flawlessly
-    
-* Safe areas handled automatically
-    
-* Apps feel truly native and get approved
-    
-
-## Real-World Impact
-
-Imagine building:
-
-* A meditation app with local notifications and in-app subscriptions
-    
-* A meal planning app with camera access and Apple/Google Pay
-    
-* A productivity tool with biometric authentication
-    
-
-All of this, starting from a chat interface in Lovable, then shipping to millions of users via app stores - in a fraction of the time traditional development would take.
-
-Already using Lovable with GitHub? [Continue the same project in Claude Code](https://blog.despia.com/move-off-lovable) and check which instructions should follow the repository.
-
-## The Bottom Line
-
-The combination of Lovable + Despia + this custom knowledge prompt is genuinely revolutionary. You get:
-
-* AI-powered development speed
-    
-* Real native mobile capabilities
-    
-* App Store/Play Store approval
-    
-* No Swift or Kotlin required
-    
-* Full control over your codebase
-    
-
-The secret isn't just using these tools - it's teaching Lovable how to use them correctly through custom knowledge. Most developers skip this step and wonder why things don't work. Now you know better.
-
----
-
-**Ready to build?** Add the custom knowledge prompt to Lovable today and start shipping real mobile apps. Your next app idea is just a conversation away.
+Use the [mixed-version release test](https://blog.despia.com/lovable-to-ios-and-android-app-ship-it-native) for the exact SDK check. When the web change is ready, follow [Despia’s Claude Code setup](https://setup.despia.com/platform-support/claude-code) and [test the installed mobile app with Despia](https://despia.com/).
