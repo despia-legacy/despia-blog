@@ -32,12 +32,18 @@ Install `despia-native` with NPM (`npm install despia-native`). Import once in t
 import despia from 'despia-native'
 ```
 
-Avoid prompting from a React effect that might run a second time. Despia registers automatically at launch by default. Use this button handler only if you disabled [automatic registration](https://setup.despia.com/native-features/onesignal/reference) in Despia.
+Avoid prompting from a React effect that might run a second time. With **Automatic Prompt** enabled, Despia can ask at launch when the device is eligible. To control the timing from React, turn that setting off in Studio and install a new native build. See the [manual registration steps](https://setup.despia.com/native-features/onesignal/reference).
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 if (isDespia) despia('registerpush://')
 ```
+
+## How do I test the timing with Cursor or Codex?
+
+Ask your coding assistant to list every call to `registerpush://` and identify which ones run during render, sign-in, route changes or a button tap. Review that list before changing the code.
+
+On a test device where a permission request is still available, open Settings in your app, leave the screen and return. In manual mode the app should wait for your tap. If a notification arrives but opens the wrong page, [test the notification destination](https://blog.despia.com/push-notification-deep-linking-in-a-webview-app) separately. Requesting permission again won’t change the route.
 
 ## What can React safely remember?
 
