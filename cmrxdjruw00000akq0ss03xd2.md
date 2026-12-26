@@ -22,6 +22,16 @@ import despia from 'despia-native'
 
 Publish the updated page and use that URL in Despia. Generate the native builds. Check the same account on your deployed website and on a phone with the signed app installed.
 
+## Which React URL should I deploy?
+
+Use the published customer-facing app. Open a protected route in a new session and refresh it after signing in. If the home page works but a direct visit to a nested route returns a hosting error, check the host’s routing setup first. For a client-rendered React app the host needs to serve the app at the routes your router handles. Keep API routes separate.
+
+If you use Next.js, preserve the server routes your site depends on. If you work in an NPM monorepo, check that the [web workspace declares the SDK](https://blog.despia.com/claude-code-mobile-app-npm-workspaces) before you test the deployment.
+
+## Can you tap the last control on a phone?
+
+Open your longest screen in the installed build. Scroll to the last control and try its lower edge. If a fixed navigation bar blocks it, use the [WebView safe area test for Cursor or Codex](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to compare the rendered bar height with the space your React layout leaves below the content.
+
 ## Test the native connection
 
 Put these lines inside the existing React `onClick` handler. Avoid triggering the action from render or an effect.
@@ -32,5 +42,7 @@ if (isDespia) despia('lighthaptic://')
 ```
 
 Test once before and once after a state update. A state change by itself should never trigger the haptic. For an example that needs an active connection across renders, see [Bluetooth in a React mobile app](https://blog.despia.com/react-web-bluetooth-gatt-reconnect).
+
+If a physical tap seems to trigger two responses, count the commands before changing the SDK. Our [Playwright test for React mobile apps](https://blog.despia.com/react-mobile-app-haptics-cursor-codex) counts success feedback on Save. To test this selection example, change the command filter and expected result to `lighthaptic://` and use your selection button’s accessible labels.
 
 If rendering the React component sends a second tap, move the [haptic request](https://setup.despia.com/native-features/haptic-feedback) to the event that accepted the selection. For the App Router, [check the first server render](https://blog.despia.com/nextjs-mobile-app-server-rendering). [Build the React app with Despia](https://despia.com/).
