@@ -39,6 +39,8 @@ Run the project’s documented install and build commands on the branch. Use a t
 
 Ask Claude Code to change one label on that page in your test branch. Review the diff, then deploy to a test URL. Confirm that the label changes there and the live site stays untouched.
 
+Before you switch the production domain, compare three values with Claude Code. Which folder contains the web app’s package.json? Which folder does the new host install from? Which URL does your Despia build open? If the test deployment cannot resolve a dependency that works locally, [check the NPM workspace that declares Despia](https://blog.despia.com/claude-code-mobile-app-npm-workspaces) before changing the native build.
+
 If you have an existing Despia test build, check which URL it opens. A build pointed at production won’t automatically follow a Git branch. Test the same signed-in flow against the test deployment before promoting it.
 
 ## 3. Keep the mobile app connected
