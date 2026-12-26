@@ -76,6 +76,10 @@ In a local test repository we added an ignore rule for `AGENTS.md` and staged th
 
 Review the contents before sharing them. Commit the intended files and check that your teammate is on the same revision. This test covered Git file inclusion. It didn’t measure how closely an assistant follows instructions.
 
+## What if both tools see the instructions but the phone shows old code?
+
+Check the path of the working directory in each session. A second worktree can have the same instructions and a different set of uncommitted changes. Use the [Codex worktree and deployment check](https://blog.despia.com/codex-web-app-ios-android) to compare the edited page with the version your production domain serves before you change the instructions again.
+
 ## Try one mobile task before letting the agent edit
 
 Open a fresh session in each tool and ask this question.
