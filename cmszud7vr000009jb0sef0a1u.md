@@ -1,7 +1,7 @@
 ---
 title: "Guideline 5.6 Rejection: Why AI-Built Apps Get Flagged"
 seoTitle: "Guideline 5.6 Rejection: Why AI-Built Apps Get Flagged"
-seoDescription: "Apple's guideline 5.6 letter reads like a fraud accusation. What the Developer Code of Conduct actually says, and the steps to clear it."
+seoDescription: "Received an Apple Guideline 5.6 rejection for an AI-built app? Identify the conduct issue, document the affected build and respond to App Review with evidence."
 datePublished: 2026-08-19T08:40:36.926Z
 cuid: cmszud7vr000009jb0sef0a1u
 slug: guideline-5-6-rejection-why-ai-built-apps-get-flagged
@@ -16,17 +16,28 @@ Save the review message, version and build number together. Reproduce the review
 
 Use [Apple’s current review guidelines](https://developer.apple.com/app-store/review/guidelines/) to separate conduct, minimum functionality, template submissions and app completeness. Each calls for different evidence.
 
+## What should I send Apple first?
+
+| What the message asks about | What to check | What to include in your reply |
+| --- | --- | --- |
+| A feature the reviewer could not find | Use the review account on the submitted build | The exact route, required account state and a screenshot |
+| A difference between the listing and the app | Compare the listing with the affected screen | The corrected claim or steps that demonstrate it |
+| Ratings or review incentives | Inspect prompts and rewards under the same conditions | What triggered the prompt and what changed |
+| A developer account action | Identify the action and deadline in the notice | Respond through the channel Apple specifies |
+
+For an app built with AI, ask your coding agent to list the feature flags, role checks and remote settings that affect the screen in question. Verify that list against the build before using it in your reply. Keep customer data and credentials out of the prompt.
+
 ## What does guideline 5.6 actually say?
 
-It is the Developer Code of Conduct. It covers respectful communication, customer trust, ratings integrity, accurate developer identity, and app quality, and it carries account-level consequences rather than applying only to one submission.
+Guideline 5.6 is Apple’s Developer Code of Conduct. It covers how developers treat customers, represent themselves, handle reviews and maintain app quality. Read the notice for the action Apple took. A rejection of a particular submission and a termination of program membership require different responses.
 
 Reading the section changes how you respond. It is about conduct rather than features. It asks developers to treat people with respect in App Store review responses, customer support requests, and communication with Apple, and it states that repeated manipulative or misleading behavior or other fraudulent conduct leads to removal from the Apple Developer Program.
 
 It is about customer trust. Apps should not prey on users, rip off customers, trick them into unwanted purchases, force them to share unnecessary data, raise prices in a tricky manner, charge for things that are not delivered, or use other manipulative practices.
 
-And it escalates to the account. Apple states that a Developer Program account will be terminated for actions not in accordance with the code of conduct, and that restoring it means submitting a written statement detailing the improvements you plan to make, which Apple has to approve and confirm before the account comes back.
+If the notice concerns your developer account, use the instructions in that notice and review the membership provisions of [Guideline 5.6](https://developer.apple.com/app-store/review/guidelines/#developer-code-of-conduct). Do not assume that uploading another build resolves an account action.
 
-That is why the letter feels so heavy. A 2.1 rejection wants a demo account. A 4.3 rejection usually starts with the submission, though Apple notes that repeated low-effort submissions under it can also lead to removal from the Developer Program. A 5.6 letter starts at the level 4.3 can escalate to, because it is the code of conduct itself.
+For example, if the reviewer could not sign in, reproduce the sign-in failure with the supplied credentials and check any separate reference to app completeness. If the concern is an undisclosed feature, show how the reviewer can reach it and explain when it is available. Address each cited issue on its own terms.
 
 Four subsections sit under it:
 
@@ -217,9 +228,9 @@ In App Store Connect:
 
 ## What do you do if the letter already arrived?
 
-Do not resubmit the same binary with a version bump. Make the changes, reply in Resolution Center before submitting the new build, list what changed screen by screen, and attach screenshots.
+Open the submission in App Store Connect and read the actual request. If the concern is unclear, [reply to App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages/) with the build number and a specific question. If the reviewer needs a correction, describe what you changed and how to verify it.
 
-Apple states that review takes longer when an app is repeatedly rejected for the same guideline violation or when a developer has attempted to manipulate the process. A second identical submission is exactly the behavior an account-level guideline is written about.
+The example below is for a design and access issue. Use only statements you can document. If the message asks about something else, use the reviewer’s exact concern as the first line of your reply.
 
 ```plaintext
 We have addressed the issues as follows.
@@ -242,7 +253,7 @@ The submitted build points at the same environment our users get. No
 functionality is gated, remote-flagged or withheld from review.
 ```
 
-No argument and no emotion. Evidence of change is what moves a 5.6 letter. If your account was actually terminated rather than the app rejected, the path back is the written improvement statement described in 5.6, and it should read like the note above with more detail. The [appeal path](https://developer.apple.com/contact/app-store/?topic=appeal) exists, but it is slower than fixing and resubmitting.
+If you disagree with the decision, Apple provides an [appeal to the App Review Board](https://developer.apple.com/app-store/review/). If the notice concerns membership, follow that notice’s instructions instead of treating it as an ordinary app resubmission.
 
 ## What should you check before submitting?
 
@@ -275,7 +286,7 @@ If you only have time for three, do 1, 2 and 11.
 
 ## Is this about how your app was built?
 
-No. A poorly differentiated app written in Swift gets flagged on the same signals. Similarity, quality, accurate representation, and verifiability are all things Apple's review rules explicitly evaluate. None of them is a runtime.
+The guideline number alone cannot tell you why Apple raised a concern. Check what the submitted build does, how the listing describes it and what the reviewer saw. Switching frameworks without resolving a specific issue leaves the same reviewer experience in place.
 
 It is easy to read a 5.6 rejection as a verdict on your stack, and it is not.
 
