@@ -30,6 +30,12 @@ Try the [Base44 store workflow](https://docs.base44.com/documentation/building-y
 
 See the [Base44 feature checklist](https://blog.despia.com/base44-mobile-app-where-the-wrapper-stops) for a way to test that decision.
 
-Model iOS and Android as separate lines before adding the shared Base44 plan. Include the second store only for the years you actually intend to support it. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+Model iOS and Android as separate lines before adding the shared Base44 plan. Include the second store only for the years you actually intend to support it.
 
-Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+## What if I already have a developer account?
+
+For an Android-only launch, subtract the $25 registration fee from the example if your organization already has the account. For iOS, decide whether you’re calculating total company spend or the additional cost of this Base44 app. A team that already renews its Apple membership for other products should count that membership once in its company budget.
+
+Compare the [current Despia options](https://despia.com/) before deciding whether the second platform belongs in your first release.
+
+*US dollar pricing checked December 26, 2026. Taxes excluded.*
