@@ -32,6 +32,8 @@ If you use Next.js, preserve the server routes your site depends on. If you work
 
 Open your longest screen in the installed build. Scroll to the last control and try its lower edge. If a fixed navigation bar blocks it, use the [WebView safe area test for Cursor or Codex](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to compare the rendered bar height with the space your React layout leaves below the content.
 
+Try changing the system appearance while that screen stays open. If a header loses contrast, [check the status bar colors and theme CSS](https://blog.despia.com/react-mobile-app-dark-mode-status-bar). Then put the app in the background and return. If the layout looks right but its data is stale, [connect the foreground callback to your React refresh logic](https://blog.despia.com/react-mobile-app-refresh-foreground).
+
 ## Test the native connection
 
 Put these lines inside the existing React `onClick` handler. Avoid triggering the action from render or an effect.
