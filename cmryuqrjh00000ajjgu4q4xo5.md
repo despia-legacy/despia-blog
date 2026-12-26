@@ -18,168 +18,68 @@ With [Base44’s built-in flow](https://docs.base44.com/documentation/building-y
 
 For this guide, publish your web app in a Despia build with OneSignal enabled. Your OneSignal dashboard should show that installation after setup.
 
-## What native push actually requires
+## Which parts belong in Base44, OneSignal and Despia?
 
-Three things have to line up. Apple's APNs and Google's FCM have to accept your app and hand it a device token. Something has to map that token to a user you can name, so you are sending to a person and not a random device. And your backend has to be able to call the push service to send. Despia compiles the OneSignal native SDK into your binary, so the device registers on launch, and the mapping and sending come down to one client call and one backend call. The rest of this page is the credential wiring that makes those two calls work.
+| Location | What to configure |
+| --- | --- |
+| OneSignal | Create the mobile app, configure the Apple push credentials for the iOS bundle ID and Firebase Cloud Messaging credentials for Android. |
+| Despia | Enable OneSignal, enter the matching OneSignal App ID and create a new native build for each platform. |
+| Base44 frontend | Request notification permission at the appropriate point and link the installation after the account is known. |
+| Base44 backend | Verify the signed-in user, issue the identity token and authorize sends. Keep private keys on the server. |
 
-## The setup, in order
+Follow [Despia’s OneSignal setup](https://setup.despia.com/native-features/onesignal/introduction) for the platform setup. Before writing targeting logic, confirm that the installation appears in the intended OneSignal project and can receive a test message.
 
-This is mostly one-time credential wiring across four places: OneSignal, Apple, Firebase, and Despia. Take it in order, because each step feeds the next.
+## How do I connect the signed-in Base44 account?
 
-### 1\. Create the OneSignal app
+Use a build that supports verified OneSignal identity. Your backend function should derive `externalId` from the authenticated Base44 account and return a signed OneSignal identity JWT for that same ID. Keep this value stable across sessions.
 
-Sign up at onesignal.com and create an app. The free plan covers mobile push, so it does not gate development while you build. When it asks for platforms, choose Native iOS and Native Android, not Web Push. Despia produces a native binary even though your code is web, so the native platforms are the correct ones.
-
-### 2\. iOS: the APNs key and bundle id capabilities
-
-Apple push needs one auth key and two correctly configured bundle ids.
-
-1.  In Apple Developer, under Certificates, Identifiers and Profiles, Keys, create a key with the Apple Push Notifications service (APNs) enabled. Download the `.p8` once, because Apple only lets you download it a single time, and note its Key ID and your Team ID.
-    
-2.  Under Identifiers, open your core bundle id (for example `com.despia.myapp`) and enable the Push Notifications capability. Apple rejects device registration without it.
-    
-3.  Register a second bundle id for the notification service extension: your core id plus `.OneSignalNotificationServiceExtension`, so `com.despia.myapp.OneSignalNotificationServiceExtension`. Enable Associated Domains and Push Notifications on it. The name is exact, and Despia provisions this target at build time, so it has to match.
-    
-4.  Optional, only if you want delivery metrics or rich push with images and buttons: create an App Group `group.com.despia.myapp.onesignal` and add it to both bundle ids. Basic push works without it.
-    
-5.  Back in OneSignal, under Settings, Push and In-App, Apple iOS: upload the `.p8`, enter the Key ID, Team ID, and your iOS bundle id, and save.
-    
-
-### 3\. Android: the Firebase Service Account key (FCM V1)
-
-Google retired the legacy FCM Server Key, so the current path is a Firebase Service Account JSON. The older Server Key and Sender ID fields no longer authorize sends.
-
-1.  At console.firebase.google.com, create a project (or pick an existing one) and add an Android app with the same package name as your Despia app.
-    
-2.  In Project settings, Cloud Messaging, confirm the Firebase Cloud Messaging API (V1) is enabled. If it is off, open it in the Google Cloud Console and click Enable, then wait a minute for it to propagate.
-    
-3.  In Project settings, Service accounts, click Generate new private key and confirm. This downloads a JSON file. Keep it secure, it is a credential. The default service account already carries the `cloudmessaging.messages.create` and `firebase.projects.get` permissions OneSignal needs.
-    
-4.  In OneSignal, under Settings, Push and In-App, Google Android (FCM): upload that Service Account JSON and save.
-    
-
-### 4\. Wire OneSignal into Despia and rebuild
-
-Two OneSignal values connect the app. Under Settings, Keys and IDs, copy the OneSignal App ID for the client and the REST API Key for the backend. The REST API Key is server-side only and never goes in a page script.
-
-In the Despia Editor, under App, Settings, Integrations, OneSignal, toggle the integration on and paste the OneSignal App ID. If you created the optional App Group, paste `group.com.despia.myapp.onesignal` as well. Save, then trigger a fresh build. The OneSignal SDK and the notification service extension compile into the binary and are signed against your registered bundle ids, so this part cannot ship over the air.
-
-There is a failure here worth stating on its own, because it costs people a launch. Until you rebuild, OneSignal stays inactive even with the App ID saved. The client call resolves silently, and backend sends return success from the API but never reach a device. There is no error at build time and no crash, just silence. If push stops working right after a settings change, rebuild before you debug anything else.
-
-## Link the device to your user
-
-Despia registers the device with OneSignal at launch. Your job is to tell OneSignal which user this device belongs to, on every authenticated load, so you can target that user by your own id later. Gate it behind the runtime check so it never runs in a normal browser.
-
-For a current Base44 integration, derive the external ID from the authenticated account in your backend function and issue a signed JWT. Set `window.oneSignalEvent` before sending [`onesignal://login`](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity). The function below is only for older builds where unsigned identity is still supported.
+Install `despia-native` through NPM and import it once in the client.
 
 ```javascript
 import despia from 'despia-native'
+```
 
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+Register `window.oneSignalEvent` before login using the [Despia identity callback reference](https://setup.despia.com/native-features/onesignal/reference). With `externalId` and `jwt` from your backend, run this in the authenticated client flow, including after session restoration.
 
-// Run after login, on every authenticated load.
-// Sets this device's OneSignal external_id to your own user id.
-function linkPush(userId) {
-  if (!isDespia) return
-  // Legacy unsigned login only
-  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
+```javascript
+if (despia.oneSignalIdentityAvailable === true) {
+  const params = new URLSearchParams({ user_id: externalId, jwt })
+  despia('onesignal://login?' + params.toString())
 }
 ```
 
-The `user_id` becomes the user's `external_id` in OneSignal, and it is exactly what you target when sending. Keep it stable and identical on both ends, or the send reaches no one.
+A `submitted` result means the request reached OneSignal for processing. Confirm the actual External ID in the dashboard. If the capability flag is missing, check the installed build before sending verified login commands. For `jwtInvalidated`, get a fresh token for the signed-in account and follow the reference’s `onesignal://updatejwt` flow with the matching `session_id`.
 
-## The one thing push needs: a stable user id
+## What happens when someone signs out?
 
-The push call is only as good as the id you pass it. Send `undefined` or a different id each session and you can never reach that user again. So you need one durable id per user that the client and the backend both agree on.
-
-Base44's built-in auth already gives you one. Every signed-in Base44 user has a user id, so you pass that straight to `setonesignalplayerid` on the client and target the same id from a Base44 backend function when you send. The built-in backend is enough for this. You do not need a custom backend or your own account layer just to run push.
-
-A custom account layer earns its place elsewhere, mainly native sign-in. Google blocks OAuth inside a WebView, so native Google or Apple login needs the `oauth://` bridge and an account you control, and that is where you take auth into your own hands. That is a separate feature, not a push requirement. For targeting a notification, the built-in Base44 user id does the job.
-
-The one case where you supply the id yourself is an app with no login at all. There you generate a UUID on first launch, keep it in the Despia Storage Vault, and reuse it as the target id, which the [Base44 loginless setup](https://blog.despia.com/base44-loginless-mobile-app-anonymous-login) covers end to end. That is about not having accounts, not about push needing a custom backend.
-
-## Ask for permission without nagging
-
-Check whether push is on, and route the user to their settings instead of blocking them if it is off.
+On a supported build, clear the device’s OneSignal identity during sign-out.
 
 ```javascript
-async function promptIfPushOff() {
-  if (!isDespia) return
-  const { nativePushEnabled } = await despia('checkNativePushPermissions://', ['nativePushEnabled'])
-  if (!nativePushEnabled) despia('settingsapp://')  // opens this app's system settings
+if (despia.oneSignalIdentityAvailable === true) {
+  despia('onesignal://logout')
 }
 ```
 
-## Send from your Base44 backend
+Keep permission and account identity separate. If you turned off Automatic Prompt and installed a build with that setting, use `despia('registerpush://')` from a deliberate opt-in action. Signing in as a second person doesn’t reset the phone’s permission decision.
 
-Sends run server-side in a Base44 backend function so the REST API Key stays private. Target the same id you linked on the device. Because targeting is by your own user id, there are no device tokens to manage.
+## Send one test message from the backend
 
-```javascript
-// Base44 backend function. Sends to one user by the id you mapped on the client.
-async function sendPush(userId, title, message, path, metadata) {
-  const res = await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${process.env.ONESIGNAL_REST_API_KEY}`,
-    },
-    body: JSON.stringify({
-      app_id: process.env.ONESIGNAL_APP_ID,
-      include_external_user_ids: [userId],
-      headings: { en: title },
-      contents: { en: message },
-      data: { path, metadata },  // deep link, see below
-    }),
-  })
+Use [OneSignal’s create notification API](https://documentation.onesignal.com/reference/push-notification) from a server function with the app’s API key. Replace the sample values with your OneSignal App ID and your own test account’s External ID. This is the JSON body.
 
-  if (!res.ok) throw new Error(`OneSignal ${res.status}`)
-  return res.json()
+```json
+{
+  "app_id": "YOUR_ONESIGNAL_APP_ID",
+  "include_aliases": { "external_id": ["BASE44_TEST_ACCOUNT_ID"] },
+  "target_channel": "push",
+  "contents": { "en": "Open your account" },
+  "data": { "path": "/account" }
 }
 ```
 
-The `include_external_user_ids` value is the same `userId` you set with `setonesignalplayerid`, which is why the client mapping has to run on every authenticated load. A user who reinstalls or signs in on a new device re-registers under the same id and keeps receiving your sends.
+Use a route that exists on the deployed Base44 site. For a production event, derive the recipient from the authorized backend record. Opening a notification should never grant access to a private record. Test the [notification destination](https://blog.despia.com/push-notification-deep-linking-in-a-webview-app) independently of delivery.
 
-## Open the right screen when they tap
+## Prove that a shared phone changed accounts
 
-A notification that dumps the user on the home screen wastes the tap, and this is where a Base44 app has it easy. Send a `path` in the notification's `data` object, and Despia applies it through the History API on tap, calling `pushState` and firing `popstate`. Because Base44 builds a React single-page app, its router reacts to that `popstate` and navigates on its own. You write no client code for this.
+Sign in as test user A, confirm the linked ID and send a message. Sign out, then sign in as B. After verifying the updated subscription, send a fresh message to A and another to B. This installation should receive only the new B message. If it gets both, inspect the identity transition before enabling sends to customers.
 
-```javascript
-// The backend send from earlier, with a route to open on tap
-data: { path: '/account/orders/4567?tab=tracking' }
-```
-
-Taps resolve from any app state: a foreground tap changes the screen immediately, a background tap applies on resume, and a cold start buffers the route until the page loads.
-
-You only add a handler for two cases: a router that ignores a synthetic `popstate`, or restoring state from a `metadata` object you sent. Then define `window.onNotificationEvent`, a global callback assigned outside the `isDespia` gate.
-
-```javascript
-// Optional: only if your router ignores popstate, or you send metadata
-window.onNotificationEvent = (payload) => {
-  if (payload.path) router.navigate(payload.path)
-  if (payload.metadata) {
-    // object from the REST API, string from the OneSignal dashboard
-    const meta = typeof payload.metadata === 'string' ? JSON.parse(payload.metadata) : payload.metadata
-    restoreState(meta)
-  }
-}
-```
-
-## Let the Base44 agent write the calls for you
-
-Base44 builds by prompt, and it cannot npm-install a native package, so left alone its AI tries to scaffold the web push the platform blocks. Give it the Despia MCP instead and it writes the correct `despia()` calls directly. Paste the MCP URL into Base44 under Settings, Account, MCP connections:
-
-```text
-https://setup.despia.com/mcp
-```
-
-After that, a prompt like "register this user for push on login and send them a welcome notification from the backend" produces the gated client call and the OneSignal send against the real API, instead of a guess.
-
-## What ships, and what you resubmit
-
-Push is a native capability, so it works in the store build and not in a plain browser tab, which is the point. The OneSignal SDK compiles into the binary, so turning it on is the one thing here that needs a rebuild rather than an over-the-air push. Everything on the web side of your Base44 app still updates over the air through remote hydration, with no App Store resubmission. After the push wiring is in, sending is just a backend call, and you only submit a new binary when you add another genuinely new native capability.
-
-## Add this to your app
-
-[Configure OneSignal in Despia](https://setup.despia.com/native-features/onesignal/introduction) and send a test notification to one subscribed device before targeting a wider audience.
-
-[Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
+[Build your Base44 mobile app with Despia](https://despia.com/) using the published site and repeat the test on iOS and Android.
