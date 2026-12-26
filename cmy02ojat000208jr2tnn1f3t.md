@@ -33,6 +33,8 @@ Give Claude Code a read-only task first.
 
 Compare its answer with the deployment you use today. [Lovable’s hosting guide](https://docs.lovable.dev/tips-tricks/self-hosting) distinguishes React and Vite projects from newer TanStack Start projects that run server code. A static host may serve a page while leaving the server actions it depends on unavailable.
 
+Before the first edit, check which project instructions Claude Code loaded. If your release rules only exist in a Lovable conversation, use the [mobile app CLAUDE.md example](https://blog.despia.com/the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia) to record the browser fallback and the device tests your team expects.
+
 ## 2. Make one change you can verify
 
 Run the project’s documented install and build commands on the branch. Use a test account and open a protected page directly. Check that the page reloads and that a saved change survives a second sign-in.
