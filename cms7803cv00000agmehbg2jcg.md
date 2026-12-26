@@ -33,4 +33,8 @@ If your web interface works well and the missing action is supported, connect th
 
 Use the [Base44 cost worksheet](https://blog.despia.com/base44-app-store-cost-the-real-10-year-math) to compare a working build with the alternative.
 
+## Does a missing feature justify a rewrite?
+
+Mark the screens that depend on the feature. If you can complete the same task on the published site except for one device action, test that action on a phone first. If multiple screens depend on offline edits, include a lost connection and a second device in your [Base44 wrapper versus rebuild test](https://blog.despia.com/convert-base44-to-a-native-app-wrapper-or-rebuild).
+
 Choose the first native feature by testing the task your Base44 users can’t complete comfortably in the browser. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/).
