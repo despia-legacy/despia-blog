@@ -22,12 +22,7 @@ Use Apple's standard EULA if you do not have a custom one:
 
 `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
 
-Then place it in both spots Apple checks:
-
-1.  App Store Connect: add it to your App Description, or add a custom EULA in the EULA field under App Information.
-    
-2.  In your Lovable paywall, put both links near the purchase controls. An additional copy in account settings makes them easy to find after purchase.
-    
+If you use the standard agreement, include the link in the app description when requested. For a custom license, check the applicable territories and agreement in App Store Connect. Compare the document there with what the customer can open from the published Lovable paywall.
 
 Switch between monthly and annual plans. Check that the billing period and amount update together and that the legal links remain reachable with larger text enabled.
 
@@ -37,13 +32,7 @@ Compare the preview, your published web domain and the installed build. Add a re
 
 [Lovable offers its own App Store publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store). If you use Despia with a hosted Lovable page, verify the URL configured in your build. A footer on that page can change with the web deployment. A bundled screen or native code change may require a new build. Replace the example privacy URL below and render both values as visible links.
 
-```javascript
-// Links rendered in the paywall footer, before the purchase button
-const legalLinks = {
-    privacy: 'https://yourapp.com/privacy',
-    eula:    'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-}
-```
+Start from a new session and open the upgrade screen from a locked feature as well as from Settings. If only one entry point shows your edit, ask Lovable to identify the component each route renders. A change to the pricing page may leave a separate upgrade dialog untouched.
 
 ## Confirm and resubmit
 
