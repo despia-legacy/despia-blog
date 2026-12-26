@@ -1,0 +1,50 @@
+---
+title: "Add App Icon Shortcuts to a Mobile App Built With Codex"
+seoTitle: "Add App Icon Shortcuts to a Mobile App Built With Codex"
+seoDescription: "Add app icon shortcuts to a mobile app built with Codex. Configure Despia Quick Actions, connect a global callback and test a cold start on a phone."
+datePublished: 2026-12-26T19:23:30.987Z
+cuid: cmy4t4vu9000102lbfmcs3jzz
+slug: codex-mobile-app-icon-shortcuts
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b05925e2-e697-4a6d-b20a-8fb0fa90b441.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b05925e2-e697-4a6d-b20a-8fb0fa90b441.png
+tags: javascript, mobile-development, codex
+
+---
+
+How do you let someone long-press your app icon and jump straight to a useful screen? If you built your web app with Codex, ask it to connect the existing destination to a global JavaScript function. Configure the icon menu in [Despia Quick Actions](https://setup.despia.com/native-features/quick-actions).
+
+The shortcut lives in the installed app. The JavaScript decides what happens when someone chooses it. That distinction explains why deploying a new button to your website won’t add an item to the phone’s home screen menu.
+
+## Give the shortcut a destination
+
+Start with a route that already works when opened directly. The example below uses `/search` on a site served from the domain root. Replace it with your own route.
+
+```javascript
+window.openSearch = () => {
+  window.location.assign('/search')
+}
+```
+
+Put this in the browser entry point that loads across the app. A function declared inside the Search page won’t be available when someone starts from Home. The callback itself doesn’t require an NPM package.
+
+Try this prompt in Codex before accepting a change.
+
+> Find the earliest shared browser entry point. Expose openSearch on window there. Reuse our existing search destination and its authorization checks. Show me what happens on a direct request to that route before changing any routing configuration.
+
+If direct requests fail, check [why a mobile route returns 404](https://blog.despia.com/nextjs-mobile-app-static-export-404) before connecting the shortcut.
+
+## Add the icon menu item
+
+Open **Add-ons > Hard Coded > Quick Actions** in [Despia](https://despia.com/). Choose **Add New**, give it a label and icon, and leave Quick Link empty for this JavaScript action. Put the following in the editor’s JavaScript field.
+
+```javascript
+window.openSearch()
+```
+
+Save and rebuild. Publish the web handler before distributing the build that calls it.
+
+## Test two different starts
+
+In our local browser check, a module-only declaration left `window.openSearch` undefined. Assigning it to the window made the same invocation navigate to `/search`. That verifies the connection between the two snippets.
+
+On the installed app, try the shortcut after closing the app and again with another screen already open. If only the first attempt fails, inspect when the shared script loads. If both fail, check the function name and capitalization against the editor entry. Repeat signed out to confirm the shortcut respects the normal login path.
