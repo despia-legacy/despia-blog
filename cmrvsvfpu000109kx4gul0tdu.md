@@ -1,7 +1,7 @@
 ---
 title: "Fix the Google Play Billing Library Warning in Despia"
 seoTitle: "Fix the Google Play Billing Library Warning in Despia"
-seoDescription: "Google Play requires Billing Library 8.0.0 by Aug 31, 2026. Clear the Google Play Billing Library warning on your Despia app with a single rebuild."
+seoDescription: "Fix the Google Play Billing Library warning in Despia. Check version 8 and 9 deadlines, find the affected Android build and inspect the packaged manifest."
 datePublished: 2026-07-22T08:08:00.603Z
 cuid: cmrvsvfpu000109kx4gul0tdu
 slug: fix-the-google-play-billing-library-warning-in-despia
@@ -10,51 +10,73 @@ tags: app-development, android-app-development, android-development, android, pl
 
 ---
 
-A notice landed in your Play Console: your app uses a version of the Google Play Billing Library that will be deprecated soon, and from Aug 31, 2026 all apps must use version 8.0.0 or later. If your app is built with Despia, this is not a code problem and there is nothing to migrate. The fix is a version bump and a rebuild, about ten minutes of your time. Here is what the warning actually means and the exact steps to clear it.
+If Play Console says your app must use Google Play Billing Library version 8.0.0 or later, check which Android release the notice identifies before you rebuild. Compare its version code with the bundle you intend to ship. An older release and your latest test build can have the same customer-facing version name.
 
-## What Google is actually requiring
+For a Despia mobile app, updating the `despia-native` NPM package on your website won’t replace the Android billing library inside an existing app bundle. If the native dependency needs updating, you need a new Android build that contains a supported version.
 
-Google deprecates old major versions of the Play Billing Library on a rolling schedule. The current round says that from Aug 31, 2026, Play will reject any new app update that still carries a billing library below 8.0.0.
+## Which Google Play Billing Library version do I need?
 
-Two details matter more than the scary wording:
+As of December 26, 2026, the version 7 deadline and its extension window have both passed. For new apps and updates that use Play Billing, version 8 is the minimum supported major version under [Google’s deprecation schedule](https://developer.android.com/google/play/billing/deprecation-faq).
 
-1.  The check runs against the newest app bundle sitting on your tracks. Play scans what is inside the AAB, so the warning is telling you about the build you uploaded months ago, not about anything you did recently.
-    
-2.  The deadline only gates new submissions. Your live app keeps working for users after Aug 31, 2026 either way. What you lose, if you do nothing, is the ability to ship updates.
-    
+| Billing Library | Standard submission deadline | Deadline with an approved extension |
+| --- | --- | --- |
+| 7 | August 31, 2026 | November 1, 2026 |
+| 8 | August 31, 2027 | November 1, 2027 |
+| 9 | August 31, 2028 | November 1, 2028 |
 
-Google's notice also recommends moving to version 9. The requirement is 8.0.0 or later, and that is the bar that clears the warning.
+The dates apply to submitting new apps and updates. An installed app doesn’t stop working solely because its library reached the submission deadline. Check the warning details in Play Console for your app’s specific status.
 
-## Why your app got flagged when you never touched billing code
+## Which build should I check first?
 
-The Play Billing Library ships inside the Despia runtime as part of its in-app purchase integration. It is there so that apps selling through Google Play can do it with one JavaScript call, but Play does not check whether you use it. It checks which version is present in the bundle. That is why apps that handle payments entirely outside Google Play, through Stripe or any external checkout, get the same warning as apps selling subscriptions through the Play Store.
+Open **Policy status** in Play Console and read the full warning. Note the package name and any affected version codes Google lists. Then open the app’s releases and compare those codes with your production and testing tracks.
 
-The current Despia runtime bundles Billing Library 8.3.0 (at the time of writing), comfortably past the 8.0.0 requirement. The runtime pins the version its purchase integration is built and tested against, so you do not need to chase version 9 yourself. Any Android build you produce today carries a compliant library automatically.
+| What you find | Next step |
+| --- | --- |
+| The affected code matches your planned release | Check the library in that build before submitting it. |
+| A newer build exists in internal testing | Verify its billing dependency and purchase flow before deciding whether to promote it. |
+| A manual upload says the code is already used | Look up the existing bundle. Compare the upload time and build record before concluding it’s the same file. |
+| The new build still shows a warning | Check the packaged manifest and the dependency version with whoever built the native app. |
 
-Which means the entire fix is producing one new build.
+Here’s an example. Production uses version code 41 and internal testing has 42. Both display version 2.4. If Google identifies 41, the presence of 42 in testing tells you a new build exists. It doesn’t confirm that 42 contains an updated library.
 
-## Clear it in four steps
+## How do I update my Android build in Despia?
 
-**1\. Increase your version code.** Go to Despia > Settings > Version and increase the version code. Do this first. Google Play rejects any bundle that reuses a version code it has already seen, so a rebuild without a bump has nowhere to go.
+1. Open **Settings → Configuration → Versioning**. Choose the appropriate version increase and compare it with your existing store releases.
+2. Open **Publish App**, select **Google Android** and press **Publish Project** once. Check Build History for completion. An accepted build request means processing has started.
+3. If you use [automatic deployment](https://setup.despia.com/deployment/google-android/automatic), check **Internal testing** in Play Console for the expected version code. If the upload failed, review the deployment log before retrying.
+4. If the bundle is already there, use the existing release where eligible. If you’re uploading manually, confirm that Google hasn’t received the same bundle already. See [how to resolve a reused version code](https://blog.despia.com/google-play-version-code-already-used-the-fix).
+5. Check the new release for warnings and test billing before promoting it. Follow [Despia’s update instructions](https://setup.despia.com/editor/publishing-an-update) for the remaining submission steps.
 
-**2\. Rebuild.** Go to Publish > Android > Publish Project. Despia builds a fresh AAB on the current runtime, ready for submission.
+If you only use the Despia dashboard, you can stop here and send Support the build reference, affected version code and exact warning if it persists. Leave out signing keys and account credentials.
 
-**3\. If automatic deployments are enabled, check Play Console.** If you set up automatic deployments with the service account during your Android setup, the new AAB is uploaded for you. Within 10 to 15 minutes it appears in your Play Console, in the latest releases overview or on the Internal testing track.
+## Why does Google still warn after a library update?
 
-**4\. If you do not see it there, upload manually.** Take the AAB from your build and upload it yourself: Play Console > Test and release > Internal testing > Create release, attach the AAB, and roll it out.
+Google recommends checking for `com.google.android.play.billingclient.version` in the final Android manifest. A manifest merge can remove the entry. If you have the AAB, open it with [Android Studio’s APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer) and inspect the base module’s `AndroidManifest.xml`.
 
-Once the build is on a track, promote it to Production the same way you release any update. Google's review applies as usual, so leave normal review time before the deadline.
+If you have an APK for the release you want to inspect, use the [Android SDK command-line analyzer](https://developer.android.com/tools/apkanalyzer). Replace `example.apk` with your APK path. These commands assume `apkanalyzer` is on your PATH.
 
-## Two things that quietly keep the warning alive
+```bash
+apkanalyzer apk summary example.apk
+apkanalyzer manifest print example.apk
+```
 
-**An old bundle on a forgotten track.** The requirement applies across all your tracks. If you roll out to Production but an old AAB is still the active release on internal, closed, or open testing, the app stays flagged. Promote the same new build to every track you actively use.
+Compare the application ID and version code in the summary with the release you’re investigating. Search the XML output for the full metadata name above.
 
-**"Version code has already been used" on manual upload.** If you try to upload the AAB by hand and Play Console rejects it with this message, that is not a failure. It means automatic deployment already delivered the build, and it is sitting on one of your tracks. Find it in the releases list and roll it out from there instead of rebuilding.
+### What can this check prove?
 
-After the new build is live across your tracks, the warning clears on its own. It can lag a few days behind the rollout, so do not wait for August to do this.
+We built two small test APKs with Android Build Tools 36.0.0. Both used the same application ID, version code 42 and version name 1.0. We deliberately included a sample metadata entry in only one file.
 
-## Try Despia
+| Test APK | Summary | Decoded billing entry |
+| --- | --- | --- |
+| With sample metadata | com.example.manifestcheck, 42, 1.0 | 8.0.0 |
+| Without sample metadata | com.example.manifestcheck, 42, 1.0 | Absent |
 
-Turn your web app into a real iOS and Android app, with native features and over-the-air updates, from a single codebase.
+Neither sample contained a billing implementation. This shows why the version code alone can’t identify the dependency and why a metadata value alone can’t prove compliance. Don’t manually insert a version string to silence a warning. Have the native build owner verify the resolved dependency and the merged manifest together.
 
-[Learn more at setup.despia.com](https://setup.despia.com)
+## What should I test before releasing?
+
+For an app with purchases, use [Google’s license testing instructions](https://developer.android.com/google/play/billing/test) to configure a tester and test payment methods. Confirm that a successful purchase unlocks the intended feature, a cancelled purchase leaves it locked and reopening the app shows the correct account access.
+
+If you use [RevenueCat with Despia](https://setup.despia.com/payments/revenuecat/introduction), compare the customer’s entitlement with what the app displays. A working payment screen alone doesn’t establish that the customer received access.
+
+[Open Despia](https://despia.com/) to prepare your Android release. Keep the tested version code with your release notes so you can match the next Play Console notice to the right build.
