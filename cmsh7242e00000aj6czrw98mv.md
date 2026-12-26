@@ -26,6 +26,12 @@ Despia lists $498 once for the Hybrid Pack covering both platforms. Its included
 
 Before choosing, [compare the two Lovable release paths](https://blog.despia.com/lovable-native-vs-despia) using a change you ship frequently.
 
-Estimate a year of web hosting separately from native releases. Count the binary changes in your last three months of Lovable work before extrapolating. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+Estimate a year of web hosting separately from native releases. Count the binary changes in your last three months of Lovable work before extrapolating.
 
-Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+## Is a second mobile interface worth maintaining?
+
+If the team changes only the website, budget for the extra work of keeping a separate mobile screen in sync. If the mobile experience needs a different interaction, count the value of that difference too. For a Lovable project already moving to Claude Code, include the time to [keep the same production domain](https://blog.despia.com/move-off-lovable).
+
+Check the [Despia plan](https://despia.com/) against your next three releases. Count native builds separately from edits to the hosted Lovable interface.
+
+*US dollar pricing checked December 26, 2026. Taxes excluded.*
