@@ -1,7 +1,7 @@
 ---
-title: "Google Play Version Code Already Used: The Fix"
-seoTitle: "Google Play Version Code Already Used: The Fix"
-seoDescription: "Google Play says your version code has already been used because Despia already uploaded the build. Here is where to find it and what not to do."
+title: "Google Play Version Code Already Used? Fix the Upload"
+seoTitle: "Google Play Version Code Already Used? Fix the Upload"
+seoDescription: "Fix the Google Play version code already used error. Find the uploaded bundle, reuse a tested release or generate a new build with a higher code."
 datePublished: 2026-07-06T11:28:26.725Z
 cuid: cmr94zkgh000109ko1fgl2gkm
 slug: google-play-version-code-already-used-the-fix
@@ -10,68 +10,41 @@ tags: android-app-development, android, android-studio, playstore, playconsole, 
 
 ---
 
-You finished a build, grabbed the AAB, opened Play Console to upload it, and got stopped with "Version code has already been used. Please use a different version code." The number itself also looks oddly high, and there is no field anywhere in Despia to change it. If you are using Despia automatic Android deployment, this usually means the build is already in Play Console. The version code is taken because Despia already uploaded that AAB to the Internal testing track, so the fix is to find that release, not to upload the same file again.
+If Google Play says “Version code 1 has already been used. Try another version code,” first check whether the bundle you want is already in Play Console. If it is, you may be able to select that upload for your release. If the app changed, build a new bundle with a higher version code.
 
-This post explains what the version code is, why Despia sets it instead of you, and where your release actually is when Play tells you the code is taken.
+Changing the filename or the version name customers see won’t change the integer inside the Android App Bundle.
 
-## The version code is not yours to set, and that is deliberate
+## Where do I find the version code Google Play already has?
 
-Every Android build carries a version code: a single integer that Google Play uses to tell releases apart. The one hard rule is that it has to increase on every upload and can never go down. Play uses it purely to order your releases, so once a number is used, it is spent for good.
+Open the correct app in Play Console. Check App bundle explorer and the releases on your testing tracks. A version can be present in internal testing even when the production page is empty.
 
-Despia generates and increments this number for you on every build. That is why there is no input for it in the dashboard. It is not a setting that got hidden, it is a value the build system owns so you cannot accidentally ship a code lower than the one already live, which is the mistake that gets uploads rejected.
+Record the application ID, version code, version name and upload time. Compare them with your build history. The same display name can refer to several builds.
 
-If the number looks large, that is fine. Play only cares that it keeps climbing, not what it starts at. The ceiling is 2,100,000,000, so a seven-figure code is nowhere near a limit you need to think about. You cannot lower it, and you do not need to.
+| What you find | What to do |
+| --- | --- |
+| The exact tested bundle is in the library | When creating an eligible release, choose **Add from library** and select the existing version. |
+| The intended release is already on a testing track | Check whether you can promote it to the intended track. Confirm eligibility and review the selected bundle before rollout. |
+| The code belongs to an older build with different contents | Generate a new signed build with a higher unused code. |
+| You can’t find the code | Check the developer account, package name, track and your access before changing the app configuration. |
 
-## Why the manual upload fails
+Google documents both [adding an existing bundle to a release](https://support.google.com/googleplay/android-developer/answer/9859348?hl=en) and [Android versioning](https://developer.android.com/studio/publish/versioning).
 
-Despia uploads the AAB to Play Console automatically as part of the build. By the time you open the console to drag the file in yourself, that version is already sitting on the track. "Already been used" is not a failure. It is Play telling you the build you are holding is the same one it already has.
+## Why did this happen after a Despia build?
 
-The instinct here is usually to bump the number and rebuild to get a fresh code. Do not. It wastes a build, and it does not change anything, because the next build will auto-upload in exactly the same way and you will land on the same screen with a higher number. The file is already where it needs to be. The work now is finding it, not re-sending it.
+If you configured [automatic Android deployment in Despia](https://setup.despia.com/deployment/google-android/automatic), check **Internal testing** before manually uploading a downloaded AAB. A successful automated upload may already have registered that version code.
 
-## Look on Internal testing, not Production
+If the delivery log reports a permission error, check the configured service account’s access to this app and testing track. A permissions error alone doesn’t establish that the upload succeeded.
 
-Despia always deploys to the Internal testing track. That is where your build is. If you are looking at Production and it reads empty, nothing failed, the build is sitting on Internal testing with the version code already claimed there.
+## Can two releases have the same version name?
 
-This is the single most common reason people think the upload never happened. They open Production, see nothing, and rebuild. Before you touch anything, open the Internal testing track and look there first.
+Yes. Suppose your production release shows version name 2.4 and code 41. Internal testing has version name 2.4 and code 42.
 
-## Where your build actually is
+* If code 42 is the exact build you tested and want to ship, select that existing build where eligible.
+* If you fixed a native bug after testing 42, you need a new build. Code 43 would work in this example if 42 is the highest used code and 43 is available.
+* If you maintain your own Gradle build, update `versionCode` in the configuration that produces the release. Check for any CI override. If a managed service assigns the number, check the resulting artifact before uploading.
 
-Despia uploads and releases the build on Internal testing for you, so on that track it is usually already available or still going through Google's processing. You will land on one of these:
+## How do I confirm the fix?
 
-| What Play Console shows | What it means | What to do |
-| --- | --- | --- |
-| Available on Internal testing | Despia uploaded and released it | Nothing, it is on the track |
-| In review or processing | Uploaded, Google is still checking it | Wait for it to clear |
+Open the release summary and match the code to the bundle you intended to distribute. Install the release using an eligible tester account and verify the change on the phone. If the release is accepted but production access is unavailable, check the separate [Google Play closed testing requirements](https://blog.despia.com/12-testers-for-14-days-passing-google-play-s-gate).
 
-To find it:
-
-1.  Open Play Console and select the app.
-    
-2.  Under Release in the left sidebar, open Testing, then Internal testing.
-    
-3.  Open the Releases tab. Your build is listed there with the version code from the error.
-    
-
-The full Android submission flow, including how automatic deployment behaves per track, is documented at [setup.despia.com/deployment/google-android/automatic](https://setup.despia.com/deployment/google-android/automatic).
-
-## Auto-release versus manual promotion
-
-Despia uploads and releases the build to Internal testing on every build. That part is automatic and it is always Internal testing. Getting from there to a public track, Closed testing, Open testing, or Production, is your step. You promote the existing release up through the tracks in Play Console, you do not upload the file again to do it.
-
-The distinction that matters: the upload is always automatic and always lands on Internal testing. Taking it public is the part that is yours. If you are staring at a version code error, the correct move is to open Internal testing and promote the release that is already there, not to send the AAB again.
-
-## What you never have to do
-
-Three things people try that are not needed and can cost you time:
-
-Set or edit a version code by hand. Despia owns that number and increments it every build. There is no field for it because there is no reason for you to touch it.
-
-Rebuild to get a higher code. The code is already correct and already higher than the last one. Rebuilding just uploads another version and moves the problem forward.
-
-Upload the AAB yourself. It is already on Internal testing before you open the console. Your job is to find that release and promote it to whichever track you want it on.
-
-## Get it on the stores
-
-Take the app you already built and ship it to iOS and Android without a CLI or a Mac. Code signing, version management, and store submission run for you, so a version code error is a question of where the release is, not whether it uploaded.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+For a hosted web app, [configure Android delivery in Despia](https://despia.com/) and choose one upload workflow so your team knows which release to check.
