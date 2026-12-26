@@ -49,7 +49,7 @@ If your v0 project uses the Next.js App Router, keep this in the Client Componen
 
 ## Connect the reader to your existing interface
 
-Register this callback before the buttons become available.
+Register this callback in the browser after the component mounts and before the buttons become available. A Next.js Client Component can still render on the server, where window is unavailable. This diagnostic callback only logs the event type.
 
 ```javascript
 window.onNFCEvent = event => {
@@ -82,12 +82,25 @@ Open the web preview with no native app running. Waiting a few seconds should ne
 
 Once the native capability is installed, you can revise the layout and publish through Vercel without generating a new binary for every visual change.
 
+## Does the scan still work after changing pages?
+
+Start on a different screen and navigate to the scanner without reloading the app. Read a tag, leave the screen and return through the bottom navigation. Read a second tag with different content.
+
+If the event appears in the console but the old screen updates, check which component owns the global callback. Assigning a second handler to the same window property replaces the first. Give the active scanner one owner and, when it unmounts, clear the handler only if it still owns it.
+
 ## How can I check the change v0 generated?
 
 Review the diff around the button and the route that contains it. The reader belongs in the tap handler. The scan result belongs in the callback. Ask v0 to show exactly where each is registered. Then check that publishing a preview hasn’t changed the production URL your native build loads.
+
+## What if the tag contains a link?
+
+Display the destination before opening it. Treat the contents as untrusted input and only allow destinations your app supports. If the customer needs to send a public link to someone else, use the [v0 share sheet example](https://blog.despia.com/v0-native-share-sheet-nextjs).
 
 ## Turn your v0 project into a mobile app
 
 If you only have a v0 preview, [choose a stable production URL for your build](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) before testing the scanner on a phone.
 
 [Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/).
+
+
+For the complete build process, follow [the v0 mobile app guide](https://blog.despia.com/v0-web-app-to-ios-android).
