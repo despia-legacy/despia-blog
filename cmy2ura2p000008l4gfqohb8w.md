@@ -80,6 +80,8 @@ We ran the client snippets with Node.js 24.12.0 and despia-native 1.0.28 in an i
 
 The negative test matters. You can have a correct command and still lose the result if the app isn’t listening. Changing the user agent in a test doesn’t equip a browser with NFC hardware.
 
+Give the next person who runs the test two separate results. Record the callback payload that passed in the browser and leave the physical scan marked untested until someone reads a real tag. If you switch coding tools, put that distinction in [the project’s AGENTS.md](https://blog.despia.com/agents-md-mobile-app-claude-code-cursor-codex) so an automated pass doesn’t become a hardware claim.
+
 ## What’s left to verify on iPhone and Android?
 
 For iOS, enable **NFC Tag Reading** on the primary App ID in Apple Developer. Enable **App → Addons → NFC** in Despia and install a fresh build on each NFC-capable phone. Check that the build loads the deployment containing your changes.
