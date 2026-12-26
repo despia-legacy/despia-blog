@@ -81,6 +81,8 @@ if (isDespia) despia('successhaptic://')
 
 Keep the visible confirmation for everyone. Deploy the updated web project, then try one successful save and one failed save. Only the successful one should request feedback. On React, you can also [check for duplicate requests before testing on a phone](https://blog.despia.com/react-mobile-app-haptics-cursor-codex).
 
+If you need to reach a screen before the main interface has opened, [connect an app icon shortcut to a global function](https://blog.despia.com/codex-mobile-app-icon-shortcuts). Ask Codex to check that the destination works after a cold start. A menu item can work in an open app and still fail if its handler lives inside a page that hasn’t loaded yet.
+
 ## When do I need a new build?
 
 For a hosted app, a label change can reach customers through a web deployment. Adding a native capability that the installed build lacks requires a [new mobile build](https://setup.despia.com/editor/publishing-an-update). Record the web deployment and the installed build number separately. When someone reports an old screen, those two details tell you where to start looking.
