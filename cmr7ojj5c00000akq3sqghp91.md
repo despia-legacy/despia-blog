@@ -12,51 +12,11 @@ tags: mobileapp, revenuecat, base44
 
 Want to sell subscriptions in a Base44 mobile app without maintaining a copy of every purchase? With Despia and RevenueCat, you can display the current plan in your Base44 project and verify paid requests in a backend function. This uses the Despia build, separate from Base44’s own iOS purchase integration.
 
-## The two questions, and why neither needs a webhook
+## Does the Base44 record belong to the subscriber?
 
-For on-demand access, separate the two decisions below. If a plan change must trigger work while the app is closed, consider [server-side webhooks](https://setup.despia.com/best-practices/backend/revenuecat/webhooks).
+Create two test accounts with different plans. Run the same protected Base44 action from both accounts after a fresh sign-in. The paid account should succeed. The free account should still be denied even if the screen has a stale badge.
 
-*   What should the app show this user. A display decision the device can answer on its own.
-    
-*   Should the server run this protected action. A trust decision only the server can make safely.
-    
-
-Use customer state for display and verify authorization on the server.
-
-## Build the paywall in RevenueCat, then add the keys in Despia
-
-Before any gating works, the products and the paywall live in RevenueCat, and Despia turns the integration on at build time. This is a one-time setup.
-
-In RevenueCat at app.revenuecat.com:
-
-1.  Create a project. It is free until you cross a monthly revenue threshold, so it never blocks a Base44 build in progress.
-    
-2.  Add an App Store app under Project settings, Apps, with your iOS bundle id and an App Store Connect API key that has App Manager access, plus an in-app purchase key.
-    
-3.  Add a Play Store app the same way, using the same package name as the bundle id and your Google Play service account JSON.
-    
-4.  Create your entitlements, one per unlock such as `premium`, then import your store products and attach each one to its entitlement.
-    
-5.  Group the products into an offering, say a `default` offering with a monthly and an annual package, and design the paywall against it in RevenueCat's paywall editor. Layout and pricing copy are set there, not in your app.
-    
-6.  Copy the iOS and Android public SDK keys from Project settings, API keys.
-    
-
-Then in the Despia Editor, open App, Settings, Integrations, RevenueCat, and paste both keys exactly. Trigger a fresh build afterwards. The RevenueCat SDK compiles into the binary, so it cannot arrive over the air, and until you rebuild the integration stays dormant even with the keys saved: purchases fail quietly and entitlement checks return nothing.
-
-With the build done, install the SDK with `npm install despia-native` and open that paywall from your web layer:
-
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
-}
-```
-
-Use RevenueCat's native paywall rather than building one in Base44. It renders each user's price in their own currency, ships as conversion-focused templates, and can be restyled from the RevenueCat dashboard without another build. If you have a reason to run a custom purchase flow instead, the [reference](https://setup.despia.com/payments/revenuecat/reference) covers the alternatives.
+Start with [RevenueCat products, offerings and SDK setup](https://blog.despia.com/revenuecat-without-webhooks-restore-and-a-server-check). The Base44 client needs the SDK import before the customer request.
 
 ## Check the Base44 account behind a subscription
 
@@ -78,12 +38,10 @@ Try a protected Base44 action as a second account after restoring the first acco
 
 In the Base44 backend function, derive the customer from the authenticated caller. Look up the active grant before returning paid data. Test a signed-out request, an expired plan and a valid subscriber separately.
 
-## What you trade away
+Record the account, the action and the result for three runs. A subscriber can complete the operation. A free user sees the upgrade option. If the billing provider is unavailable, show a retry and leave the protected record unchanged. Check the record itself after every run.
 
-Skipping webhooks costs you the instant push. A cancellation will not cut a live session on the same second or auto-send a lapse email; you learn about it at the user's next check, which is usually their next request anyway. If you later need true real-time behaviour, add a webhook then as an extra layer. It is never the thing to debug before your first paying user.
+## What happens while the app is closed?
 
-## Ship your Base44 app to the stores
+If a Base44 record drives a scheduled report, decide how the job will verify eligibility when nobody has opened the app. A check that only runs in the client can’t update that record while the app is closed.
 
-Your Base44 app runs as a real iOS and Android binary through Despia, with native purchases one call away and no native project to maintain.
-
-[Read the full RevenueCat setup guide at setup.despia.com](https://setup.despia.com/payments/revenuecat/introduction)
+Use the published Base44 URL to [test both accounts in Despia](https://despia.com/).
