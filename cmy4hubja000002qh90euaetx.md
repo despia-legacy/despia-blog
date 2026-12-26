@@ -55,6 +55,8 @@ If you’re still deciding how to distribute the app, [create a Despia project](
 
 Keep any Claude-specific instructions alongside the import. Check your project instructions setting if you already load both files.
 
+If you use Grok Build Apps, add the intended audience to the shared instructions. For example, “Customers should reach our own login without a workspace account. Ask before changing hosting visibility.” Use the [first-screen test for Grok Build mobile apps](https://blog.despia.com/grok-build-mobile-app-ios-android) to check the published result from a fresh session.
+
 ## Will a teammate receive the same instructions?
 
 Run these read-only checks from the repository root in a project with an existing commit.
