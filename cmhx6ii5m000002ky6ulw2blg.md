@@ -65,6 +65,8 @@ Ask for a read-only review before handing over the first edit.
 
 Compare the response with the source. If the assistant points to a button click but can’t find the successful save, fix the instructions before asking it to add feedback. A failed request should never feel like a successful save.
 
+Do you also open the exported project in Cursor or Codex? Keep the shared mobile requirements in one place. If your project already has a CLAUDE.md, check which instructions Claude Code loads before moving anything. This [cross-tool setup and Git check](https://blog.despia.com/agents-md-mobile-app-claude-code-cursor-codex) catches an easy mistake where the import reaches your teammate but the file it points to stays on your laptop.
+
 ## What belongs in the release checklist?
 
 Have someone open the same test account in a browser and on a phone. Save a change, then reload the record on the other device. Repeat with a failed save. Verify both the stored value and what each screen told the customer.
