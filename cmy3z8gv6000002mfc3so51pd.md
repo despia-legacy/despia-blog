@@ -90,6 +90,63 @@ NODE
 
 Our one-page fixture printed `/index.html 13 files verified`. Your count will vary. The CLI in our test printed `Included undefined assets` even though the JSON contained 13 paths. Reading the file resolved that ambiguity.
 
+## Show which files actually reached your host
+
+A passing filesystem check proves the files existed before deployment. Use the browser to catch a second class of mistakes, such as a host that sends your HTML shell for a missing JavaScript file.
+
+This shortened illustration shows the two fields used below. Keep the full generated manifest in production. Your generated filenames will differ.
+
+```json
+{
+  "entry": "/index.html",
+  "assets": ["/index.html", "/_app/immutable/entry/start.example.js"]
+}
+```
+
+`manifest.entry` selects the startup file. `manifest.assets[1]` selects the second path, a string. Using `manifest.assets[1].url` here would return `undefined`.
+
+For a root-level deployment, put this temporary Svelte 5 page at `src/routes/check-assets/+page.svelte` in a preview build. Run your build and manifest steps again. The button makes a small sample of requests only when you tap it.
+
+```svelte
+<script>
+  let rows = $state([])
+  let message = $state('')
+  let busy = $state(false)
+
+  async function check() {
+    busy = true
+    rows = []
+    message = 'Checking files…'
+    try {
+      const result = await fetch('/despia/local.json', { cache: 'no-store' })
+      if (!result.ok) throw Error('Manifest HTTP ' + result.status)
+      const manifest = await result.json()
+      if (!Array.isArray(manifest.assets)) throw Error('Missing assets')
+      for (const path of manifest.assets.slice(0, 5)) {
+        const file = await fetch(path, { cache: 'no-store' })
+        rows.push({ path, status: file.status,
+          type: file.headers.get('content-type') })
+      }
+      message = 'Checked ' + rows.length + ' files'
+    } catch (error) {
+      message = String(error)
+    } finally {
+      busy = false
+    }
+  }
+</script>
+
+<button onclick={check} disabled={busy}>Check deployed files</button>
+<p role="status">{message}</p>
+<ul>
+  {#each rows as row}
+    <li>{row.path} — {row.status} — {row.type}</li>
+  {/each}
+</ul>
+```
+
+If a script row says `200 — text/html`, open its URL and inspect the body. Check the deploy directory and fallback rules before regenerating the manifest. Run this in a fresh browser without an active service worker for that host. The page measures the HTTP deployment. It cannot prove that the installed app has downloaded the files.
+
 ## What should I test on the phone?
 
 Publish the contents of the output directory. Open `/despia/local.json` on the same origin your Despia build uses. A host can return a fallback HTML page with a successful HTTP status, so check that the response is JSON and open one of the listed JavaScript paths.
