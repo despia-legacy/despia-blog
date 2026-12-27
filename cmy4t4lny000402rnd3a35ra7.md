@@ -39,6 +39,76 @@ if (isDespia) despia('fileviewer://?src=' + encodeURIComponent(url))
 
 Pass the original URL to `encodeURIComponent` once. In our simulated bridge test the decoded `src` retained both query parameters. Passing the same URL unencoded caused `lang` to become a separate command parameter.
 
+## Connect a list of private reports without shipping the links in the page
+
+Your Server Component should pass only the signed-in customer’s report titles and identifiers. Here’s sample data for a test page.
+
+```json
+[
+  { "id": "report-42", "title": "April statement" },
+  { "id": "report-43", "title": "May statement" }
+]
+```
+
+When the customer taps the second row, the client asks your server for `/api/reports/report-43/preview`. Have that endpoint check the session, verify access to this exact document and send a non-cacheable JSON response. The sample URL below is fictional.
+
+```json
+{ "url": "https://files.example.com/report-43.pdf?expires=123&signature=example" }
+```
+
+`reports[1].id` identifies the record. `result.url` is the short-lived address returned after access is checked. Don’t put that address into the initial list or print it in an error message.
+
+Save this as `app/reports/Reports.jsx`. It replaces the short example above. Change the endpoint, signed download host and ordinary browser viewer route to match your app.
+
+```jsx
+'use client'
+import { useEffect, useState } from 'react'
+
+export default function Reports({ reports }) {
+  const [native, setNative] = useState(false)
+  const [loading, setLoading] = useState(null)
+  const [message, setMessage] = useState('')
+  useEffect(() => { setNative(/despia/i.test(navigator.userAgent)) }, [])
+
+  async function preview(report) {
+    if (!native || loading !== null) return
+    setLoading(report.id)
+    setMessage('Requesting access…')
+    try {
+      const id = encodeURIComponent(report.id)
+      const response = await fetch('/api/reports/' + id + '/preview', { cache: 'no-store' })
+      if (!response.ok) throw new Error('Unavailable')
+      const result = await response.json()
+      const file = new URL(result.url)
+      if (file.origin !== 'https://files.example.com') throw new Error('Unexpected file host')
+      const { default: despia } = await import('despia-native')
+      despia('fileviewer://?src=' + encodeURIComponent(result.url))
+      setMessage('Preview requested. If it doesn’t open, request a new link.')
+    } catch {
+      setMessage('Could not prepare the preview. Check your account and try again.')
+    } finally {
+      setLoading(null)
+    }
+  }
+
+  return <section>
+    <h1>My statements</h1>
+    {!reports.length && <p>No statements available.</p>}
+    <ul>{reports.map(report => <li key={report.id}>
+      {native ? <button type="button" disabled={loading !== null}
+        onClick={() => preview(report)}>
+        {loading === report.id ? 'Preparing…' : report.title}
+      </button> : <a href={'/reports/' + encodeURIComponent(report.id)}>{report.title}</a>}
+    </li>)}</ul>
+    <p role="status">{message}</p>
+  </section>
+}
+```
+
+Render `<Reports reports={reports} />` from your server page. Use the first JSON array for a layout preview and real authorized data for the device test. The sample requires an existing signing endpoint. The client cannot issue its own trusted download URL.
+
+A retry makes another request for a fresh address. The catch block handles preparing the link and calling the SDK. It cannot see the native downloader’s HTTP response. When testing an expired link, check the file service’s status without recording the signed query string.
+
 ## How to find a failed download
 
 Use a disposable test document. Open a fresh link without your normal browser session and inspect the final response in the Network panel. Expect the PDF and an appropriate content type. If you reach a login page, check which URL the button received. If a newly issued link works but yesterday’s fails, request one when the customer taps.
