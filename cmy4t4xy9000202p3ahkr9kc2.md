@@ -44,6 +44,70 @@ if (isDespia) despia('scanningmode://off')
 
 Keep `isDespia` accessible to both handlers. In a framework, put the exit call in the screen’s cleanup path as well as handling any case where a modal hides without unmounting.
 
+## Build a QR dialog that releases brightness on dismissal
+
+Here’s an example for a plain HTML WebView app. It uses a native HTML dialog, so dismissing with the close control and canceling the dialog both lead to the same `close` listener. Provide a test QR image at `/sample-pass.png`. Don’t put a real membership pass in your public files.
+
+```html
+<button id="show-pass" type="button">Show membership code</button>
+<dialog id="pass" aria-labelledby="pass-title">
+  <h2 id="pass-title">Membership code</h2>
+  <img id="code" alt="Sample membership code" width="280" height="280">
+  <p id="feedback" role="status"></p>
+  <form method="dialog"><button>Close code</button></form>
+</dialog>
+<style>
+  #pass { border: 0; border-radius: 20px; padding: 24px; background: white; color: #161616; }
+  #code { display: block; width: min(70vw, 280px); height: auto; }
+  #pass::backdrop { background: rgb(0 0 0 / 60%); }
+</style>
+```
+
+Put the following in the browser module with the SDK import above. Use it instead of the isolated commands. It assumes the dialog is the only owner of scanning mode.
+
+```javascript
+const native = /despia/i.test(navigator.userAgent)
+const dialog = document.querySelector('#pass')
+const image = document.querySelector('#code')
+const feedback = document.querySelector('#feedback')
+let ready = false
+let bright = false
+
+function updateDisplay() {
+  const wanted = dialog.open && ready && !document.hidden
+  if (wanted === bright) return
+  bright = wanted
+  if (native) despia(wanted ? 'scanningmode://on' : 'scanningmode://off')
+}
+image.onload = () => {
+  ready = true
+  feedback.textContent = 'Hold the code under the reader.'
+  updateDisplay()
+}
+image.onerror = () => {
+  ready = false
+  feedback.textContent = 'Code unavailable. Close and try again.'
+  updateDisplay()
+}
+document.querySelector('#show-pass').onclick = () => {
+  ready = false
+  feedback.textContent = 'Loading code…'
+  dialog.showModal()
+  image.src = '/sample-pass.png'
+}
+dialog.addEventListener('close', updateDisplay)
+document.addEventListener('visibilitychange', updateDisplay)
+window.addEventListener('pagehide', () => {
+  ready = false
+  updateDisplay()
+  if (dialog.open) dialog.close()
+})
+```
+
+The three conditions answer different questions. `dialog.open` tells you whether the pass is visible in this interface. `ready` confirms the image loaded. `document.hidden` describes the current document’s visibility. If someone closes the dialog while the image is loading, the late load event won’t brighten the next screen.
+
+Try a broken image path in staging. Expect an error message with no brightness change. Restore the image and open the dialog. Now test the close button and the system dismissal gesture. If a client router removes the dialog without closing it, call `dialog.close()` and `updateDisplay()` in the route’s teardown before removing the element. A single-page route change may never trigger `pagehide`.
+
 ## Why does the rest of my app stay bright?
 
 A close button covers one way out. A swipe, back navigation or automatic redirect can skip that button. Check each route out of the screen.
