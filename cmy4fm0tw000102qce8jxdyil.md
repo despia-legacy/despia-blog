@@ -25,7 +25,7 @@ Keep this short release record with your project.
 
 | Item | Example | What it identifies |
 | --- | --- | --- |
-| Web origin | https://app.example.com | The site loaded by the app |
+| Web origin | <https://app.example.com> | The site loaded by the app |
 | Android package | com.example.reader | The app in Google Play |
 | Version name | 1.2.0 | The version customers see |
 | Version code | 42 | The Android release number |
@@ -37,6 +37,59 @@ Use your own values. If Play already received code 42, give the next build a hig
 Set the production URL, upload the required icons and configure any native integrations in Despia. Generate the signed Android App Bundle for Play. An APK installed directly on your phone doesn’t exercise Play distribution.
 
 Use internal testing for a small installation check. If yours is a **personal developer account created after November 13, 2023**, check [Google’s production access requirements](https://support.google.com/googleplay/android-developer/answer/14151465). Google requires at least 12 testers opted in to a closed test continuously for 14 days before you apply for production access. Internal testing alone won’t satisfy that requirement.
+
+## Check the Android version that Play actually installed
+
+For a test phone you control, use Android Studio’s Platform Tools with a device already authorized for development. The command below reads the installed package record. It doesn’t install an APK or change the testing track. Replace the package name with the one you registered. This example uses a macOS or Linux terminal with one connected test device.
+
+```bash
+adb shell dumpsys package com.example.reader | grep -E 'versionCode=|versionName='
+```
+
+A shortened example of the two values you’re looking for is shown here. Your Android version may print additional fields.
+
+```text
+versionCode=42
+versionName=1.2.0
+```
+
+If the tester was supposed to get 43 but the phone still reports 42, verify the release is available on the intended track and the Google account on that phone has joined it. Changing the v0 page won’t change either package field.
+
+## Show the web release beside your test task
+
+Give your tester a second identifier for the hosted page. In a Next.js App Router project create `app/release-test/page.jsx`. This page uses a public release label you control. Change it in the next test deployment. It deliberately doesn’t claim to read Android’s version code from the server.
+
+```jsx
+const release = {
+  web: 'catalog-b',
+  checks: [
+    { id: 'login', label: 'Sign in with the test account' },
+    { id: 'order', label: 'Open the saved sample order' },
+    { id: 'back', label: 'Return to the list with Android Back' }
+  ]
+}
+
+export default function ReleaseTest() {
+  return <main>
+    <h1>Android test · {release.web}</h1>
+    <ol>{release.checks.map(check => <li key={check.id}>
+      {check.label}
+    </li>)}</ol>
+  </main>
+}
+```
+
+`release.web` identifies the page the tester is seeing. `release.checks[1].label` is the second task. Add a link to this page inside your staging interface so the test runs in the installed app. Keep the original install and record both values before and after each change.
+
+```json
+[
+  { "stage": "baseline", "versionCode": 42, "web": "catalog-a" },
+  { "stage": "website updated", "versionCode": 42, "web": "catalog-b" },
+  { "stage": "Play update installed", "versionCode": 43, "web": "catalog-b" }
+]
+```
+
+This is an example test log. The middle row is the important one. If it shows A when the public staging address shows B, check the configured domain, redirects and caching. If the final row still shows 42, troubleshoot Play distribution. If both values match but the saved order is missing, investigate the signed-in account and API environment instead of uploading another AAB.
 
 ## Test an upgrade before rollout
 
