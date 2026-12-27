@@ -36,11 +36,52 @@ In the Despia Editor, enable **NFC** under **App → Addons**. Generate fresh bu
 
 Register this callback once in a [Custom JavaScript action](https://docs.weweb.io/workflows/actions/custom-javascript.html) that runs when your page initializes, before the user can start a scan.
 
-```javascript
-window.onNFCEvent = event => {
-  console.log(event.type)
+First add an empty container to the WeWeb page with the HTML ID `tag-result`. Reserve the inside of that element for this example. Place your Scan and Write buttons outside it. We’ll generate a small result card there so you can check the values before connecting a database workflow.
+
+A sample read event for a bin label looks like this.
+
+```json
+{
+  "type": "read",
+  "id": "04AB12",
+  "data": "BIN-27"
 }
 ```
+
+The browser receives one object. Read the tag content with `event.data` and its identifier with `event.id`. The callback runs later, so returning a value from this function won't supply a result to the original click action.
+
+```js
+window.onNFCEvent = event => {
+  const target = document.getElementById('tag-result')
+  if (!target) return
+  target.replaceChildren()
+  const status = document.createElement('p')
+  target.append(status)
+
+  if (event.type === 'read') {
+    status.textContent = 'Check this bin before continuing'
+    const details = document.createElement('dl')
+    for (const [label, key] of [['Bin', 'data'], ['Tag ID', 'id']]) {
+      const term = document.createElement('dt')
+      const value = document.createElement('dd')
+      term.textContent = label
+      value.textContent = event[key] || 'Unavailable'
+      details.append(term, value)
+    }
+    target.append(details)
+  } else if (event.type === 'dismissed') {
+    status.textContent = 'Cancelled. No bin selected.'
+  } else if (event.type === 'write') {
+    status.textContent = 'Written. Read the tag again to check it.'
+  } else if (event.type === 'error') {
+    status.textContent = 'Could not scan: ' + event.error
+  }
+}
+```
+
+Inside the loop, `event[key]` becomes `event['data']` on the first pass and `event['id']` on the second. `event.key` would search for a field literally called “key”. You should see Bin paired with BIN-27 and Tag ID paired with 04AB12.
+
+Try a second scan, then cancel it. The previous bin should disappear. This card is a visual preview only. If you need a WeWeb variable, update it when the read arrives and clear it at the start of the next attempt. Avoid binding WeWeb content inside this manually updated container.
 
 Next, open the Scan button’s click workflow. Add a Custom JavaScript action containing these lines.
 
