@@ -57,6 +57,60 @@ const hasContactRecords = despia.contactsReadAvailable === true
 
 Use that value to decide whether to offer the native option. Keep the existing web experience available on older builds. When a feature requires a native update, distribute the binary first and then enable the interface for versions that support it.
 
+## What should I verify before rolling out a Lovable update?
+
+Open the updated page on the oldest installed version you still support. Try the action that depends on the newest native feature. If the control is hidden, check that the fallback still completes the task. If your deployment also changes domains, use the [hosting migration checklist](https://blog.despia.com/move-off-lovable) before switching traffic.
+
+## Show which Lovable release the phone actually loaded
+
+When a customer sends a screenshot of an old button, you need two pieces of evidence. Which JavaScript bundle drew the screen? Which release does the deployment currently advertise? A version label fetched from the server alone can report the newest version even while an older bundle draws the interface.
+
+For a root-hosted Vite project, put `release.json` in `public`. Use your own unique release ID for each deployment. Keep it public and leave credentials and user data out.
+
+```json
+{ "release": "web-104" }
+```
+
+Save this component as `ReleaseCheck.jsx` and render it in a support screen. Set the constant and the JSON value together for each build. In production, have the build process generate both from the same revision to avoid mistakes.
+
+```jsx
+import { useState } from 'react'
+
+const bundled = 'web-104'
+
+export default function ReleaseCheck() {
+  const [remote, setRemote] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function check() {
+    setBusy(true)
+    setRemote(null)
+    setError('')
+    try {
+      const response = await fetch('/release.json', { cache: 'no-store' })
+      if (!response.ok) throw Error('HTTP ' + response.status)
+      const data = await response.json()
+      if (typeof data.release !== 'string' || !data.release) {
+        throw Error('Missing release ID')
+      }
+      setRemote(data.release)
+    } catch {
+      setError('Could not check the deployment')
+    } finally { setBusy(false) }
+  }
+  return <section>
+    <p>Running web bundle: {bundled}</p>
+    <button type="button" disabled={busy} onClick={check}>Check release</button>
+    <p role="status">{error || (remote &&
+      (remote === bundled ? 'Versions match' : 'Deployment reports ' + remote))}</p>
+  </section>
+}
+```
+
+Leave web-104 open on a test phone. Publish web-105 with both values changed, then tap Check release in the old screen. If `data.release` says web-105 while the bundle still says web-104, the open document hasn't switched bundles. Save any work before reloading. If both show web-104, compare the exact configured URL against a fresh browser request. A service worker or CDN can still affect the response despite the browser cache option.
+
+These IDs describe your web deployment only. You still need to test native capability availability on an older installed binary. A matching web version cannot show whether someone has installed the latest native add-on.
+
 ## Keep publishing from Lovable
 
 [Read how Despia handles OTA updates](https://setup.despia.com/best-practices/updates/overview) or [connect your Lovable app to Despia](https://despia.com/). You can keep one web project for your website and your installed mobile apps.
