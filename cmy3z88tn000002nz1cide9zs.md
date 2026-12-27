@@ -63,6 +63,47 @@ git diff -- apps/web/package.json apps/admin/package.json package.json package-l
 
 Our web package reported `"web": "^1.0.28"`. The admin package stayed unchanged. Review the root declaration separately because another package may still depend on it. Before deploying, run the same install and build that your host uses in a fresh checkout.
 
+## Make the dependency check part of the build
+
+Consider this reduced `apps/web/package.json` before the install. The customer app imports Despia, but this file has no dependency declaration for it.
+
+```json
+{
+  "name": "customer-web",
+  "private": true,
+  "scripts": { "build": "vite build" },
+  "dependencies": {}
+}
+```
+
+After installing, look inside `dependencies` for the version range NPM wrote. Read it as `pkg.dependencies["despia-native"]`. With dot notation the hyphen would be interpreted as subtraction. Don't copy an arbitrary version from another project.
+
+Save the following as `check-mobile.mjs` at the root beside `apps`. Run `node check-mobile.mjs` from that directory before your web build. It reads each manifest directly, so a package installed elsewhere cannot make this check pass.
+
+```js
+import { readFileSync } from 'node:fs'
+
+const rows = []
+for (const path of ['.', 'apps/web', 'apps/admin']) {
+  const pkg = JSON.parse(readFileSync(path + '/package.json', 'utf8'))
+  const direct = pkg.dependencies?.['despia-native']
+  const dev = pkg.devDependencies?.['despia-native']
+  rows.push({ path, name: pkg.name, direct: direct ?? '—', dev: dev ?? '—' })
+  if (path === 'apps/web' && !direct) process.exitCode = 1
+}
+console.table(rows)
+```
+
+Adjust the list to match your repository. This example expects the web client to own the runtime dependency. A separate shared library that imports Despia may need its own declaration under your workspace policy.
+
+| What the table shows | What to check next |
+| --- | --- |
+| Only the root has a direct entry | Run the workspace install and inspect its diff. |
+| Web has only a development entry | Check whether deployment omits development packages. |
+| Web has a direct entry but deployment fails | Check the lockfile, install directory and actual build logs. |
+
+A passing check verifies the declaration. Follow it with `npm run build -w apps/web` and a deployment preview. That second step catches an invalid version, a broken import or a build configuration problem the table cannot see.
+
 ## Add native feedback to the existing Save action
 
 In the client module that owns the action, import the SDK once.
@@ -79,6 +120,8 @@ if (isDespia) despia('successhaptic://')
 ```
 
 Keep the visible confirmation for browser users and people who disable haptics. Try a failed save too. It should never reach the [success feedback command](https://setup.despia.com/native-features/haptic-feedback).
+
+After Claude Code changes the handler, ask it to run the [React haptic command test](https://blog.despia.com/react-mobile-app-haptics-cursor-codex) against a test page. Check the browser count and the simulated app count separately. If the import resolves but the simulated count is two, inspect the form and button handlers before changing workspace dependencies.
 
 We tested package resolution locally. Check physical feedback separately in an installed build on a supported device. If the browser build fails before the page loads, fix the dependency first. A runtime check cannot rescue an import the build tool cannot resolve.
 
