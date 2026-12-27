@@ -104,6 +104,69 @@ We ran a production React 19.3.1 fixture with Playwright and the actual Despia N
 
 The 250 ms window caught both queued commands in this fixture. A delayed retry outside that window needs a longer observation tied to your own workflow. If you see zero calls in both runs, check the client bundle and whether your Save action reached its success branch.
 
+## Connect the haptic to a confirmed React save
+
+Here’s a complete client component for a preference screen. The example assumes your own `PUT /api/preferences` endpoint accepts a JSON object with a `digest` field. A successful save must return the persisted option in this shape.
+
+```json
+{ "saved": true, "preferences": { "digest": "weekly" } }
+```
+
+The server owns that response. Despia supplies the feedback command. If your endpoint returns 204, change the success check to match that contract before using the example.
+
+```jsx
+'use client'
+import { useState } from 'react'
+import despia from 'despia-native'
+
+export default function Digest() {
+  const [digest, setDigest] = useState('weekly')
+  const [state, setState] = useState('idle')
+  const pending = state === 'pending'
+
+  async function submit(event) {
+    event.preventDefault()
+    if (pending || state === 'saved') return
+    setState('pending')
+    try {
+      const result = await fetch('/api/preferences', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ digest })
+      })
+      if (!result.ok) throw Error('Request failed')
+      const data = await result.json()
+      if (data.saved !== true || data.preferences?.digest !== digest) {
+        throw Error('Save unconfirmed')
+      }
+    } catch {
+      setState('error')
+      return
+    }
+    setState('saved')
+    if (/despia/i.test(navigator.userAgent)) despia('successhaptic://')
+  }
+
+  return <form onSubmit={submit}>
+    <label>Digest frequency
+      <select disabled={pending} value={digest} onChange={e => {
+        setDigest(e.target.value)
+        setState('idle')
+      }}>
+        <option value="weekly">Weekly</option>
+        <option value="daily">Daily</option>
+      </select>
+    </label>
+    <button disabled={pending || state === 'saved'}>
+      {pending ? 'Saving…' : state === 'saved' ? 'Saved' : 'Save'}
+    </button>
+    <p role="status">{state === 'error' && 'Could not confirm. Try again.'}</p>
+  </form>
+}
+```
+
+To test a subtle failure, select Daily and have your test endpoint return the Weekly example above. The HTTP request succeeds, but `data.preferences.digest` disagrees with the selected value. You should see a retry message and zero success commands. Return `daily` and retry. The button should read Saved and stay disabled until the next change.
+
 ## What still needs a phone?
 
 This test cannot measure a physical vibration or confirm native configuration. [Create a Despia build of your React app](https://despia.com/) and try it on a supported device with haptics enabled. Confirm that a failed save gives the user an error without success feedback. Repeat with haptics disabled to make sure the screen still communicates the result.
