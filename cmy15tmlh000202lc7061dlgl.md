@@ -48,24 +48,66 @@ if (isDespia) despia('admob://interstitial')
 
 Don’t put the request inside a reactive effect. If one of the values the effect reads changes, Svelte could repeat the ad request. Use a single completion event instead.
 
-## Handle a rewarded video in Svelte
+## See the order of rewarded ad events in Svelte 5
 
-Register the result callback once inside your existing `onMount` block. For the first test, log the status so you know what the native app sent back.
+During testing it’s easy to miss a delayed callback if the screen only displays the latest status. Add this temporary component to your persistent SvelteKit layout. It shows the last five events, newest first, and reveals an optional practice question after an earned signal.
 
-```javascript
-window.onAdMobRewardedResult = ({ status }) => {
-  console.log(status)
-}
+The result callback receives an object. This example represents a closed ad.
+
+```json
+{ "status": "dismissed" }
 ```
 
-Use the following in your existing button click handler. The button should explain the exact benefit the user is choosing to watch for.
+The separate earned callback receives `'true'` as a string. A mediation adapter may report it after dismissal. Keep the listener available even after you clear the waiting state.
 
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('displayrewardedad://')
+```svelte
+<script>
+  import { onMount } from 'svelte'
+  import despia from 'despia-native'
+  let native = $state(false)
+  let waiting = $state(false)
+  let unlocked = $state(false)
+  let events = $state([])
+
+  onMount(() => {
+    native = /despia/i.test(navigator.userAgent)
+    function result(event) {
+      waiting = false
+      events = ['Result: ' + event.status, ...events].slice(0, 5)
+    }
+    function earned(value) {
+      if (!native || value !== 'true') return
+      waiting = false
+      unlocked = true
+      events = ['Earned', ...events].slice(0, 5)
+    }
+    window.onAdMobRewardedResult = result
+    window.updateRewardedStatus = earned
+    return () => {
+      if (window.onAdMobRewardedResult === result) delete window.onAdMobRewardedResult
+      if (window.updateRewardedStatus === earned) delete window.updateRewardedStatus
+    }
+  })
+</script>
+
+{#if native}
+  {#if unlocked}
+    <p>Bonus practice: What is 15% of 80?</p>
+  {:else}
+    <button disabled={waiting} onclick={() => {
+      waiting = true
+      despia('displayrewardedad://')
+    }}>Watch an ad for one bonus practice question</button>
+  {/if}
+  <ol aria-live="polite">
+    {#each events as entry}<li>{entry}</li>{/each}
+  </ol>
+{/if}
 ```
 
-Only `rewarded` indicates that the user earned the benefit. You can set your Svelte state directly in the callback. A dismissal alone doesn’t earn a reward. On `busy`, `failed` or `unavailable`, clear the waiting state without requesting another video automatically.
+`event.status` reads the current result. `events[0]` is the latest row in your own history. If you see “Earned” above “Result: dismissed”, the UI should show one question. If you only see `busy`, `failed` or `unavailable`, keep the normal practice session available and let the learner retry voluntarily.
+
+Use official test units. Remove the temporary event list from the customer screen after testing. For persistent account rewards use [verified server callbacks](https://setup.despia.com/native-features/admob/rewarded-ads) instead of treating local state as an account ledger.
 
 ## Should the callback go in +page.svelte or +layout.svelte?
 
@@ -76,6 +118,10 @@ If the reward belongs to a signed-in account, your SvelteKit backend can receive
 ## Test both versions of your Svelte app
 
 Open the deployed URL in the browser to confirm the page still renders. Then use the installed builds with Google’s [iOS test ads](https://developers.google.com/admob/ios/test-ads) and [Android test ads](https://developers.google.com/admob/android/test-ads). Changes to your Svelte interface can ship over the air. Changes to the AdMob unit IDs require a new native build.
+
+## Should an ad run when a Svelte store changes?
+
+A store can be read again when a component mounts. If a stored completion flag triggers the ad, opening the page again can repeat it. Keep the request with the original completion action and use the store to display what happened. Test a back navigation after closing an interstitial. The [WebView ad setup](https://blog.despia.com/webview-admob-interstitial-rewarded-ads) covers privacy controls that can live outside the component.
 
 ## Get it on the stores
 
