@@ -31,7 +31,6 @@ From the root of your Vue project, run the following command.
 npm install despia-native
 ```
 
-
 ## Import Despia in your Vue component
 
 Add one import to the existing `<script setup>` block.
@@ -51,24 +50,69 @@ if (isDespia) despia('admob://interstitial')
 
 That call asks the phone to display a full-screen ad. There’s no need to build a modal in Vue. Keep the request out of your router hooks so an ordinary page change never triggers it.
 
-## How to display a rewarded ad
+## Display a rewarded ad and render the result in Vue 3
 
-Register this callback once on the client, for example inside the existing `onMounted` block in your main layout.
+Use a single offer for a local theme preview. Put `ThemeOffer.vue` outside `RouterView` so Vue keeps the offer mounted while the preview route changes. The example includes the SDK import. Use a Google test unit in the development build.
 
-```javascript
-window.onAdMobRewardedResult = ({ status }) => {
-  console.log(status)
+Here’s a possible result object when the app has no ad ready.
+
+```json
+{ "status": "unavailable" }
+```
+
+Read `event.status` in the callback. To turn that value into a friendly message, look up `messages[event.status]`. Using `messages.status` would always look for a literal property named status. Keep the earned callback separate. It receives the string `'true'` when the reward is earned.
+
+```vue
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import despia from 'despia-native'
+
+const native = ref(false)
+const state = ref('idle')
+const unlocked = ref(false)
+const messages = {
+  idle: 'Your current theme stays available.',
+  waiting: 'Requesting ad…',
+  busy: 'Another request is active.',
+  failed: 'Could not show this ad.',
+  unavailable: 'No ad ready. Try later.',
+  dismissed: 'Ad closed.',
+  rewarded: 'Reward reported.'
 }
+function result(event) { state.value = event.status }
+function earned(value) {
+  if (native.value && value === 'true') unlocked.value = true
+}
+onMounted(() => {
+  native.value = /despia/i.test(navigator.userAgent)
+  window.onAdMobRewardedResult = result
+  window.updateRewardedStatus = earned
+})
+onUnmounted(() => {
+  if (window.onAdMobRewardedResult === result) delete window.onAdMobRewardedResult
+  if (window.updateRewardedStatus === earned) delete window.updateRewardedStatus
+})
+function watch() {
+  if (!native.value || state.value === 'waiting' || unlocked.value) return
+  state.value = 'waiting'
+  despia('displayrewardedad://')
+}
+</script>
+
+<template>
+  <section v-if="native">
+    <div v-if="unlocked" style="background:#14213d;color:white;padding:16px">
+      Midnight theme preview
+    </div>
+    <button v-else type="button" :disabled="state === 'waiting'" @click="watch">
+      Watch an ad to preview Midnight
+    </button>
+    <p role="status">{{ unlocked ? 'Preview ready' : messages[state] }}</p>
+  </section>
+</template>
 ```
 
-In the method already connected to the offer’s `@click` event, call Despia directly.
-
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('displayrewardedad://')
-```
-
-The result appears in the JavaScript console. Replace the log with the corresponding change to your Vue state once you’ve verified the integration. Use `rewarded` to unlock the local benefit. Clear the waiting state on every result and let the user choose whether to try again if the ad is unavailable.
+An unavailable result returns the button to its normal state. Dismissal alone leaves the preview hidden. If mediation delivers the earned signal later, the preview should appear. The boolean remains true even if a status arrives afterwards. Reloading resets this local preview.
 
 For account balances, use [server-side verification](https://setup.despia.com/native-features/admob/rewarded-ads#verify-rewards-on-your-server) before recording the credit.
 
