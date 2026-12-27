@@ -44,6 +44,59 @@ Check the rendered input in your browser’s Elements panel. UI libraries someti
 
 In a Chromium test we compared the controls above with a fourth input accepting `image/*,.pdf`. The two photo controls advertised the same file type. Only the camera control had a capture attribute, and only the gallery control allowed multiple files. That verifies the markup. The picker itself needs a phone.
 
+## See which files the customer actually selected
+
+Before sending a file to your upload service, check the field name, file count and reported media type together. Wrap the three labeled inputs above in one `<form id="attachments">` element and place this preview after the closing form tag. The example lists local metadata. No files are uploaded.
+
+```html
+<p id="summary" role="status">Nothing selected</p>
+<ul id="selection"></ul>
+<button id="clear-files" type="button">Clear selection</button>
+<script type="module">
+  const form = document.querySelector('#attachments')
+  const list = document.querySelector('#selection')
+  const summary = document.querySelector('#summary')
+
+  function renderFiles() {
+    const rows = []
+    list.replaceChildren()
+    for (const input of form.querySelectorAll('input[type="file"]')) {
+      for (const file of input.files) {
+        rows.push({ field: input.name, name: file.name,
+          type: file.type || 'Unknown type', bytes: file.size })
+      }
+    }
+    for (const row of rows) {
+      const item = document.createElement('li')
+      item.textContent = [row.field, row.name, row.type, row.bytes + ' bytes'].join(' · ')
+      list.append(item)
+    }
+    summary.textContent = rows.length + ' files selected'
+  }
+  form.addEventListener('change', renderFiles)
+  document.querySelector('#clear-files').onclick = () => {
+    form.reset()
+    renderFiles()
+  }
+</script>
+```
+
+Keep this exercise in its own form. `form.reset()` resets all controls in that form, including unrelated text inputs if you reuse it inside a larger application.
+
+Select two sample photos and then one PDF. The local `rows` array might look like this.
+
+```json
+[
+  { "field": "photos", "name": "front.jpg", "type": "image/jpeg", "bytes": 32010 },
+  { "field": "photos", "name": "back.jpg", "type": "image/jpeg", "bytes": 29940 },
+  { "field": "document", "name": "guide.pdf", "type": "application/pdf", "bytes": 81300 }
+]
+```
+
+`rows[2].field` tells you the PDF came from the document input. In a real upload, use `new FormData(form).getAll('photos')` to retrieve both photos. A single `get('photos')` would return only the first entry. If you inspect an empty form, filter out empty placeholder file entries before counting uploads.
+
+The file type may be blank and is supplied by the client. Your server must enforce permitted formats and size limits. Don’t send filenames to analytics. They can contain personal information even when the file itself was never uploaded.
+
 ## What should you test before release?
 
 [Build the mobile app in Despia](https://despia.com/) and try selecting two photos, cancelling the camera, then choosing a PDF. Confirm cancellation leaves the form usable. Verify the received files on the server too. The [file input](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file) helps people choose a format, while your backend decides which uploads to accept.
