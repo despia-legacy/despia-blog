@@ -65,6 +65,60 @@ If the files are missing from the production output, correct the static asset co
 
 **In Despia**, check the HTTPS production host, the domain declared by the signed app and the Web App Synchronization setting for each platform. Serving the same domain from a different host provider is different from moving customers to a new domain. A website deployment alone can’t add a missing domain declaration to an installed binary.
 
+## Read the JSON before changing the router
+
+Here are two illustrative response bodies for a fictional app. Replace the identifiers with values from your signed build. The certificate below is deliberately abbreviated and cannot be deployed.
+
+**iOS** uses an object at the root. This example uses the components form of the association file and covers links like `/orders/42`.
+
+```json
+{
+  "applinks": {
+    "details": [{
+      "appIDs": ["ABCDE12345.com.example.orders"],
+      "components": [{ "/": "/orders/*" }]
+    }]
+  }
+}
+```
+
+For this shape, `ios.applinks.details[0].appIDs[0]` reads the application identifier. Compare the prefix and bundle ID with the app's signed application identifier. `ios.applinks.details[0].components[0]["/"]` gives the path rule. The slash is a literal JSON key, so JavaScript needs brackets. A link to `/order/42` has a different path and misses this rule.
+
+**Android** starts with a list of statements.
+
+```json
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.orders",
+      "sha256_cert_fingerprints": ["AA:BB:…"]
+    }
+  }
+]
+```
+
+If you have several apps on one domain, inspect all statements. In a console on your own production origin, run this after the direct HTTP check.
+
+```js
+const response = await fetch('/.well-known/assetlinks.json', {
+  redirect: 'error', cache: 'no-store'
+})
+if (!response.ok) throw Error('HTTP ' + response.status)
+const statements = await response.json()
+if (!Array.isArray(statements)) throw Error('Expected a list')
+console.table(statements.map(item => ({
+  app: item.target?.package_name,
+  handlesLinks: item.relation?.includes(
+    'delegate_permission/common.handle_all_urls'
+  ),
+  fingerprints: item.target?.sha256_cert_fingerprints?.length
+})))
+```
+
+Expect a row for the installed package with `handlesLinks` set to `true`. A fingerprint count of one only proves an entry exists. Compare its full value with the certificate that signed the distributed app. For Play App Signing check the app signing certificate, which may differ from the upload certificate. A service worker can intercept browser requests, so keep the direct HTTP check as a separate test.
+
 ## How do I confirm the migration worked?
 
 Send one real link to an existing page by email. On both iOS and Android, test it with the app installed and check that the intended screen opens. Repeat without the app and verify the website can serve that path directly.
