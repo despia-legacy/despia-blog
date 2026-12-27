@@ -27,23 +27,82 @@ Follow [Despia’s RevenueCat setup](https://setup.despia.com/payments/revenueca
 
 ## Open the paywall from your Next.js pricing page
 
-Run `npm install despia-native` with NPM. In the Client Component that owns your Upgrade button, import the SDK.
+Run `npm install despia-native` with NPM. Before rendering Upgrade, have the authenticated backend resolve existing web and store access for the current account. This example uses `/api/me/access`. It’s a route you provide in Next.js. The response is your application contract, not the raw RevenueCat customer object.
 
-```javascript
-import despia from 'despia-native'
-```
-
-Use your signed-in customer’s stable, opaque account ID as `userId`. In the existing click handler, after checking access, call the paywall directly.
-
-```text
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia && userId) {
-  despia('revenuecat://launchPaywall?external_id=' +
-    encodeURIComponent(userId) + '&offering=default')
+```json
+{
+  "accountId": "acct_demo_42",
+  "access": { "premium": true, "source": "web" }
 }
 ```
 
-Replace `default` if you chose another offering identifier. Keep your browser checkout separate. On older native builds, confirm [command support](https://setup.despia.com/payments/revenuecat/reference) before exposing this action.
+`result.access.premium` is the boolean that decides whether to show Upgrade. `result.access.source` explains why a test customer already has access. The opaque `result.accountId` identifies the signed-in customer to RevenueCat. Derive it server-side from the session. Never accept a customer ID from a URL as proof of ownership.
+
+## Render access before offering a second subscription
+
+Create `app/pricing/MobilePlan.jsx`. Render it in your existing signed-in page with `<MobilePlan key={accountId} accountId={accountId} />`. Use the stable account identifier from your server. The key makes React discard previous state on account changes. This example assumes you’ve verified [native command support](https://setup.despia.com/payments/revenuecat/reference) in the installed build.
+
+```jsx
+'use client'
+import { useEffect, useState } from 'react'
+
+export default function MobilePlan({ accountId }) {
+  const [access, setAccess] = useState('checking')
+  const [native, setNative] = useState(false)
+  const [revision, setRevision] = useState(0)
+
+  useEffect(() => {
+    setNative(/despia/i.test(navigator.userAgent))
+    const controller = new AbortController()
+    setAccess('checking')
+    fetch('/api/me/access', { cache: 'no-store', signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Lookup failed')
+        return response.json()
+      })
+      .then(result => {
+        if (controller.signal.aborted) return
+        if (!accountId || result.accountId !== accountId ||
+            typeof result.access?.premium !== 'boolean') throw new Error('Unknown account')
+        setAccess(result.access.premium ? 'active' : 'free')
+      })
+      .catch(() => { if (!controller.signal.aborted) setAccess('error') })
+    return () => controller.abort()
+  }, [accountId, revision])
+
+  async function upgrade() {
+    if (!native || !accountId || access !== 'free') return
+    setAccess('requested')
+    try {
+      const { default: despia } = await import('despia-native')
+      despia('revenuecat://launchPaywall?external_id=' +
+        encodeURIComponent(accountId) + '&offering=default')
+    } catch {
+      setAccess('error')
+    }
+  }
+
+  return <section>
+    <h2>Your plan</h2>
+    <div role="status">
+      {access === 'checking' && 'Checking your plan…'}
+      {access === 'active' && 'Premium is active'}
+      {access === 'error' && 'Could not confirm access. Please retry.'}
+      {access === 'requested' && 'Check access again after closing the store screen.'}
+      {access === 'free' && 'Free plan'}
+    </div>
+    {native && access === 'free' && <button type="button" onClick={upgrade}>
+      Upgrade
+    </button>}
+    <button type="button" disabled={access === 'checking'}
+      onClick={() => setRevision(n => n + 1)}>Check access again</button>
+  </section>
+}
+```
+
+Replace `default` with the intended offering ID. Keep the website’s own checkout separate. The explicit refresh button lets you test the return path without treating the paywall closing as evidence of payment. Connect the same refresh to your existing purchase and restore handlers in production.
+
+Use the sample account in staging. With `premium: true`, Upgrade should never appear. Change it to false and check again in the installed build. Upgrade should now appear. Return a 503 and make sure the screen offers a retry instead of selling the same subscription again.
 
 ## What should happen after purchase?
 
