@@ -84,6 +84,61 @@ Give the next person who runs the test two separate results. Record the callback
 
 If the automated test passed in a Codex worktree, confirm that the deployed page contains the new scan handler. Look for a visible change from the same revision on the phone, then check the deployment record. The [Codex mobile build guide](https://blog.despia.com/codex-web-app-ios-android) shows why two local copies can share a commit ID while displaying different screens.
 
+## Turn those events into a visible test history
+
+Imagine the tester scans the same tag twice, then closes the reader. Should the history have two identical entries? For this test, yes. You want to see every callback, including duplicates. A production inventory count might have different rules.
+
+Here is a sample sequence in JSON. These are simulated inputs to your test screen. A real callback delivers one object at a time.
+
+```json
+[
+  { "type": "read", "id": "01", "data": "sample" },
+  { "type": "read", "id": "01", "data": "sample" },
+  { "type": "dismissed" }
+]
+```
+
+In a Vite test project with the SDK installed, put this in `index.html`.
+
+```html
+<button id="scan">Scan</button>
+<p id="state" role="status">Ready</p>
+<ol id="history"></ol>
+<script type="module" src="/src/main.js"></script>
+```
+
+Use this as `src/main.js` instead of the logging example. It owns the callback for the whole test page.
+
+```js
+import despia from 'despia-native'
+
+const scan = document.querySelector('#scan')
+const state = document.querySelector('#state')
+const historyList = document.querySelector('#history')
+
+window.onNFCEvent = event => {
+  if (event.type === 'read') {
+    const item = document.createElement('li')
+    item.textContent = event.id + ' — ' + event.data
+    historyList.append(item)
+    state.textContent = 'Reads: ' + historyList.children.length
+  } else if (event.type === 'dismissed') {
+    state.textContent = 'Scan cancelled'
+  } else if (event.type === 'error') {
+    state.textContent = 'Scan failed: ' + event.error
+  }
+}
+
+scan.onclick = () => {
+  if (/despia/i.test(navigator.userAgent)) despia('nfc://read')
+  else state.textContent = 'Open the installed app to scan'
+}
+```
+
+In a browser console, assign the sample array to `const events` and run `events.forEach(event => window.onNFCEvent(event))`. The second object's payload is `events[1].data`. Expect two rows reading “01 — sample” and a final status of “Scan cancelled”. Send the error example above. The status should change while the row count stays at two. An error should never enter the history as a successful scan.
+
+Use disposable test labels. Remove this diagnostic history before shipping if the tags carry personal data.
+
 ## What’s left to verify on iPhone and Android?
 
 For iOS, enable **NFC Tag Reading** on the primary App ID in Apple Developer. Enable **App → Addons → NFC** in Despia and install a fresh build on each NFC-capable phone. Check that the build loads the deployment containing your changes.
