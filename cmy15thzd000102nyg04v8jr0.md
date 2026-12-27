@@ -23,7 +23,7 @@ You’ll be working in two places. Your frontend asks the phone to show an ad. Y
 
 Open [Google AdMob](https://admob.google.com/) and choose **Apps → Add app**. Create separate entries for iOS and Android. In each entry, create an **Interstitial** ad unit and a **Rewarded** ad unit. For rewarded ads, set the amount and item to match your offer.
 
-Copy the App IDs and the corresponding unit IDs into **App → Integrations → AdMob** in the Despia Editor. App IDs contain `~` and unit IDs contain `/`. Set up **Privacy & messaging** in AdMob, add [Privacy choices](https://setup.despia.com/native-features/admob/privacy-choices) where required and build both apps. Changing the IDs later requires another native build.
+Copy the App IDs and the corresponding unit IDs into **App → Integrations → AdMob** in the Despia Editor. App IDs contain a tilde and unit IDs contain `/`. Set up **Privacy & messaging** in AdMob, add [Privacy choices](https://setup.despia.com/native-features/admob/privacy-choices) where required and build both apps. Changing the IDs later requires another native build.
 
 ## Install the Despia SDK in the Replit Shell
 
@@ -48,24 +48,72 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 if (isDespia) despia('admob://interstitial')
 ```
 
-For a rewarded ad, first register the result callback once in the browser.
+## Show the Replit account balance without crediting it in JavaScript
 
-```javascript
-window.onAdMobRewardedResult = ({ status }) => {
-  console.log(status)
+When the benefit belongs to an account, use the server setup below before enabling the offer. Here is a concrete client contract you can give Replit Agent. These two JSON examples are your own backend responses. Despia does not create these endpoints.
+
+An authenticated `POST /api/reward-offer` returns a single-use opaque token and the public account reference for this attempt. Use synthetic values for UI tests only.
+
+```json
+{ "accountId": "demo-07", "rewardToken": "example-only" }
+```
+
+An authenticated `GET /api/me/credits` returns the latest verified total.
+
+```json
+{ "credits": 12 }
+```
+
+Add this markup to the client page.
+
+```html
+<button id="watch" disabled>Watch an ad for one extra practice credit</button>
+<button id="refresh">Refresh balance</button>
+<p id="notice" role="status"></p>
+<output id="credits">Balance unknown</output>
+```
+
+Use this in your browser module after the SDK import. The server must derive identity from the signed-in session, apply its usual request protections and verify each reward before changing the balance.
+
+```js
+const watch = document.querySelector('#watch')
+const notice = document.querySelector('#notice')
+const credits = document.querySelector('#credits')
+const native = /despia/i.test(navigator.userAgent)
+window.onAdMobRewardedResult = event => {
+  notice.textContent = event.status === 'rewarded'
+    ? 'Ad completed. Refresh after verification.' : event.status
+  watch.disabled = !native
+}
+watch.disabled = !native
+watch.onclick = async () => {
+  watch.disabled = true
+  try {
+    const response = await fetch('/api/reward-offer', { method: 'POST' })
+    if (!response.ok) throw Error()
+    const offer = await response.json()
+    if (!offer.accountId || !offer.rewardToken) throw Error()
+    const params = new URLSearchParams({
+      user_id: offer.accountId, custom_data: offer.rewardToken
+    })
+    despia('displayrewardedad://?' + params)
+  } catch {
+    notice.textContent = 'Offer unavailable'
+    watch.disabled = !native
+  }
+}
+document.querySelector('#refresh').onclick = async () => {
+  try {
+    const response = await fetch('/api/me/credits', { cache: 'no-store' })
+    if (!response.ok) throw Error()
+    const data = await response.json()
+    if (!Number.isInteger(data.credits)) throw Error()
+    credits.value = data.credits + ' credits'
+  } catch { credits.value = 'Balance unavailable' }
 }
 ```
 
-Now put the following in the click event for the button that offers the reward.
-
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('displayrewardedad://')
-```
-
-Run these in the installed app. The result appears in the client console. If you’re looking at the Replit backend logs, you won’t see the phone’s JavaScript log there.
-
-Only `rewarded` indicates that the benefit was earned. On `dismissed`, `unavailable`, `failed` or `busy`, let the person keep using the app. Keep the handler registered because a delayed reward can follow a dismissal.
+If the app receives `{"status":"rewarded"}` before verification, the screen can still say 12 credits. Refresh after the verified transaction and expect 13 for this one-credit offer. Refresh again. The total must stay at 13. Clear account-specific UI on sign-out and never log reward tokens.
 
 ## How do I save the reward to a user’s account?
 
@@ -87,6 +135,10 @@ if (isDespia) despia('displayrewardedad://?' + params)
 ## How do I test the callback?
 
 Use the callback tester in AdMob to check the endpoint. Then register your phones as test devices on [iOS](https://developers.google.com/admob/ios/test-ads) and [Android](https://developers.google.com/admob/android/test-ads). Use your own verification-enabled units for that test. Google’s demo units let you test the interface without testing delivery to your own endpoint.
+
+## What if the callback reaches Replit but the balance is wrong?
+
+Compare the account attached to the test offer with the account credited by your backend. Check that retrying the same verified transaction leaves the balance unchanged. If two devices display different balances, reload both from the server before changing how the app handles video completion. For a separate check of what happens on the phone, see the [native rewarded ad flow](https://blog.despia.com/webview-admob-interstitial-rewarded-ads).
 
 ## Get it on the stores
 
