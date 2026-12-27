@@ -28,6 +28,61 @@ Write down one useful task a customer can finish on the phone. If your product s
 3. Follow the [Despia iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic). Use the App Manager role for the App Store Connect API key as specified there. Enter the key details in Despia’s publishing settings. Keep the private key out of v0 prompts and your web project.
 4. Check the bundle identifier against the App Store Connect record. For an update, keep the existing app identity. Configure the native capabilities you use, create the build and check that it finishes processing in App Store Connect.
 
+## Make the review task reproducible without your personal data
+
+For a concrete v0 example, imagine a maintenance app that identifies equipment with an NFC tag and shows a service history. A reviewer without that exact tag should still be able to explore a clearly labeled sample record. The sample cannot demonstrate an actual scan. Keep the real scan flow available and explain what hardware or test materials it needs.
+
+Create `app/examples/equipment.json` with fictional records. Give the example a normal route visible to customers rather than a hidden review-only mode. Never put credentials or production customer records in this file.
+
+```json
+[
+  {
+    "id": "demo-pump",
+    "name": "Pump A",
+    "history": [
+      { "id": "v1", "date": "2026-04-01", "work": "Filter replaced" },
+      { "id": "v2", "date": "2026-05-03", "work": "Seal checked" }
+    ]
+  },
+  { "id": "demo-fan", "name": "Fan B", "history": [] }
+]
+```
+
+For a Next.js App Router project, add `app/examples/page.jsx`. Reuse your existing record detail view if you have one. The example below shows both a populated history and an empty state.
+
+```jsx
+'use client'
+import { useState } from 'react'
+import equipment from './equipment.json'
+
+export default function Examples() {
+  const [id, setId] = useState(equipment[0].id)
+  const selected = equipment.find(item => item.id === id)
+  return <main>
+    <h1>Sample equipment</h1>
+    <p>These fictional records show how service history works. No tag was scanned.</p>
+    <label>Equipment
+      <select value={id} onChange={event => setId(event.target.value)}>
+        {equipment.map(item => <option key={item.id} value={item.id}>
+          {item.name}
+        </option>)}
+      </select>
+    </label>
+    <section aria-live="polite">
+      <h2>{selected.name}</h2>
+      {!selected.history.length && <p>No service visits recorded.</p>}
+      <ul>{selected.history.map(visit => <li key={visit.id}>
+        <time dateTime={visit.date}>{visit.date}</time> · {visit.work}
+      </li>)}</ul>
+    </section>
+  </main>
+}
+```
+
+`equipment[0].history[1].work` is **Seal checked**. That gives you an exact result to verify instead of a vague instruction to “check the equipment screen”. Link to `/examples` from the equipment screen, then try the route on the published domain and in the TestFlight build.
+
+For this example your review notes could say, “Open Equipment, choose Sample equipment, then select Pump A. The history shows two visits, including Seal checked. Switch to Fan B to see the empty state. These records are examples. Use Scan tag on the Equipment screen for the physical NFC workflow.” Add the actual instructions for accessing and testing that hardware workflow. Sample data doesn’t replace required access to the real service.
+
 ## Rehearse the review in TestFlight
 
 Install the build on a phone without your development session. Use the account you intend to provide for review. If sign-in sends a code to your own phone, the reviewer may get stuck. Provide a working review path and keep the backend available.
