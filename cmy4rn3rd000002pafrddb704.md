@@ -66,17 +66,52 @@ If a browser works but the installed app stops during sign-in, record the last s
 
 Yes. For a project using NPM, ask the agent to install `despia-native` in the web package. Connect [Despia’s documentation through MCP](https://blog.despia.com/despia-mcp-server-stop-burning-credits-on-bad-code) to look up the feature and its build requirements.
 
-For example, import the SDK in the client module that handles a selection.
+## Build a native interaction that you can test signed out
+
+Before connecting real customer data, add a public appointment-length selector in a staging project. This test isolates a tap, an ordinary web state change and a [light haptic request](https://setup.despia.com/native-features/haptic-feedback). It doesn’t require a real customer account or create a booking.
+
+Ask Grok Build to add these elements to a test page. The JSON belongs to your web application. The native command doesn’t supply your booking options.
+
+```html
+<fieldset id="durations"><legend>Appointment length</legend></fieldset>
+<p id="selection" role="status">Choose a duration</p>
+<script type="application/json" id="choices">
+[
+  { "id": "short", "minutes": 15 },
+  { "id": "standard", "minutes": 30 },
+  { "id": "extended", "minutes": 60 }
+]
+</script>
+```
+
+Load the following in a bundled browser module after the page elements exist. In a React project, keep the same data and use the existing radio group’s change handler for the native call.
 
 ```javascript
 import despia from 'despia-native'
+const choices = JSON.parse(document.querySelector('#choices').textContent)
+const group = document.querySelector('#durations')
+const selection = document.querySelector('#selection')
+const native = /despia/i.test(navigator.userAgent)
+for (const choice of choices) {
+  const label = document.createElement('label')
+  const input = document.createElement('input')
+  input.type = 'radio'
+  input.name = 'duration'
+  input.value = choice.id
+  label.style.display = 'block'
+  label.style.padding = '14px'
+  label.append(input, choice.minutes + ' minutes')
+  group.append(label)
+  input.onchange = () => {
+    if (!input.checked) return
+    selection.textContent = 'Selected ' + choice.minutes + ' minutes'
+    if (native) despia('lighthaptic://')
+  }
+}
 ```
 
-After the user selects an item, request [light haptic feedback](https://setup.despia.com/native-features/haptic-feedback) inside the existing tap handler.
+`choices[1].minutes` is 30. The radio value is `standard`, which stays the same if the visible label is translated. Choose 30, tap 30 again and choose 60. You should see two changes. Using `change` instead of a generic label click avoids sending a second request for the already checked option.
 
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('lighthaptic://')
-```
+Run this on the published test URL in a signed-out phone browser before opening the installed build. If the browser stops at workspace sign-in, changing the SDK code won’t make the radio group reachable. If both screens work and only tactile feedback differs, check the installed runtime and device settings.
 
 Keep the selected item visibly highlighted for everyone. Publish the web change to the same address and test the interaction on a supported device. If a feature requires a new native integration, follow [Despia’s update guide](https://setup.despia.com/editor/publishing-an-update) before testing it on an older installation.
