@@ -35,27 +35,70 @@ Show connection errors and let me choose another device.
 Do not simulate readings if the API is unavailable.
 ```
 
-## What’s the actual JavaScript to connect?
+## Replace a Lovable mock reading with a real connection panel
 
-Here’s the direct call inside an existing async click handler. This first example looks for a device advertising the standard BLE Battery Service.
+Ask Lovable to remove sample values and any interval that generates readings. Keep the existing card design. Give the card three states before a measurement appears so you can tell which part of the connection failed.
 
-```javascript
-const device = await navigator.bluetooth.requestDevice({
-  filters: [{ services: ['battery_service'] }]
-})
-const server = await device.gatt.connect()
+Use this React component in `DeviceCheck.jsx` for an accessory advertising the standard BLE Battery Service. It reads once and disconnects. A second tap opens the picker again so a tester can choose a different device.
+
+```jsx
+import { useState } from 'react'
+
+export default function DeviceCheck() {
+  const [stage, setStage] = useState('Ready')
+  const [result, setResult] = useState(null)
+  const [busy, setBusy] = useState(false)
+
+  async function check() {
+    setResult(null)
+    if (!navigator.bluetooth) { setStage('Bluetooth unavailable'); return }
+    let device
+    let step = 'Choose device'
+    setStage(step)
+    setBusy(true)
+    try {
+      device = await navigator.bluetooth.requestDevice({
+        filters: [{ services: ['battery_service'] }]
+      })
+      step = 'Connect'
+      setStage(step)
+      const server = await device.gatt.connect()
+      step = 'Read battery'
+      setStage(step)
+      const service = await server.getPrimaryService('battery_service')
+      const battery = await service.getCharacteristic('battery_level')
+      const data = await battery.readValue()
+      if (!data.byteLength || data.getUint8(0) > 100) throw Error('Invalid value')
+      setResult({ name: device.name || 'Unnamed accessory', level: data.getUint8(0) })
+      setStage('Last successful reading')
+    } catch (error) {
+      setStage(step + ' incomplete: ' + error.message)
+    } finally {
+      if (device?.gatt?.connected) device.gatt.disconnect()
+      setBusy(false)
+    }
+  }
+
+  return <article>
+    <button type="button" disabled={busy} onClick={check}>Read accessory</button>
+    <p role="status">{stage}</p>
+    {result && <>
+      <h2>{result.name}</h2>
+      <meter min="0" max="100" value={result.level} /> {result.level}%
+    </>}
+  </article>
+}
 ```
 
-Now you have a connection. To read a characteristic, continue in the same handler.
+For a device named Desk Sensor reporting the byte `0x3C`, your own React state would look like this.
 
-```javascript
-const service = await server.getPrimaryService('battery_service')
-const battery = await service.getCharacteristic('battery_level')
-const value = await battery.readValue()
-console.log(value.getUint8(0) + '%')
+```json
+{ "name": "Desk Sensor", "level": 60 }
 ```
 
-Call `device.gatt.disconnect()` when you’re finished. For a one-time read, put the disconnect in a finally block so it also runs if a read fails.
+`result.name` comes from the selected device and `result.level` comes from decoding the first byte of the characteristic’s `DataView`. A `Connect` failure means the picker returned a device. A `Read battery` failure means the connection opened but discovery or reading did not complete. Give Lovable the exact stage and the accessory documentation before changing any UUIDs.
+
+Cancel the next picker. The meter should disappear. A preview that continues displaying 60% after cancellation is still rendering an old or simulated value.
 
 ## What if I need to send data to the device?
 
@@ -66,6 +109,10 @@ A Bluetooth printer is a good example of why that matters. A successful write co
 ## Can I use this with any Bluetooth accessory?
 
 Check for BLE support and a protocol your app can implement. Bluetooth Classic, persistent background connections and using the phone as a peripheral are outside this integration. If you reload the page, ask the user to choose the device again.
+
+## What should I send Lovable before it writes the integration?
+
+Give it the accessory’s advertised service, the characteristic UUID and the operation listed in the manufacturer’s documentation. Ask it to identify which value belongs in the picker filter and which one is used after connection. Use the [plain JavaScript BLE walkthrough](https://blog.despia.com/html-web-bluetooth-ble-javascript) to check the sequence before testing a device-specific command.
 
 ## Get it on the stores
 
