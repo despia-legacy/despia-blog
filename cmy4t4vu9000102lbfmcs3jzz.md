@@ -43,6 +43,59 @@ window.openSearch()
 
 Save and rebuild. Publish the web handler before distributing the build that calls it.
 
+## Add a second shortcut without duplicating the routing code
+
+Suppose your icon should offer **Search products** and **Track orders**. The first goes to a public page. The second opens the signed-in order history. Keep those destinations in your web project so you can update a route without renaming the actions your installed builds already call.
+
+In a Vite project, create `shortcuts.json` beside the browser entry module.
+
+```json
+{
+  "search": { "label": "Search products", "path": "/search" },
+  "orders": { "label": "Track orders", "path": "/account/orders" }
+}
+```
+
+Use this in the shared entry point instead of the one-route version. Preserve `openSearch` if a released build already depends on it.
+
+```javascript
+import routes from './shortcuts.json'
+
+window.openShortcut = key => {
+  if (!Object.hasOwn(routes, key)) return
+  const destination = routes[key].path
+  if (window.location.pathname !== destination) {
+    window.location.assign(destination)
+  }
+}
+window.openSearch = () => window.openShortcut('search')
+```
+
+`routes.orders.path` reads the order page directly. `routes[key].path` chooses the configured path for the supplied action. Passing a whole URL as the key won’t select a destination outside this map. Orders still need the normal server-side account check. No order ID or customer information belongs in a compiled icon shortcut.
+
+In the editor, give each shortcut its own expression. Use `window.openShortcut('search')` for Search products and `window.openShortcut('orders')` for Track orders. These are separate menu items. Rebuild to include the new configuration.
+
+## Give Codex a browser test that exercises the same commands
+
+Add `<ul id="shortcut-test"></ul>` on an internal test page. Run this block in the same module after the test page has mounted. Keep the global registration above independent of whether the panel exists.
+
+```javascript
+const panel = document.querySelector('#shortcut-test')
+if (panel) {
+  for (const [key, route] of Object.entries(routes)) {
+    const row = document.createElement('li')
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = route.label + ' → ' + route.path
+    button.onclick = () => window.openShortcut(key)
+    row.append(button)
+    panel.append(row)
+  }
+}
+```
+
+Each button invokes the same function as the icon menu. Test Orders signed out, then sign in and verify the intended destination. Run `window.openShortcut('missing')` on the test page. The address should stay unchanged. Ask Codex to keep these cases in your route tests. A working browser test proves the JavaScript is reachable. The installed-app test below checks that Despia invokes it at the right time.
+
 ## Test two different starts
 
 In our local browser check, a module-only declaration left `window.openSearch` undefined. Assigning it to the window made the same invocation navigate to `/search`. That verifies the connection between the two snippets.
