@@ -17,7 +17,7 @@ Put the mobile setup in a shared `AGENTS.md` at the root of your repository. The
 
 We tried a handoff where the developer could see both files locally. The next developer would have received a `CLAUDE.md` pointing to a file that Git had left behind.
 
-## What should I put in AGENTS.md for a Despia app?
+## What should I put in `AGENTS.md` for a Despia app?
 
 If you already have a file, add a section to it. Replace the brackets with the paths and commands for your project. Leave credentials out.
 
@@ -45,7 +45,7 @@ If you’re still deciding how to distribute the app, [create a Despia project](
 
 **Codex.** Start at the project root for the first check. [Codex looks for instructions](https://developers.openai.com/codex/guides/agents-md/) along the path to its working directory. Look for a more specific file or an `AGENTS.override.md` if the answer changes inside a package.
 
-**Cursor.** The [Cursor rules page](https://cursor.com/docs/context/rules) now redirects to [Grok Build’s Agents Window documentation](https://docs.grok.com/build/agents-window/rules). It supports a plain AGENTS.md at the project root. If the project already uses `.cursor/rules`, review the rules that apply to your mobile files. Resolve conflicting advice about the framework before asking for an edit.
+**Cursor.** The [Cursor rules page](https://cursor.com/docs/context/rules) now redirects to [Grok Build’s Agents Window documentation](https://docs.grok.com/build/agents-window/rules). It supports a plain `AGENTS.md` at the project root. If the project already uses `.cursor/rules`, review the rules that apply to your mobile files. Resolve conflicting advice about the framework before asking for an edit.
 
 **Claude Code.** [Anthropic documents direct support](https://code.claude.com/docs/en/memory) starting with version 2.1.277. Under the default setting a project `CLAUDE.md` or `CLAUDE.local.md` in the working directory or above can take precedence. If you already keep a project `CLAUDE.md` next to your shared file, you can include the shared instructions with this line.
 
@@ -73,14 +73,47 @@ In a local test repository we added an ignore rule for `AGENTS.md` and staged th
 
 | Test | Instruction files in the staged tree |
 | --- | --- |
-| Root file ignored | CLAUDE.md only |
-| Root file included | AGENTS.md and CLAUDE.md |
+| Root file ignored | `CLAUDE.md` only |
+| Root file included | `AGENTS.md` and `CLAUDE.md` |
 
 Review the contents before sharing them. Commit the intended files and check that your teammate is on the same revision. This test covered Git file inclusion. It didn’t measure how closely an assistant follows instructions.
 
 ## What if both tools see the instructions but the phone shows old code?
 
 Check the path of the working directory in each session. A second worktree can have the same instructions and a different set of uncommitted changes. Use the [Codex worktree and deployment check](https://blog.despia.com/codex-web-app-ios-android) to compare the edited page with the version your production domain serves before you change the instructions again.
+
+## Check the files in the actual commit
+
+An agent can read an uncommitted file on your laptop and pass a local test while the teammate who clones the project gets no instructions. Save the following as `check-mobile-docs.mjs` in your repository root. Run `node check-mobile-docs.mjs` there with Node.js and Git installed. Adjust the file list to match the structure you chose above.
+
+```javascript
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+
+const names = ['AGENTS.md', 'CLAUDE.md']
+const rows = names.map(file => {
+  const committed = execFileSync('git', ['ls-tree', '--name-only', 'HEAD', '--', file],
+    { encoding: 'utf8' }).trim() === file
+  const local = existsSync(file)
+  const changes = execFileSync('git', ['status', '--porcelain', '--', file],
+    { encoding: 'utf8' }).trim()
+  return { file, local, committed, pendingChanges: Boolean(changes) }
+})
+console.log(JSON.stringify(rows, null, 2))
+```
+
+An ignored root file that has never been committed can produce this result.
+
+```json
+[
+  { "file": "AGENTS.md", "local": true, "committed": false, "pendingChanges": false },
+  { "file": "CLAUDE.md", "local": true, "committed": true, "pendingChanges": false }
+]
+```
+
+`rows[0].local` means the file exists in the working directory. `rows[0].committed` is false, so someone checking out that revision won’t receive it. An empty status by itself doesn’t establish that the file is tracked. If `CLAUDE.md` imports the missing file, review the ignore rule and include the shared instructions intentionally after checking the contents for private information.
+
+If both files are committed but `pendingChanges` is true, compare the local version with the commit before asking a teammate to reproduce your result. This script checks the local HEAD. It doesn’t establish that you pushed the commit or that each assistant read it. Compare the revision on the shared branch and run the prompt below from the same project directory in each tool.
 
 ## Try one mobile task before letting the agent edit
 
