@@ -1,7 +1,7 @@
 ---
-title: "How to Add Native Bluetooth to a Base44 App on iOS and Android"
-seoTitle: "Base44 Bluetooth for iOS and Android with Despia"
-seoDescription: "Add a BLE battery check to a Base44 equipment app. See which scanners qualify and what to test on iPhone and Android."
+title: "How to Add Native Bluetooth to a Base44 Mobile App on iOS and Android"
+seoTitle: "Native Bluetooth in a Base44 Mobile App with Despia"
+seoDescription: "Get native Bluetooth in a Base44 mobile app with Despia. Connect to BLE devices on iOS and Android using the Web Bluetooth API from your existing project."
 datePublished: 2026-12-23T11:13:38.076Z
 cuid: cmy01bc4k000202nv3ji8bmym
 slug: base44-native-bluetooth-ios-android
@@ -11,88 +11,124 @@ tags: javascript, ios, android, bluetooth, base44
 
 ---
 
-**A Base44 web app can read a nearby Bluetooth Low Energy accessory on iPhone and Android inside a Bluetooth-enabled Despia build.** Your React component calls `navigator.bluetooth`. Despia supplies the native device picker and BLE connection where it provides the API. This path needs no Bluetooth SDK import, URL scheme or backend function.
+If you’ve been trying to connect your Base44 app to a Bluetooth device, you may have already got it working in a desktop browser. Open the same page on an iPhone and the option to connect can disappear altogether. How do you get native Bluetooth into the mobile app without rebuilding your Base44 project?
 
-Imagine an equipment checkout app. A technician selects a scanner, checks its charge and decides whether to send it out. You can prove that workflow with one button before building inventory sync or assigning equipment.
+[Despia for Base44](https://setup.despia.com/platform-support/base44) lets you keep the project you have and add Bluetooth Low Energy (BLE) to the iOS and Android builds. You call `navigator.bluetooth` directly from Base44.
 
-## What does the Web Bluetooth polyfill do?
+## How does Base44 get access to the phone’s Bluetooth?
 
-In the installed app, Despia exposes the familiar Web Bluetooth interface to the configured HTTPS page and preserves an existing browser implementation. You still need to know what the accessory exposes. For this example it must advertise the standard Battery Service and provide a readable Battery Level characteristic. A scanner that only imitates a keyboard is a different integration.
+When you open the published Base44 site in a browser, that browser decides which APIs are available. In a Bluetooth-enabled Despia app, Despia supplies the Web Bluetooth API on the configured page when the browser implementation is missing. The phone handles the device picker, permissions and connection.
 
-## Set up Base44 and Despia
+You might see this called a polyfill. The useful part is that Base44 can write ordinary Web Bluetooth code and the installed app can use the native Bluetooth stack. There’s no separate Despia command or NPM import for this feature.
 
-1. In your [Base44 web project](https://docs.base44.com/developers/app-code/overview/introduction), add a React component to the equipment screen. Keep browser API access inside the click handler so server rendering never attempts to use the phone.
-2. Publish the project. Set the stable HTTPS address as your app URL in [Despia](https://despia.com/). Open the page directly in the app. An embedded editor preview cannot demonstrate the native picker.
-3. In Studio, enable **Addons → Bluetooth**. Give iOS a concrete permission message such as “Check the battery of equipment you select before checkout.” Save, rebuild and install on each phone. Publishing Base44 alone cannot add this native capability to a previous build.
+## Turn on Bluetooth in Despia
 
-## React component for a Base44 equipment screen
+1. Publish your Base44 web app and copy its HTTPS URL into Despia.
+2. Open **Addons → Bluetooth** in Despia Studio and turn on **Enable Bluetooth**.
+3. Enter an iOS permission message that explains why your app needs to connect to a nearby device.
+4. Save and build the apps. Install the new build on a physical phone.
+
+## What do I paste into Base44?
+
+Start with this prompt. It keeps the connection request tied to a tap, which is important for opening the picker.
+
+```plaintext
+Add a Connect Bluetooth button to my existing app. In its
+async click handler, call navigator.bluetooth.requestDevice
+directly from the tap. Check that the API exists before
+offering the button. Handle cancellation and allow another
+attempt. Use the code below for the first connection test.
+```
+
+For this test, choose a BLE accessory that advertises the standard Battery Service and supports reading Battery Level. The code reads an actual value from that accessory.
+
+Here’s a complete React screen you can give Base44 for a first test. It lets the operator choose a record, take a reading and check the value before saving anything. It assumes an accessory that advertises the standard Battery Service.
+
+The following labels are fictional Base44 records. Your own app might use different fields. The selected record is a manual choice and does not prove the connected device belongs to it.
+
+```json
+[
+  { "id": "asset-1", "name": "Front desk" },
+  { "id": "asset-2", "name": "Workshop" }
+]
+```
+
+Use `<BatteryCheck assets={assets} />` after your asset list has loaded. Save this component as `BatteryCheck.jsx`.
 
 ```jsx
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-export default function CheckBattery() {
-  const [text, setText] = useState('No reading yet')
+export default function BatteryCheck({ assets = [] }) {
+  const [available, setAvailable] = useState(false)
+  const [id, setId] = useState('')
   const [busy, setBusy] = useState(false)
+  const [rows, setRows] = useState([])
+  const [status, setStatus] = useState('')
+  useEffect(() => { setAvailable(Boolean(navigator.bluetooth)) }, [])
 
-  async function read() {
-    if (!window.isSecureContext || !navigator.bluetooth?.requestDevice) {
-      setText('Open this page in a Bluetooth-enabled build.')
-      return
-    }
-    setBusy(true)
-    setText('Choose an accessory')
+  async function measure() {
+    const asset = assets.find(item => item.id === id)
+    if (!asset || busy) return
     let device
+    setBusy(true)
+    setStatus('Choose the matching accessory')
     try {
       device = await navigator.bluetooth.requestDevice({
         filters: [{ services: ['battery_service'] }]
       })
       const server = await device.gatt.connect()
       const service = await server.getPrimaryService('battery_service')
-      const level = await service.getCharacteristic('battery_level')
-      const bytes = await level.readValue()
-      if (bytes.byteLength !== 1 || bytes.getUint8(0) > 100) {
-        throw new Error('Unexpected battery format')
-      }
-      setText(bytes.getUint8(0) + '%')
+      const battery = await service.getCharacteristic('battery_level')
+      const value = await battery.readValue()
+      if (value.byteLength < 1) throw Error('Empty battery reading')
+      const percent = value.getUint8(0)
+      if (percent > 100) throw Error('Invalid battery percentage')
+      const row = { assetId: id, label: asset.name, percent }
+      setRows(old => [row, ...old].slice(0, 5))
+      setStatus('Review the new row before saving')
     } catch (error) {
-      setText(error.name === 'NotFoundError'
-        ? 'Selection or battery data unavailable. Try again.'
-        : 'Could not read this accessory. Check permissions and connection.')
+      setStatus('No row added: ' + error.message)
     } finally {
-      device?.gatt?.disconnect()
+      if (device?.gatt?.connected) device.gatt.disconnect()
       setBusy(false)
     }
   }
-
-  return <div>
-    <button type="button" disabled={busy} onClick={read}>Check battery</button>
-    <output aria-live="polite">{text}</output>
-  </div>
+  return <section>
+    <label>Asset
+      <select value={id} disabled={busy} onChange={e => setId(e.target.value)}>
+        <option value="">Choose an asset</option>
+        {assets.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+      </select>
+    </label>
+    {available ? <button disabled={!id || busy} type="button" onClick={measure}>
+      Take reading
+    </button> : <p>Bluetooth is unavailable here.</p>}
+    <p role="status">{status}</p>
+    <ol>{rows.map((row, i) => <li key={i}>{row.label} — {row.percent}%</li>)}</ol>
+  </section>
 }
 ```
 
-Render `<CheckBattery />` on the page. The picker runs during the tap, before a network request can consume the user gesture. The handler only displays a reading. It never associates an arbitrary nearby device with the current inventory record.
+Choose Workshop and read a device returning byte `0x50`. The unsigned byte is 80. `rows[0].assetId` should be `asset-2` and `rows[0].percent` should be 80. Select Front desk without taking a new reading. The previous row must still say Workshop. The code stores a snapshot of the label when the read finishes.
 
-## Prompt to give Base44
+These rows exist only in memory. If you need history, add a confirmation step and send only approved fields to your existing Base44 data workflow. Enforce record access on the server.
 
-> Add CheckBattery to the equipment detail page. Keep the picker in the button handler. Show the result locally. Clear the reading when the equipment record changes, for example by keying the component with the record ID. Require an explicit confirmation before saving a reading. Preserve existing access rules and show a manual fallback on the web.
+## How do I connect my own Bluetooth device?
 
-## Why is the accessory missing?
+Get the service and characteristic UUIDs from the manufacturer. A service groups related features on the accessory. A characteristic is the particular value you read, write or subscribe to. Replace the battery identifiers with the ones your device exposes and decode the response according to its protocol.
 
-On Android 12 or newer, check Nearby devices permission. Android 11 and earlier require fine location permission in the build and may need Location Services. On iOS, double-check the permission description. If incoming links are enabled and the API is missing, Despia’s December 22 notes recommend a fresh V3 staging build. Check the final origin after redirects.
+If the accessory doesn’t advertise the Battery Service, it won’t appear in the filtered picker above. That’s a common reason a phone sees a device in Settings while the app doesn’t show it.
 
-If the picker opens but the scanner is absent, confirm the advertised service with the manufacturer. For a name-based filter, add the required service to `optionalServices`. A matching name alone grants no access to an undeclared service.
+## Why is Bluetooth missing in the Base44 preview?
 
-**Acceptance test** — cancel once, read a known battery, turn the accessory off during a second attempt and retry. A failure must never leave the prior percentage looking current. Test in the foreground. Despia’s BLE central implementation does not provide Bluetooth Classic or a persistent background connection.
+Test the published page at the exact HTTPS origin configured in Despia, in the main window of the installed app. An embedded preview can’t establish that the native API is working. Android 12 and later may ask for Nearby devices. Older Android versions need the appropriate location permission for scanning.
 
-## Will this work with the scanners you already own?
+This integration covers foreground BLE connections. If the hardware only supports Bluetooth Classic, a different connection method is needed.
 
-Ask for the exact model and operating mode before buying a fleet. A scanner that types into a focused field may already solve barcode entry. To show its charge at checkout, confirm that it advertises Battery Service and exposes a readable Battery Level. A scanner can support one task without supporting the other.
+## What if the device has a Bluetooth logo but no service list?
 
-[Run the standalone battery test](https://blog.despia.com/html-web-bluetooth-ble-javascript) on one loan unit before adding the inventory form.
+Ask the manufacturer whether it exposes a BLE GATT service and which characteristic your app should use. Pairing in the phone’s settings alone doesn’t answer that question. If you only need to read a passive tag when someone taps it, compare the [Base44 NFC workflow](https://blog.despia.com/base44-nfc-mobile-app) before choosing hardware.
 
-For an inventory system with a separate backend, [see how to retry a save without duplicating a measurement](https://blog.despia.com/replit-web-bluetooth-phone-server). The same operation-ID pattern works with other backends.
+## Add Bluetooth to your Base44 app
 
-[Build your Base44 mobile app with Despia](https://despia.com/) and test one checkout on each phone platform. See [Base44 mobile setup](https://setup.despia.com/platform-support/base44).
-
-*Sources checked December 23, 2026 · [Despia Bluetooth guide](https://setup.despia.com/connectivity/web-bluetooth) · [Release notes](https://setup.despia.com/changelog). Examples illustrate the documented API. Verify your accessory on a physical phone.*
+[See the supported Bluetooth operations](https://setup.despia.com/connectivity/web-bluetooth) or [build your Base44 app with Despia](https://despia.com/).
