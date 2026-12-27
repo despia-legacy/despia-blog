@@ -47,34 +47,75 @@ import despia from 'despia-native'
 
 If your v0 project uses the Next.js App Router, keep this in the Client Component responsible for the controls. [The Next.js NFC guide](https://blog.despia.com/nextjs-nfc-mobile-app) explains where the client boundary belongs.
 
-## Connect the reader to your existing interface
+## Replace v0’s sample card with the actual NFC result
 
-Register this callback in the browser after the component mounts and before the buttons become available. A Next.js Client Component can still render on the server, where window is unavailable. This diagnostic callback only logs the event type.
+Give v0 a specific empty state. Before the first scan the card should have no identifier, no sample label and no green checkmark. After a read like this one, show the contents as the heading and the tag ID as secondary text.
 
-```javascript
-window.onNFCEvent = event => {
-  console.log(event.type)
+```json
+{
+  "type": "read",
+  "id": "04AB12",
+  "data": "Desk 14"
 }
 ```
 
-Use the following in the Scan button’s click handler.
+Use `components/TagCard.jsx` in a React-based v0 project. Keep your existing layout and colors. This standalone JavaScript component includes the imports and handles both buttons. Mount it once.
 
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('nfc://read')
+```jsx
+'use client'
+import { useEffect, useState } from 'react'
+import despia from 'despia-native'
+
+export default function TagCard() {
+  const [tag, setTag] = useState(null)
+  const [message, setMessage] = useState('No scan yet')
+  const [ready, setReady] = useState(false)
+  const [text, setText] = useState('')
+
+  useEffect(() => {
+    function receive(event) {
+      setTag(event.type === 'read' ? event : null)
+      if (event.type === 'read') setMessage('Tag received')
+      if (event.type === 'dismissed') setMessage('Cancelled')
+      if (event.type === 'error') setMessage(event.error)
+      if (event.type === 'write') setMessage('Written. Read back to verify.')
+    }
+    const native = /despia/i.test(navigator.userAgent)
+    setReady(native)
+    if (!native) setMessage('Open the installed app to scan')
+    window.onNFCEvent = receive
+    return () => {
+      if (window.onNFCEvent === receive) delete window.onNFCEvent
+    }
+  }, [])
+
+  return <section>
+    <p role="status">{message}</p>
+    {tag && <article>
+      <h2>{tag.data || 'Empty label'}</h2>
+      <small>Tag ID {tag.id || 'unavailable'}</small>
+    </article>}
+    <button type="button" disabled={!ready} onClick={() => {
+      setTag(null)
+      setMessage('Waiting for tag')
+      despia('nfc://read')
+    }}>Scan</button>
+    <label>Replacement text
+      <input value={text} onChange={e => setText(e.target.value)} />
+    </label>
+    <button type="button" disabled={!ready || !text.trim()} onClick={() => {
+      const value = text.trim()
+      setTag(null)
+      setMessage('Waiting to write')
+      despia('nfc://write?value=' + encodeURIComponent(value))
+    }}>Write</button>
+  </section>
+}
 ```
 
-When the result is `read`, replace the placeholder with `event.data`. That’s the NDEF content. If you display `event.id` instead, you’ll get the tag identifier when available.
+Why does the JSX say `tag.data`? The callback stores the entire `event` object in React state. After React renders again, `tag.data` contains “Desk 14” and `tag.id` contains “04AB12”. The write callback deliberately clears the card. Keep the input separate so editing the replacement text cannot make it appear that a tag has already changed.
 
-To write, use this separate action with a test tag you can overwrite.
-
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-const value = 'https://example.com/?source=nfc&lang=en'
-if (isDespia) despia('nfc://write?value=' + encodeURIComponent(value))
-```
-
-Your interface should confirm the write on `write`. If the user cancels, `dismissed` should take them back without displaying a success message. For `error`, check `event.error`.
+Only write to a disposable test tag. After the first successful scan, cancel a second scan. If “Desk 14” stays on screen, look for a second card that v0 left populated with preview data.
 
 ## How do I know the v0 mockup is gone?
 
@@ -101,6 +142,5 @@ Display the destination before opening it. Treat the contents as untrusted input
 If you only have a v0 preview, [choose a stable production URL for your build](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) before testing the scanner on a phone.
 
 [Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/).
-
 
 For the complete build process, follow [the v0 mobile app guide](https://blog.despia.com/v0-web-app-to-ios-android).
