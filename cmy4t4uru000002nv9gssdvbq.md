@@ -48,6 +48,66 @@ body {
 
 If the first screen has a fixed header, it may need to own that padding instead of the body. Choose one place. Check the bottom controls separately with the [WebView safe area test](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex).
 
+## Show the computed colors on the phone
+
+Create `ThemeCheck.jsx` and temporarily render `<ThemeCheck />` inside the affected route. If your fixed header paints the area behind the clock, give that header the attribute `data-status-header`. The panel reads the same CSS values as the page and lets you check them after rotating the phone. It doesn’t change the native colors or request any permissions.
+
+```jsx
+import { useEffect, useState } from 'react'
+
+export default function ThemeCheck() {
+  const [values, setValues] = useState({})
+  const [revision, setRevision] = useState(0)
+  useEffect(() => {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)')
+    function measure() {
+      const root = getComputedStyle(document.documentElement)
+      const body = getComputedStyle(document.body)
+      const header = document.querySelector('[data-status-header]')
+      const style = header ? getComputedStyle(header) : null
+      setValues({
+        preference: dark.matches ? 'dark' : 'light',
+        page: root.backgroundColor,
+        header: style?.backgroundColor ?? 'No marked header',
+        bodyPadding: body.paddingTop,
+        headerPadding: style?.paddingTop ?? 'No marked header',
+        inset: root.getPropertyValue('--safe-area-top').trim() || 'Unset on root'
+      })
+    }
+    measure()
+    dark.addEventListener('change', measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      dark.removeEventListener('change', measure)
+      window.removeEventListener('resize', measure)
+    }
+  }, [revision])
+  return <section>
+    <button type="button" onClick={() => setRevision(n => n + 1)}>Check colors</button>
+    <dl>{Object.entries(values).map(([key, value]) => (
+      <div key={key}><dt>{key}</dt><dd>{value}</dd></div>
+    ))}</dl>
+  </section>
+}
+```
+
+Here is an example of a mismatch. These are illustrative CSS readings from the web page. The actual safe area varies by device and window.
+
+```json
+{
+  "preference": "dark",
+  "page": "rgb(21, 21, 21)",
+  "header": "rgb(255, 255, 255)",
+  "bodyPadding": "47px",
+  "headerPadding": "47px",
+  "inset": "47px"
+}
+```
+
+`values.page` changed correctly but `values.header` is still white. If that header sits under white status text, set its background to `var(--page)` and test again. The two padding readings also deserve a look. Inspect whether the header participates in normal layout or is fixed before deciding which inset to remove. Equal values alone don’t prove the padding is doubled.
+
+A transparent header may reveal a parent or an image behind it. Inspect that surface too. The panel can’t read the color iOS or Android chose for the clock. Compare the physical screen with the measurements once the transition settles.
+
 ## Separate a CSS failure from a native one
 
 We emulated light and dark preferences in Chromium with a simulated 24px top inset. The root background changed from white to dark gray. The body’s top padding stayed at 24px in both modes. That test catches a disappearing inset during the theme switch.
