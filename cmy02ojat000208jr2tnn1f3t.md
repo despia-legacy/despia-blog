@@ -15,7 +15,7 @@ If you started your web app in Lovable and want to continue in Claude Code, you 
 
 There are three separate decisions here. Where will you edit the code? Where will the website run? Which address does the installed app open? Start with the editor and leave the other two alone.
 
-## 1. Get the same Lovable project running in Claude Code
+## 1\. Get the same Lovable project running in Claude Code
 
 Use [Lovable’s GitHub integration](https://docs.lovable.dev/integrations/github) to sync your existing project. Confirm which repository and branch are connected before making changes. Clone that repository and open a new branch for the first edit.
 
@@ -35,7 +35,7 @@ Compare its answer with the deployment you use today. [Lovable’s hosting guide
 
 Before the first edit, check which project instructions Claude Code loaded. If your release rules only exist in a Lovable conversation, use the [mobile app CLAUDE.md example](https://blog.despia.com/the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia) to record the browser fallback and the device tests your team expects.
 
-## 2. Make one change you can verify
+## 2\. Make one change you can verify
 
 Run the project’s documented install and build commands on the branch. Use a test account and open a protected page directly. Check that the page reloads and that a saved change survives a second sign-in.
 
@@ -45,7 +45,7 @@ Before you switch the production domain, compare three values with Claude Code. 
 
 If you have an existing Despia test build, check which URL it opens. A build pointed at production won’t automatically follow a Git branch. Test the same signed-in flow against the test deployment before promoting it.
 
-## 3. Keep the mobile app connected
+## 3\. Keep the mobile app connected
 
 Review the diff and use the existing release workflow when ready. A Git sync can move source changes between tools. Check the deployed site separately. If you keep the same production URL and use native commands already in the binary, moving your editing workflow alone doesn’t change your store identity.
 
@@ -85,6 +85,63 @@ If you’re only moving off Lovable, you can leave your Despia build process exa
 ## What should I test before switching hosts?
 
 Open an existing link from outside the app on a phone with the current store build. Check the final screen before and after the hosting change. A home page that loads correctly can hide a missing domain association file. The [Lovable deep link guide](https://blog.despia.com/lovable-deep-links) shows which two files to check.
+
+Before switching traffic, save the expected app identifiers and the two public association paths. After the move, [compare the first HTTP response on each path](https://blog.despia.com/universal-links-android-app-links-hosting-migration) before changing your app router. Keep the original hosting configuration available until the installed release opens the same link correctly.
+
+## Give Claude Code a before-and-after test for the same routes
+
+A host migration can look successful when every URL returns the home page. Have Claude Code compare the final screen for each address on both deployments. Use public pages with distinctive text first, then check signed-in journeys separately on a test account.
+
+Save this example as `handoff.json` in your project. Replace the hosts, paths and headings with values you can already see on the Lovable deployment. Pick a detail route that has to load directly.
+
+```json
+{
+  "hosts": ["https://old.example.com", "https://preview.example.com"],
+  "checks": [
+    { "path": "/", "heading": "Studio" },
+    { "path": "/classes/ceramics", "heading": "Ceramics" },
+    { "path": "/help", "heading": "Help center" }
+  ]
+}
+```
+
+`config.checks[1].heading` is “Ceramics”. A fallback page titled “Studio” must fail that check even if the server returns 200.
+
+In an NPM project, install Playwright as a development dependency with `npm install -D playwright` and run `npx playwright install chromium`. Put this script in `handoff.mjs` next to the JSON.
+
+```js
+import { readFileSync } from 'node:fs'
+import { chromium } from 'playwright'
+
+const config = JSON.parse(readFileSync('handoff.json', 'utf8'))
+const browser = await chromium.launch()
+const rows = []
+try {
+  for (const host of config.hosts) {
+    for (const check of config.checks) {
+      const page = await browser.newPage()
+      let status = null
+      let passed = false
+      try {
+        const response = await page.goto(new URL(check.path, host).href)
+        status = response?.status()
+        await page.getByRole('heading', {
+          name: check.heading, exact: true
+        }).first().waitFor({ state: 'visible', timeout: 8000 })
+        passed = status === 200 && new URL(page.url()).origin === new URL(host).origin
+      } catch { passed = false }
+      rows.push({ host, path: check.path, status, passed })
+      if (!passed) process.exitCode = 1
+      await page.close()
+    }
+  }
+} finally {
+  await browser.close()
+}
+console.table(rows)
+```
+
+Run `node handoff.mjs`. Expect six rows for this fixture. If the new host alone fails the detail page, check rewrites and production data access. If the origin changes, inspect the redirect before you point the installed app at the new address. A password-protected preview needs a separate authorized test setup. This browser check cannot exercise the native bridge or verify store signing.
 
 ## Keep control of your mobile app
 
