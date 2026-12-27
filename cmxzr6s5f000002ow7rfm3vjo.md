@@ -77,6 +77,67 @@ Some features work differently. [Bluetooth](https://setup.despia.com/connectivit
 
 Ask it to cite the setup page and list the steps that happen outside your web project. For example, the [Lovable NFC integration](https://blog.despia.com/lovable-nfc-mobile-app) needs a compatible native build as well as JavaScript. If the answer describes only a button and an import, ask which capability must be present on the phone before accepting the change.
 
+## Give Lovable an acceptance test it can actually run
+
+A documentation lookup can tell you the right command. It cannot tell you whether the button fires twice, or whether a generated effect runs when the page opens. Give Lovable a screen with a visible outcome you can check before testing on a phone.
+
+```text
+Use the Despia Haptic Feedback reference. Add a light tap to the
+existing view selector only when the selection changes. Keep the
+selected label visible in the browser. Do not send feedback on
+initial load, on a repeated selection or in a render effect.
+Show me the changed component and identify the exact SDK call.
+```
+
+Here is a small fixture. Save `views.json` beside `ViewSelector.jsx`. These are application options you supply. The light haptic command does not return a list or a confirmation object for this UI.
+
+```json
+[
+  { "id": "grid", "name": "Grid" },
+  { "id": "list", "name": "List" }
+]
+```
+
+Compare the generated code with this complete JavaScript example.
+
+```jsx
+import { useState } from 'react'
+import views from './views.json'
+import despia from 'despia-native'
+
+export default function ViewSelector() {
+  const [active, setActive] = useState(views[0].id)
+  const selected = views.find(view => view.id === active)
+  return <section>
+    <div role="group" aria-label="View">
+      {views.map(view => (
+        <button type="button" key={view.id}
+          aria-pressed={active === view.id}
+          onClick={() => {
+            if (active === view.id) return
+            setActive(view.id)
+            if (/despia/i.test(navigator.userAgent)) despia('lighthaptic://')
+          }}>
+          {view.name}
+        </button>
+      ))}
+    </div>
+    <p role="status">Selected: {selected.name}</p>
+  </section>
+}
+```
+
+`views[0].id` initializes the selection to `grid`. Clicking List sets `active` to `list`, so `selected.name` becomes “List”. Try this sequence in both environments.
+
+| Action | Visible selection | Expected native calls for that action |
+| --- | --- | --- |
+| Open the screen | Grid | 0 |
+| Tap List | List | 1 |
+| Tap List again | List | 0 |
+| Tap Grid | Grid | 1 |
+
+The call column applies to the installed Despia app. In an ordinary browser all four rows should produce zero native calls. On a phone, check physical feedback separately because a JavaScript call alone cannot prove that the device produced a vibration.
+
 ## Connect your Lovable project
 
 [Follow the Despia MCP setup](https://setup.despia.com/lovable/connect-mcp) or [turn your Lovable web app into an iOS and Android app](https://despia.com/).
