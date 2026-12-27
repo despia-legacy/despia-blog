@@ -39,24 +39,76 @@ At the top of the client file, use the following. If the directive is already th
 import despia from 'despia-native'
 ```
 
-## How do I avoid window is not defined?
+## Pass server data into a client-side NFC lookup
 
-Client Components can still be prerendered. Register the callback in your existing client mount effect, never at the top of the file. Keep a single listener mounted until the operation ends.
+Suppose you want a scan to reveal the correct guide for a machine. Start with two public guides and keep their destinations under your control. The reader only supplies the lookup value. It cannot choose an arbitrary destination.
 
-```javascript
-window.onNFCEvent = event => {
-  console.log(event.type)
+In `app/machines/page.jsx` return a Client Component from the server page.
+
+```jsx
+import Scanner from './Scanner'
+
+export default function Machines() {
+  const guides = [
+    { code: 'MX-1', title: 'Mixer setup', path: '/manuals/mixer' },
+    { code: 'PR-2', title: 'Printer setup', path: '/manuals/printer' }
+  ]
+  return <Scanner guides={guides} />
 }
 ```
 
-The browser now has a place to receive the result. Put the next two lines directly inside the Scan button’s existing click handler.
+Use existing routes for the two manual paths. Any data passed to this component can reach the browser, so keep private records and credentials on the server.
 
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('nfc://read')
+In `app/machines/Scanner.jsx` use the following complete component. The same effect handles cleanup when the page unmounts.
+
+```jsx
+'use client'
+import { useEffect, useState } from 'react'
+import despia from 'despia-native'
+import Link from 'next/link'
+
+export default function Scanner({ guides }) {
+  const [result, setResult] = useState(null)
+  useEffect(() => {
+    function receive(event) { setResult(event) }
+    window.onNFCEvent = receive
+    return () => {
+      if (window.onNFCEvent === receive) delete window.onNFCEvent
+    }
+  }, [])
+  const guide = result?.type === 'read'
+    ? guides.find(row => row.code === result.data)
+    : null
+  return <main>
+    <h1>Machine manuals</h1>
+    <button onClick={() => {
+      setResult(null)
+      if (/despia/i.test(navigator.userAgent)) despia('nfc://read')
+      else setResult({ type: 'browser' })
+    }}>Scan machine</button>
+    <div role="status">
+      {guide && <Link href={guide.path}>{guide.title}</Link>}
+      {result?.type === 'read' && !guide && 'No matching manual'}
+      {result?.type === 'dismissed' && 'Scan cancelled'}
+      {result?.type === 'error' && result.error}
+      {result?.type === 'browser' && 'Open the installed app'}
+      {result?.type === 'write' && 'Written'}
+    </div>
+  </main>
+}
 ```
 
-On `read`, use `event.data` for the NDEF content. If that value needs to reach your database, send it through your normal authenticated request and validate it on the server. A physical tag can contain text supplied by someone else.
+Try this sample read.
+
+```json
+{
+  "type": "read",
+  "id": "04AB12",
+  "data": "PR-2"
+}
+```
+
+`result.data` matches `guides[1].code`. Expect a link labeled “Printer setup”. A tag containing a full URL should produce “No matching manual” in this particular implementation. The `browser` state is local UI feedback. It is never expected from Despia. Because all access to `window` and `navigator` is in the effect or click handler, the initial render can run on the server.
 
 ## Write a URL from Next.js
 
