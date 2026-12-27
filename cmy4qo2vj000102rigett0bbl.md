@@ -72,12 +72,70 @@ Import it in the client module that handles the save.
 import despia from 'despia-native'
 ```
 
-Place this in the existing success path after the server confirms the change.
+## Wire an actual save action before testing the phone
+
+Ask Codex to find the project’s existing save endpoint and provide a sanitized example of its success and validation responses. Suppose your profile endpoint returns this JSON after committing the new display name.
+
+```json
+{ "saved": true, "profile": { "displayName": "Ari" } }
+```
+
+Here’s a different application response for an invalid name. The HTTP status for this example is 422.
+
+```json
+{ "saved": false, "errors": { "displayName": "Choose a shorter name." } }
+```
+
+In the success case, `result.profile.displayName` is the value the server persisted. In the error case, `result.errors?.displayName` is the field-level explanation. Neither one comes from the phone. Despia only handles the tactile feedback after a successful save.
+
+For a plain HTML screen add this form, or use the equivalent controls in your project.
+
+```html
+<form id="profile">
+  <label>Display name <input name="displayName" required></label>
+  <button type="submit">Save name</button>
+  <p id="save-status" role="status"></p>
+</form>
+```
+
+Add the handler to the bundled browser module with your SDK import. Change the endpoint and authentication details to match your existing signed-in API. Retain your project’s normal request protections.
 
 ```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('successhaptic://')
+const form = document.querySelector('#profile')
+const status = document.querySelector('#save-status')
+const button = form.querySelector('button')
+const field = form.elements.namedItem('displayName')
+form.onsubmit = async event => {
+  event.preventDefault()
+  const displayName = field.value.trim()
+  if (!displayName || button.disabled) return
+  button.disabled = field.disabled = true
+  status.textContent = 'Saving…'
+  try {
+    const response = await fetch('/api/profile', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ displayName })
+    })
+    const result = await response.json()
+    if (!response.ok || result.saved !== true ||
+        typeof result.profile?.displayName !== 'string') {
+      status.textContent = result.errors?.displayName ?? 'Save not confirmed.'
+      return
+    }
+    field.value = result.profile.displayName
+    status.textContent = 'Saved as ' + field.value
+  } catch {
+    status.textContent = 'Could not confirm the save. Check your profile before retrying.'
+    return
+  } finally {
+    button.disabled = field.disabled = false
+  }
+  if (/despia/i.test(navigator.userAgent)) despia('successhaptic://')
+}
 ```
+
+Have Codex reproduce both responses with your test framework and check that the validation message leaves the attempted name in the input. Also test a server that returns an HTML error page. Parsing will fail, the user gets a retry message and the native command won’t run. Your backend remains responsible for verifying the account and validating the name.
 
 Keep the visible confirmation for everyone. Deploy the updated web project, then try one successful save and one failed save. Only the successful one should request feedback. On React, you can also [check for duplicate requests before testing on a phone](https://blog.despia.com/react-mobile-app-haptics-cursor-codex).
 
