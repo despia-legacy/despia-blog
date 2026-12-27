@@ -59,6 +59,47 @@ Next.js documents [the limits of static exports](https://nextjs.org/docs/app/gui
 
 Use the result to estimate one real change. Count rewriting the account screen, testing the session across environments and maintaining the native build. If the API boundary already exists, give that work a cost of zero. The [Capacitor cost worksheet](https://blog.despia.com/despia-vs-capacitor-the-real-cost-over-10-years) helps compare ongoing work.
 
+## Try the same membership list in both architectures
+
+Suppose your v0 account screen also lists workspaces. Use this fictional account response as a fixture in `workspaces.json` beside the component. This is your application's data. Neither Despia nor Capacitor supplies a membership API.
+
+```json
+{
+  "workspaces": [
+    { "id": "north", "name": "North Studio", "role": "Owner" },
+    { "id": "east", "name": "East Studio", "role": "Editor" }
+  ]
+}
+```
+
+Create `WorkspaceList.jsx`. The same view works with either delivery method.
+
+```jsx
+import sample from './workspaces.json'
+
+export default function WorkspaceList({ account = sample }) {
+  if (!account) return <p>Sign in to view your workspaces.</p>
+  const rows = account.workspaces
+  if (!Array.isArray(rows)) return <p>Could not load memberships.</p>
+  if (!rows.length) return <p>You have no workspaces yet.</p>
+  return (
+    <ul>
+      {rows.map(row => (
+        <li key={row.id}>
+          <strong>{row.name}</strong> · {row.role}
+        </li>
+      ))}
+    </ul>
+  )
+}
+```
+
+Render `<WorkspaceList />` to see both rows. `account.workspaces[1].role` reads “Editor”. Delete the first entry and East Studio should still have the same role. Its identity comes from `row.id`. An array position would change after sorting.
+
+Remove the sample import and default value before connecting real data. In your hosted Next.js page, pass `<WorkspaceList account={account} />` after resolving the signed-in user's memberships on the server. With a bundled client, deploy that lookup behind an authenticated endpoint, provide a loading state and pass the decoded response into the same component. Handle a 401 by clearing the last account before rendering the sign-in prompt. In either version the server must authorize each workspace action independently of the displayed role.
+
+**How to measure the migration cost.** Count the screens that already take plain data like this list. Then count the server queries, session checks and mutations that would need a new network boundary. A five-screen account area with five server actions can require more integration work than fifty static help pages.
+
 ## Which would I choose?
 
 For an existing v0 product where the account screen, billing and private data already work on Vercel, [test that hosted version in Despia](https://despia.com/) first. If a fully local interface or a custom native plugin is the deciding requirement, prototype that specific feature before choosing. Compare the [Despia Local Server option](https://setup.despia.com/local-server/introduction) separately from a hosted app.
