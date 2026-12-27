@@ -52,11 +52,87 @@ We provided a paragraph for the diagnostic text and intercepted requests in loca
 
 | Test | Requested origin |
 | --- | --- |
-| Build with VITE_API_ORIGIN set to localhost in the build process | http://localhost:3000 |
-| Build again with that override absent | https://api.example.com |
-| Serve the original files again | http://localhost:3000 |
+| Build with VITE_API_ORIGIN set to localhost in the build process | <http://localhost:3000> |
+| Build again with that override absent | <https://api.example.com> |
+| Serve the original files again | <http://localhost:3000> |
 
 The environment variable already present in the build process took precedence over the file. Vite replaces these client values during the build. Changing the environment later leaves the existing JavaScript untouched. The [Vite environment guide](https://vite.dev/guide/env-and-mode) also explains why private keys must stay out of variables exposed to the frontend.
+
+## Show the actual response on the phone
+
+If you’ve confirmed the origin, the next question is whether the frontend expects the same JSON shape the deployed API sends. Here’s a sample public catalog with two products nested under `data`.
+
+```json
+{
+  "data": {
+    "items": [
+      { "id": 42, "title": "Coffee beans", "inStock": true },
+      { "id": 43, "title": "Paper filters", "inStock": false }
+    ]
+  }
+}
+```
+
+`payload.items` is undefined here. `payload.data.items` is the list. The first title is `payload.data.items[0].title`. If Claude Code replaced an unexpected response with an empty array, a contract mismatch can look exactly like an empty store.
+
+Add this to your Vite page instead of the earlier minimal request. For a protected API, adapt your existing authenticated request code rather than exposing a server key. Use a public staging catalog for this test.
+
+```html
+<button type="button" id="load">Load catalog</button>
+<p id="origin"></p>
+<p id="state" role="status"></p>
+<ul id="items"></ul>
+<script type="module" src="/src/catalog.js"></script>
+```
+
+Create `src/catalog.js`. The code checks the response before rendering. The visible URL contains just the public origin.
+
+```javascript
+const button = document.querySelector('#load')
+const state = document.querySelector('#state')
+const list = document.querySelector('#items')
+button.onclick = async () => {
+  list.replaceChildren()
+  button.disabled = true
+  state.textContent = 'Loading…'
+  try {
+    const origin = import.meta.env.VITE_API_ORIGIN
+    if (!origin) {
+      state.textContent = 'Missing API origin in this build.'
+      return
+    }
+    const endpoint = new URL('/api/catalog', origin)
+    document.querySelector('#origin').textContent = endpoint.origin
+    const response = await fetch(endpoint, { cache: 'no-store' })
+    if (!response.ok) {
+      state.textContent = 'Catalog request returned HTTP ' + response.status
+      return
+    }
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      state.textContent = 'Expected JSON. Check the route or sign-in redirect.'
+      return
+    }
+    const payload = await response.json()
+    const items = payload?.data?.items
+    if (!Array.isArray(items)) {
+      state.textContent = 'Missing data.items array.'
+      return
+    }
+    for (const item of items) {
+      const row = document.createElement('li')
+      row.textContent = item.title + (item.inStock ? ' · In stock' : ' · Sold out')
+      list.append(row)
+    }
+    state.textContent = items.length ? 'Catalog ready' : 'No products listed'
+  } catch {
+    state.textContent = 'Check origin, connectivity, browser access and JSON syntax.'
+  } finally {
+    button.disabled = false
+  }
+}
+```
+
+Expect **Coffee beans · In stock** and **Paper filters · Sold out**. Try `{"data":{"items":[]}}` next. It should show **No products listed**. Return `{"items":[]}` instead. That should trigger **Missing data.items array**. Send these two cases to Claude Code when asking it to fix the API adapter. They prevent an accidental change in nesting from being reported as a real empty catalog.
 
 ## Do I need another native build?
 
