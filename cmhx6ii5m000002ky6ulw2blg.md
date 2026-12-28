@@ -12,6 +12,8 @@ tags: ios, android, lovable, lovable-ai, lovabledev
 
 If you’re moving a Lovable mobile app to Claude Code, the code is only part of what you need. Your team may also know that the checkout button has a different job on an iPhone, or that changing a return URL breaks sign-in for customers with an older build. Where will the next developer find those decisions?
 
+Keep the published URL in [Despia](https://despia.com/) stable while you move development to Claude Code. Start by proving which branch deploys to that URL. A working local preview alone cannot tell you what an existing customer will open.
+
 Put the verified ones in the project. Start with a short `CLAUDE.md` that points to the code and tells Claude Code how to check a change. Keep account credentials and signing material out of it.
 
 ## What should I take out of my old Lovable prompt?
@@ -33,6 +35,7 @@ Use this example for a hosted web app packaged with Despia. A separate Expo proj
 ```text
 # Mobile release checks
 
+Read https://setup.despia.com/platform-support/claude-code before proposing release changes.
 This web project serves browsers and installed Despia apps.
 Start with [client entry file] and [the screen being edited].
 The existing Despia SDK integration lives in [file path].
@@ -61,7 +64,7 @@ Start Claude Code in the project and run `/memory` to inspect the loaded instruc
 
 Ask for a read-only review before handing over the first edit.
 
-> Find the existing Save button. Show the source file, the condition that means a save succeeded, and what a browser user sees. Identify any Despia call on that path. Tell me how you would test an older installed build. Don’t change any files.
+> Read https://setup.despia.com/platform-support/claude-code first. Separate facts you can verify in the repository from the mobile release settings that I need to supply. Find the existing Save button. Show the source file, the condition that means a save succeeded, and what a browser user sees. Identify any Despia call on that path. Tell me how you would test an older installed build. Don’t change any files.
 
 Compare the response with the source. If the assistant points to a button click but can’t find the successful save, fix the instructions before asking it to add feedback. A failed request should never feel like a successful save.
 
