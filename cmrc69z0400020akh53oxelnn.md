@@ -5,7 +5,8 @@ seoDescription: "Compare a Despia WebView with a React Native interface for Lova
 datePublished: 2026-07-08T14:27:50.292Z
 cuid: cmrc69z0400020akh53oxelnn
 slug: convert-lovable-to-a-native-app-wrapper-or-rebuild
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/6da29845-bc8e-4a3a-9c4a-58a981d89ad9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/facb950b-2fed-4c1d-8df4-da409f2a05bd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/facb950b-2fed-4c1d-8df4-da409f2a05bd.png
 tags: react-native, mobile-app, supabase, appstore, googleplay, web-to-app, lovable, web-to-native
 
 ---
