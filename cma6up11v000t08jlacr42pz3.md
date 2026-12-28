@@ -5,8 +5,8 @@ seoDescription: "Check Apple’s US storefront rules for external checkout links
 datePublished: 2025-05-02T13:49:46.771Z
 cuid: cma6up11v000t08jlacr42pz3
 slug: how-to-avoid-apples-30-fee-after-the-court-ruling-using-despia
-cover: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/f-3mUXFLY2o/upload/1fefebda8559170d09f17056339b945d.jpeg
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1746194962662/7d762b95-eb5f-4c51-8aae-65417415198b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea50bc02-9767-49fc-a14d-76a78ffbaf08.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea50bc02-9767-49fc-a14d-76a78ffbaf08.png
 tags: apple, app-store
 
 ---
