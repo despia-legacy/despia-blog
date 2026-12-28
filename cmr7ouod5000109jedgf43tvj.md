@@ -5,7 +5,8 @@ seoDescription: "Use RevenueCat with Despia in a Lovable mobile app. Learn how t
 datePublished: 2026-07-05T11:08:58.461Z
 cuid: cmr7ouod5000109jedgf43tvj
 slug: lovable-in-app-purchases-without-webhooks-revenuecat
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0b250ba3-b3e0-44b5-b6a1-d801f955ec9f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/516e1ef8-65a5-4270-969a-6b57ef27f445.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/516e1ef8-65a5-4270-969a-6b57ef27f445.png
 tags: mobile-app, revenuecat, lovable
 
 ---
