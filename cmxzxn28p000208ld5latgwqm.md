@@ -15,6 +15,8 @@ If you’ve turned your Lovable project into an iOS and Android app, do you have
 
 That’s an over-the-air update, usually shortened to OTA. Here’s how to use it, what still requires a new build and what to check if your phone keeps showing the old version.
 
+If the app hasn’t shipped yet, [publish the first Lovable build to the App Store and Google Play](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
+
 ## How do Lovable updates reach the installed app?
 
 When you [connect your Lovable project to Despia](https://setup.despia.com/platform-support/lovable), you give Despia the published URL. The native iOS and Android apps open your interface from that address. They can also use native features included in the installed build.
