@@ -5,8 +5,8 @@ seoDescription: "Fix a Lovable app’s iOS permission message under Guideline 5.
 datePublished: 2026-07-27T14:13:29.469Z
 cuid: cms3b4pgj00000ajhav50d54s
 slug: lovable-app-permissions-fix-the-5-1-1-rejection
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3159fe81-133b-47cf-8074-e7403e92d276.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3159fe81-133b-47cf-8074-e7403e92d276.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9439e925-37bf-4743-a579-79c5d14551e4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9439e925-37bf-4743-a579-79c5d14551e4.png
 tags: ios, ios-app-developer, ios-app-development, appstore, lovable, appreview
 
 ---
