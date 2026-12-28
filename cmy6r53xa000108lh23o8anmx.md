@@ -1,16 +1,18 @@
 ---
 title: "TestFlight “No Builds Available” for External Testers"
 seoTitle: "TestFlight “No Builds Available” for External Testers"
-seoDescription: "Can you install a TestFlight build while customers see no builds available? Check group assignment, internal-only uploads, beta review and public link criteria."
+seoDescription: "See “No Builds Available” in TestFlight? Check tester groups, internal-only uploads, beta review and public link criteria before uploading a new build."
 datePublished: 2026-12-28T04:03:14.565Z
 cuid: cmy6r53xa000108lh23o8anmx
 slug: testflight-no-builds-available-for-external-testers
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/62c0e328-5507-4ba7-80e0-059c9ec75454.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/62c0e328-5507-4ba7-80e0-059c9ec75454.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dfc14bff-3bdf-4508-a7a9-da24e9fb766f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dfc14bff-3bdf-4508-a7a9-da24e9fb766f.png
 
 ---
 
 You can install your iOS app through TestFlight. Your customer opens the invitation and sees “No Builds Available.” Before you send another build, compare the group that gave you access with the group behind their invitation. Your own phone can be a perfectly good test of the app and a poor test of the invitation.
+
+If you uploaded through [Despia](https://despia.com/), match the version and build number in [your iOS release](https://setup.despia.com/deployment/apple-ios/automatic) to the ones assigned to the tester’s group. An upload receipt alone won’t tell you who can install it.
 
 This walkthrough assumes the developer can already see the build in App Store Connect. If the upload itself is missing, start with [the bundle ID check](https://blog.despia.com/build-not-showing-in-testflight-fix-the-bundle-id). If the app is missing from your own phone, try [our device troubleshooting guide](https://blog.despia.com/testflight-build-not-showing-on-your-phone-here-s-why).
 
