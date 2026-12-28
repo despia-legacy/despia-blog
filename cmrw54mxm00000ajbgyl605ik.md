@@ -5,7 +5,8 @@ seoDescription: "Turn your web app into a mobile app with Despia. Keep one backe
 datePublished: 2026-07-22T13:51:05.258Z
 cuid: cmrw54mxm00000ajbgyl605ik
 slug: web-app-to-mobile-app-stop-thinking-wrapper
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/5ec109c2-fe0d-4403-bb11-44c2149d6e62.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8058a917-6e5f-40a5-a985-ba99ee950162.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8058a917-6e5f-40a5-a985-ba99ee950162.png
 tags: webview, webapp, pwa, capacitor
 
 ---
