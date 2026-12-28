@@ -5,7 +5,8 @@ seoDescription: "window.despia is undefined in your app because it is not a publ
 datePublished: 2026-07-28T04:30:38.478Z
 cuid: cms45r0by00000bkw9kxj04wj
 slug: window-despia-is-undefined-what-to-call-instead
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/88a3c187-ae1c-45fd-a370-36035d2ed2a0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/53775a5a-944d-45fa-8ef0-8ff194ca33ad.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/53775a5a-944d-45fa-8ef0-8ff194ca33ad.png
 tags: cursor, lovable, vibecoding, claude-code, base44
 
 ---
@@ -13,6 +14,8 @@ tags: cursor, lovable, vibecoding, claude-code, base44
 Your purchase button works in the browser. You install the TestFlight build, tap it on a real device, and nothing happens. You add a debug alert and find the reason: `window.despia` is `undefined`. The environment check passed, the user is signed in, the integration is configured in the dashboard, and the object your code is reaching for simply is not there.
 
 It is not there because it was never a public API. The code calling `window.despia(...)` was almost certainly written by an AI assistant that guessed at the shape of the SDK, and the guess is wrong in a way that fails silently in the browser and loudly on the device.
+
+If you’re still running the site in a browser, [build the iPhone and Android apps from your live URL](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) to try the SDK inside Despia.
 
 ## The short version
 
