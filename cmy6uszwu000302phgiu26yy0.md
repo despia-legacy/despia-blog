@@ -5,8 +5,8 @@ seoDescription: "Add a native age check to a Base44 app using Despia. Connect th
 datePublished: 2026-12-28T05:45:47.977Z
 cuid: cmy6uszwu000302phgiu26yy0
 slug: base44-mobile-app-clear-age-verdict-logout
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2ec3794a-1224-4ab5-8b29-ae499c94c63d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2ec3794a-1224-4ab5-8b29-ae499c94c63d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5afb2894-ade8-4afd-92fe-cdf127cdbe4c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5afb2894-ade8-4afd-92fe-cdf127cdbe4c.png
 tags: ios, react, android
 
 ---
@@ -14,6 +14,8 @@ tags: ios, react, android
 If you want your Base44 mobile app to ask Apple or Google for an age range, you can keep your Base44 pages, data and login. [Despia](https://despia.com/) gives the installed app a native age check that you can call directly from a React button.
 
 There’s one important detail when your app has accounts. A person can sign out of Base44 while the phone still has a response from the previous session. We’ll connect the check to the current screen and clear the result when that person leaves.
+
+Use two test accounts when you [build and submit your Base44 app to the App Store and Google Play](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) with Despia.
 
 ## Use the published Base44 app as your starting point
 
