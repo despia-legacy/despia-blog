@@ -82,7 +82,7 @@ The negative test matters. You can have a correct command and still lose the res
 
 Give the next person who runs the test two separate results. Record the callback payload that passed in the browser and leave the physical scan marked untested until someone reads a real tag. If you switch coding tools, put that distinction in [the project’s AGENTS.md](https://blog.despia.com/agents-md-mobile-app-claude-code-cursor-codex) so an automated pass doesn’t become a hardware claim.
 
-If the automated test passed in a Codex worktree, confirm that the deployed page contains the new scan handler. Look for a visible change from the same revision on the phone, then check the deployment record. The [Codex mobile build guide](https://blog.despia.com/codex-web-app-ios-android) shows why two local copies can share a commit ID while displaying different screens.
+To try a real tag after the automated test, [build and publish the Codex app for iOS and Android](https://blog.despia.com/codex-web-app-ios-android) with Despia.
 
 ## Turn those events into a visible test history
 
