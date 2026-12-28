@@ -36,6 +36,6 @@ Generate a signed build, trigger each prompt from the intended feature and compa
 
 See the [Base44](https://blog.despia.com/base44-app-permissions-fix-the-5-1-1-rejection) and [Lovable](https://blog.despia.com/lovable-app-permissions-fix-the-5-1-1-rejection) walkthroughs for builder-specific troubleshooting.
 
-Working from a web project? Follow the [web app to iOS and Android guide](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) to separate changes to your pages from changes to the installed build.
+For a site using plain JavaScript, [follow the iOS build and submission steps in the JavaScript publishing guide](https://blog.despia.com/turn-a-web-app-into-a-mobile-app).
 
 Save a screenshot of the new system prompt beside the build number. If the old wording still appears, confirm which binary is installed. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
