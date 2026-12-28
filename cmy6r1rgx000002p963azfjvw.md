@@ -16,6 +16,8 @@ In a [Despia](https://despia.com/) mobile app you can add that decision to the w
 
 Here's how to build and test that choice for a writing assistant. The same test works for a résumé editor, a support inbox or a meeting summary tool. Start with [App Review Guidelines 5.1.1 and 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/). Other rules can apply depending on your audience, data and features.
 
+When the consent flow is ready, follow the Apple submission steps in the [Despia guide to publishing a web app on both stores](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## What exactly does your AI button send?
 
 Trace one tap through your backend to the model provider. A screen might say “Rewrite this sentence” while the server includes the entire document, account profile and previous conversation. Ask whoever owns the server to show you the outgoing field names using synthetic data. Check analytics and crash logs too.
