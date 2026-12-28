@@ -5,7 +5,8 @@ seoDescription: "Convert a Base44 web app into an iOS and Android app with Despi
 datePublished: 2026-08-07T13:06:06.728Z
 cuid: cmsiykfe6000009hy5s0b82ve
 slug: convert-base44-to-a-mobile-app-the-full-guide
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0cc45e37-d6a8-4c0e-a9fb-0bb2d6b3fc1e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/763efe99-bf41-4ee2-8e4f-86a95b8ee7f6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/763efe99-bf41-4ee2-8e4f-86a95b8ee7f6.png
 tags: android-app-development, ios, android, ios-app-developer, ios-app-development, android-apps, ai-development-services, ai-tools, ai-agents, base44
 
 ---
