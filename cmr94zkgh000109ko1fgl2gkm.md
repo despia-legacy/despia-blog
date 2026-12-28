@@ -5,7 +5,8 @@ seoDescription: "Fix the Google Play version code already used error. Find the u
 datePublished: 2026-07-06T11:28:26.725Z
 cuid: cmr94zkgh000109ko1fgl2gkm
 slug: google-play-version-code-already-used-the-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/6507c12a-c118-4300-bd13-6fa670aebcd5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6c118eb3-b6f3-4f43-9418-b06fd440a8af.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6c118eb3-b6f3-4f43-9418-b06fd440a8af.png
 tags: android-app-development, android, android-studio, playstore, playconsole, googleplay
 
 ---
