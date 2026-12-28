@@ -14,6 +14,8 @@ If your React page opens Google successfully but signing in starts a second logi
 
 In the [Despia](https://despia.com/) build, count button taps and browser launches separately. One tap followed by two launches suggests that a React effect or route change is starting the flow again. Two taps while the button stays active require a different fix.
 
+Before testing the redirect, [set up the React mobile builds in Despia](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) with the identifiers registered for each store.
+
 ## Keep the user action separate from restoration
 
 Start the request from a button. Avoid launching the browser when a component mounts or when an effect observes a missing user. In development, [Strict Mode](https://react.dev/reference/react/StrictMode) can run setup again. In production a route replacement can also remount the login page.
