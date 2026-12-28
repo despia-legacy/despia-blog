@@ -13,7 +13,9 @@ tags: javascript, ios, pwa
 
 If your PWABuilder iPhone app was rejected for minimum functionality, try one test before changing wrappers. Open the app online, visit the screen a customer relies on, close the app and reopen it in airplane mode. Can they still do something useful?
 
-For a visitor arriving at a venue with poor reception, an offline entrance map can be the difference between getting inside and standing outside looking at a spinner. In this guide we'll make a small public visitor guide available offline and test it inside an installed iOS app.
+You can keep your PWA’s hosted URL and use [Despia](https://despia.com/) to make a useful part of the app available without a connection. Here we’ll save public directions that a visitor can reopen at the venue. If the page needs a current ticket or personal details, keep those out of this public cache.
+
+Follow the [PWA publishing steps for iOS and Android](https://blog.despia.com/publish-pwa-app-store-google-play-despia) and test the first offline launch on the installed app.
 
 ## Did Apple actually ask for offline support?
 
