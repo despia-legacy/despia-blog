@@ -5,6 +5,8 @@ seoDescription: "Build a working consent preview for an iOS AI app, inspect the 
 datePublished: 2026-12-28T04:00:38.444Z
 cuid: cmy6r1rgx000002p963azfjvw
 slug: what-does-apple-require-before-your-app-shares-data-with-ai
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9cacc9f5-520e-47dd-a7cd-daf99fd05c57.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9cacc9f5-520e-47dd-a7cd-daf99fd05c57.png
 
 ---
 
