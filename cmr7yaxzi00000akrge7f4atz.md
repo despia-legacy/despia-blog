@@ -5,8 +5,8 @@ seoDescription: "Open the intended Vue route from a OneSignal notification. Test
 datePublished: 2026-07-05T15:33:33.989Z
 cuid: cmr7yaxzi00000akrge7f4atz
 slug: vue-js-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc7b9bcc-1425-406a-8a3d-40d04ecd851d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc7b9bcc-1425-406a-8a3d-40d04ecd851d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/43319f5f-a47e-44c3-8421-9c3106be0473.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/43319f5f-a47e-44c3-8421-9c3106be0473.png
 tags: vuejs, webview, vue, push-notifications, onesignal
 
 ---
