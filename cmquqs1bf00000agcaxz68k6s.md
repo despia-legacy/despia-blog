@@ -5,12 +5,13 @@ seoDescription: "Despia and Rork turn a Lovable app into a mobile app. One forks
 datePublished: 2026-06-26T09:41:54.233Z
 cuid: cmquqs1bf00000agcaxz68k6s
 slug: lovable-to-mobile-app-despia-vs-rork
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/b8a77148-b194-4a70-bd7a-970b3b307cd1.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5084273f-c031-492f-a53f-6a730f06f596.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5084273f-c031-492f-a53f-6a730f06f596.png
 tags: lovable, rork
 
 ---
 
-Both Despia and Rork will take a Lovable app and get it onto the App Store and Google Play. They do it in fundamentally different ways, and that difference decides what your life looks like after launch, not just on launch day.
+If you’re comparing [Despia](https://despia.com/) with Rork for a Lovable project, take the existing production site and make a small change to its checkout. Check where that change must be made for each app. Compare [how the hosted Lovable route works](https://setup.despia.com/platform-support/lovable), including which changes still need a native release.
 
 Here is the honest breakdown.
 
