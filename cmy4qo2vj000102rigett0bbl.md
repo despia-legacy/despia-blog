@@ -5,8 +5,8 @@ seoDescription: "Turn a Codex web app into an iOS and Android app with Despia. I
 datePublished: 2026-12-26T18:14:27.718Z
 cuid: cmy4qo2vj000102rigett0bbl
 slug: codex-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/972cb76b-6dce-4020-8da0-a5d91f86ac4e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/972cb76b-6dce-4020-8da0-a5d91f86ac4e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d03df459-378c-4a2c-9a9e-b0bd8319dc66.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d03df459-378c-4a2c-9a9e-b0bd8319dc66.png
 tags: git, mobile-development, vercel, codex
 
 ---
