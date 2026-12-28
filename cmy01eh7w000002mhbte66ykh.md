@@ -15,6 +15,8 @@ If you’ve converted a website into a mobile app with a WebView wrapper, you ma
 
 You can add native Bluetooth Low Energy support to a WebView app with Despia. Your website still uses the Web Bluetooth API. The installed app handles access to the phone’s Bluetooth hardware.
 
+For a hardware test, [build your WebView app for the App Store and Google Play](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) with Despia and try connecting to a nearby peripheral.
+
 ## Why can’t I just add a Bluetooth script to my website?
 
 A script can expose a JavaScript method. It still needs something on the device that can open the picker, request permission and connect to the accessory.
