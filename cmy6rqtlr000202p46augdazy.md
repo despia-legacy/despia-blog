@@ -5,8 +5,8 @@ seoDescription: "Build a working report and block demo for a community AI feed, 
 datePublished: 2026-12-28T04:20:07.623Z
 cuid: cmy6rqtlr000202p46augdazy
 slug: ai-app-store-review-report-block-community-feed
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/16a211d5-111b-4605-a528-a4b11ef44152.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/16a211d5-111b-4605-a528-a4b11ef44152.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50a3aa08-595c-4bcd-99b9-299696eb2322.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50a3aa08-595c-4bcd-99b9-299696eb2322.png
 tags: ai, javascript, ios
 
 ---
