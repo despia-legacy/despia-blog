@@ -5,7 +5,8 @@ seoDescription: "Add in-app purchases to a web app shipped with Despia. Build a 
 datePublished: 2026-07-04T13:29:09.767Z
 cuid: cmr6ef3vu00000akrd27s1th8
 slug: how-to-add-a-revenuecat-paywall-to-a-webview-app
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/52a9f052-fb12-436e-a0d3-392b8df63a2f.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8c5cb910-8e39-43f4-a1f1-63c8d7c10ea2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8c5cb910-8e39-43f4-a1f1-63c8d7c10ea2.png
 tags: webview, iap, playstore, appstore, revenuecat
 
 ---
