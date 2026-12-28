@@ -12,6 +12,8 @@ tags: ios, ios-app-development, appstore, eula
 
 If Apple’s Guideline 3.1.2 notice asks for a functional Terms of Use link, first identify the language and storefront the reviewer used. A link in your default description may be missing from another localization.
 
+For a Despia iOS release, compare the exact storefront and language mentioned in the notice with the ones on your own phone. If your English page works and another language fails, trace its destination before editing the subscription product.
+
 ## Where should I check the subscription agreement?
 
 Open the version you submitted in App Store Connect. Keep the reviewer’s message beside the listing and record which item is missing or inaccessible.
