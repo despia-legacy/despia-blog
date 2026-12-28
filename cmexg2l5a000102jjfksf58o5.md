@@ -11,9 +11,18 @@ tags: native, no-code, weweb, despia
 
 ---
 
-If you already have a WeWeb application, does it make sense to keep it as a PWA or put it on the App Store and Google Play? If your customers need a store installation and access to native phone features, you can connect the same published WeWeb project to [Despia](https://despia.com/).
+If you already have a WeWeb PWA, you can keep browser installation and also publish an iPhone and Android app with [Despia](https://despia.com/). A useful way to choose is to try the same customer action in both installations. We’ll use a product catalog and its Share button.
 
-You can keep the website available. That makes it possible to test a web installation and a store build with the same backend before deciding which experience to recommend to your customers.
+## Use the same WeWeb page in both apps
+
+Publish your WeWeb site. [Create a project in Studio](https://v3.despia.com/) and paste the published URL into **Dynamic App Store Source**. Open your catalog directly in a private tab. If refreshing a product detail page returns an error, check your WeWeb route and permissions. Choose the icon, display name and app identifiers.
+
+## Put the WeWeb project on the stores
+
+1. **App Store**. [Register your Apple identifiers](https://setup.despia.com/deployment/apple-ios/automatic) and link the main ID to the app in App Store Connect. In Despia select **Publish → iOS → Build Settings → Add Development Team**, [connect the App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and publish for iOS. Add the processed build to an internal TestFlight group. Invite an eligible tester.
+2. **Google Play**. Register the package under **Project → Android → Bundle ID** in Play Console. Create your listing. Choose **Publish App → Google Android**. You can install an APK directly or [build the signed AAB](https://setup.despia.com/deployment/google-android/automatic) for Play. Upload the bundle to Internal testing, finish signing, roll it out and install from the opt-in link.
+3. **Compare before submitting**. Open the same product in the PWA and store builds. Try sharing to a signed-out phone using the example below. Include screenshots, privacy details and a sample catalog link in the reviewer instructions.
+4. **Submit**. In App Store Connect attach the tested build, choose **Add for Review** and [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). Finish Play Console’s Data safety and app access information. Complete [any required closed test](https://support.google.com/googleplay/android-developer/answer/14151465) and [submit your production release](https://support.google.com/googleplay/android-developer/answer/9859348).
 
 ## What should you compare?
 
@@ -25,12 +34,6 @@ You can keep the website available. That makes it possible to test a web install
 | Find the app in a store | Decide whether browser installation meets the requirement | Plan signing, store listing, submission and ongoing releases |
 
 Capabilities of an installed website differ across devices and browsers. Test your actual audience’s devices before assuming a feature is missing.
-
-## Connect the published WeWeb site
-
-Use the published HTTPS address, outside the WeWeb editor. Sign in as an ordinary customer, visit a detail page and reload it. If a refresh returns an error, fix the route before making it a mobile destination.
-
-Set **Dynamic App Store Source** in your [Despia project](https://setup.despia.com/introduction) to the published address. Prepare test builds with the [iOS instructions](https://setup.despia.com/deployment/apple-ios/automatic) and [Android instructions](https://setup.despia.com/deployment/google-android/automatic).
 
 ## Try the same share action in both installations
 
