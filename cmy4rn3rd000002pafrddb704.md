@@ -116,3 +116,7 @@ Replace `https://example.com/book` with the public route that renders this picke
 Publish the change and install the build. Choose 30 minutes, tap Share and dismiss the sheet. The selected option should remain available. Now send a test link to another phone that has never signed in to Grok Build. If it opens the workspace login, check the destination origin. If the page opens with no selection, compare the received duration with the current list of IDs.
 
 Before accepting a real booking, check availability and price on the server. A shared link can be changed by its recipient. Opening the share sheet gives you no proof that a message was delivered.
+
+## What if a booking has an age restriction?
+
+If the product needs an age signal, [add a native age request to the Grok Build app](https://blog.despia.com/grok-build-cursor-web-app-age-callback) before the restricted step. Test the invitation on a second phone where the recipient declines to share. Keep the public booking details readable where appropriate and handle the missing result explicitly.
