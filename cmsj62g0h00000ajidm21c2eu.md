@@ -5,7 +5,8 @@ seoDescription: "Convert a Base44 web app to an iOS app using Despia. Connect th
 datePublished: 2026-08-07T16:36:04.645Z
 cuid: cmsj62g0h00000ajidm21c2eu
 slug: convert-a-base44-app-to-ios-and-publish-it
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/1e201083-fef7-4475-95e7-98a29a14ff1e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/93aee4ff-621f-40e8-b24a-df8d042c5f0b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/93aee4ff-621f-40e8-b24a-df8d042c5f0b.png
 tags: ios, ios-app-developer, mobile-app, ios-app-development, appstore, base44
 
 ---
