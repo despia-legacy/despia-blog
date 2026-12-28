@@ -209,8 +209,8 @@ Once you’ve made your first native call, you can work on the features your cus
 - **“Can you notify me when my order is ready?”** [Add OneSignal push notifications to your v0 app](https://blog.despia.com/v0-native-push-notifications-onesignal). Send a test notification that opens the customer’s order.
 - **“Can I upgrade from my phone?”** [Connect RevenueCat to v0](https://blog.despia.com/v0-mobile-app-in-app-purchases-revenuecat) and open a native paywall from your existing Upgrade button.
 - **“Can I send this to a friend?”** [Open the native share sheet](https://blog.despia.com/v0-native-share-sheet-nextjs) from a public product or listing page.
-
 - **“Can I unlock this on my iPhone?”** [Use Face ID with Storage Vault](https://blog.despia.com/v0-iphone-face-id-storage-vault) and test what happens if the customer cancels.
 - **“Can I keep a copy of the image?”** [Save it to the camera roll](https://blog.despia.com/v0-save-image-camera-roll) and open Photos to check the actual file.
 - **“Can I scan a tag to open this item?”** [Connect the v0 screen to NFC](https://blog.despia.com/v0-nfc-mobile-app) and try an unknown tag as well.
+
 For integrations such as OneSignal and RevenueCat, configure the provider in Despia and create a new build that includes its native SDK. A prompt in v0 can add the button and the JavaScript. The installed app also needs the native integration.
