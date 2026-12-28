@@ -15,6 +15,8 @@ If you’re looking for a Bluetooth library for React, most mobile examples assu
 
 You can use the Web Bluetooth API from your existing React project. Despia provides native BLE connectivity in the installed iOS and Android apps, so there’s no need to rewrite your interface in React Native.
 
+To test reconnects on a physical phone, [install your React app through TestFlight or Google Play](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) with Despia.
+
 ## What do I install in React?
 
 For Bluetooth itself, nothing. Despia exposes `navigator.bluetooth` on your app’s main HTTPS page. You can use it from the same click handler you already have in React. The native part is enabled when you generate the mobile app.
