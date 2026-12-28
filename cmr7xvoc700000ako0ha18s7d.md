@@ -5,8 +5,8 @@ seoDescription: "Base44 push notifications, done natively: full OneSignal, Apple
 datePublished: 2026-07-05T15:21:41.647Z
 cuid: cmr7xvoc700000ako0ha18s7d
 slug: base44-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1051e849-9768-406b-a4e8-ba4141fd75c7.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1051e849-9768-406b-a4e8-ba4141fd75c7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd4ac334-5d8d-46f9-852e-60e48b7c1e02.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd4ac334-5d8d-46f9-852e-60e48b7c1e02.png
 tags: webview, push-notifications, onesignal, base44
 
 ---
