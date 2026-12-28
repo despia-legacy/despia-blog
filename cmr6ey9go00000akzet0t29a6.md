@@ -5,8 +5,8 @@ seoDescription: "Fix a white screen at launch in a Despia mobile app. Match the 
 datePublished: 2026-07-04T13:44:03.452Z
 cuid: cmr6ey9go00000akzet0t29a6
 slug: app-splash-screen-setup-and-the-white-screen-fix
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4890509c-bcaa-4792-800f-50629ecad4bf.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4890509c-bcaa-4792-800f-50629ecad4bf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/348c2c70-3c34-4cbc-a056-e3bd01ad60fd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/348c2c70-3c34-4cbc-a056-e3bd01ad60fd.png
 tags: webview, pwa
 
 ---
