@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a React web app for iOS and Android with De
 datePublished: 2026-12-24T06:07:31.375Z
 cuid: cmy15tiyl000102un3ajh91y1
 slug: react-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8b6f445-55a5-4023-9eb2-1a8b8fc2ad87.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8b6f445-55a5-4023-9eb2-1a8b8fc2ad87.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/98680d10-f786-45ae-b9fa-825857cf96fc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/98680d10-f786-45ae-b9fa-825857cf96fc.png
 tags: admob, javascript, ios, react, android
 
 ---
