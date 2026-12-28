@@ -5,8 +5,8 @@ seoDescription: "Fix Google login in a Lovable mobile app with Despia. Trace pre
 datePublished: 2026-07-11T13:27:03.777Z
 cuid: cmrgefdcf00000akk6z7s7shp
 slug: lovable-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1b16a728-c3b8-4070-aa15-ab4d0db270d3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1b16a728-c3b8-4070-aa15-ab4d0db270d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3280331b-682e-4cdf-9396-256f7663f04b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3280331b-682e-4cdf-9396-256f7663f04b.png
 tags: webview, google-login, lovable
 
 ---
