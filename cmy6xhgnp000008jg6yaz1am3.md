@@ -5,8 +5,8 @@ seoDescription: "Resolve a Grok Build publish failure before creating mobile bui
 datePublished: 2026-12-28T07:00:00.000Z
 cuid: cmy6xhgnp000008jg6yaz1am3
 slug: grok-build-publish-failed-before-mobile-launch
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd6b7f07-ac7a-4767-a1ef-6c2ef0c0b484.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd6b7f07-ac7a-4767-a1ef-6c2ef0c0b484.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8ab1dce7-d832-4d9b-a5cb-ada992f98de8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8ab1dce7-d832-4d9b-a5cb-ada992f98de8.png
 tags: javascript, web-development, mobile-development
 
 ---
