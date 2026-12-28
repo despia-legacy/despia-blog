@@ -29,6 +29,8 @@ Have your Base44 project open and ready to publish? [Despia](https://despia.com/
 
 An APK is useful for a direct Android installation. Use the AAB for Play. Before submitting, add screenshots, privacy disclosures, support information and reviewer access to each listing. Check Data safety in Play Console.
 
+If your reviewer needs a paid account, [check the Base44 purchase flow](https://blog.despia.com/how-to-get-base44-in-app-purchases-approved) and [test Restore Purchases](https://blog.despia.com/base44-restore-purchases-fix-guideline-3-1-1) before sending review instructions.
+
 ## Give the reviewer a short route into your app
 
 For a customer portal, a review note could say this.
