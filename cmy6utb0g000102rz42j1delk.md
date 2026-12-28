@@ -5,8 +5,8 @@ seoDescription: "Use Claude Code with Despia MCP to add Apple and Google age sig
 datePublished: 2026-12-28T05:46:02.362Z
 cuid: cmy6utb0g000102rz42j1delk
 slug: claude-code-despia-mcp-age-assurance
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dbf22672-1bd0-4af5-bd99-c7d3d622f2a8.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dbf22672-1bd0-4af5-bd99-c7d3d622f2a8.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ae0a08b5-8c49-4fc8-909f-3b31d4e4a2f2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ae0a08b5-8c49-4fc8-909f-3b31d4e4a2f2.png
 tags: javascript, ios, android
 
 ---
