@@ -5,13 +5,15 @@ seoDescription: "Connect Despia MCP to Lovable so it can look up native iOS and 
 datePublished: 2026-12-23T06:30:00.000Z
 cuid: cmxzr6s5f000002ow7rfm3vjo
 slug: despia-mcp-in-lovable
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f814aea-c0fe-4374-858c-8069cea2685e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f814aea-c0fe-4374-858c-8069cea2685e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a73eca35-6726-47b5-80e8-10f6a77197bc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a73eca35-6726-47b5-80e8-10f6a77197bc.png
 tags: javascript, ios, android, lovable, mcp
 
 ---
 
 If you’ve ever asked Lovable to add a native feature to your mobile app and then had to paste the documentation into the chat, there’s a much easier way to do it. You can connect Lovable directly to Despia’s documentation using MCP. That gives Lovable a way to look up the exact command for the feature you’re adding before it writes any code.
+
+Once Lovable can find the documentation, [connect your live Lovable site to Despia and publish both mobile apps](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
 
 ## What does the Despia MCP server do?
 
