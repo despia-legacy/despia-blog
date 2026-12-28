@@ -5,12 +5,15 @@ seoDescription: "Why in-app purchases fail in WebView apps, the detection bug th
 datePublished: 2026-07-02T08:16:32.104Z
 cuid: cmr38dd1l00000bjbh03uhwg8
 slug: in-app-purchases-not-working-in-webview-app-fixes
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/4170d77f-1a73-45a1-bcf8-a86492482288.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0017f931-d2d2-462a-9269-0691815412e3.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0017f931-d2d2-462a-9269-0691815412e3.png
 tags: webview, webapp, pwa, iap, playstore, appstore, in-app-purchases
 
 ---
 
-You tap the upgrade button, and nothing happens. No paywall, no error, no console output. If your app is a web app running inside a WebView, there are exactly two versions of this problem, and they have completely different fixes. The first is that your wrapper has no native billing at all, so there is nothing to trigger. The second is that native billing is there, but your code never actually calls it. This post covers both.
+If you tap Upgrade and see no store sheet in [Despia](https://despia.com/), try a free account first. Check whether the button fires, whether the current offering has products and whether the store can load them. These are separate failure points. Repeating checkout won’t fix a missing product.
+
+If you’re still testing checkout in a browser, [use Despia to build the WebView app for iOS and Android](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
 ## Why a plain WebView cannot do in-app purchases
 
@@ -18,7 +21,7 @@ A WebView is a browser surface. JavaScript inside it can do anything a browser c
 
 There is a second, harder constraint. Both stores require digital goods sold inside an app to go through their native billing. Pointing users at a Stripe checkout inside the WebView is the fastest way to get rejected from the App Store under guideline 3.1.1, and Google Play enforces the same policy. So a WebView app that sells subscriptions needs a native runtime underneath it that exposes store billing to the web layer.
 
-That is what [Despia](https://despia.com) is. Your web app ships as a real native binary for iOS and Android, your code runs in the platform WebView, and 50+ native device features are available through a single JavaScript function: full RevenueCat-powered store billing, push notifications, haptics, GPS, camera, biometrics, everything most apps need to be genuinely native, while keeping the setup ease of the web app you already have. Billing looks like this:
+That is what [Despia](https://despia.com/) is. Your web app ships as a real native binary for iOS and Android, your code runs in the platform WebView, and 50+ native device features are available through a single JavaScript function: full RevenueCat-powered store billing, push notifications, haptics, GPS, camera, biometrics, everything most apps need to be genuinely native, while keeping the setup ease of the web app you already have. Billing looks like this:
 
 ```javascript
 despia(`revenuecat://purchase?external_id=${userId}&product=monthly_premium_ios`)
@@ -82,21 +85,18 @@ Never gate on `window.despia`, `typeof despia`, or any other invented global. If
 
 Two details in that snippet matter beyond detection. `external_id` ties the purchase to your user in RevenueCat, so always pass it. And the web fallback is not optional: the native schemes only work inside the Despia runtime, so browser users need the Web Purchase Link path or the upgrade button dead-ends for them too.
 
-## Calling Capacitor, Cordova, or webkit handlers instead of despia()
+## Which SDK receives the tap?
 
-The other pattern AI builders produce is code that talks to a native layer that does not exist in your app. Because the training data for hybrid apps is dominated by Capacitor and Cordova, generated purchase code frequently looks like this:
+Search for the code behind your button. A call to a Capacitor purchase plugin expects that plugin to be installed. A Despia RevenueCat build uses the [RevenueCat commands](https://setup.despia.com/payments/revenuecat/reference) instead. Avoid calling both from one button.
+
+For an already configured customer and offering, use this in the button’s client-side action, with your existing NPM import in scope.
 
 ```javascript
-// none of these exist in a Despia app
-Capacitor.Plugins.Purchases.purchasePackage(...)
-cordova.plugins.purchase.order(...)
-window.webkit.messageHandlers.purchase.postMessage(...)
-window.AndroidBridge.buyProduct(...)
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('revenuecat://launchPaywall')
 ```
 
-Despia is not Capacitor and not Cordova. There is no plugin registry, no `cordova` global, no exposed webkit message handlers, and no injected Android interface object for you to call. Every one of those calls throws or silently no-ops, and the symptom is identical to the detection bug: the upgrade button does nothing. The only interface to native functionality in a Despia app is `despia()` with a scheme.
-
-If your AI builder generated purchase code, search for `Capacitor`, `cordova`, `messageHandlers`, and any invented bridge object, and replace those paths with the `despia()` scheme call gated on the user agent. This applies to every native feature, not just purchases. Haptics, push, GPS, camera, all of it goes through `despia()`.
+If that opens the sheet, check your original product selection and account handling. If it doesn’t, check the installed integration and store configuration before adding a second checkout.
 
 ## Direct purchase: iOS and Android take different product IDs
 
@@ -226,4 +226,4 @@ The pattern behind most of these is the same: the native layer was never the pro
 
 Compare a failed product lookup with a completed sandbox transaction. If the purchase went through, inspect the customer entitlement before editing the product identifiers again. [Check your Despia integration](https://despia.com/).
 
-[Read the full reference at setup.despia.com](https://setup.despia.com) or [sign up and start building at despia.com](https://despia.com).
+[Read the full reference at setup.despia.com](https://setup.despia.com) or [sign up and start building at despia.com](https://despia.com/).
