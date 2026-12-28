@@ -14,6 +14,8 @@ If Lovable already sells subscriptions on your website, your mobile customers ne
 
 With [Despia](https://despia.com/), keep your existing Lovable site and connect its signed-in customers to RevenueCat in the mobile build. Start by choosing one test customer. A purchase should unlock the same account after sign-out and sign-in, even if the upgrade buttons differ between web and mobile.
 
+The [Lovable guide to building and publishing both mobile apps](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) covers the store setup you need before trying checkout.
+
 ## Keep one account across the website and phone
 
 Decide which backend user owns the subscription. Map that account to the RevenueCat customer before the purchase. A person who already has valid access on the website should see it when they sign in on the phone. Check the source of access before offering a second subscription.
