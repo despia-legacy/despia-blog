@@ -1,7 +1,7 @@
 ---
-title: "How to Clear Age Results When Users Sign Out of a Base44 Mobile App"
-seoTitle: "Base44 Mobile App Logout and Despia Age Assurance"
-seoDescription: "Prevent stale age results after a Base44 account switch. Clear the Despia verdict, reject late replies and test two accounts on one phone."
+title: "Add Native Age Checks to a Base44 App With Despia"
+seoTitle: "Add Native Age Checks to a Base44 App With Despia"
+seoDescription: "Add a native age check to a Base44 app using Despia. Connect the published URL, read the result in React and clear it when a different user signs in."
 datePublished: 2026-12-28T05:45:47.977Z
 cuid: cmy6uszwu000302phgiu26yy0
 slug: base44-mobile-app-clear-age-verdict-logout
@@ -11,15 +11,19 @@ tags: ios, react, android
 
 ---
 
-If two people share a phone, signing out of your Base44 app can leave a question unanswered. What happens to the age range the first person shared with the installed app?
+If you want your Base44 mobile app to ask Apple or Google for an age range, you can keep your Base44 pages, data and login. [Despia](https://despia.com/) gives the installed app a native age check that you can call directly from a React button.
 
-[Base44’s logout method](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth) handles the web session. [Despia Age Assurance](https://setup.despia.com/native-features/age-assurance) retains its most recent result for the lifetime of the app process. A page reload alone is a poor test of whether that result was cleared.
+There’s one important detail when your app has accounts. A person can sign out of Base44 while the phone still has a response from the previous session. We’ll connect the check to the current screen and clear the result when that person leaves.
+
+## Use the published Base44 app as your starting point
+
+Open the production URL that a Base44 customer uses and check the sign-in flow from a private tab. In Despia set **Dynamic App Store Source** to that HTTPS address. Choose the bundle ID and package name for your store builds. Keep your existing identity provider and add the native screen to the web project you already maintain.
+
+In **App → Addons** enable **Age Assurance**. Follow the [Despia integration steps](https://setup.despia.com/native-features/age-assurance) to configure Declared Age Range for Apple or Age signals for Google Play. Rebuild with a higher version code. Install the SDK in the web package with `npm install despia-native`.
 
 ## Find the account boundary
 
-Search your Base44 project for `base44.auth.logout(`. Follow the sign-out button, any switch-account action and session expiry. They should all retire the current screen’s state. Start with the explicit sign-out button below.
-
-This example assumes you already use [Despia](https://despia.com/) for the installed mobile app. Enable **App → Addons → Age Assurance**, configure your store account using the linked reference and install a rebuild with a higher version code. Add `despia-native` to your web dependencies with `npm install despia-native`.
+The [Base44 auth reference](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth) describes the web sign-out behavior. Search your Base44 project for `base44.auth.logout(`. Follow the sign-out button, any switch-account action and session expiry. They should all retire the current screen’s state. Start with the explicit sign-out button below.
 
 ## Put the reset before the redirect
 
@@ -90,3 +94,9 @@ Even with a positive gate, `v.requestId` must match the active request. Once the
 3. Repeat with a delayed answer and a session expiry. Ignoring a late callback protects the display. It cannot cancel native work or guarantee that a late result won’t refill the retained value.
 
 For a shared-device release, serialize account changes around outstanding checks. If sign-out interrupts one, keep the next account away from retained data, clear again after completion and verify the reset before reusing the feature. A fresh request also cannot prove the current Base44 member owns the device’s platform account. Keep account permissions on your server.
+
+## Check the release with two test logins
+
+Use your existing Base44 login screen and make this panel available from account settings. Publish the web change and test the sequence on the same physical device, first through TestFlight or a Play testing track and then after an upgrade from the previous build. If you currently ship another wrapper, verify that you control the signing credentials and can update the same store listing before switching.
+
+[Connect your Base44 app to Despia](https://despia.com/) and start with a test build that can request and clear a single result.
