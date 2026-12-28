@@ -12,6 +12,8 @@ tags: webview, pwa
 
 If you see a white screen when your app opens, watch what happens next. A brief flash between the logo and your first screen calls for a different fix from an app that never loads.
 
+To isolate a slow first render, compare an initial launch with a second visit after the site has loaded. Try the same screen offline. If the splash closes and a blank page stays visible, leave an error message and a retry action in the web interface.
+
 ## Which screen is white?
 
 Fully close the app and launch it from the icon. Record the first few seconds, then watch the transition one frame at a time. The operating system controls its launch screen. The Despia splash covers startup before your website takes over.
