@@ -13,6 +13,8 @@ tags: ios, react, android
 
 If you want an age check in the mobile app you built with Lovable, you can keep your existing React web project. [Despia](https://despia.com/) lets the installed iPhone and Android apps request a native age range from the same React settings page you serve to browsers.
 
+To test the request outside Lovable’s preview, [take the published Lovable app through TestFlight and Google Play testing](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
+
 ## Connect the published Lovable site
 
 Open your web project and [publish it in Lovable](https://docs.lovable.dev/features/publish). Copy the stable production address, sign in as a test customer and navigate to the account screen. Set the HTTPS launch URL under **Dynamic App Store Source** in Despia. Your backend stays where it is.
