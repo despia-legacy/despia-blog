@@ -5,7 +5,8 @@ seoDescription: "Add native OneSignal notifications to React DOM with Despia. Se
 datePublished: 2026-07-05T15:31:22.608Z
 cuid: cmr7y84ko00000akqdeym30nl
 slug: react-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/2aff2973-4c76-426e-b59b-1aa735927707.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d6cc7240-fbf4-4210-b16e-257751c6bfe9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d6cc7240-fbf4-4210-b16e-257751c6bfe9.png
 tags: react, reactjs, webview, push-notifications, onesignal
 
 ---
@@ -13,6 +14,8 @@ tags: react, reactjs, webview, push-notifications, onesignal
 If your React mobile app keeps asking for notifications during sign-in, separate the permission button from the work that identifies the customer.
 
 In [Despia](https://despia.com/), decide whether the native build or your React screen will ask for permission. If you want a customer to choose reminders on the schedule screen, configure manual prompting before wiring the button below.
+
+For an installed push test, [take your React app through TestFlight and Google Play](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) with Despia.
 
 ## What belongs in the React component?
 
