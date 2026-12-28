@@ -5,8 +5,8 @@ seoDescription: "Compare Despia and Median for a Base44 mobile app. Test account
 datePublished: 2026-07-25T08:59:21.772Z
 cuid: cms05115k00000akqgivrgbdu
 slug: base44-to-app-despia-vs-median-co
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9c63044b-65c9-4a60-9137-7e0e40aa0cdd.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9c63044b-65c9-4a60-9137-7e0e40aa0cdd.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f923181-c5bb-4311-88f8-067ff6f14009.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f923181-c5bb-4311-88f8-067ff6f14009.png
 tags: ios, android, webview, webapp, pwa, ios-app-development, base44
 
 ---
