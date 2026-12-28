@@ -5,8 +5,8 @@ seoDescription: "Fix iOS Universal Links and Android App Links after changing ho
 datePublished: 2026-12-26T12:50:00.061Z
 cuid: cmy4f2tjb000008k1hj1h66wp
 slug: universal-links-android-app-links-hosting-migration
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a66d395-abf8-4d80-979b-070bd257f1de.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a66d395-abf8-4d80-979b-070bd257f1de.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f45b90e6-f898-4aa4-a564-0bd6f3a1d603.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f45b90e6-f898-4aa4-a564-0bd6f3a1d603.png
 tags: javascript, web-development, android, claude-code
 
 ---
@@ -16,6 +16,8 @@ You’ve moved your web app to a new host. The homepage loads, your customers ca
 In [Despia](https://despia.com/), compare the host in the installed build’s link configuration with the host in the actual message. A redirect that makes the home page look healthy in Safari can hide a missing association file on the original domain. Test the URL someone received before testing its final destination.
 
 We reproduced a hosting mistake where both verification files returned HTTP 200 and neither one contained JSON. The response body told us why. The site was sending its homepage for every unknown path.
+
+For a new app, [set up the domain and store builds in Despia](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) before testing links on iPhone and Android.
 
 ## What should my domain return?
 
