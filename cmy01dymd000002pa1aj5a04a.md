@@ -5,8 +5,8 @@ seoDescription: "Add native Bluetooth in a React mobile app with Despia. Keep yo
 datePublished: 2026-12-23T11:15:40.518Z
 cuid: cmy01dymd000002pa1aj5a04a
 slug: react-web-bluetooth-gatt-reconnect
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ac7970c1-9ee6-4fa5-ad05-b17ab8a33cd3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ac7970c1-9ee6-4fa5-ad05-b17ab8a33cd3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/40207397-d24a-4274-8151-d4c57ecef5a0.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/40207397-d24a-4274-8151-d4c57ecef5a0.png
 tags: javascript, ios, android, reactjs, bluetooth
 
 ---
