@@ -5,8 +5,8 @@ seoDescription: "Estimate mobile app costs for a project built with Codex, Claud
 datePublished: 2026-08-06T07:07:49.841Z
 cuid: cmsh6btmg00000agn2ck72c5e
 slug: vibe-coding-mobile-app-cost-1-5-and-10-years
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5c56c37-09d1-4ec5-996a-7837b451847e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5c56c37-09d1-4ec5-996a-7837b451847e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9a0e0256-a5dd-4588-aa28-60332e4eb7a4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9a0e0256-a5dd-4588-aa28-60332e4eb7a4.png
 tags: apps, react-native, flutter, capacitor, ai-tools
 
 ---
