@@ -5,8 +5,8 @@ seoDescription: "Set up OneSignal for a Base44 mobile app with Despia. Connect A
 datePublished: 2026-07-24T11:23:40.420Z
 cuid: cmryuqrjh00000ajjgu4q4xo5
 slug: base44-push-notifications-done-natively
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ab2cd7d7-91f3-4c64-9c81-84b48ef9ae26.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ab2cd7d7-91f3-4c64-9c81-84b48ef9ae26.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4b1c6e4-d83d-45f2-b7e9-1c129afa1bfa.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4b1c6e4-d83d-45f2-b7e9-1c129afa1bfa.png
 tags: push-notifications, onesignal, base44
 
 ---
