@@ -5,8 +5,8 @@ seoDescription: "Diagnose a stalled RevenueCat paywall in a Despia mobile app. C
 datePublished: 2026-07-09T07:28:12.316Z
 cuid: cmrd6q67y00000ajfghpw3bf6
 slug: revenuecat-purchase-not-confirming-cause-and-fix
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/525ce168-92e1-434e-acbf-dd0976ba3bdc.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/525ce168-92e1-434e-acbf-dd0976ba3bdc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b7c35ca2-4ab6-4ae8-b7bf-6326d22bb8a7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b7c35ca2-4ab6-4ae8-b7bf-6326d22bb8a7.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, in-app-purchase
 
 ---
