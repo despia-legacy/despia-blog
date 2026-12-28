@@ -5,8 +5,8 @@ seoDescription: "Learn how to print a PDF from a WebView app with Despia. Set th
 datePublished: 2026-12-26T19:23:16.019Z
 cuid: cmy4t4kah000302rnfhqz9rdf
 slug: print-pdf-ios-android-webview
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e43a3d2b-304b-4cf8-9f1f-d68cb975b50c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e43a3d2b-304b-4cf8-9f1f-d68cb975b50c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f61e1860-22e2-41ec-a0a7-4192624f2bb4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f61e1860-22e2-41ec-a0a7-4192624f2bb4.png
 tags: ios, web-development, android
 
 ---
