@@ -12,9 +12,11 @@ tags: webview, push-notifications, onesignal, lovable
 
 If Lovable has already built a notification inbox, you can keep it and add native push delivery to the iOS and Android versions with Despia.
 
+Use the [Lovable store publishing guide](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) to build the iPhone and Android apps with your push configuration.
+
 ## Give Lovable two separate jobs
 
-> Keep each user’s inbox behind the existing access checks. Only add a manual permission button if automatic registration is disabled. Send a test notification from a backend action to the current account only. Never expose provider credentials to the page.
+> Read https://setup.despia.com/native-features/onesignal/reference first. List the permission state and the OneSignal subscription state separately for a signed-in test account. Keep each user’s inbox behind the existing access checks. Only add a manual permission button if automatic registration is disabled. Send a test notification from a backend action to the current account only. Never expose provider credentials to the page.
 
 Use your published [Lovable web project](https://setup.despia.com/platform-support/lovable) in Despia. Configure OneSignal before generating the native builds. The editor preview can show the inbox while the installed app tests delivery.
 
@@ -44,3 +46,5 @@ if (isDespia) despia('registerpush://')
 Ask Lovable to show you the server-side action that sends the notification. It should use the signed-in account to decide which recipients the caller may contact. Keep the OneSignal REST credential on the backend. For targeted delivery, [verify the customer identity](https://setup.despia.com/native-features/onesignal/reference) before testing private notifications.
 
 Use [the native setup checklist](https://blog.despia.com/web-app-push-notifications-with-onesignal-native) to confirm delivery and [build your Lovable mobile app](https://despia.com/).
+
+Try a notification for a deleted inbox item. A missing record should return the user to their own inbox with a short explanation. It should never show content cached for a previous account.
