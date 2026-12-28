@@ -12,6 +12,8 @@ tags: react, reactjs, webview, push-notifications, onesignal
 
 If your React mobile app keeps asking for notifications during sign-in, separate the permission button from the work that identifies the customer.
 
+In [Despia](https://despia.com/), decide whether the native build or your React screen will ask for permission. If you want a customer to choose reminders on the schedule screen, configure manual prompting before wiring the button below.
+
 ## What belongs in the React component?
 
 The settings screen explains why notifications are useful. In the manual registration flow, a tap requests permission. Account initialization connects OneSignal to the signed-in user. Keep those paths separate so a re-render can refresh account state without requesting permission again.
