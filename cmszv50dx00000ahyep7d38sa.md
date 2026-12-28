@@ -5,8 +5,8 @@ seoDescription: "Investigate an Apple Guideline 5.6 rejection in a WebView app. 
 datePublished: 2026-08-19T09:02:13.571Z
 cuid: cmszv50dx00000ahyep7d38sa
 slug: webview-app-rejected-under-guideline-5-6-the-fix
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e0f2975-282e-46e1-9490-c66ff883c4fc.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e0f2975-282e-46e1-9490-c66ff883c4fc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0a7499b1-c80f-4896-ba6b-923f9575a3d8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0a7499b1-c80f-4896-ba6b-923f9575a3d8.png
 tags: ios, ios-app-developer, webview, ios-app-development, appstore, appreview
 
 ---
