@@ -32,7 +32,7 @@ If the name already exists, inspect its URL before adding another entry. Start C
 
 Ask Claude Code to identify the right files, then give it the working example below.
 
-> Look up Age Assurance using despia-docs. Cite the page and quote only the command names. Find each age-related SDK call in this project. For each one, tell me if it prompts, where the result arrives and what happens if no one responds for 45 seconds. Flag undocumented methods. Do not read account records or change files.
+> Read https://setup.despia.com/native-features/age-assurance first. If the MCP connection is unavailable, use the public reference directly and say which provider fields you verified. Look up Age Assurance using despia-docs. Cite the page and quote only the command names. Find each age-related SDK call in this project. For each one, tell me if it prompts, where the result arrives and what happens if no one responds for 45 seconds. Flag undocumented methods. Do not read account records or change files.
 
 ## Add the age button to your existing page
 
