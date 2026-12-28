@@ -15,6 +15,8 @@ You’ve added a QR ticket to your mobile app. It looks sharp on a desktop and d
 
 [Despia’s screen controls](https://setup.despia.com/native-features/screen-brightness) let you choose between full brightness and keeping the current brightness while preventing the screen from dimming. They control the display. They don’t read a barcode through the camera.
 
+To check the ticket at a real scanner, [take the Muse Code app from its web URL to iPhone and Android builds](https://blog.despia.com/meta-muse-code-web-app-to-ios-android) with Despia.
+
 ## Map every way to leave the ticket
 
 In [Muse Code](https://dev.meta.ai/docs/muse-code), ask for the route that shows the ticket, its close button, back navigation and any automatic redirect after a ticket expires. A fix attached only to the close button can leave the next screen at full brightness.
