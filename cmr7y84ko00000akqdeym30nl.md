@@ -5,8 +5,8 @@ seoDescription: "Add native OneSignal notifications to React DOM with Despia. Se
 datePublished: 2026-07-05T15:31:22.608Z
 cuid: cmr7y84ko00000akqdeym30nl
 slug: react-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d6cc7240-fbf4-4210-b16e-257751c6bfe9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d6cc7240-fbf4-4210-b16e-257751c6bfe9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9ca60dff-4f8e-4afb-b9c8-bf3daeec4738.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9ca60dff-4f8e-4afb-b9c8-bf3daeec4738.png
 tags: react, reactjs, webview, push-notifications, onesignal
 
 ---
