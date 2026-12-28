@@ -15,6 +15,8 @@ If you ask Meta Muse Code to make your mobile app work offline, how do you know 
 
 We use offline support as a test because an answer can sound convincing and still leave the app unable to open without a connection.
 
+Once Muse can find the right SDK calls, [take your Muse Code web app to the App Store and Google Play](https://blog.despia.com/meta-muse-code-web-app-to-ios-android) with Despia.
+
 ## Where do I put the MCP URL?
 
 Open the [Muse Code settings file](https://dev.meta.ai/docs/muse-code/configuration). On a default Unix setup it’s `~/.config/muse/settings.json`. If you use XDG configuration, check `$XDG_CONFIG_HOME/muse/settings.json`.
@@ -93,6 +95,7 @@ Start a new `muse` session. Enter `/mcp` at the interactive prompt. Look for **d
 Paste this into the session.
 
 ```text
+Read https://setup.despia.com/native-features/service-workers first.
 Use the Despia documentation MCP to search for
 PWA service worker offline support rebuild.
 Give me the source URL, what ships in the native build
