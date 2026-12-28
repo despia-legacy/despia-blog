@@ -12,6 +12,8 @@ tags: webview, push-notifications, onesignal, base44
 
 If your Base44 backend needs to send a notification through OneSignal, first check which build your customers installed. Base44 has its own [push service](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). This guide uses the OneSignal SDK in a Despia build so your backend can address signed-in users through OneSignal.
 
+When you [build the Base44 project with Despia](https://despia.com/), test an account change on one device. Sign out of account A and sign in as B. Send a harmless test to A using your backend. If it appears on B’s phone, stop sending private alerts and check the identity transition.
+
 ## Choose the right subscription
 
 A browser subscription belongs to the browser installation. For this native flow, open your Despia app on the test phone, allow notifications and look for its mobile subscription in OneSignal before sending from your server.
