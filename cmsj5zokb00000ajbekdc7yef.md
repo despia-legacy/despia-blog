@@ -5,8 +5,8 @@ seoDescription: "Publish a Base44 web app on Google Play with Despia. Create an 
 datePublished: 2026-08-07T16:33:55.759Z
 cuid: cmsj5zokb00000ajbekdc7yef
 slug: convert-a-base44-app-to-android-and-publish-it
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/156c1f43-b085-4e16-acc1-8a655d3d23ca.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/156c1f43-b085-4e16-acc1-8a655d3d23ca.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5cc538f2-1c80-4def-a407-0ea34b2c761d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5cc538f2-1c80-4def-a407-0ea34b2c761d.png
 tags: android-app-development, mobile-app-development, android, google-play, mobile-development, base44
 
 ---
