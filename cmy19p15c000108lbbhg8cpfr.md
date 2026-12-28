@@ -15,6 +15,8 @@ If you’ve asked Replit Agent to add NFC to a web app, it’s worth checking wh
 
 Despia lets you do that while keeping your web project hosted on Replit. Here’s how to separate the mobile and server parts of the integration.
 
+Use the deployed Replit site to [build the mobile app for the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia before testing a physical tag.
+
 ## Which version of my Replit app do I use?
 
 [Publish the web app from Replit](https://docs.replit.com/cloud-services/deployments/about-deployments) and open its production URL on your phone. Use that URL in [Despia for Replit](https://setup.despia.com/platform-support/replit). A working deployment should still load when you close the development workspace.
