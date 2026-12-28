@@ -5,7 +5,8 @@ seoDescription: "Estimate mobile app costs for a project built with Codex, Claud
 datePublished: 2026-08-06T07:07:49.841Z
 cuid: cmsh6btmg00000agn2ck72c5e
 slug: vibe-coding-mobile-app-cost-1-5-and-10-years
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/e4f76b0f-000c-4a11-b89e-34626e140752.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5c56c37-09d1-4ec5-996a-7837b451847e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5c56c37-09d1-4ec5-996a-7837b451847e.png
 tags: apps, react-native, flutter, capacitor, ai-tools
 
 ---
@@ -31,6 +32,12 @@ The hours and infrastructure costs are hypothetical. Add account renewals, initi
 
 For a team already maintaining native plugins, use the [Capacitor break-even example](https://blog.despia.com/despia-vs-capacitor-the-real-cost-over-10-years).
 
-Compare your cost if the original builder remains in use with the cost of maintaining its exported code. Avoid counting the same hosting plan twice. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+Compare your cost if the original builder remains in use with the cost of maintaining its exported code. Avoid counting the same hosting plan twice.
 
-Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+## What would change the estimate most?
+
+In this example, cutting maintenance from four hours to two hours per quarter saves $480 a year. Cutting infrastructure from $25 to $15 a month saves $120 a year. Keep a release log for a quarter before projecting either number across ten years.
+
+Use [Despia’s update guide](https://setup.despia.com/editor/publishing-an-update) to separate hosted edits from native builds. Replace the license line with your [current Despia quote](https://despia.com/).
+
+*US dollar pricing checked December 26, 2026. Taxes excluded.*
