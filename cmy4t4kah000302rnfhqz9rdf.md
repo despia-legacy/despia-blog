@@ -13,7 +13,11 @@ tags: ios, web-development, android
 
 If your web app already generates invoices or reports, you can give customers a Print button that opens the phone’s print dialog. The first question is where the document lives. A PDF sitting in browser memory and one hosted on your server need different handling.
 
+If the file already opens from your invoice page, test its download address outside the signed-in browser before wiring up Print. A redirect to a login screen looks like a working link in your own account and still gives the native printer HTML. For a private invoice, generate a short-lived link only after checking access. Follow the [Despia printing reference](https://setup.despia.com/native-features/print-documents) for the file type and URL requirements.
+
 For an iOS and Android release, [Despia supports printing a hosted file](https://setup.despia.com/native-features/print-documents) using `printitem://`. This lets you print the finished PDF without including your website’s menus or buttons.
+
+For a first print test, [install your WebView app through TestFlight or Google Play](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) using Despia.
 
 ## Check the file before connecting the button
 
