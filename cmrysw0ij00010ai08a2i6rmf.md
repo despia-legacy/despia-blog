@@ -5,12 +5,15 @@ seoDescription: "Add a Restore Purchases button to a Despia mobile app with Reve
 datePublished: 2026-07-24T10:31:46.079Z
 cuid: cmrysw0ij00010ai08a2i6rmf
 slug: how-to-add-a-restore-purchases-button-ios-android
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/d3c5277d-26e4-4f54-a91a-ceeecdac6d44.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/140dce2c-741a-4212-be50-e117a9ccdfc1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/140dce2c-741a-4212-be50-e117a9ccdfc1.png
 tags: android-app-development, ios, android, webview, pwa, ios-app-development, revenuecat, appreview
 
 ---
 
 If someone reinstalls your iOS or Android app, how do they recover a subscription without buying it again? In a Despia app using RevenueCat, put a visible **Restore Purchases** control on the paywall or account screen. It opens Customer Center, where the user can start a restore.
+
+Use the [web app publishing walkthrough](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) to install a test build on each platform before checking Restore Purchases.
 
 ## What does Restore Purchases mean?
 
