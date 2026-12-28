@@ -51,3 +51,5 @@ if (isDespia) despia('successhaptic://')
 ```
 
 Try booking a slot that’s already taken. You should see the error without a success tap.
+
+For a booking confirmation that customers can reopen later, [add a Lovable deep link](https://blog.despia.com/lovable-deep-links) to the reservation and [send an order update with OneSignal](https://blog.despia.com/lovable-push-notifications-with-onesignal-native). Test the link after signing out.
