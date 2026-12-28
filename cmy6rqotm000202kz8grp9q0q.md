@@ -5,8 +5,8 @@ seoDescription: "Ship a web app to TestFlight from Windows or Linux using Despia
 datePublished: 2026-12-28T04:20:01.430Z
 cuid: cmy6rqotm000202kz8grp9q0q
 slug: ship-ios-app-without-mac-testflight-build-check
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c6165a2-12d6-4fd4-a5a2-ee10b4e5f46d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c6165a2-12d6-4fd4-a5a2-ee10b4e5f46d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f2258f4-ab31-4798-9306-936aec90a50b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f2258f4-ab31-4798-9306-936aec90a50b.png
 tags: ios, web-development, testflight
 
 ---
