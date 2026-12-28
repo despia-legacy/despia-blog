@@ -5,8 +5,8 @@ seoDescription: "Missing despia/local.json in your SvelteKit mobile app build? G
 datePublished: 2026-12-26T05:26:29.718Z
 cuid: cmy3z8gv6000002mfc3so51pd
 slug: sveltekit-mobile-app-offline
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5d9339da-0a7c-478f-adc2-f232757cda07.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5d9339da-0a7c-478f-adc2-f232757cda07.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1a938569-97a7-4f66-9ade-d77397a98e58.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1a938569-97a7-4f66-9ade-d77397a98e58.png
 tags: javascript, svelte, vite, sveltekit
 
 ---
@@ -14,6 +14,8 @@ tags: javascript, svelte, vite, sveltekit
 Your SvelteKit build finished successfully. Despia Local Server still can’t find `/despia/local.json`. Before you rebuild the mobile app, check **which directory contains the manifest**.
 
 In our test, the file existed under `.svelte-kit`. We were deploying `build`. Generating the manifest after the static adapter finished put it in the directory that actually shipped.
+
+Before testing a cold start offline, [connect the deployed SvelteKit app to Despia and install the store builds](https://blog.despia.com/sveltekit-web-app-ios-android).
 
 ## Can my SvelteKit app run offline?
 
