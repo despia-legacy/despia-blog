@@ -5,12 +5,15 @@ seoDescription: "Your Despia build shows an NSUserTrackingUsageDescription warni
 datePublished: 2026-07-01T09:33:40.457Z
 cuid: cmr1vopnj000109kr8z1ic7il
 slug: fix-nsusertrackingusagedescription-app-store-block
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/6e04b1b8-1ea2-4bcc-a08e-41c22f2cc544.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d0f85ffa-c937-48cd-a6a2-10de69ff0185.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d0f85ffa-c937-48cd-a6a2-10de69ff0185.png
 tags: webview, appstore, appreview
 
 ---
 
-You submitted your app and App Store Connect stopped you with a message about `NSUserTrackingUsageDescription`. You do not run ads, you never touch the IDFA, you never asked to track anyone. The key is in the build anyway, and now Apple wants you to declare tracking you are not doing. Here is what the key means and how to clear it in Despia in a few minutes.
+If App Store Connect flags NSUserTrackingUsageDescription in your [Despia](https://despia.com/) app, first check what data your site and its SDKs send. The [tracking declaration setting](https://setup.despia.com/roadblocks/deployment/apple-ios/att-and-tracking) affects the next native build. It can’t turn off a tracking script on your site.
+
+For the Apple build and submission steps, see the [Despia publishing guide for web apps](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
 
 ## What Apple is actually telling you
 
@@ -26,14 +29,14 @@ So the message is not really a bug. It is Apple keeping your binary and your pri
 
 In a hand-built Xcode project you would have added that key yourself. In a managed build you did not, which is why this feels like it came out of nowhere. In Despia the key is controlled by one build setting, Disable Tracking Declaration. Left off, the key ships in the binary. Switched on, it does not.
 
-For context, this is the key sitting in your Info.plist right now:
+Here’s an illustrative entry. Your purpose string may differ.
 
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>This identifier will be used to deliver personalized ads to you.</string>
 ```
 
-If nothing in your app calls the ATT prompt, that declaration is dead weight and it is the only reason Apple is asking for a privacy answer you do not have.
+Check the app’s network activity before and after consent, including third-party tags. A missing prompt alone doesn’t establish whether tracking occurs.
 
 ## Why Despia keeps the declaration on by default
 
@@ -43,7 +46,7 @@ On a WebView hybrid app that is the failure mode that catches people out. The tr
 
 So Despia ships the declaration on as the safe posture, not by accident. It is the difference between a binary that overstates what it does and a binary that misrepresents what it does, and only the second one gets you in real trouble. Switch Disable Tracking Declaration on once you have gone through your web codebase, confirmed there are no ad pixels, attribution scripts, or third-party tags that share data for advertising or link users across other companies' apps and sites, and you are certain the app does not track by Apple's definition. Until you have done that audit, leave it on.
 
-## The fix: turn off the declaration and ship a new build
+## How do I remove the declaration if the app does not track?
 
 Once you have verified your web codebase does not track, remove the declaration and upload a clean binary.
 
@@ -60,7 +63,7 @@ Once you have verified your web codebase does not track, remove the declaration 
 
 One snag to expect. If the version is already locked in Waiting for Review, App Store Connect will not let you swap the build. Remove the app from review first, then attach the new build and resubmit. Nothing is lost by doing this, the review clock just restarts on the new binary.
 
-The rebuilt binary has no `NSUserTrackingUsageDescription` key, so the warning is gone and Apple stops asking you to declare tracking.
+Check the new build number in App Store Connect before resubmitting. If the message remains, confirm which binary is selected and whether the setting was enabled before you built it.
 
 ## "Can you just remove it from our Info.plist?"
 
@@ -68,11 +71,11 @@ This one comes up constantly. A build has `NSUserTrackingUsageDescription`, it i
 
 We do not hand-edit the plist, and you do not need us to. In a managed build the Info.plist is regenerated on every publish, so a manual edit would be overwritten on your next build anyway. Disable Tracking Declaration is the durable version of the same change: switch it on, and the key is absent from every binary from that point on. That is the whole fix, and it holds across rebuilds instead of lasting one upload.
 
-## If your app does track, declare it instead
+## What if my app tracks users?
 
-If the audit turns up tracking you want to keep, personalized ads through AdMob, an advertising SDK that reads the IDFA, or web pixels you rely on for attribution, do not remove the declaration. Leave Disable Tracking Declaration off, go to App Store Connect, open App Privacy, and declare the tracking data types Apple is asking for. That path clears the same warning and it is the honest one. Removing the key while the app still tracks is the violation, not the fix.
+Review [Apple’s tracking definition and permission requirements](https://developer.apple.com/app-store/user-privacy-and-data-use/). If your app tracks users, leave Disable Tracking Declaration off, disclose the relevant data uses in App Store Connect and obtain the required permission before tracking. Test a refusal as well as acceptance. A purpose string and privacy answers alone do not collect consent.
 
-## Clear the rejection and resubmit
+## Check the replacement build
 
 Set Disable Tracking Declaration to match what your app actually does, bump the version, and publish a fresh iOS build from the browser. No Xcode, no Mac, no manual plist surgery.
 
