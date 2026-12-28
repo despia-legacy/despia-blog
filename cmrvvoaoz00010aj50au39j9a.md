@@ -10,7 +10,7 @@ tags: cloudflare, aws, reactjs, webview, webapp, netlify, vercel, boltnew, lovab
 
 ---
 
-You built a web app, shipped it to the App Store and Google Play, and it works. Now you want to move it to a different host: Vercel, Netlify, Cloudflare Pages, Render, or a different no-code builder entirely. The fear is reasonable. If the migration breaks the published app, every user who opens it hits a blank screen, and fixing that means a new store review. The good news is that whether this breaks anything comes down to one thing, and it is not the host.
+Moving your site to another host doesn’t necessarily require a new mobile build. In [Despia](https://despia.com/), identify the URL the installed app opens and [how your current release is delivered](https://setup.despia.com/best-practices/updates/overview). Test a sign-in redirect and a deep link on the new host before switching DNS. A working home page alone can hide a missing callback route.
 
 ## Your native app points at a URL, not a host
 
