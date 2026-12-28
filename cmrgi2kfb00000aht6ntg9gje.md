@@ -5,8 +5,8 @@ seoDescription: "Fix a Vue mobile app that returns to login after Google sign-in
 datePublished: 2026-07-11T15:09:04.910Z
 cuid: cmrgi2kfb00000aht6ntg9gje
 slug: vue-js-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c3998ac-610d-40da-abf5-64bf0c771070.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c3998ac-610d-40da-abf5-64bf0c771070.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f43d0f5-3f60-45d4-bea4-ac546c55039f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f43d0f5-3f60-45d4-bea4-ac546c55039f.png
 tags: vuejs, webview, google-login
 
 ---
