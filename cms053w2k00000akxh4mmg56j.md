@@ -12,6 +12,8 @@ tags: android-app-development, ios, android, webview, webapp, pwa, ios-app-devel
 
 If you want to keep editing your website in Lovable, compare the cost of shipping your actual app with Despia and Median. Start with who will maintain it.
 
+Use a real Lovable change to compare support costs. Ask each provider how to move a live project to a new domain while keeping store access and customer sessions. Check [what you can take with you from a Despia project](https://setup.despia.com/lovable/ownership) against the assets you already control. A missing signing asset can delay an update, so verify the transfer process before assigning it a cost of zero.
+
 ## How long will you keep the app live?
 
 [Median’s pricing page](https://median.co/pricing) lists a Starter activation fee of $229 and $179 a year starting after 12 months. It lists the plan for solo developers. Despia lists a $498 Hybrid Pack for iOS and Android.
