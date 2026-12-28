@@ -13,6 +13,8 @@ tags: apple, app-store
 
 Can you link from a Despia iPhone app to checkout on your website? For apps on the United States App Store storefront, Apple’s [Guideline 3.1.1(a)](https://developer.apple.com/app-store/review/guidelines/) allows links and calls to action to other purchase methods without the external purchase link entitlement. That permission alone doesn’t tell you what fees apply.
 
+For the iOS build and reviewer access steps, see the [web app guide to submitting with Despia](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## Which checkout can you offer?
 
 Identify what the user is buying first. A physical product delivered to the customer is different from a subscription that unlocks digital tools inside your app. For digital purchases, check the current rules for the App Store storefront where the app is offered. Don’t infer that storefront from the interface language.
