@@ -5,8 +5,8 @@ seoDescription: "Move from Lovable to Claude Code with GitHub. Keep your domain,
 datePublished: 2026-12-23T11:51:53.501Z
 cuid: cmy02ojat000208jr2tnn1f3t
 slug: move-off-lovable
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/aa2fb588-1880-400b-ad39-17cbc9bb1b2f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/aa2fb588-1880-400b-ad39-17cbc9bb1b2f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea1ad485-625c-43c9-9db9-35afbdf3b3b7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea1ad485-625c-43c9-9db9-35afbdf3b3b7.png
 tags: android-app-development, ios, android, app-store, lovable
 
 ---
