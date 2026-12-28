@@ -5,7 +5,8 @@ seoDescription: "Set up Apple login in a Lovable mobile app with Despia. Check L
 datePublished: 2026-07-21T04:39:08.031Z
 cuid: cmru5yyuj00010aj793380zqt
 slug: lovable-apple-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/715aa694-acf7-4c0d-8cf6-c11d571a04c3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/89352639-9a1d-4d0f-8421-782522864da9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/89352639-9a1d-4d0f-8421-782522864da9.png
 tags: apple, reactjs, webview, auth, webapp, lovable, vibe-coding
 
 ---
