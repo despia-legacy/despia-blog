@@ -26,23 +26,29 @@ Use your deployed Base44 site as the Start URL for the Despia project. The [stor
 
 In your Base44 web project, add the NPM package `despia-native`. If you run the project locally, use `npm install despia-native`.
 
+**Updating an existing app?** The named field requires a fresh V3 build with the December 28 Health update. Keep using the previous command and `healthkitResponse` for customers on older installations until they update. Publishing the Base44 website alone cannot add this support.
+
+## Ask Base44 to add the readings to your dashboard
+
+> Use Despia Docs if connected or read <https://setup.despia.com/health-data/google-health>. Find my existing dashboard and use despia-native to check Health Connect availability on Android. Request individual glucose records on tap using the unified health read command with raw=true and key=glucose. Display the timestamp and unit for each record. Keep sample data out of the installed view and exclude this screen from recording and analytics.
+
 ## Read the response one level at a time
 
 Here’s the direct call inside an async click handler after importing `despia`. Use `raw=true` to keep the individual timestamps.
 
 ```javascript
 const result = await despia(
-  'health://read?value=HKQuantityTypeIdentifierBloodGlucose&raw=true',
-  ['healthkitResponse']
+  'health://read?value=HKQuantityTypeIdentifierBloodGlucose&raw=true&key=glucose',
+  ['healthResponse']
 )
 ```
 
-Despite the name, `healthkitResponse` is also the result key for this Android read. A shortened, fictional response looks like this.
+The single-metric option `key=glucose` gives the returned list a short name. A shortened, fictional response looks like this.
 
 ```json
 {
-  "healthkitResponse": {
-    "HKQuantityTypeIdentifierBloodGlucose": [
+  "healthResponse": {
+    "glucose": [
       {
         "startDate": "2026-12-23T12:41:42Z",
         "endDate": "2026-12-23T12:41:42Z",
@@ -60,7 +66,7 @@ Despite the name, `healthkitResponse` is also the result key for this Android re
 }
 ```
 
-`result.healthkitResponse` is an object. The long identifier inside it points to an array. With `const key = 'HKQuantityTypeIdentifierBloodGlucose'`, you can use `result.healthkitResponse[key]` to get that array. Then `samples[0]?.value` reads one value and `samples.map(...)` renders all the records.
+`result.healthResponse` is an object. Read the list at `result.healthResponse.glucose`. Then `samples[0]?.value` reads one value and `samples.map(...)` renders all the records.
 
 Use the unit attached to the sample. The Android bridge returns glucose in `mg/dL` even if it was originally recorded in another unit. Don’t convert the value twice. The first element of an arbitrary response is not necessarily the latest reading, so the example sorts a copy first.
 
@@ -73,7 +79,6 @@ import { useState } from 'react'
 import despia from 'despia-native'
 import example from './glucose-example.json'
 
-const key = 'HKQuantityTypeIdentifierBloodGlucose'
 const dateFormat = new Intl.DateTimeFormat(undefined, {
   dateStyle: 'medium', timeStyle: 'short'
 })
@@ -108,13 +113,13 @@ export default function GlucosePanel({ demo = false }) {
           return
         }
         result = await despia(
-          'health://read?value=' + key + '&raw=true',
-          ['healthkitResponse']
+          'health://read?value=HKQuantityTypeIdentifierBloodGlucose&raw=true&key=glucose',
+          ['healthResponse']
         )
       }
-      const response = result?.healthkitResponse
+      const response = result?.healthResponse
       if (response?.error) throw new Error('Read failed')
-      const samples = response?.[key]
+      const samples = response?.glucose
       if (!Array.isArray(samples)) throw new Error('Missing records')
       const valid = samples.filter(s =>
         Number.isFinite(s?.value) && typeof s.unit === 'string' &&
@@ -177,7 +182,7 @@ const granted = healthConnectStatus.granted
 ## Test the states that can mislead users
 
 - In the fixture, replace the array with `[]`. Expect the empty message and no rows.
-- Remove the identifier entirely. Expect the error state. A missing response and an empty response should look different.
+- Remove the glucose field entirely. Expect the error state. A missing response and an empty response should look different.
 - Reverse the example records. The newest timestamp should still appear first.
 - On an authorized test device, compare a known record with Health Connect, then revoke access and request another read. The previous list should disappear immediately.
 
