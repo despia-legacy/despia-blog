@@ -5,8 +5,8 @@ seoDescription: "Use Lovable OTA updates with Despia to publish changes to your 
 datePublished: 2026-12-23T09:30:00.000Z
 cuid: cmxzxn28p000208ld5latgwqm
 slug: lovable-ota-updates
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc845368-b284-4aef-8914-977dfeec9fea.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc845368-b284-4aef-8914-977dfeec9fea.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c2f84cd8-af77-4d3d-86b8-a3dc5ad22d1b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c2f84cd8-af77-4d3d-86b8-a3dc5ad22d1b.png
 tags: ios, android, webview, ota, lovable
 
 ---
