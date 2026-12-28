@@ -14,6 +14,8 @@ Did App Review report that your WebView paywall doesn’t work? Check the paymen
 
 For a [Despia release](https://despia.com/), test the [RevenueCat product and entitlement](https://setup.despia.com/payments/revenuecat/reference) against the store account you use for review. If an old subscriber sees a purchase screen, check restoration and customer identity before offering another purchase.
 
+Use the iPhone steps in the [WebView publishing walkthrough](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) to give Apple the build you tested.
+
 ## Why Apple rejected you
 
 Compare the review message with these three checks.
