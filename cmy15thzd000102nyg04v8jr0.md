@@ -5,15 +5,15 @@ seoDescription: "Add Google AdMob to a Replit mobile app with Despia. Show nativ
 datePublished: 2026-12-24T06:07:30.102Z
 cuid: cmy15thzd000102nyg04v8jr0
 slug: replit-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15fe77f-766b-45b6-8d73-bca391555f0e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15fe77f-766b-45b6-8d73-bca391555f0e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/66170b77-6ce2-47c2-8563-b0aaa05ad28f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/66170b77-6ce2-47c2-8563-b0aaa05ad28f.png
 tags: admob, javascript, ios, android, replit
 
 ---
 
 If you’ve built a web app on Replit and want to monetize it with Google AdMob, installing a package in the Replit Shell is only part of the setup. Google’s Mobile Ads SDK has to run on the user’s iPhone or Android device. In this guide we’ll show you how to add it through Despia while keeping your frontend and backend on Replit.
 
-For a device test outside the Replit preview, [create your first store builds with Despia](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) and try both ad formats.
+Use your production deployment in the [Replit guide to TestFlight and Google Play](https://blog.despia.com/replit-web-app-to-ios-android) before testing the reward flow.
 
 ## Can I keep hosting my app on Replit?
 
