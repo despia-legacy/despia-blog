@@ -15,6 +15,8 @@ If you asked Claude Code to add a photo upload to your mobile app and tapping th
 
 You can keep your existing upload endpoint. For standard inputs, [Despia reads the HTML attributes](https://setup.despia.com/native-features/file-picker) to choose the native picker. There’s no SDK call to add to the button.
 
+Check the picker on each device when you [build and submit your WebView app with Despia](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
+
 ## Do you want one upload button or two?
 
 For a single attachment field that accepts photos and PDFs, a document picker is expected. If customers need a short path to their photo library, give photos and documents separate controls.
@@ -102,3 +104,7 @@ The file type may be blank and is supplied by the client. Your server must enfor
 [Build the mobile app in Despia](https://despia.com/) and try selecting two photos, cancelling the camera, then choosing a PDF. Confirm cancellation leaves the form usable. Verify the received files on the server too. The [file input](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file) helps people choose a format, while your backend decides which uploads to accept.
 
 If every field opens the same chooser, search the project for `native_overwrite=true`. Despia’s picker override can persist across page navigation until the app relaunches. Check why the override was added before changing it.
+
+## Check the picker in your own mobile app
+
+Open your deployed form in a [Despia test build](https://despia.com/). Choose a photo in the first field, then cancel the document picker. Confirm your first selection survives. Submit a test file with the wrong content for its extension and check the server rejects it without clearing the rest of the form. The picker controls what a customer sees. The upload endpoint decides what you accept.
