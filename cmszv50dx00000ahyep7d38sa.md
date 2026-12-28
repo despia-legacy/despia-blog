@@ -14,6 +14,8 @@ A WebView can show a different product tomorrow at the same URL. If App Review f
 
 For a [Despia](https://despia.com/) app, pair the installed version with the [hosted release](https://setup.despia.com/best-practices/updates/overview) it loaded. For example, if the app opened a different checkout after a website deploy, identify the redirect or flag responsible before changing the binary.
 
+When the review issue is resolved, [prepare the WebView build for submission with Despia](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) and give reviewers a way to reproduce the same flow.
+
 ## Separate the website from the signed app
 
 Record the start URL, final host after redirects and build number. Install the submitted version on a clean device. Try the public path and the review account. Look for unavailable pages, misleading redirects and links that stop responding inside the WebView.
