@@ -5,12 +5,15 @@ seoDescription: "A Base44 App Store rejection usually comes down to Guideline 4.
 datePublished: 2026-07-22T13:27:20.162Z
 cuid: cmrw4a3bm00000aj39olg48va
 slug: base44-app-store-rejection-guideline-4-2-and-4-8
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/ca728310-9e71-413c-8b0d-ff044aed6e04.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f6e4fe8-d06e-4d47-b21a-ee44b38aadf7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f6e4fe8-d06e-4d47-b21a-ee44b38aadf7.png
 tags: ios-app-development, appstore, base44
 
 ---
 
 If your Base44 app was rejected by Apple, should you rebuild it with Despia? Start with the guideline in the message. **4.2 concerns what people can do in your app. 4.8 concerns the login options you offer.** You can address both in a [Despia build](https://despia.com/) using your existing Base44 website, but they need different changes.
+
+When the revised login flow is ready, [take your Base44 project through TestFlight and App Review](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) with Despia.
 
 ## What did Apple ask you to change?
 
