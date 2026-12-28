@@ -5,14 +5,17 @@ seoDescription: "Everything that breaks when setting up Despia push notification
 datePublished: 2026-07-09T10:10:15.446Z
 cuid: cmrdcikmz000109hp3ba69c0v
 slug: despia-push-notifications-the-complete-onesignal-guide
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/65911570-e8c3-44ab-9233-b6ce2e1d6eb2.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d5e613f-5c67-4856-9172-408f5f24be1b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d5e613f-5c67-4856-9172-408f5f24be1b.png
 tags: mobile-apps, push-notifications, native-apps, fcm, onesignal, apn
 
 ---
 
-Push is the single feature most builders get wrong on their first try, and it is almost never because Despia or OneSignal is broken. It is because the setup has half a dozen independent parts that all have to be right, and most people wire them up from AI advice that is out of date, aimed at web push, or invents functions that do not exist. The result is the same three symptoms over and over: no devices in OneSignal, devices with no External ID, or notifications that send successfully from the dashboard and never arrive on the phone.
+For [a new Despia build](https://despia.com/), start by sending one notification to a test subscription. Then target the signed-in account. If only the second delivery fails, compare the external ID with the authenticated account before changing permission settings. The [OneSignal reference](https://setup.despia.com/native-features/onesignal/reference) describes the signed identity events.
 
 This guide walks the setup the way it actually works, then goes through every failure mode one at a time with the real cause and the fix. If your push is not working, you can skip to the symptom that matches and you will find it.
+
+Include the OneSignal setup in your first build by following the [Despia publishing walkthrough for iOS and Android](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
 
 ## How push actually works in Despia
 
