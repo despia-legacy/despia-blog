@@ -10,26 +10,44 @@ tags: webview, capacitor, web-to-app, wrapper, lovable, vibe-coding, website-to-
 
 ---
 
-If you’ve already published a Lovable web project, the next step with Despia is to connect that URL to a signed mobile build and test the parts a browser preview can’t show.
+Which Lovable URL goes into your mobile app? Use the address you want customers to open every time they tap the icon. [Despia](https://despia.com/) uses that URL for both the iOS and Android builds.
 
-## 1. Check the published version
+## Pick the page that should open first
 
-Open the production host outside the editor. Sign in, open a nested URL directly and check that the app still works after a refresh. If the project depends on a preview address, fix that dependency first.
+Publish in Lovable and copy the published URL. [Start a Despia project](https://v3.despia.com/) and put it into **Dynamic App Store Source**. Here’s how to decide between three links you might have for one appointment app.
 
-## 2. Connect the mobile build
+| Address | What happens on launch |
+| --- | --- |
+| `https://example.com` | Opens the homepage, which may be a marketing site |
+| `https://example.com/book` | Starts a booking for the current customer |
+| `https://example.com/book/confirmation/123` | Tries to open a specific booking that another customer shouldn’t see |
 
-Use the published URL in Despia. Set your app identifiers, choose the capabilities you need and generate test builds. If you work through chat, [connect Despia MCP to Lovable](https://blog.despia.com/despia-mcp-in-lovable) so the builder can refer to the right commands.
+For this example choose the second URL. Try it in a fresh browser. If it requires a login, make sure you return to the booking page after signing in. [See the Lovable integration](https://setup.despia.com/platform-support/lovable).
 
-## 3. Give Lovable a specific first task
+## Install and publish the booking app
 
-> Find the existing action that confirms a saved change. Keep the browser behavior. In the installed Despia app, add a light haptic only after the save succeeds. Show me the SDK import and direct command.
+Choose the icon, name, iOS bundle ID and Android package. Configure any optional native features you plan to include before the last test.
 
-Compare its result with [the JavaScript example](https://blog.despia.com/turn-a-web-app-into-a-mobile-app). A failed save should never produce a success cue. Verify on a phone with haptic feedback available.
+1. [Create the iOS identifiers and App Store Connect record](https://setup.despia.com/deployment/apple-ios/automatic). Open **Publish → iOS → Build Settings → Add Development Team**, [connect your App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and publish the iOS build. Assign it to an internal TestFlight group and invite an eligible tester once it’s processed.
+2. Register the Android package in Play Console using **Project → Android → Bundle ID**. Create your listing. In **Publish App → Google Android** choose APK to install directly or [choose AAB for Play](https://setup.despia.com/deployment/google-android/automatic). Upload the signed AAB to Internal testing, complete signing, roll out to the test group and install through Play.
+3. Reserve a test appointment on iPhone and open the same account on Android. Verify you can find the reservation and cancel it. Provide a sample appointment for reviewers. Include screenshots and privacy answers.
+4. In App Store Connect attach the tested build, choose **Add for Review** and [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). In Play Console complete App access, Data safety and [required testing](https://support.google.com/googleplay/android-developer/answer/14151465). Use the tested bundle in a [production release](https://support.google.com/googleplay/android-developer/answer/9859348) and submit the pending changes.
 
-## 4. Prepare the listings
+## Optional — confirm the reservation with a tap
 
-Use the [iOS](https://setup.despia.com/deployment/apple-ios/manual) and [Android](https://setup.despia.com/deployment/google-android/manual) instructions. Make sure the screenshots show the installed app and the support links work without an editor login. Test one real release change before marketing the app.
+> Read <https://setup.despia.com/native-features/haptic-feedback>. Install despia-native from NPM and find the existing booking confirmation handler. In the installed Despia app, give a success haptic only when the booking API confirms the reservation. Preserve the confirmation text in all browsers.
 
-For feature parity across releases, see [one Lovable interface on both platforms](https://blog.despia.com/lovable-to-ios-and-android-app-ship-it-native).
+In the client component, import the SDK.
 
-Copy the production URL from the project dashboard and open it in a private window. If it asks for editor access, choose the public deployment before building. See [Despia for Lovable](https://setup.despia.com/platform-support/lovable). [Test the installed app with Despia](https://despia.com/).
+```javascript
+import despia from 'despia-native'
+```
+
+In the success branch, after the server accepts the reservation, add these lines.
+
+```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+if (isDespia) despia('successhaptic://')
+```
+
+Try booking a slot that’s already taken. You should see the error without a success tap.
