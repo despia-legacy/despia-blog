@@ -68,3 +68,5 @@ For this shortcut, the native runtime calls your global function directly. You d
 | App already displaying Saved | Tapping the shortcut leaves the screen usable |
 
 If the menu item is missing, check the build number. If the shortcut appears but nothing opens, compare the editor snippet with the function name, including capitalization. Try it after closing the app completely. If it works only after a normal launch, check when the shared entry module registers the function.
+
+If your shortcut opens a member screen, [test Sign in with Apple in Lovable](https://blog.despia.com/lovable-apple-login-native-sign-in) and confirm the member can return to the intended screen after signing in.
