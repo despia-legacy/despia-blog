@@ -5,8 +5,8 @@ seoDescription: "A Base44 App Store rejection usually comes down to Guideline 4.
 datePublished: 2026-07-22T13:27:20.162Z
 cuid: cmrw4a3bm00000aj39olg48va
 slug: base44-app-store-rejection-guideline-4-2-and-4-8
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f6e4fe8-d06e-4d47-b21a-ee44b38aadf7.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f6e4fe8-d06e-4d47-b21a-ee44b38aadf7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/198feda5-25d8-44af-8fb7-325cb404559f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/198feda5-25d8-44af-8fb7-325cb404559f.png
 tags: ios-app-development, appstore, base44
 
 ---
