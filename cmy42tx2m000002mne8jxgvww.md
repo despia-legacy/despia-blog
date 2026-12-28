@@ -5,8 +5,8 @@ seoDescription: "Test React mobile app haptics with Playwright. Catch duplicate 
 datePublished: 2026-12-26T07:07:09.326Z
 cuid: cmy42tx2m000002mne8jxgvww
 slug: react-mobile-app-haptics-cursor-codex
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e7ff2b07-8870-4d4f-91d4-ba1bce746e05.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e7ff2b07-8870-4d4f-91d4-ba1bce746e05.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dfebffd3-b967-41f4-9490-55271031297a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dfebffd3-b967-41f4-9490-55271031297a.png
 tags: javascript, reactjs, playwright, codex
 
 ---
@@ -19,9 +19,9 @@ We tested the same Save button in Chromium with two user agents. A deliberately 
 
 For a React DOM project that also runs inside [Despia](https://despia.com/), start with the existing save flow. Give Cursor or Codex a narrow task it can check.
 
-> Find the code that confirms a successful save. Add Despia success feedback there. Keep the visible confirmation on the web. Show me the failure path and explain why a failed request, a rerender or a second event handler won’t send another command. Run the browser test and report both counts.
+> Read https://setup.despia.com/native-features/haptic-feedback first. Show how a failed save avoids the success haptic. Find the code that confirms a successful save. Add Despia success feedback there. Keep the visible confirmation on the web. Show me the failure path and explain why a failed request, a rerender or a second event handler won’t send another command. Run the browser test and report both counts.
 
-If you’re still setting up the project, start with [React web app to mobile app](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app). If your team uses Claude Code with several NPM workspaces, [check where you installed the SDK](https://blog.despia.com/claude-code-mobile-app-npm-workspaces).
+For a device build, follow the [React publishing guide](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) or the project walkthrough for [Cursor](https://blog.despia.com/cursor-web-app-first-ios-android-build) or [Codex](https://blog.despia.com/codex-web-app-ios-android). If your team uses Claude Code with several NPM workspaces, [check where you installed the SDK](https://blog.despia.com/claude-code-mobile-app-npm-workspaces).
 
 ## Where does the native call go?
 
