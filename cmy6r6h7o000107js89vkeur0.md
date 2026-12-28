@@ -5,8 +5,8 @@ seoDescription: "Diagnose a Base44 iOS rejection under 4.2.6, verify the content
 datePublished: 2026-12-28T04:04:18.457Z
 cuid: cmy6r6h7o000107js89vkeur0
 slug: base44-app-rejected-by-apple-check-guideline-4-2-6-first
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/faa163ef-c1f7-4fc8-8dde-5c344209ffec.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/faa163ef-c1f7-4fc8-8dde-5c344209ffec.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1085436b-0727-4973-b52c-25c5f1935baf.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1085436b-0727-4973-b52c-25c5f1935baf.png
 
 ---
 
