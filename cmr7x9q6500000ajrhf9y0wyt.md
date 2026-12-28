@@ -5,8 +5,8 @@ seoDescription: "Diagnose missing Base44 push notifications on iOS and Android. 
 datePublished: 2026-07-05T15:04:37.593Z
 cuid: cmr7x9q6500000ajrhf9y0wyt
 slug: base44-push-notifications-the-native-fix
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e11c88d-65d6-4138-9fe9-10b2d915ee93.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e11c88d-65d6-4138-9fe9-10b2d915ee93.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f695d6b4-b048-47bf-886b-6b09753a4e38.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f695d6b4-b048-47bf-886b-6b09753a4e38.png
 tags: firebase, ios, android, webview, push-notifications, pwa, onesignal, appstore, googleplay, base44
 
 ---
