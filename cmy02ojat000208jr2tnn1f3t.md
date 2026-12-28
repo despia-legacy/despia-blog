@@ -15,6 +15,8 @@ If you started your web app in Lovable and want to continue in Claude Code, you 
 
 There are three separate decisions here. Where will you edit the code? Where will the website run? Which address does the installed app open? Start with the editor and leave the other two alone.
 
+If Lovable still hosts the app, follow the [Lovable publishing steps](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app). If you now deploy it yourself, use the [Claude Code guide to both stores](https://blog.despia.com/publish-claude-code-web-app-ios-android).
+
 ## 1\. Get the same Lovable project running in Claude Code
 
 Use [Lovable’s GitHub integration](https://docs.lovable.dev/integrations/github) to sync your existing project. Confirm which repository and branch are connected before making changes. Clone that repository and open a new branch for the first edit.
