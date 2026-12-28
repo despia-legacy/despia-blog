@@ -131,6 +131,12 @@ export default function Units() {
 
 Have Cursor test three responses in your staging environment. A matching response should display **Saved metric**. A failed request and a mismatched response should show the retry message without sending the native command. Start the real control from the customer’s saved setting and keep any existing authentication and request protections in your API client.
 
+## How do you test two accounts on one phone?
+
+On the plan screen, [load the actual store prices with RevenueCat](https://blog.despia.com/cursor-revenuecat-subscription-prices-ios-android). Switch the order of the packages in your test data and check that the annual button still opens the annual product.
+
+Then [connect the signed-in account to OneSignal](https://blog.despia.com/cursor-onesignal-push-notifications-user-login). Sign out of the first account and sign in as another tester. Verify that a new notification for the first customer stays off the shared phone.
+
 ## Can Cursor help customers fill in a form?
 
 [Add a native document scanner to the Cursor project](https://blog.despia.com/cursor-mobile-app-native-document-scanner-ocr). Scan a two-page order and let the customer correct the recognized text before appending it to their notes. Cancel a second scan and check that the original work stays intact.
