@@ -5,16 +5,25 @@ seoDescription: "Follow an iOS app build with Despia covering Apple sign-in, in-
 datePublished: 2025-09-10T20:03:38.008Z
 cuid: cmfeeqefr000202jjbnruaycl
 slug: building-a-complete-ios-app-with-apple-sign-in-in-app-purchases-and-push-notifications-in-under-2-hours
-cover: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/G3q7mxXkP-M/upload/cb2752dc78dd4e138dbca9ddc39940a4.jpeg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3b1db917-2a1d-41b9-b5ad-87e677a75183.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3b1db917-2a1d-41b9-b5ad-87e677a75183.png
 tags: native, lovable, despia
 
 ---
 
-If you’re building an iPhone app with Lovable, Supabase and [Despia](https://despia.com/), the moment of truth comes after a customer buys a plan and opens the app again. Does Apple login bring them back to the correct account? Is their paid access still there? Will a notification open the right screen?
+You can ship a Lovable and Supabase web app on iPhone with [Despia](https://despia.com/), then connect Apple sign-in, purchases and notifications to the same customer. Start with the iOS app identity. Each of those integrations needs to point to the app you’ll submit.
 
-Here’s how to connect those three parts of the app. The original workshop is below. Use the current setup links in each section for today’s configuration.
+## Set up the iOS app first
 
-%[https://www.youtube.com/watch?v=lvtdUK7ucFo&t=4210s] 
+[Create a project in Studio](https://v3.despia.com/). Enter your published URL in **Dynamic App Store Source** and add the name and icon. [Register the app and extension identifiers](https://setup.despia.com/deployment/apple-ios/automatic) with your Apple Developer team. Select the main bundle ID for the new App Store Connect record.
+
+In **Publish → iOS → Build Settings → Add Development Team**, [configure an App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Upload its .p8 file and enter the Key ID and Issuer ID. Keep publishing keys separate from your login and purchase credentials.
+
+## How the finished app reaches Apple
+
+Configure the features you plan to ship in the steps below before starting the build. Choose **Publish App** for iOS. When the build finishes processing, add it to an internal TestFlight group and invite an eligible tester. Start with two customers so you can check that purchases and messages follow the right account.
+
+For the submission, attach the tested build and any first in-app purchases that need review with it. Include screenshots, privacy information, review credentials and directions to the purchase and restore controls. Choose **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
 
 ## Start with one customer and one test record
 
@@ -94,6 +103,8 @@ Configure the iOS push credentials and matching OneSignal app through [the Despi
 For account targeting, use [OneSignal’s signed identity flow in Despia](https://setup.despia.com/native-features/onesignal/reference). The backend should derive the external ID from the signed-in session and issue the token. Bind it after sign-in and clear the binding on logout. A submitted login event alone doesn’t establish successful delivery.
 
 Send a second message to the customer identity. Open it after signing out. A protected route should ask for the right session before displaying private records. Keep payment confirmation independent of notification delivery.
+
+Use the [Lovable purchase walkthrough](https://blog.despia.com/how-to-get-lovable-in-app-purchases-approved) for the upgrade button and the [OneSignal setup for Lovable](https://blog.despia.com/lovable-push-notifications-with-onesignal-native) for the notification. Test both with the same account before switching users.
 
 ## Release test
 
