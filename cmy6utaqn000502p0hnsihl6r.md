@@ -5,8 +5,8 @@ seoDescription: "Add an age check to a Grok Build web app with Despia. Keep nati
 datePublished: 2026-12-28T05:46:02.003Z
 cuid: cmy6utaqn000502p0hnsihl6r
 slug: grok-build-cursor-web-app-age-callback
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cdaa23ff-cd0f-4efc-8198-e9fd47bf32e4.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cdaa23ff-cd0f-4efc-8198-e9fd47bf32e4.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/db1ac94a-2858-4cc7-9cda-8ce8f7a89acf.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/db1ac94a-2858-4cc7-9cda-8ce8f7a89acf.png
 tags: javascript, ios, android
 
 ---
