@@ -13,6 +13,8 @@ tags: ai, javascript, ios
 
 If your generative AI app lets people publish images, prompts or generated answers to a community feed, App Review has a second experience to evaluate. What happens when someone opens the feed, sees an abusive post and wants to stop seeing its author?
 
+In [Despia](https://despia.com/), test the report flow from a notification as well as from the feed. A blocked author’s post might disappear from the list and still open through a saved link. We’ll use a second account to catch that difference.
+
 Apple's [Guideline 1.2 on user-generated content](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) covers filtering objectionable material, reporting offensive content, responding promptly, blocking abusive users and publishing contact information. This guide builds the visible part of that flow and shows what the server still needs to enforce.
 
 If the personal data in a prompt goes to a third-party AI provider, handle [permission before the AI request](https://blog.despia.com/what-does-apple-require-before-your-app-shares-data-with-ai) separately. A public reporting button cannot obtain consent for an earlier data transfer.
