@@ -15,6 +15,8 @@ If you’ve asked Lovable to add Bluetooth to your app, you’ve probably seen i
 
 You can keep the JavaScript Lovable wrote. With Despia, you can add native Bluetooth Low Energy support to your iOS and Android apps and use the same Web Bluetooth API to communicate with nearby devices.
 
+Use the [Lovable guide to iOS and Android distribution](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) to get the Despia build onto the phone you’ll pair with the printer.
+
 ## Why doesn’t installing another package solve it?
 
 Your Lovable project can ask for Bluetooth access. The environment running the project has to provide it. An NPM package on its own can’t give a browser the native permissions or device picker it’s missing.
