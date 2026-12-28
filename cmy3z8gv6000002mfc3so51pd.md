@@ -5,8 +5,8 @@ seoDescription: "Missing despia/local.json in your SvelteKit mobile app build? G
 datePublished: 2026-12-26T05:26:29.718Z
 cuid: cmy3z8gv6000002mfc3so51pd
 slug: sveltekit-mobile-app-offline
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1a938569-97a7-4f66-9ade-d77397a98e58.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1a938569-97a7-4f66-9ade-d77397a98e58.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8338936b-7d72-4d71-97f8-17db6862fd69.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8338936b-7d72-4d71-97f8-17db6862fd69.png
 tags: javascript, svelte, vite, sveltekit
 
 ---
