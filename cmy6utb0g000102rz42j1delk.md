@@ -13,6 +13,8 @@ tags: javascript, ios, android
 
 If you built a web app with Claude Code, you can add an age check to the account screen without writing a Swift or Kotlin bridge. [Despia](https://despia.com/) supplies the native provider in the installed build. Claude Code can use Despia’s documentation through MCP to implement the JavaScript side in your project.
 
+When Claude Code has wired up the request, [build the hosted web app for the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
+
 ## Set up the app Claude Code will work on
 
 Publish your web project and open the account URL on a phone. In Despia enter the stable HTTPS launch address under **Dynamic App Store Source**, then enable **App → Addons → Age Assurance**. For Apple, enable Declared Age Range and regenerate the signing profile. For Google, configure the age boundaries in Play Console. Create a new native build after the [provider setup](https://setup.despia.com/native-features/age-assurance).
