@@ -5,8 +5,8 @@ seoDescription: "Get native Bluetooth in a Base44 mobile app with Despia. Connec
 datePublished: 2026-12-23T11:13:38.076Z
 cuid: cmy01bc4k000202nv3ji8bmym
 slug: base44-native-bluetooth-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/62119f5d-020b-4878-ad85-fd8a9dcdfcb8.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/62119f5d-020b-4878-ad85-fd8a9dcdfcb8.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ad778d7-9765-4854-b0f2-928540c93c44.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ad778d7-9765-4854-b0f2-928540c93c44.png
 tags: javascript, ios, android, bluetooth, base44
 
 ---
