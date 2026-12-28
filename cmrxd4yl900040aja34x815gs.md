@@ -10,89 +10,97 @@ tags: webview, webapp, pwa, lovable
 
 ---
 
-If you have a working Lovable web app, you can connect its published URL to Despia and use JavaScript to call native features in an iOS or Android build. Start by checking which framework your project uses and whether it renders on the server.
+If you built your web app in Lovable, you can put it on the App Store and Google Play with [Despia](https://despia.com/) and keep editing the same website in Lovable. Your customers can use their existing accounts. You can try the first build before adding any JavaScript.
 
-## Add the package
+## Connect the app you published in Lovable
 
-In a Lovable project with NPM dependencies, you can ask the editor to install the package.
+Publish the web project in Lovable. Copy the HTTPS address your customers use. [Create a project in Despia Studio](https://v3.despia.com/) and paste it into **Dynamic App Store Source**. If the homepage sells the product and `/dashboard` opens it, use the dashboard URL. Open it in a private tab and make sure signing in brings you back there.
 
-```plaintext
-Install the NPM package despia-native and import the default export where I call native features.
-```
+Follow [Despia’s Lovable setup](https://setup.despia.com/platform-support/lovable). Add your name and icon, then choose the iOS bundle ID and Android package name. If your launch includes a subscription, configure the store products and RevenueCat below before the final build.
 
-If you have connected the GitHub repo, you can also add it the normal way from your own machine:
+## How do I get my Lovable app on Google Play?
 
-```bash
-npm install despia-native
-```
+1. Copy the package name from **Project → Android → Bundle ID** in Despia. Register it in Play Console and create your app using that identity.
+2. Open **Publish App → Google Android**. An APK lets you try the dashboard directly on your phone. For Play, [build and download a signed AAB](https://setup.despia.com/deployment/google-android/automatic).
+3. Create an internal testing release in Play Console. Upload the bundle, complete signing, add testers and roll out the test. Send the opt-in link. Sign in from the Play installation with an account you already use on the website.
+4. Complete the listing, app access and Data safety forms. Meet any [closed testing requirement](https://support.google.com/googleplay/android-developer/answer/14151465). When production is available, [select the tested bundle for production](https://support.google.com/googleplay/android-developer/answer/9859348), choose distribution countries and send the changes for review.
 
-Either path lands the same dependency. Import the default export where you need it:
+## How do I submit the same Lovable project to Apple?
+
+[Register the Apple identifiers](https://setup.despia.com/deployment/apple-ios/automatic) and create an App Store Connect record using the main bundle ID. Under **Publish → iOS → Build Settings → Add Development Team**, connect the [App Manager API key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) using its .p8 file, Key ID and Issuer ID. Never paste the key into Lovable chat.
+
+Choose **Publish App** for iOS. After processing, assign the build to an internal TestFlight group. Invite an eligible tester to install it and open the same account. Check that a paying customer sees the correct plan after signing in.
+
+Add screenshots, privacy details, reviewer access and the tested build to your iOS listing. If your first subscription is part of this submission, include it with the app for review. Click **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
+
+## Optional — sell a subscription inside the installed app
+
+If you already have an Upgrade button in Lovable, here’s how to connect it to mobile purchases before submitting.
+
+## Give Lovable the current documentation
+
+Optionally open [Lovable Connectors](https://lovable.dev/dashboard?connectors), choose **Add custom → MCP server**, enter `https://setup.despia.com/mcp`, select **No authentication** and add the server. The [Despia documentation connection](https://setup.despia.com/lovable/connect-mcp) helps Lovable look up calls. You can also give it the links directly.
+
+> Read https://setup.despia.com/payments/revenuecat/introduction and https://setup.despia.com/payments/revenuecat/reference. Find the existing upgrade page and identify the stable account ID used after sign-in. Install despia-native from NPM. Keep the web checkout on the website. On the installed build, show a native paywall for the current offering. Show a retry if customer information is unavailable. Do not grant premium access from a button tap.
+
+## Connect the products before you test checkout
+
+Create your subscriptions in the relevant store consoles. Connect the store apps in RevenueCat. Associate the products with your entitlement, add packages to an offering and configure its paywall. Make it the current offering if you plan to use the call below.
+
+Follow [the Despia RevenueCat setup](https://setup.despia.com/payments/revenuecat/introduction) for the platform configuration and install a new native build with the integration. Verify the signed-in customer matches your billing identity before opening the paywall. Keep secret API keys on the server.
+
+## Wire the existing upgrade button
+
+If you work from the synced repository, run `npm install despia-native` in the web package. Add the import once at the top of the client module.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-Installing `despia-native` adds the JavaScript bridge. Features that need native SDKs, such as OneSignal, RevenueCat, or Stripe, still need the matching Despia integration enabled and a fresh native build.
-
-## Detect the Despia runtime
-
-A browser preview can run JavaScript without a native receiver. Check the runtime from client code before sending a Despia command.
-
-For Despia apps, use the user agent check:
+In the current button’s click handler, use this branch. Keep the existing website checkout inside the else block. This prevents a tap from opening two payment screens.
 
 ```javascript
-const ua = typeof navigator !== 'undefined' ? navigator.userAgent.toLowerCase() : ''
-const isDespia = ua.includes('despia')
-const isDespiaIOS = isDespia && (ua.includes('iphone') || ua.includes('ipad'))
-const isDespiaAndroid = isDespia && ua.includes('android')
-```
-
-If your project uses server rendering, keep browser access inside a client event or effect. In a Vite project, the same runtime check lets you keep a browser fallback.
-
-## Call your first native feature
-
-Start with a button that already gives visible feedback. In the client-side click handler, use the runtime flag from the previous section.
-
-```javascript
-if (isDespia) despia('successhaptic://')
-```
-
-Try the action in the Lovable preview and then on a supported phone with haptics enabled. The visible action should work in both places. The native feedback depends on the installed build and device settings.
-
-## How do login and billing work?
-
-[Lovable has its own mobile publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store). Capacitor is another option you can select independently. With Despia loading a hosted site, check the production origin, authorized redirect URLs and return path for your sign-in provider. Test cancellation and a successful sign-in from the installed app.
-
-For a digital subscription, first configure your store product, offering and paywall using the [Despia RevenueCat guide](https://setup.despia.com/payments/revenuecat/introduction). This example assumes an offering named `default` and a signed-in user. Use a stable user ID and verify entitlement before granting access.
-
-```javascript
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 if (isDespia) {
-    despia(`revenuecat://launchPaywall?external_id=${encodeURIComponent(userId)}&offering=default`)
+  despia('revenuecat://launchPaywall')
+} else {
+  // Keep your existing browser checkout here.
 }
 ```
 
-For a physical product shipped to the customer, use an appropriate payment provider. Stripe is one option. Check [Apple’s payment rules](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) for your product. The example below assumes your backend creates the PaymentIntent and calculates the amount.
+If Lovable generated a link with an `href`, use a button for the mobile action so browser navigation cannot also fire.
+
+## Show the plan after checkout
+
+For a React account page, import `useState` from React and declare `const [plan, setPlan] = useState('Checking…')` at the top of the component. Render `<p role="status">{plan}</p>` inside its mobile section. Register this listener once in your persistent account view after customer identification. Reuse your billing listener if one exists.
 
 ```javascript
-async function checkoutCart() {
-    const res = await fetch('/api/create-payment-intent', { method: 'POST' })
-    const { publishable_key, client_secret } = await res.json()
-    if (isDespia) {
-        despia(`stripe://payment?publishable_key=${publishable_key}&payment_intent_client_secret=${client_secret}`)
-    }
+window.onRevenueCatCustomer = customer => {
+  const active = customer?.entitlements?.active
+  if (!customer?.ok || !Array.isArray(active)) {
+    setPlan('Plan unavailable. Try again.')
+    return
+  }
+  setPlan(active.includes('premium') ? 'Premium' : 'Free')
+}
+if (navigator.userAgent.toLowerCase().includes('despia')) {
+  despia('revenuecat://customer')
 }
 ```
 
-For push notifications, enable the integration in your build and follow [verified OneSignal login with Supabase](https://blog.despia.com/lovable-push-notifications-done-natively). Test notification targeting again after switching accounts.
+Repeat the customer read after purchase or restoration and when the user requests a retry. Replace `premium` with your entitlement ID. Here’s an illustrative subset of a successful response.
 
-## Let Lovable write correct Despia code
+```json
+{"ok":true,"entitlements":{"active":["premium"]}}
+```
 
-If your Lovable workspace supports MCP, connect the Despia documentation endpoint at `https://setup.despia.com/mcp`. Ask the editor to identify the existing client-side action before inserting the SDK call.
+The label reads **Premium** because `customer.entitlements.active` contains the entitlement. A dismissed sheet alone proves nothing about payment. Check access separately on the backend before returning paid content. If you also sell physical goods, decide the checkout for each item under the applicable store rules. Don’t send the whole cart through the subscription button.
 
-If MCP is not an option, the second-best path is to paste the relevant feature pages from `setup.despia.com` into the chat before you prompt. Same source, more manual.
+## Test both releases
 
-## Ship one app, not two
+1. On the website, verify the existing checkout still opens.
+2. In TestFlight and your Google Play test track, open the native sheet. Check the localized price and billing period. Cancel before trying a sandbox purchase.
+3. Complete a test purchase. Confirm the plan badge changes, reopen the app and test [restoration](https://blog.despia.com/lovable-restore-purchases-fix-guideline-3-1-1) with the same account.
+4. Switch to a free test account. Confirm that the original account’s badge clears and the protected action is denied.
 
-[Create a Despia build](https://despia.com/) from the published URL. Test sign-in, the purchase screen and a return to the app before submitting it to either store.
-
-[Learn more about Despia in the docs](https://setup.despia.com)
+When both test builds work, follow the [iOS submission guide](https://setup.despia.com/deployment/apple-ios/automatic) and [Android release guide](https://setup.despia.com/deployment/google-android/automatic). Include the steps to find your paywall and restore option in the review information.
