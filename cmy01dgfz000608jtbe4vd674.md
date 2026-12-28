@@ -5,8 +5,8 @@ seoDescription: "Add native Bluetooth in a Lovable mobile app with Despia. Use J
 datePublished: 2026-12-23T11:15:16.965Z
 cuid: cmy01dgfz000608jtbe4vd674
 slug: lovable-bluetooth-label-printer-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5c1d33db-4d12-4d7d-90af-aba2c51bcfcb.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5c1d33db-4d12-4d7d-90af-aba2c51bcfcb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57003bf6-da4e-4666-a071-f980729b079d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57003bf6-da4e-4666-a071-f980729b079d.png
 tags: javascript, ios, android, bluetooth, lovable
 
 ---
