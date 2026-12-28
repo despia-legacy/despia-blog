@@ -11,22 +11,26 @@ tags: ios, app-store, nextjs, v0
 
 ---
 
-You’ve published your v0 project on Vercel. How do you get it into the Apple App Store? You’ll need an iOS build, an app record in App Store Connect and a working experience that Apple can review on a device.
+Already published your v0 app on Vercel? You can use that deployment to build an iPhone app with [Despia](https://despia.com/). Your Next.js server stays where it is, and Apple receives a signed build through App Store Connect.
 
-With [Despia](https://despia.com/) you can keep serving your Next.js app from Vercel. That gives you one extra thing to check before submission. The website can change while the same iOS build is waiting for review.
+## Give your iPhone app the right v0 address
 
-## Decide what Apple should try first
+In v0, [publish to Vercel](https://v0.app/docs/deployments) and open the production domain. Copy the published URL into **Dynamic App Store Source** in a [new Despia project](https://v3.despia.com/). Choose a route an ordinary customer can open. A reviewer who encounters Vercel deployment protection needs access to your site before they can even reach your app login.
 
-Read [App Review Guidelines 2.1 and 4.2](https://developer.apple.com/app-store/review/guidelines/). Apple expects a complete product with meaningful utility beyond a repackaged site. Adding a vibration or a splash screen alone gives a reviewer little reason to use the app.
+Set the app’s name, artwork and bundle ID. If the app depends on a hardware feature, configure it before building and plan how a reviewer can exercise the flow.
 
-Write down one useful task a customer can finish on the phone. If your product scans NFC tags, for example, identify the exact screen where a scan starts, what the result looks like and what someone without a tag can explore. Include any required resources and explain hardware dependencies honestly.
+## Connect Despia to App Store Connect
 
-## Create the iOS build in Despia
+1. [Register the bundle identifiers](https://setup.despia.com/deployment/apple-ios/automatic) for the app and the extensions in your build. In App Store Connect go to **Apps → + → New App**, choose iOS and select the matching main bundle ID.
+2. In **Users and Access → Integrations**, create a team API key with the **App Manager** role. Keep its .p8 file out of v0 and your Vercel project.
+3. In Despia, select **Publish → iOS → Build Settings → Add Development Team**. [Upload the key file, enter the Key ID and Issuer ID](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and save.
+4. Choose **Publish App**. After Apple processes the build, assign it to an internal TestFlight group and invite an eligible tester. Install it from TestFlight and finish sign-in on a phone without your v0 session.
 
-1. Enroll in the Apple Developer Program and confirm you have access to the right team in App Store Connect.
-2. Set your Despia start URL to the stable HTTPS production address. Open it signed out. A private Vercel preview can block review before the reviewer reaches your app.
-3. Follow the [Despia iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic). Use the App Manager role for the App Store Connect API key as specified there. Enter the key details in Despia’s publishing settings. Keep the private key out of v0 prompts and your web project.
-4. Check the bundle identifier against the App Store Connect record. For an update, keep the existing app identity. Configure the native capabilities you use, create the build and check that it finishes processing in App Store Connect.
+## Send the tested app to Apple
+
+Take screenshots from the installed product, complete the listing and privacy answers and include access details. Attach the tested build. Choose **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). For an example of what to put in the review notes, see the equipment lookup below before you send it.
+
+[Publishing the Android app too?](https://blog.despia.com/publish-v0-android-app-google-play) You can use the same Vercel deployment.
 
 ## Make the review task reproducible without your personal data
 
