@@ -5,8 +5,8 @@ seoDescription: "The claim that a Base44 WebView app cannot scale or stay secure
 datePublished: 2026-07-07T07:42:26.276Z
 cuid: cmraccrt900000ci4gdh83vfk
 slug: base44-to-mobile-app-react-native-vs-web-wrapper
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/468c0b0f-d45d-420f-82db-5ee9fae0fe6a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/468c0b0f-d45d-420f-82db-5ee9fae0fe6a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/625bca6a-85ad-405f-a7b2-a30c883dd886.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/625bca6a-85ad-405f-a7b2-a30c883dd886.png
 tags: react-native, webview, vibecoding, base44
 
 ---
