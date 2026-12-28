@@ -5,8 +5,8 @@ seoDescription: "Confused about which technology to use for your mobile app? Thi
 datePublished: 2025-05-06T19:09:03.156Z
 cuid: cmacvv0vo00010al8b7qk7xx2
 slug: despia-react-native-or-flutter
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/493e814e-6a74-4fe4-a59a-e4e48f0091db.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/493e814e-6a74-4fe4-a59a-e4e48f0091db.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/82ef5664-dc29-4276-86b1-3e84ab8b4cfd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/82ef5664-dc29-4276-86b1-3e84ab8b4cfd.png
 tags: react-native, flutter
 
 ---
