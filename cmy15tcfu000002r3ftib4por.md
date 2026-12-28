@@ -34,6 +34,9 @@ Publish your consent messages in AdMob under **Privacy & messaging**. Add [Priva
 Start with the package. Lovable can install it directly from the chat.
 
 ```plaintext
+Read https://setup.despia.com/native-features/admob/rewarded-ads
+and https://setup.despia.com/native-features/admob/Iinterstitial
+plus https://setup.despia.com/native-features/admob/privacy-choices before making changes.
 Install the NPM package despia-native and import the default
 export as despia. Keep all native ad calls on the client.
 Show the ad controls only inside the installed Despia app.
