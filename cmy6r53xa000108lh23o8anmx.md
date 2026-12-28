@@ -5,8 +5,8 @@ seoDescription: "Can you install a TestFlight build while customers see no build
 datePublished: 2026-12-28T04:03:14.565Z
 cuid: cmy6r53xa000108lh23o8anmx
 slug: testflight-no-builds-available-for-external-testers
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92addadc-c6cc-4074-b432-dfaa10e15a6e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92addadc-c6cc-4074-b432-dfaa10e15a6e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f7894638-2fc2-495a-8b61-33f696d1e2cd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f7894638-2fc2-495a-8b61-33f696d1e2cd.png
 
 ---
 
