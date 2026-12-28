@@ -10,7 +10,7 @@ tags: webview, iap, appstore, revenuecat
 
 ---
 
-You built your subscriptions, wired them up, tested the purchase flow, and the app works. Then App Review sends the build back with this: one or more of the In-App Purchase products have not been submitted for review. The products are sitting right there in App Store Connect, so the rejection reads like a mistake. It is not. It is a one-time step almost every developer misses on their first paid tier, and it takes about two minutes to clear.
+If App Review says an in-app purchase was not submitted, check the product status in App Store Connect before generating another build. [Despia](https://despia.com/) can [connect your native billing flow](https://setup.despia.com/store-rejections/common-rejection/in-app-purchases). Configuring a RevenueCat offering doesn’t submit a product to Apple.
 
 ## Why the products exist but review can't see them
 
