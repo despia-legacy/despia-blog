@@ -5,7 +5,8 @@ seoDescription: "Connect a Lovable notification inbox to native OneSignal push w
 datePublished: 2026-07-05T15:28:42.050Z
 cuid: cmr7y4oq400000ahv2psp5wk2
 slug: lovable-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/86a0ae85-85ff-41df-8af0-f097f84f5c10.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e2eb045b-dca3-43f5-9fab-d84d01c420c4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e2eb045b-dca3-43f5-9fab-d84d01c420c4.png
 tags: webview, push-notifications, onesignal, lovable
 
 ---
