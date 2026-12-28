@@ -12,6 +12,8 @@ tags: ios, ios-app-developer, ios-app-development, appstore, eula, appreview
 
 A Guideline 3.1.2 rejection can point to the App Store listing, the purchase screen or both. Read the reviewer’s message before changing the app. A missing description link and a paywall link that opens a blank page need different fixes.
 
+If you used Despia to [connect store purchases](https://setup.despia.com/store-rejections/common-rejection/in-app-purchases), save two pieces of evidence before editing. Copy the localized listing text and record which paywall the installed build displays. The listing and paywall can be maintained by different people.
+
 ## What should I check on the purchase screen?
 
 For an auto-renewable subscription, the app itself must clearly show:
@@ -46,14 +48,9 @@ If the store listing is localized, inspect the affected language as well as your
 
 ## Show the terms, do not just price a button
 
-Show the full cost and billing period before the purchase action. Add renewal and cancellation information that matches your plan. Here is an illustrative disclosure to put alongside the actual price.
+Show the full cost and billing period before the purchase action. Add renewal and cancellation information that matches your plan.
 
-```javascript
-// Paywall disclosure, shown above the purchase button
-const disclosure =
-  'Premium renews automatically at the price shown unless cancelled ' +
-  'at least 24 hours before the period ends. Manage in App Store settings.'
-```
+If you offer a trial, compare what the page says today with the charge that begins when the trial ends. Check the renewal interval and the full price in the customer’s storefront. A monthly equivalent on its own can leave the actual annual charge unclear.
 
 ## Does the fix require a new build?
 
