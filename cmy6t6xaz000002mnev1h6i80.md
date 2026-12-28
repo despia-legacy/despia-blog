@@ -1,7 +1,7 @@
 ---
 title: "How to Turn a Meta Muse Code Web App Into a Mobile App"
 seoTitle: "How to Turn a Meta Muse Code Web App Into a Mobile App"
-seoDescription: "Turn a Meta Muse Code web app into an iOS and Android app with Despia. Check your production build, connect the right URL and test a native feature."
+seoDescription: "Turn a Meta Muse Code web app into a mobile app with Despia. Install it on iPhone and Android, then remember a pickup location with Storage Vault."
 datePublished: 2026-12-28T05:00:00.000Z
 cuid: cmy6t6xaz000002mnev1h6i80
 slug: meta-muse-code-web-app-to-ios-android
@@ -11,42 +11,39 @@ tags: javascript, mobile-development, meta
 
 ---
 
-If you’ve built a web app with Meta’s Muse Code, how do you put it on the App Store and Google Play? You can keep the web project you already have. Deploy it to an HTTPS address you control, connect that address to [Despia](https://despia.com/) and build the iOS and Android versions there.
+If you built your web app with [Meta Muse Code](https://dev.meta.ai/docs/muse-code), how do you get it onto the App Store and Google Play without building your screens a second time? [Despia](https://despia.com/) can load your hosted app inside an iOS and Android app. Your customers can sign in with their existing accounts.
 
-First, check which Muse product you used. [Muse Code](https://dev.meta.ai/docs/muse-code) works in a project directory. [Muse Spaces](https://www.meta.com/help/superintelligence/2074655449783957/) creates personal mini-apps inside Muse. This guide assumes you have the web project and can deploy it independently. A link to a Space alone won’t establish that.
+## Connect the web app you built with Muse Code
 
-## Find the app inside your repository
+[Create a Despia project](https://v3.despia.com/) and paste your app’s published HTTPS address into **Dynamic App Store Source**. For a pickup app, that might be `https://example.com/order`. Start at the page where customers choose a location so they can place an order as soon as they open the app.
 
-Open a terminal in the project folder. If you’ve installed Muse Code, check the version and start a session.
+If you’ve only run the app locally, give Muse Code this prompt first.
 
-```bash
-muse --version
-muse
-```
+> Read <https://setup.despia.com/introduction>. Help me publish this web app on my host. Find the customer entry page and show me how to make its HTTPS address open directly on a phone, including after sign-in. Keep my existing backend and accounts.
 
-Ask for a read-only inventory before changing the project.
+Add your app name and icon in Despia. Set a unique Android package name and an iOS bundle ID for your app. You can install your first build before adding any SDK code.
 
-> Find the web package and identify its package manager, build script, output folder and any routes that need a running server. Explain what I can deploy as static files and what must stay on the server. Point to the files supporting your answer. Leave the project unchanged.
+## Open your first mobile order on a phone
 
-In an NPM project you can check the scripts yourself.
+**Android**. In **Publish App → Google Android**, select **APK**, start the build and download it to your test phone. Install it and open the app from its icon. Follow [Android build setup](https://setup.despia.com/deployment/google-android/automatic) for signing.
 
-```bash
-npm pkg get scripts
-```
+**iPhone**. [Register the bundle ID and create the matching App Store Connect record](https://setup.despia.com/deployment/apple-ios/automatic). In Despia, open **Publish → iOS → Build Settings → Add Development Team**. Connect your Apple team and publish the iOS build. Once Apple processes it, add it to an internal TestFlight group. Invite an eligible tester and install through TestFlight.
 
-If that output only shows workspace tasks, run the same command inside the web package. Look for the script that produces the release build. A development preview on your laptop won’t be reachable by customers after you close it.
+Try selecting a pickup location and placing a test order. Open the same account on your website to check that the order arrived.
 
-## Test the address you’ll put in Despia
+## List your Muse Code app on the App Store and Google Play
 
-Deploy the release through your existing host. Open the production URL on a phone that isn’t signed in to your developer account. Sign in as a test customer, open a record and reload its address directly.
+Use screenshots of the pickup flow. Give reviewers a test account, a sample location and a way to try checkout without placing a real order. If you want to remember a customer’s pickup location, try the example below before your final test.
 
-If the homepage works but the record returns a 404, fix that route before building. If the interface loads without data, [check which API address the frontend received](https://blog.despia.com/claude-code-mobile-app-vite-api-url). A working homepage can hide both problems.
+**App Store**. Select your tested build in App Store Connect, finish the listing and privacy details, then choose **Add for Review** followed by [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
 
-Create a Despia project, enter that production address and configure your icons and app identifiers. For an existing listing, match the current identifiers and confirm the signing arrangement before uploading anything.
+**Google Play**. Build a signed Android App Bundle (AAB) in Despia. Upload it to Play Console and test it through Google Play. Complete the store listing, Data safety form and any [required closed testing](https://support.google.com/googleplay/android-developer/answer/14151465). Once you have production access, [prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) and send the changes for review.
 
-## Build a tappable list in the web project
+[Build your Muse Code app in Despia](https://despia.com/).
 
-Here’s a concrete first feature for the installed app. A customer can select a pickup location, see the address and feel a light tap when the selection changes. The browser and both installed apps use the same list. Only the installed app sends the [native haptic command](https://setup.despia.com/native-features/haptic-feedback).
+## Optional before submission — remember a customer’s preferred pickup branch
+
+Here’s a concrete first feature for the installed app. A customer can select a pickup location, see the address and save a favorite branch for their next visit. The browser and both installed apps use the same list. Only the installed app sends the [native haptic command](https://setup.despia.com/native-features/haptic-feedback).
 
 This example uses a Vite project with plain JavaScript. Keep your existing framework if you already have one. In the package containing the browser code, install the SDK with NPM.
 
@@ -74,6 +71,8 @@ In a plain Vite project, add this markup to `index.html`. Use one module script 
   <h1>Choose a pickup location</h1>
   <ul id="locations"></ul>
   <p id="selection" role="status">No location selected</p>
+  <button type="button" id="favorite" hidden>Remember this branch</button>
+  <p id="suggestion" role="status"></p>
 </main>
 <script type="module" src="/src/pickup.js"></script>
 <style>
@@ -117,9 +116,43 @@ for (const place of data.locations) {
   row.append(button)
   list.append(row)
 }
+
+if (native) {
+  const favorite = document.querySelector('#favorite')
+  const suggestion = document.querySelector('#suggestion')
+  favorite.hidden = false
+  favorite.disabled = true
+  try {
+    const saved = await despia('readvault://?key=pickupBranch', ['pickupBranch'])
+    const place = data.locations.find(item => item.id === saved?.pickupBranch)
+    if (place) suggestion.textContent = 'Last favorite: ' + place.name
+  } catch {
+    suggestion.textContent = 'Choose a branch to save a favorite.'
+  } finally {
+    favorite.disabled = false
+  }
+  favorite.onclick = () => {
+    const place = data.locations.find(item => item.id === selectedId)
+    if (!place) {
+      suggestion.textContent = 'Choose a branch first.'
+      return
+    }
+    despia('setvault://?key=pickupBranch&value=' +
+      encodeURIComponent(place.id) + '&locked=false')
+    suggestion.textContent = 'Favorite selected: ' + place.name
+  }
+}
 ```
 
 Tap West Pier. You should see one highlighted row and **West Pier · 8 Dock St** underneath. The click handler already has the record in `place`, so it can read `place.address` directly. A second tap on the same row exits before the native call. The command doesn’t provide the selected ID or confirm a booking. Your application owns both decisions.
+
+## How does the app remember West Pier?
+
+[Storage Vault](https://setup.despia.com/native-features/storage-vault) stores the branch ID. On iOS it uses iCloud Key Value Store. Android uses Key/Value Backup. The example assumes a device preference that can be visible to someone else using that device. Treat it as a suggestion. Keep private addresses and order details out of this key.
+
+The example uses top-level await in a browser module. If your build target doesn’t support it, move the vault read into the existing asynchronous page initialization. The ordinary pickup list stays available while the app looks up the preference.
+
+Choose West Pier, tap **Remember this branch** and reopen the installed app. The write command alone doesn’t confirm persistence. Check whether the branch name returns after the read. Remove that branch from the test catalog and open the page again. You should get the remaining choices without a stale favorite or an automatic order.
 
 ## Take the example into your production build
 
@@ -127,12 +160,8 @@ If your scripts include `"build": "vite build"`, run `npm run build` and deploy 
 
 Ask Muse Code to adapt the example to your existing screen.
 
-> Locate the pickup selector and show me where a selection is accepted. Keep the existing API request, accessible labels and error handling. Send one light haptic in Despia after a changed selection is accepted. Show me the diff and point out what happens on a rejected change, initial load and repeat tap.
+Optionally connect [Despia Docs](https://setup.despia.com/mcp-server) as a remote MCP server at `https://setup.despia.com/mcp` in [Muse Code’s extension settings](https://dev.meta.ai/docs/muse-code/extending). The links below also work without MCP.
+
+> Read <https://setup.despia.com/native-features/storage-vault> and <https://setup.despia.com/native-features/haptic-feedback>. Save only a public branch ID when the customer chooses Remember. Restore it as a suggestion on the next visit. Locate the pickup selector and show me where a selection is accepted. Keep the existing API request, accessible labels and error handling. Send one light haptic in Despia after a changed selection is accepted. Show me the diff and point out what happens on a rejected change, initial load and repeat tap.
 
 If customers need the choice after a restart, save the stable ID with the order. When the order loads, find the record with `data.locations.find(place => place.id === order.pickupId)`. If it’s missing, ask for a new selection. Silently selecting the first row could send the order to the wrong branch.
-
-## What do I submit to each store?
-
-Use [Despia’s iOS workflow](https://setup.despia.com/deployment/apple-ios/automatic) to prepare the Apple build and test in TestFlight. For [Google Play](https://setup.despia.com/deployment/google-android/automatic), generate the signed Android App Bundle and install through a test track.
-
-Repeat the login and record checks in both installed apps. Confirm the selection still works if the phone doesn’t provide tactile feedback. Store review considers the complete experience. One native interaction alone won’t establish that the app is ready.
