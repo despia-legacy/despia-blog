@@ -5,8 +5,8 @@ seoDescription: "Some app changes ship over the air. Others need an App Store re
 datePublished: 2026-07-03T11:23:18.983Z
 cuid: cmr4uhf0900000ajdg63fd0fk
 slug: update-your-app-without-app-store-resubmission
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a45ec791-59f5-451c-8c4f-aae125464c86.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a45ec791-59f5-451c-8c4f-aae125464c86.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6eb0c580-ee56-43b1-871c-5e0a86c42c96.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6eb0c580-ee56-43b1-871c-5e0a86c42c96.png
 tags: webview, webapp, pwa, appreview
 
 ---
