@@ -5,8 +5,8 @@ seoDescription: "Fix a private PDF preview in a Next.js mobile app. Use Despiaâ€
 datePublished: 2026-12-26T19:23:17.802Z
 cuid: cmy4t4lny000402rnd3a35ra7
 slug: nextjs-mobile-app-native-pdf-preview
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f3b73030-5631-4876-adfb-fc15af215156.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f3b73030-5631-4876-adfb-fc15af215156.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/042559d3-727d-448b-8cd9-897d01da1d59.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/042559d3-727d-448b-8cd9-897d01da1d59.png
 tags: javascript, web-development, nextjs
 
 ---
@@ -14,6 +14,8 @@ tags: javascript, web-development, nextjs
 Can your customer open a PDF on your Next.js website but see a login screen or an error inside the mobile viewer? The viewer downloads the file separately. A session cookie that lets your Next.js page read a document may be missing from that download.
 
 With [Despiaâ€™s File Viewer](https://setup.despia.com/native-features/file-viewer), you can open the PDF in Quick Look on iOS or the in-app viewer on Android. For a private document, keep authorization on your server and give the viewer a temporary HTTPS address for that file.
+
+To try previewing a real document, [publish the hosted Next.js app on iOS and Android](https://blog.despia.com/nextjs-mobile-app-server-rendering) with Despia.
 
 ## What should the Next.js route return?
 
