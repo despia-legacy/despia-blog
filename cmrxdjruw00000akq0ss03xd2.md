@@ -10,29 +10,38 @@ tags: react-js, reactjs, webview, webapp, pwa
 
 ---
 
-If you’ve already built your product with React DOM, can you put it on the App Store and Google Play without replacing your components? Despia can load your published React app in a mobile build.
+Can you publish a React web app on the App Store and Google Play without rewriting it in React Native? Yes. [Despia](https://despia.com/) uses your deployed React app, so you can keep your components, router and API. You can install a build on your phone before adding any SDK calls.
 
-## Which package do I install?
+## Connect React to Despia
 
-Use the NPM command `npm install despia-native` in the frontend workspace. Import the SDK at the top of the file that owns the interaction. In a server-rendered framework, keep the device action in client code.
+[Create an app in Studio](https://v3.despia.com/). Paste your production HTTPS address into **Dynamic App Store Source**. If React Router sends customers to `/account` after login, try opening that URL directly on a phone. A fresh launch can be the first request your host gets for that path.
+
+For example, suppose tapping Orders works but opening `https://example.com/orders` returns a 404. With a client-rendered single-page app, configure your host to serve the React entry page on that route. Exclude API requests and real files. For [Next.js](https://blog.despia.com/nextjs-mobile-app-server-rendering), leave the server responsible for rendering its routes.
+
+Add your app name and artwork. Choose the iOS bundle ID and Android package name. These are mobile identifiers. You won’t need to rename the package in package.json.
+
+## Publish the Android app from your React deployment
+
+1. Copy the package name from **Project → Android → Bundle ID**. Register it in Play Console and create the app listing.
+2. Under **Publish App → Google Android** in Despia, select [AAB for Google Play](https://setup.despia.com/deployment/google-android/automatic). Download the signed bundle. If you’re testing without Play, build an APK for direct installation instead.
+3. In Play Console choose **Testing → Internal testing** and create a release. Upload the AAB, complete signing, select testers and roll it out. Install via the opt-in link.
+4. Sign in, open an order and press Android Back. Verify you can return to the orders list and that the last row clears the bottom navigation. Finish the listing, Data safety and App access. After [required testing](https://support.google.com/googleplay/android-developer/answer/14151465), [prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) with the tested bundle and send changes for review.
+
+## Submit the iPhone app to Apple
+
+[Register the IDs for your app](https://setup.despia.com/deployment/apple-ios/automatic) in your Apple Developer account. Create the App Store Connect record with the main bundle ID. In Despia select **Publish → iOS → Build Settings → Add Development Team**. Use an [App Manager API key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and enter the .p8 file, Key ID and Issuer ID there. Never put that file in your React assets.
+
+Select **Publish App** for iOS. In App Store Connect, wait for processing, assign the build to a TestFlight internal group and invite an eligible tester. Install it and try the same order flow. Open the keyboard and check you can still tap the confirmation button.
+
+Attach the tested build to the iOS listing, supply screenshots and privacy details and give reviewers a working account with a sample order. Choose **Add for Review** and then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
+
+## Optional — make a selection feel native in React
+
+To include haptics in the first submission, add and test this before you send the app to review. Run `npm install despia-native` in your React frontend. Add this import to the component that owns the button.
 
 ```javascript
 import despia from 'despia-native'
 ```
-
-Publish the updated page and use that URL in Despia. Generate the native builds. Check the same account on your deployed website and on a phone with the signed app installed.
-
-## Which React URL should I deploy?
-
-Use the published customer-facing app. Open a protected route in a new session and refresh it after signing in. If the home page works but a direct visit to a nested route returns a hosting error, check the host’s routing setup first. For a client-rendered React app the host needs to serve the app at the routes your router handles. Keep API routes separate.
-
-If you use Next.js, preserve the server routes your site depends on. If you work in an NPM monorepo, check that the [web workspace declares the SDK](https://blog.despia.com/claude-code-mobile-app-npm-workspaces) before you test the deployment.
-
-## Can you tap the last control on a phone?
-
-Open your longest screen in the installed build. Scroll to the last control and try its lower edge. If a fixed navigation bar blocks it, use the [WebView safe area test for Cursor or Codex](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to compare the rendered bar height with the space your React layout leaves below the content.
-
-Try changing the system appearance while that screen stays open. If a header loses contrast, [check the status bar colors and theme CSS](https://blog.despia.com/react-mobile-app-dark-mode-status-bar). Then put the app in the background and return. If the layout looks right but its data is stale, [connect the foreground callback to your React refresh logic](https://blog.despia.com/react-mobile-app-refresh-foreground).
 
 ## Test the native connection
 
@@ -48,3 +57,9 @@ Test once before and once after a state update. A state change by itself should 
 If a physical tap seems to trigger two responses, count the commands before changing the SDK. Our [Playwright test for React mobile apps](https://blog.despia.com/react-mobile-app-haptics-cursor-codex) counts success feedback on Save. To test this selection example, change the command filter and expected result to `lighthaptic://` and use your selection button’s accessible labels.
 
 If rendering the React component sends a second tap, move the [haptic request](https://setup.despia.com/native-features/haptic-feedback) to the event that accepted the selection. For the App Router, [check the first server render](https://blog.despia.com/nextjs-mobile-app-server-rendering). [Build the React app with Despia](https://despia.com/).
+
+## Can you tap the last control on a phone?
+
+Open your longest screen in the installed build. Scroll to the last control and try its lower edge. If a fixed navigation bar blocks it, use the [WebView safe area test for Cursor or Codex](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to compare the rendered bar height with the space your React layout leaves below the content.
+
+Try changing the system appearance while that screen stays open. If a header loses contrast, [check the status bar colors and theme CSS](https://blog.despia.com/react-mobile-app-dark-mode-status-bar). Then put the app in the background and return. If the layout looks right but its data is stale, [connect the foreground callback to your React refresh logic](https://blog.despia.com/react-mobile-app-refresh-foreground).
