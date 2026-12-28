@@ -1,41 +1,29 @@
 ---
-title: "Why Native Age Checks Fail in a Bolt.new Web App Preview"
-seoTitle: "Bolt.new Preview, iFrames and Despia Age Checks"
-seoDescription: "Diagnose a framed Bolt.new preview, move a native request into the top-level page and test the published URL inside your Despia mobile app."
+title: "Add Native Age Checks to a Bolt.new App With Despia"
+seoTitle: "Add Native Age Checks to a Bolt.new App With Despia"
+seoDescription: "Publish a Bolt.new web app, connect it to Despia and add an age range button for iOS and Android that works outside the embedded editor preview."
 datePublished: 2026-12-28T05:46:01.305Z
 cuid: cmy6uta7a000502ph4m6merfo
 slug: bolt-new-web-app-age-check-iframe
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ac988ec8-d6ab-4bb9-827b-f3df0c17011a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ac988ec8-d6ab-4bb9-827b-f3df0c17011a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bc93fee4-5b11-4629-9892-a4ec924b43cc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bc93fee4-5b11-4629-9892-a4ec924b43cc.png
 tags: javascript, ios, android
 
 ---
 
-If you’re building a web app on Bolt.new, resizing the preview to an iPhone is useful for checking your layout. It can’t tell you whether Apple will share a declared age range. There’s also a second issue that can survive deployment. Your button might live inside an embedded widget.
+If you’re building a web app in Bolt.new and want to add Apple Declared Age Range or Google Play Age Signals, start with your published site. [Despia](https://despia.com/) loads that site inside the mobile app and connects its JavaScript to the operating system. The button can live alongside the settings you already built.
 
-[Despia’s Age Assurance API](https://setup.despia.com/native-features/age-assurance) exposes the provider to the top-level page. A framed page can’t initiate the check. You can isolate the two problems before changing your SDK setup.
+Use the published URL when you [connect Bolt.new to Despia and prepare your store builds](https://blog.despia.com/bolt-new-web-app-ios-android).
 
-## Trace the button’s actual document
+## Publish your Bolt project and connect it to Despia
 
-Use [Bolt’s preview controls](https://support.bolt.new/building/preview-controls) to inspect the screen. Add the following snippet to the document containing your button. If an external widget owns that document, put the diagnostic on a test page you control and compare it with the outer shell.
+[Publish the web app from Bolt](https://support.bolt.new/bolt-cloud/hosting/publish). Copy the deployed HTTPS address and open it directly on a phone. Set that address as **Dynamic App Store Source** in Despia. Keep the editor preview for layout work.
 
-```html
-<output id="context"></output>
-<script>
-  document.querySelector('#context').textContent = JSON.stringify({
-    framed: window.self !== window.top,
-    hasProvider: window.ageAssuranceAvailable === true
-  })
-</script>
-```
+Go to **App → Addons → Age Assurance**. Enable the integration, follow the [Apple and Google setup](https://setup.despia.com/native-features/age-assurance) and install a new build with a higher version code. Adding the NPM dependency below changes your web project. Only the new binary contains the provider.
 
-The expression compares window references. It doesn’t read the parent’s URL or ask for permission. Example browser output for a framed page follows.
+Give Bolt this instruction to locate the correct insertion point.
 
-```json
-{"framed":true,"hasProvider":false}
-```
-
-[Publish the Bolt project](https://support.bolt.new/bolt-cloud/hosting/publish) and open the same route directly. Seeing `framed` change to false while `hasProvider` stays false is expected in an ordinary browser. You have isolated the embedding issue. Now test the native runtime.
+> Read https://setup.despia.com/native-features/age-assurance first. Compare the top-level app origin with the iframe origin before placing any provider check. Find the document that loads the app root. Show where the settings page mounts and whether the age button is inside an iframe. Place the control in the outer page. Keep the embedded widget isolated from the age response.
 
 ## Move the control above the widget
 
@@ -77,8 +65,26 @@ if (window.self === window.top && despia.ageAssuranceAvailable === true) {
 }
 ```
 
-## Repeat the test inside the mobile app
+## Trace the button’s actual document
 
-Load your published HTTPS URL directly in [Despia](https://despia.com/). Enable **App → Addons → Age Assurance**, finish the provider configuration in the linked documentation and install a fresh build with a higher version code. A configured device should show **Ready in the app**. The framed copy should remain unavailable.
+Use [Bolt’s preview controls](https://support.bolt.new/building/preview-controls) to inspect the screen. Add the following snippet to the document containing your button. If an external widget owns that document, put the diagnostic on a test page you control and compare it with the outer shell.
 
-If the parent works and the widget still needs to change, render the alternative content in the parent when possible. Avoid broadcasting the verdict to every embedded frame. Keep authorization on your backend. A user who can modify page markup can also enable a disabled button.
+```html
+<output id="context"></output>
+<script>
+  document.querySelector('#context').textContent = JSON.stringify({
+    framed: window.self !== window.top,
+    hasProvider: window.ageAssuranceAvailable === true
+  })
+</script>
+```
+
+The expression compares window references. It doesn’t read the parent’s URL or ask for permission. Example browser output for a framed page follows.
+
+```json
+{"framed":true,"hasProvider":false}
+```
+
+## Test the page your customers will open
+
+Publish the change in Bolt and follow the navigation from the home page to settings in the [Despia build](https://despia.com/). **Ready in the app** means the top-level page can make the request. Tap once. If the action is unavailable, confirm the top-level URL and installed build. If a test person declines, the screen should return to **Range unresolved** and allow a later attempt. Run this on both store test builds before submitting them.
