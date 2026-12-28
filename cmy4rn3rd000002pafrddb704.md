@@ -1,7 +1,7 @@
 ---
 title: "How to Turn a Grok Build App Into an iOS and Android App"
 seoTitle: "How to Turn a Grok Build App Into an iOS and Android App"
-seoDescription: "Turn a Grok Build app into an iOS and Android app with Despia. Check who can open the published URL and test the first screen before submitting to stores."
+seoDescription: "Turn a Grok Build web app into an iOS and Android app with Despia. Install a first build, add native sharing and prepare your app for both stores."
 datePublished: 2026-12-26T18:41:41.820Z
 cuid: cmy4rn3rd000002pafrddb704
 slug: grok-build-mobile-app-ios-android
@@ -11,56 +11,32 @@ tags: ios, android, mobile-development, grok
 
 ---
 
-If you’ve built a web app with Grok Build, how do you get it onto an iPhone or an Android phone without asking every customer to join your workspace?
+Want to put your Grok Build app on the App Store and Google Play? Take the web app you already published, connect it to [Despia](https://despia.com/) and build both mobile apps from the same URL. We’ll install the app first and then add an iOS and Android share sheet so customers can send someone a booking link.
 
-You can use the published web address in [Despia](https://despia.com/) to create the mobile apps. Before you build either version, open that address on a phone where you’ve never signed in to Grok Build. The first screen tells you whether a customer can actually reach your product.
+## From the Grok Build preview to your mobile app
 
-## Which Grok Build URL should I use?
+In [Grok Build Apps](https://docs.grok.com/build/agents-window/cloud-agent/apps), publish the preview and copy the HTTPS address you chose for your app. If you host the project yourself, copy the live address from your host.
 
-If you’re using [Grok Build Apps](https://docs.grok.com/build/agents-window/cloud-agent/apps), a cloud agent can prepare an app from an existing GitHub repository or start a new project. When the preview is ready, use the publish option and choose the app’s URL. Keep that published HTTPS address for your mobile project.
+[Open Despia Studio](https://v3.despia.com/), create a project and paste that address into **Dynamic App Store Source**. For example, if customers book at `https://example.com/book`, use that page. The Grok conversation URL would send them to your workspace.
 
-If you used the editor locally and host the app yourself, use the production address from your hosting provider. The Apps dashboard settings below apply to projects hosted through Grok Build Apps.
+Give the app a name and icon. Set the Android package name and iOS bundle ID. These identify your app in the stores.
 
-## Why does my phone ask me to sign in to Grok Build?
+## Install your Grok Build app on iPhone or Android
 
-Your laptop may already have permission to open the app. A new customer starts without that session. Open the app’s dashboard and check **Access** against the audience you intend to serve.
+For an iPhone, follow [Despia’s iOS instructions](https://setup.despia.com/deployment/apple-ios/automatic) to set up the Apple identifier and App Store Connect record. Connect your team under **Publish → iOS → Build Settings → Add Development Team** and publish the iOS build. When it finishes processing in App Store Connect, add it to an internal TestFlight group. Invite an eligible tester to install it through TestFlight.
 
-| Grok Build visibility | Who can get through the hosting layer? |
-| --- | --- |
-| People you invite | You and the specific people or groups you allow, signed in to Grok Build |
-| Team | Signed-in members of your Grok Build team |
-| Public | Anyone with the link can reach the app without Grok Build sign-in |
+For Android, open **Publish App → Google Android**, choose **APK** and build. Download the APK to your phone and install it. [Despia’s Android walkthrough](https://setup.despia.com/deployment/google-android/automatic) covers signing and the Google Play build.
 
-Public sharing is disabled by default for Teams and Enterprise. A team admin controls whether it’s available.
+Tap the new icon. You should be able to choose a booking time without signing into Grok. Keep any customer sign-in your service requires.
 
-For a staff tool, keep the intended restrictions. Test the complete sign-in and return to the app on both phones with an authorized team member before choosing your distribution route.
+## Submit your Grok Build app to both stores
 
-For a consumer product, check whether your app has its own customer login and enforces access to private data on the server. If workspace access is the only thing protecting the data, keep the app private while you build that protection. A mobile build preserves the website’s access requirements.
+Use a test booking calendar and include access instructions for reviewers. If you include the optional share button below, test a link on a second phone before you submit.
 
-## Why a successful URL check can miss the problem
+* **Google Play**. Return to Despia and choose the signed Android App Bundle (AAB) for Google Play. Create your listing in Play Console, fill out app access and Data safety and test the bundle through Play. Check [production eligibility](https://support.google.com/googleplay/android-developer/answer/14151465), then [create your production release](https://support.google.com/googleplay/android-developer/answer/9859348). Review the pending changes in Publishing overview and send them for review.
+* **App Store**. Open your app in App Store Connect. Select the build you tested, upload screenshots of the booking process and complete privacy and review details. Click **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) in the submission.
 
-We created three local web pages and opened each in a fresh Chromium session. One redirected to a simulated workspace login. Another showed a customer login at the starting address. The third opened a public welcome screen.
-
-| Browser result | Final HTTP status | First visible heading |
-| --- | --- | --- |
-| Redirect to /workspace | 200 | Workspace sign-in |
-| Direct response | 200 | Customer sign-in |
-| Direct response | 200 | Welcome |
-
-All three finished with a successful response. Only the heading told us which login the person saw. This was a local demonstration of browser behavior. The paths and headings are examples, and we didn’t run a live Grok Build deployment.
-
-Ask your cloud agent to review the project before changing its visibility.
-
-> Read <https://setup.despia.com/editor/publishing-an-update> for the hosted app workflow. Identify the first page a signed-out visitor should see. Explain which access checks belong to the host and which belong to our application. Point to the server checks that protect customer records. Leave sharing settings unchanged and flag anything you cannot verify from the repository.
-
-## How do I create the mobile builds in Despia?
-
-1. [Create your Despia project](https://despia.com/) using the published URL that passed your first-screen check. Add your app name, icons and platform identifiers.
-2. Follow the [iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic) to configure your Apple developer account and prepare a build for TestFlight.
-3. Follow the [Android publishing guide](https://setup.despia.com/deployment/google-android/automatic) to generate the signed Android App Bundle for Google Play testing.
-4. Install each test build on a device without your development session. Complete sign-in with a test account, open a private record, sign out and confirm the previous record is no longer visible. Repeat with a different test account.
-
-If a browser works but the installed app stops during sign-in, record the last screen reached and the destination domain after the redirect. Leave private links and account details out of screenshots. Test authentication inside the installed app before submitting it for review.
+[Create your mobile app from your Grok Build URL](https://despia.com/).
 
 ## Can I add native features from Grok Build?
 
@@ -140,5 +116,3 @@ Replace `https://example.com/book` with the public route that renders this picke
 Publish the change and install the build. Choose 30 minutes, tap Share and dismiss the sheet. The selected option should remain available. Now send a test link to another phone that has never signed in to Grok Build. If it opens the workspace login, check the destination origin. If the page opens with no selection, compare the received duration with the current list of IDs.
 
 Before accepting a real booking, check availability and price on the server. A shared link can be changed by its recipient. Opening the share sheet gives you no proof that a message was delivered.
-
-[Build the mobile app from your published Grok Build URL](https://despia.com/) and test the link from both iPhone and Android. Use [Despia’s update guide](https://setup.despia.com/editor/publishing-an-update) to check whether an older installation needs a new binary.
