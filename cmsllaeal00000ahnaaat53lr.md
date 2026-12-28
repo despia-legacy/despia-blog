@@ -5,12 +5,15 @@ seoDescription: "Set up offline mode in a Base44 mobile app. Test local assets, 
 datePublished: 2026-08-09T09:17:42.267Z
 cuid: cmsllaeal00000ahnaaat53lr
 slug: base44-offline-mode-service-workers-and-local-data
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/158d5975-247e-4038-96d3-76a35ddf22d0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/343c63e7-64d2-4899-af7b-6c52434101c2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/343c63e7-64d2-4899-af7b-6c52434101c2.png
 tags: webapi, webapp, pwa, indexeddb, base44
 
 ---
 
 Does your Base44 app open without a connection but show an empty screen where the data belongs? Loading the interface and recovering the last saved records are separate jobs.
+
+Use the [Base44 mobile publishing guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) to get a Despia build onto each phone before testing with the network off.
 
 ## What can the installed app load?
 
