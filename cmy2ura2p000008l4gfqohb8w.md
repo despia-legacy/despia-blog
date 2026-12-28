@@ -5,8 +5,8 @@ seoDescription: "Test a Codex mobile app before scanning a tag. Verify the Despi
 datePublished: 2026-12-25T10:33:23.112Z
 cuid: cmy2ura2p000008l4gfqohb8w
 slug: codex-mobile-app-nfc-tests
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51b126e4-ad59-48d6-a462-ccb72b608414.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51b126e4-ad59-48d6-a462-ccb72b608414.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d20aaaa5-8b79-472b-bb1c-fb9f257c17a8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d20aaaa5-8b79-472b-bb1c-fb9f257c17a8.png
 tags: javascript, testing, nfc, codex
 
 ---
