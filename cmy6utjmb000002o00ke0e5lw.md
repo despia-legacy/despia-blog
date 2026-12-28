@@ -5,13 +5,15 @@ seoDescription: "Turn an HTML mobile app into an iOS and Android build with Desp
 datePublished: 2026-12-28T05:46:13.494Z
 cuid: cmy6utjmb000002o00ke0e5lw
 slug: html-web-app-despia-age-assurance-cdn
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8c6d7829-71fe-49ed-bd09-1b92e696f237.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8c6d7829-71fe-49ed-bd09-1b92e696f237.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/fee3a0e8-6882-444e-8adb-916645d83d89.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/fee3a0e8-6882-444e-8adb-916645d83d89.png
 tags: javascript, html
 
 ---
 
 If you have a folder of HTML, CSS and JavaScript, you can add native age checks without moving your site to a framework. Host the files at an HTTPS address, use [Despia](https://despia.com/) to build the iOS and Android apps and load the SDK directly from your HTML page.
+
+If you only have the HTML page online, [publish the JavaScript app for iPhone and Android](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) with Despia before testing on a phone.
 
 ## Get the mobile build ready for your HTML page
 
