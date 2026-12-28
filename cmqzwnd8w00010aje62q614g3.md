@@ -12,6 +12,8 @@ tags: webview, webapp, capacitor, wrapper, lovable, lovable-capacitor-vs-despia-
 
 If you want to keep a Lovable web project and ship it to iOS and Android, who should maintain the native integrations? This comparison covers two approaches for that web project. [Lovable also offers its own mobile publishing workflow](https://docs.lovable.dev/features/mobile-apps-app-store).
 
+Test one change in both projects. For example, add a success haptic after the server confirms a save. Try a failed save as well. Factor in who will build, sign and maintain the installed app when its native dependencies change.
+
 ## What Capacitor actually does
 
 Capacitor takes your web build and puts it inside a native shell, then gives you the real native project to go with it. You get an Xcode project and an Android Studio project that you own and maintain. You run the CLI to sync web changes into them, you open them in the native IDE, and you build from there. iOS builds need a Mac.
@@ -25,6 +27,12 @@ The cost is that you are now maintaining two things. The Lovable web app is one 
 Despia takes the same Lovable app and ships it as a real native binary for iOS and Android, with your web code running in the platform WebView. It keeps one codebase. The web app stays the source of truth, and you reach native through a single JavaScript function. There is no Xcode, no Android Studio, and no Mac in the loop. Code signing and submission run from the browser.
 
 For example, after importing the Despia SDK, try a haptic command inside a client-side button handler. Other features such as push and purchases also need provider configuration and a compatible build.
+
+For the Despia side of this comparison, run `npm install despia-native` in the web project and import the SDK once at the top of the client module.
+
+```javascript
+import despia from 'despia-native'
+```
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
