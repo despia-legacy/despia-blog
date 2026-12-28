@@ -17,6 +17,8 @@ With [Despia](https://despia.com/) and RevenueCat, you can load the store catalo
 
 We’ll build a plan list with two radio buttons, a selected-plan summary and a retry button. You can preview it in a browser with sample JSON, then connect the same interface to the store on a phone. This example stops at plan selection. It never charges a customer.
 
+Use the [Muse Code guide to App Store and Google Play builds](https://blog.despia.com/meta-muse-code-web-app-to-ios-android) to check the price on each store’s test installation.
+
 ## 1. Match each plan to a store product
 
 Create your subscriptions in App Store Connect and Google Play Console. For Google Play, check that the subscription has the intended base plan. In RevenueCat, connect the appropriate store apps, import the products and attach the products that unlock the same paid access to your entitlement.
