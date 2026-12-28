@@ -5,7 +5,8 @@ seoDescription: "Use RevenueCat with Despia in a Vue.js mobile app. Learn how to
 datePublished: 2026-07-05T11:41:15.397Z
 cuid: cmr7q06ws00000akkfelvgssi
 slug: vue-js-in-app-purchases-without-webhooks-revenuecat
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/79425f4a-e3ae-40e0-84ac-4e01b0325d52.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20ac6189-0f44-4c04-b747-97be24028538.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20ac6189-0f44-4c04-b747-97be24028538.png
 tags: vuejs, webview, vue, revenuecat
 
 ---
