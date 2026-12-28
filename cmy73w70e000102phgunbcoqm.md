@@ -5,15 +5,21 @@ seoDescription: "Find out why your v0 mobile app still shows an older screen. Co
 datePublished: 2026-12-28T10:00:00.000Z
 cuid: cmy73w70e000102phgunbcoqm
 slug: v0-mobile-app-old-version-production-deployment
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a39f4bf1-fc1a-44da-a54c-d80b5319863a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a39f4bf1-fc1a-44da-a54c-d80b5319863a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4c9a180b-e59a-4fbd-911e-79bb7d39f518.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4c9a180b-e59a-4fbd-911e-79bb7d39f518.png
 tags: nextjs, vercel, v0
 
 ---
 
 You fixed checkout in v0. The preview shows the new button. The app on your phone still shows yesterday’s version. Should you rebuild?
 
+Open the exact URL configured in **Dynamic App Store Source** in [Despia](https://despia.com/). If the published checkout is old there too, check which Vercel deployment owns that domain. A new iOS build won’t promote a v0 preview.
+
+> Read <https://setup.despia.com/editor/publishing-an-update> and <https://setup.despia.com/native-features/service-workers>. In my v0 project, find the checkout route, its rendering mode and any service worker that can serve an older copy. Show me how to identify the deployment without exposing credentials. Leave customer caches intact until we know where the old response comes from.
+
 First find the last place the new button actually appears. A native build can keep loading the same unchanged website.
+
+If you’re shipping for the first time, [connect your production v0 domain to Despia and publish to both stores](https://blog.despia.com/v0-web-app-to-ios-android).
 
 ## Add a release inspector to the checkout screen
 
