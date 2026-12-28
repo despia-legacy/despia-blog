@@ -14,7 +14,7 @@ You describe the app, the AI builds the web part in minutes, then you ask for pu
 
 This is one of the most common issues builders hit when they use an AI tool to add native features to a Despia app. It is not a Despia bug and it is not your mistake. It is a training-data problem, and once you see why it happens the fix is short.
 
-If your starting point is a deployed site, [connect the URL to Despia and build for the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+Already have a Capacitor project? [Try a separate Despia build of its web app](https://blog.despia.com/capacitor-web-app-to-despia-ios-android) before changing your existing release.
 
 ## Your AI defaults to Capacitor, and you can see why
 
