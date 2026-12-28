@@ -14,6 +14,8 @@ If your Base44 backend needs to send a notification through OneSignal, first che
 
 When you [build the Base44 project with Despia](https://despia.com/), test an account change on one device. Sign out of account A and sign in as B. Send a harmless test to A using your backend. If it appears on B’s phone, stop sending private alerts and check the identity transition.
 
+For a first notification on a real installation, [build the Base44 app for both stores](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) with Despia.
+
 ## Choose the right subscription
 
 A browser subscription belongs to the browser installation. For this native flow, open your Despia app on the test phone, allow notifications and look for its mobile subscription in OneSignal before sending from your server.
