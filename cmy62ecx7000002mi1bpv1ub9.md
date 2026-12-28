@@ -5,8 +5,8 @@ seoDescription: "Read blood glucose records in a Base44 mobile app using Android
 datePublished: 2026-12-27T16:30:00.000Z
 cuid: cmy62ecx7000002mi1bpv1ub9
 slug: base44-android-health-connect-blood-glucose
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/04778fb8-b1d1-49ef-a5f6-3778509e9239.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/04778fb8-b1d1-49ef-a5f6-3778509e9239.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d09ceee5-b6ff-4920-8591-e045725a014f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d09ceee5-b6ff-4920-8591-e045725a014f.png
 tags: javascript, mobile-development, base44
 
 ---
