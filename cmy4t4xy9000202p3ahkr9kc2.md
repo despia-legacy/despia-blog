@@ -5,8 +5,8 @@ seoDescription: "Keep a QR code bright in a mobile WebView app with Despia. Choo
 datePublished: 2026-12-26T19:23:33.722Z
 cuid: cmy4t4xy9000202p3ahkr9kc2
 slug: webview-mobile-app-qr-code-screen-brightness
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/429e2b15-d113-49aa-9ed9-fb53e182e029.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/429e2b15-d113-49aa-9ed9-fb53e182e029.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a8c02101-b164-418d-8b49-87545e884f03.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a8c02101-b164-418d-8b49-87545e884f03.png
 tags: javascript, ios, android
 
 ---
@@ -14,6 +14,8 @@ tags: javascript, ios, android
 If a QR code looks sharp on your website but people keep turning up their phone’s brightness at the scanner, you can handle the display change in your mobile app. A white background changes the page color. Despia’s [screen brightness commands](https://setup.despia.com/native-features/screen-brightness) let you control how the phone behaves while that screen is visible.
 
 This feature is for showing a code to another scanner. Reading a barcode through the camera is a separate task.
+
+Use the [WebView publishing walkthrough](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) to install your Despia app on iPhone and Android before scanning a ticket.
 
 ## Which mode should I choose?
 
