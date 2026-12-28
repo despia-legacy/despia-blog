@@ -5,12 +5,15 @@ seoDescription: "Use Despia to present a RevenueCat paywall from React DOM. Chec
 datePublished: 2026-07-29T12:46:01.182Z
 cuid: cms62vx6i00000bi711zmf7mg
 slug: how-to-get-react-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/f83aad3e-5173-4ca4-a6f6-726eb48194e5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c03ab70e-7585-461e-91bf-4cb4a74d8aeb.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c03ab70e-7585-461e-91bf-4cb4a74d8aeb.png
 tags: reactjs, revenuecat, storekit
 
 ---
 
 If you’ve built your app with React DOM, you can keep that interface and use Despia to present a RevenueCat paywall in the installed iOS and Android apps.
+
+Use the [React publishing guide](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) to set up the iPhone and Android builds you’ll use for purchase testing.
 
 ## Why does the purchase screen open twice?
 
