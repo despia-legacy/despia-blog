@@ -5,8 +5,8 @@ seoDescription: "TestFlight says No Builds Available on your iPhone? Check the i
 datePublished: 2026-07-08T14:46:26.783Z
 cuid: cmrc6xwic00010bkl8mumbsk6
 slug: testflight-build-not-showing-on-your-phone-here-s-why
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4bc365c1-45af-45ce-b506-aa4610b7a868.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4bc365c1-45af-45ce-b506-aa4610b7a868.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/89f77e95-99be-41e8-bdb5-c67d0e4d6c02.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/89f77e95-99be-41e8-bdb5-c67d0e4d6c02.png
 tags: ios, ios-app-development, ios-development, appstore, appreview, testflight
 
 ---
