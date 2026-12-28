@@ -22,15 +22,39 @@ Connect the offering and keys using the [Despia billing setup](https://blog.desp
 
 Register the callback in client code that survives route changes. Write the result to your existing reactive account state instead of logging it. Clear the displayed grant when the account changes. Test by leaving the payment route while the request is pending.
 
-Read `premium` in a persistent Vue client module so the response can reach both the paywall and the account view. Reuse your SDK import.
+## Give the plan label a home outside the cached route
+
+Run `npm install despia-native`. Put the following in a client-only module called `plan.js`. Import it once the RevenueCat identity for the current account is established. Both views can read the same ref.
 
 ```javascript
-window.onRevenueCatCustomer = customer => {
-  if (!customer.ok) return
-  console.log(customer.entitlements.active.includes('premium'))
+import { ref } from 'vue'
+import despia from 'despia-native'
+
+export const planLabel = ref('Check your plan')
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+
+if (isDespia) {
+  window.onRevenueCatCustomer = customer => {
+    const ids = customer?.entitlements?.active
+    if (!customer?.ok || !Array.isArray(ids)) {
+      planLabel.value = 'Plan unavailable. Try again.'
+      return
+    }
+    planLabel.value = ids.includes('premium') ? 'Premium' : 'Free'
+  }
+  despia('revenuecat://customer')
 }
-if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
+
+Import `{ planLabel }` from `./plan.js` in the account component’s `<script setup>`. Place `<p role="status">{{ planLabel }}</p>` in its mobile template. In JavaScript you write to `planLabel.value`. The template unwraps the ref.
+
+Here’s a partial example for a customer whose plan is no longer active.
+
+```json
+{"ok":true,"entitlements":{"active":[],"all":["premium"]}}
+```
+
+The label should read **Free** even though `premium` still appears under `all`. Replace that example ID with your own. A module import runs once, so request the customer again after purchase or restore. On logout, clear the label and finish outstanding requests before binding the next account. The sample assumes one signed-in account at a time.
 
 Switch accounts with a cached Vue route open. Ensure the prior customer’s plan disappears from that route. Keep [customer information](https://setup.despia.com/payments/revenuecat/reference) separate from route state. Let users retry a failed check without triggering [a restore](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). The SDK may return cached data.
 
