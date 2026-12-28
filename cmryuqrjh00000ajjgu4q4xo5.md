@@ -12,6 +12,8 @@ tags: push-notifications, onesignal, base44
 
 Base44 supports native push. If you want to send notifications from your own OneSignal account, this guide covers the Apple and Firebase credentials and how to associate an installation with a signed-in Base44 user.
 
+With OneSignal configured, [build your Base44 app for the App Store and Google Play](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) and check the notification on each installation.
+
 ## Which service sends your notifications?
 
 With [Base44’s built-in flow](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores), enable push when generating store files and configure the credentials for each platform. If you already use that flow, check the installed build before troubleshooting OneSignal.
