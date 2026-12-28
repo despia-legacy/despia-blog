@@ -5,16 +5,21 @@ seoDescription: "Fix Google login in a Lovable mobile app with Despia. Trace pre
 datePublished: 2026-07-11T13:27:03.777Z
 cuid: cmrgefdcf00000akk6z7s7shp
 slug: lovable-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/16352416-b7b8-4e6a-bd66-e317d2ea7ba6.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8a61781e-cf9a-4b49-8bae-948c5aba5e9e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8a61781e-cf9a-4b49-8bae-948c5aba5e9e.png
 tags: webview, google-login, lovable
 
 ---
 
 If Google sends you back to a Lovable preview after signing in on your phone, compare the web deployment, provider callback and installed app return address.
 
+When you use [Despia](https://despia.com/) to ship a Lovable project, start the test from the published account page. Check the hostname after a successful return. A preview hostname there is useful evidence even when authentication itself succeeded.
+
+Test Google sign-in on both platforms as you [publish your Lovable app to iOS and Android](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
+
 ## Ask Lovable to trace the existing integration
 
-> Find the Google sign-in button and the code that supplies the return URL. List the domains used by preview and production without printing credentials. Show me which page finishes the session and which route opens after login.
+> Read https://setup.despia.com/native-features/oauth/google first. Identify the exact browser-to-app handoff and list only the host and path, without the query string. Find the Google sign-in button and the code that supplies the return URL. List the domains used by preview and production without printing credentials. Show me which page finishes the session and which route opens after login.
 
 Use the result to identify who manages the provider settings. Don’t create another OAuth client before checking whether your existing provider can support the published domain.
 
