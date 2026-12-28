@@ -14,6 +14,8 @@ If a RevenueCat paywall fails to open in your Base44 mobile app, check the insta
 
 For the [Despia route](https://despia.com/), install the version that contains the RevenueCat integration. Sign into the same Base44 account that selected the plan and open the paywall from that screen. If a paywall appears but contains no plans, check the offering before changing the bridge.
 
+Compare your product setup with the identifiers you used to [register the Base44 app in both stores](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
+
 ## Why RevenueCat cannot see the App Store from a Base44 app
 
 [Base44’s store documentation](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) distinguishes its iOS purchase integration from third-party SDKs. You can sell through Apple In-App Purchase in a Base44 build, but Base44 doesn’t support adding the RevenueCat plugin to that binary.
