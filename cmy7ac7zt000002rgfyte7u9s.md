@@ -5,8 +5,8 @@ seoDescription: "Connect Muse Code to Despia’s documentation MCP server, verif
 datePublished: 2026-12-28T13:00:00.000Z
 cuid: cmy7ac7zt000002rgfyte7u9s
 slug: meta-muse-code-despia-mcp-settings
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c12bb62b-3c8e-4d28-8c6e-4fc998f1e578.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c12bb62b-3c8e-4d28-8c6e-4fc998f1e578.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/33ed2a0e-e5d6-4aea-85f2-1bd034fcfad2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/33ed2a0e-e5d6-4aea-85f2-1bd034fcfad2.png
 tags: javascript, meta, mcp
 
 ---
