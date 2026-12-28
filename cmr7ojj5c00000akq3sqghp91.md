@@ -5,8 +5,8 @@ seoDescription: "Add subscriptions to a Base44 mobile app using Despia and Reven
 datePublished: 2026-07-05T11:00:18.512Z
 cuid: cmr7ojj5c00000akq3sqghp91
 slug: base44-in-app-purchases-without-webhooks-revenuecat
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e46d4cd4-84cb-4703-ad71-40593367b246.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e46d4cd4-84cb-4703-ad71-40593367b246.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7b9679d6-0c12-41d9-ad16-4315899b2e79.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7b9679d6-0c12-41d9-ad16-4315899b2e79.png
 tags: mobileapp, revenuecat, base44
 
 ---
