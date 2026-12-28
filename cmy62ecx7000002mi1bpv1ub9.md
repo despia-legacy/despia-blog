@@ -15,6 +15,8 @@ If you’ve built a health dashboard in Base44, how do you show the blood glucos
 
 This example reads records already stored in Health Connect when the user taps a button. It doesn’t connect to a sensor, collect data in the background or interpret the readings. We’ll start with fictional records so you can build the entire screen before testing on Android.
 
+To install the Android build, follow the Google Play steps in the [Base44 publishing guide for iOS and Android](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
+
 ## Configure the Android build
 
 Use your deployed Base44 site as the Start URL for the Despia project. The [store files Base44 generates](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) and the build you create in Despia have their own native configurations. Install the Despia build for this test.
