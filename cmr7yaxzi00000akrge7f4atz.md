@@ -12,6 +12,10 @@ tags: vuejs, webview, vue, push-notifications, onesignal
 
 If a notification opens your Vue app but lands on the previous screen, test the router and the active account separately from push delivery.
 
+In your [Despia](https://despia.com/) build, try two notifications for different records on the same Vue route. If the address changes from one record to the next while the title stays the same, inspect how the component handles a changed route parameter.
+
+To check where Vue Router lands after a tap, [build the Vue app for iOS and Android](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
+
 ## Trace a notification tap
 
 Send a test notification pointing to a record your test user can access. Try it with the app closed, then again while a different record is open. If only a cold start fails, check whether the initial navigation happens before the router and account are ready.
