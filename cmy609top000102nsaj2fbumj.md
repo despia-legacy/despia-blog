@@ -5,8 +5,8 @@ seoDescription: "Add a Face ID confirmation to a v0 iPhone app using Despia Stor
 datePublished: 2026-12-27T15:30:00.000Z
 cuid: cmy609top000102nsaj2fbumj
 slug: v0-iphone-face-id-storage-vault
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a24568f-b399-4dc5-b004-64eb1cc1d821.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a24568f-b399-4dc5-b004-64eb1cc1d821.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0acbeb9f-5947-4784-a824-20acd7a2de84.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0acbeb9f-5947-4784-a824-20acd7a2de84.png
 tags: javascript, mobile-development, v0
 
 ---
