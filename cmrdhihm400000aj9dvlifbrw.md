@@ -14,6 +14,8 @@ If Apple’s Guideline 3.1.2 notice asks for a functional Terms of Use link, fir
 
 For a Despia iOS release, compare the exact storefront and language mentioned in the notice with the ones on your own phone. If your English page works and another language fails, trace its destination before editing the subscription product.
 
+For the iPhone upload and review steps, see the [web app guide to the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## Where should I check the subscription agreement?
 
 Open the version you submitted in App Store Connect. Keep the reviewer’s message beside the listing and record which item is missing or inaccessible.
