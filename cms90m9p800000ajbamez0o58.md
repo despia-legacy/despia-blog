@@ -1,7 +1,7 @@
 ---
 title: "Lovable App Store Error: Invalid URL Scheme Fix"
 seoTitle: "Lovable App Store Error: Invalid URL Scheme Fix"
-seoDescription: "Your Lovable app fails upload with an invalid URL scheme error. Why the project name causes it, and how to set a valid scheme without renaming."
+seoDescription: "Fix an invalid iOS URL scheme for a Lovable web app packaged with Despia. Keep your project name and check the Supabase return path on a fresh build."
 datePublished: 2026-07-31T14:05:50.143Z
 cuid: cms90m9p800000ajbamez0o58
 slug: lovable-app-store-error-invalid-url-scheme-fix
@@ -10,72 +10,35 @@ tags: ios, ios-app-development, ai-tools, aitools, iosdevx, lovable
 
 ---
 
-Your app works. It runs at its Lovable URL, the auth flow completes, the payments go through. You packaged it, uploaded the binary, and got a validation failure naming a URL scheme in a format Apple will not accept. You did not choose that string. Nothing in your Lovable project mentions it. Here is where it came from and how to change it.
+If your Lovable website signs users in correctly but the iOS upload fails with an invalid URL scheme, keep the working website configuration intact. In [Despia](https://despia.com/) you can give the mobile build its own scheme without renaming the Lovable project.
 
-## This is a validation failure, so nobody reviewed anything
+## Which redirect should I change in Supabase?
 
-The distinction is worth getting straight before you start worrying about your submission.
+Open the sign-in code in Lovable. Follow one login from the button to the page that opens after the provider returns. If your project uses Supabase, you may see a provider callback, an allowed redirect back to your site and a final link into the app. They serve different purposes.
 
-```plaintext
-ERROR ITMS-90158: The following URL schemes found in your app are not in the correct format: [4week]
-```
+For example, the provider can send the browser to a registered HTTPS callback. Your web callback can then return control to a Despia app using a link such as `weekplan://oauth/auth`. In that example the editable scheme is **weekplan**. Replacing every HTTPS address with the app link could break the browser login that already works.
 
-ITMS-90158 fires in Apple's delivery pipeline, before the binary is queued for anyone to look at. No reviewer opened your app, no App Store guideline was cited, and there is no appeal to write. The rule it enforces comes from RFC 1738: the value has to begin with a letter, and everything after can only be letters, digits, periods, hyphens, or plus signs.
+## Trace the change in Lovable
 
-There is a sibling error, ITMS-90155, for a scheme that is correctly formatted but claimed by another platform. `fb` is the usual one. Different cause, same outcome.
+Paste this into the project before asking for edits.
 
-Neither costs you a review cycle. You fix the value, upload again, and the pipeline stops complaining. Google Play does not run this check at all, which is why the Android build of the same app goes through while iOS refuses it.
+> Read https://setup.despia.com/native-features/url-scheme and https://setup.despia.com/native-features/oauth/introduction. Find the login button, the Supabase redirectTo value, the callback page and any deeplink_scheme fallback. List the file and line for each one. Identify which addresses must remain HTTPS and which reference the old native scheme. Do not change production settings, weaken state checks, print tokens or show secrets.
 
-## Your project name is doing this
+Check the findings against the provider dashboard. Your coding agent may see the repository without having access to allowed redirect URLs configured outside it.
 
-Lovable projects get named early and casually, usually as a slug: `4-week-plan`, `my_fitness_app`, `café-mode`. That name follows the app into the packaging step, which derives the scheme from it, and the derived value inherits whatever the name had in it.
+## Set the scheme in the iOS build
 
-| Project name | Derived value fails because | Set instead |
-| --- | --- | --- |
-| 4 Week Plan | Starts with a digit | `weekplan` |
-| My\_Fitness\_App | Underscores are outside the allowed set | `myfitness` |
-| Café Mode | Accented characters are rejected | `cafemode` |
-| FB Tools | Claimed prefix, caught by ITMS-90155 | `fbtools` |
+1. Use the deployed Lovable site as the Despia source. Open **App → Settings → Dynamic App Source → URL Scheme**. Enter a value that starts with an ASCII letter and contains only letters, digits, dots, hyphens or plus signs.
+2. Update only the allowed redirects and callback configuration that depended on the previous value. For a live product, plan for customers who still have the previous binary. Select the correct return destination from trusted configuration for each login attempt.
+3. [Rebuild for iOS](https://setup.despia.com/deployment/apple-ios/automatic) and install that exact version. A website deployment alone leaves the old registration on the device.
 
-Hyphens survive the check, so a kebab-case name is not the problem on its own. Digits at the front, underscores, spaces, and anything non-ASCII are.
+## Test the old and new login paths
 
-The instinct at this point is to rename the app so the derivation produces something legal. Do not. App Store Connect is perfectly happy with digits, spaces, and accents in a display name, and your name is a product decision that should not be overruled by a string format rule from 1994. Change the derived value and leave the name where it is.
+| Start here | What to verify |
+| --- | --- |
+| Website in a private browser window | Sign-in completes on the website |
+| New TestFlight build | The system browser returns to the same customer’s account |
+| Previous build during rollout | Existing users can still return after authentication |
+| Cancel, then start again | No stale login completes the new request |
 
-## The advice you will find assumes an Xcode project
-
-Search the error and every result says the same thing: open the iOS project, find Info.plist, edit the CFBundleURLTypes entry, rebuild. That works if you maintain a native project. You do not. Your source of truth is a web app in Lovable, and the native project is generated for you, which means there is no file on your machine to edit and a hand edit would be regenerated away.
-
-So the real question is not how to edit the plist. It is whether the packaging step exposes the value to you at all. If it derives the scheme silently and offers no field, your only lever is the app name, and that is a bad lever. If it is a field, this stops being an incident.
-
-## Setting the scheme
-
-In Despia it is a field. Open the Despia Editor, go to App, Settings, Dynamic App Source, and edit URL Scheme. Enter the value alone, with no `://` and no path, so `weekplan` registers `weekplan://`. Trigger a build and upload that one.
-
-The build matters more than the edit. The scheme is compiled into the native binary, so changing the field does nothing to the binary already sitting in App Store Connect and nothing to the copy on your test device. Until a fresh build exists, the old value is still the only one that exists.
-
-Pick something reasonably distinctive while you are there. Values like `app`, `mobile`, and `auth` pass validation and then collide with whatever else on the device claimed them, at which point iOS routes to whichever app was installed first and Android shows a picker. Validation will not warn you about that one.
-
-## Supabase login is what breaks if you get this wrong later
-
-Most Lovable apps authenticate through Supabase, and native social login is the one place the scheme is load bearing. The provider opens in ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android. Both are isolated from your app on purpose, and the only way back in is a link that uses your scheme.
-
-Change the scheme without updating your OAuth configuration and login fails in the most confusing way available. The Google screen loads, the user signs in, and then the sheet just sits there. No error, no redirect, no clue.
-
-Two places hold the old value. The redirect URIs registered in your provider dashboards, and the callback page that fires the return link. The first has to be updated by hand. The second does not, if you stop hardcoding it and carry the scheme through the OAuth `state` parameter, which providers echo back untouched.
-
-```javascript
-// generating the OAuth URL
-const state = `${crypto.randomUUID()}|weekplan`  // csrf token, scheme
-
-// on /native-callback, inside the authentication session
-const scheme = state.includes('|') ? state.split('|')[1] : 'weekplan'
-window.location.href = `${scheme}://oauth/auth?access_token=${encodeURIComponent(token)}`
-```
-
-If the app is already live, register the new redirect URI alongside the old one before shipping. A build registers one scheme, so anyone still on the previous binary keeps answering to the old value until they update, and both have to work while that happens. Before your first submission none of this applies, which is the case for fixing the value now rather than after you have users.
-
-## Get your Lovable app on the stores
-
-Your Lovable app stays the source of truth. Despia ships it as a real iOS and Android binary with native device access, updates the web layer over the air without a resubmission, and keeps the settings that decide whether a build passes validation as fields rather than plist entries.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+If upload still fails, compare the rejected string to the one in your [Despia URL Scheme field](https://setup.despia.com/native-features/url-scheme). If they differ, check the uploaded build number and any other registered schemes before changing Supabase again.
