@@ -5,7 +5,8 @@ seoDescription: "Connect Despia MCP to Codex, Claude Code, Grok Build or VS Code
 datePublished: 2026-07-25T08:23:27.895Z
 cuid: cms03qv7o00000aj7hr60h7gh
 slug: despia-mcp-server-stop-burning-credits-on-bad-code
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/8416592e-9f36-4b74-9a7f-be3a187e2b8e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ef5c66f7-880c-40a3-a957-b6a016e0c8fc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ef5c66f7-880c-40a3-a957-b6a016e0c8fc.png
 tags: reactjs, vue, cursor, mcp, claude-code
 
 ---
@@ -21,6 +22,8 @@ https://setup.despia.com/mcp
 ```
 
 The assistant can use it to look up an SDK command, a callback or a required setting. You still need to configure your project in [Despia](https://despia.com/) and install a build that supports the feature.
+
+Once the agent can read the docs, follow the [Claude Code](https://blog.despia.com/publish-claude-code-web-app-ios-android) or [Codex](https://blog.despia.com/codex-web-app-ios-android) walkthrough to take the hosted app through both store submissions.
 
 ## How do I connect Despia to my coding assistant?
 
@@ -64,7 +67,7 @@ For the [Grok Build Agents Window](https://docs.grok.com/build/agents-window/mcp
 
 If the lookup works in your editor and fails in a hosted cloud agent, check the servers configured for that cloud environment. The hosted agent doesn’t read the global configuration from your laptop.
 
-A successful lookup confirms that the agent can read documentation. Access to your hosted product is configured separately. If a tester reaches a workspace login before your own welcome screen, [check Grok Build Apps visibility](https://blog.despia.com/grok-build-mobile-app-ios-android) before changing the MCP connection.
+A successful lookup confirms that the agent can read documentation. Access to your hosted product is configured separately. If a tester reaches a workspace login before your own welcome screen, [check which Grok Build URL to use in Despia](https://blog.despia.com/grok-build-mobile-app-ios-android) before changing the MCP connection.
 
 ### VS Code
 
