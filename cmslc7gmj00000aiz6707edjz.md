@@ -38,7 +38,7 @@ Keep the server responsible for checking the author and the current record versi
 
 ## Ask Lovable for a recoverable save
 
-> Keep the current online save path. When the user is offline, store the draft locally under the active account and label it Pending. Give each edit a stable operation ID. On reconnect, check the original record version before applying it. Keep the draft available if the server rejects the change.
+> Read https://setup.despia.com/native-features/service-workers first. Show how an unsent edit is distinguished from a confirmed server write. Keep the current online save path. When the user is offline, store the draft locally under the active account and label it Pending. Give each edit a stable operation ID. On reconnect, check the original record version before applying it. Keep the draft available if the server rejects the change.
 
 Your backend has to recognize a repeated operation ID. Otherwise a request that succeeded just before connectivity failed can create a duplicate when retried. A local queue alone cannot provide that guarantee.
 
