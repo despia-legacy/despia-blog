@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a Vue.js mobile app using Despia. Install t
 datePublished: 2026-12-24T06:07:36.160Z
 cuid: cmy15tmnk000308jn0hidhg6e
 slug: vuejs-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0ebafb0-6af3-484b-97a7-91513b5d775f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0ebafb0-6af3-484b-97a7-91513b5d775f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/44ad2b99-a189-48e2-a835-e30e0f874f82.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/44ad2b99-a189-48e2-a835-e30e0f874f82.png
 tags: admob, javascript, ios, android, vue
 
 ---
