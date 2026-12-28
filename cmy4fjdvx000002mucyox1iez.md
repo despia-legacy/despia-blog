@@ -15,6 +15,8 @@ If you want someone to share a page from your v0 mobile app, the easy mistake is
 
 Choose a public destination first. Then use the [Despia share dialog](https://setup.despia.com/native-features/share-dialog) to open the iOS or Android sharing options from your Next.js button.
 
+If sharing works only in the browser so far, [build the v0 project for iPhone and Android](https://blog.despia.com/v0-web-app-to-ios-android) with Despia.
+
 ## What should the recipient receive?
 
 Try a link with two filters and a section of the page.
