@@ -5,8 +5,8 @@ seoDescription: "Check whether Lovable built a website, a React Native screen or
 datePublished: 2026-12-28T04:10:41.067Z
 cuid: cmy6reofr000308l652fo3ljt
 slug: why-does-my-lovable-app-only-open-as-a-website-on-iphone
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/af253f77-00f5-47f8-a43a-edbf3ed1f612.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/af253f77-00f5-47f8-a43a-edbf3ed1f612.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/49b2f5bf-30dc-4918-b581-9a54e255d8e9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/49b2f5bf-30dc-4918-b581-9a54e255d8e9.png
 
 ---
 
