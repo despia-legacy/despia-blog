@@ -5,7 +5,8 @@ seoDescription: "Integrate RevenueCat billing in a WebView app with Despia. Chec
 datePublished: 2026-06-30T14:16:58.520Z
 cuid: cmr0qd6rs00000ahu31834klh
 slug: webview-in-app-purchases-without-apple-rejection
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0847e108-7e4d-4bdb-9527-f54bd2e9da95.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/804623a2-461e-4fae-a2cb-c035b52dadf8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/804623a2-461e-4fae-a2cb-c035b52dadf8.png
 tags: webview, pwa, iap, appstore
 
 ---
