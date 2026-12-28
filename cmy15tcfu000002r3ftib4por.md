@@ -15,6 +15,8 @@ If you’ve asked Lovable to integrate Google AdMob into your web app, you might
 
 You can do both without moving your project out of Lovable. We’ll use Despia to build the mobile apps and give Lovable the two JavaScript calls it needs to show an interstitial or a rewarded ad.
 
+For a device test outside the Lovable preview, [create your first store builds with Despia](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) and try both ad formats.
+
 ## What do you need to change in Lovable?
 
 Very little. Your existing authentication, database and pages can stay where they are. [Publish your Lovable project](https://docs.lovable.dev/features/publish), copy the published URL and use it to [create a Despia project](https://setup.despia.com/platform-support/lovable).
