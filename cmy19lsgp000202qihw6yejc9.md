@@ -5,8 +5,8 @@ seoDescription: "Add NFC to a v0 mobile app with Despia. Keep your Vercel deploy
 datePublished: 2026-12-24T07:53:28.907Z
 cuid: cmy19lsgp000202qihw6yejc9
 slug: v0-nfc-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20d2b370-d66c-4d95-ac25-666624e8e396.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20d2b370-d66c-4d95-ac25-666624e8e396.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a50036ee-6cea-44f8-8170-d1256d0b9bde.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a50036ee-6cea-44f8-8170-d1256d0b9bde.png
 tags: javascript, ios, android, nfc, v0
 
 ---
@@ -140,8 +140,6 @@ Display the destination before opening it. Treat the contents as untrusted input
 
 ## Turn your v0 project into a mobile app
 
-If you only have a v0 preview, [choose a stable production URL for your build](https://blog.despia.com/turn-a-web-app-into-a-mobile-app) before testing the scanner on a phone.
-
 [Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/).
 
-For the complete build process, follow [the v0 mobile app guide](https://blog.despia.com/v0-web-app-to-ios-android).
+If you only have a v0 preview, [publish the project and build the iOS and Android apps with Despia](https://blog.despia.com/v0-web-app-to-ios-android) before testing a physical tag.
