@@ -12,6 +12,8 @@ tags: vuejs, webview, vue, revenuecat
 
 If your Vue mobile app shows a paywall again after a route change, check where you keep your subscription state. Despia can request the RevenueCat customer from the installed app so Vue can refresh the account view on demand.
 
+To check paid access after reopening the app, [install the Vue project on iPhone and Android through Despia](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app).
+
 ## Does Vue keep an old subscriber in memory?
 
 Test a cached view by signing out, switching accounts and reopening the same route. If the previous customer’s badge appears before the new lookup finishes, reset the reactive account state as soon as the session changes.
