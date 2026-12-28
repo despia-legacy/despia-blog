@@ -65,6 +65,8 @@ if (isDespia && typeof despia === 'function') {
 
 If the share sheet never appears, check whether the published page loaded the script and whether the action runs directly from a tap. When a customer dismisses the sheet, leave the current screen in place. For private content, share an authorized invitation instead of the current browser address.
 
+For a hands-on comparison, [connect an NFC reader to a WeWeb workflow](https://blog.despia.com/weweb-nfc-mobile-app). Put a test tag on a piece of equipment and try opening its maintenance record. Repeat with an unknown tag and make sure the last machine’s details disappear.
+
 ## Which route should you keep?
 
 Ask a new user to install each version, share the catalog and open the shared link from a second phone. Then enable airplane mode and reopen the list. If it shows an old price, decide how you’ll tell the customer the data is stale. [Despia’s service worker guide](https://setup.despia.com/native-features/service-workers) covers the hosted cache path.
