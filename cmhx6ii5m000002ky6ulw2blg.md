@@ -5,7 +5,8 @@ seoDescription: "Move your Lovable mobile app instructions into CLAUDE.md. Keep 
 datePublished: 2025-11-13T08:40:34.666Z
 cuid: cmhx6ii5m000002ky6ulw2blg
 slug: the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia
-cover: https://cdn.hashnode.com/res/hashnode/image/stock/unsplash/KrYbarbAx5s/upload/cf6d0eb7a1263309ac39aa7c96ebe276.jpeg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bbc217dc-7bd0-4cbc-8a53-63d5bf19093a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bbc217dc-7bd0-4cbc-8a53-63d5bf19093a.png
 tags: ios, android, lovable, lovable-ai, lovabledev
 
 ---
@@ -15,6 +16,8 @@ If you’re moving a Lovable mobile app to Claude Code, the code is only part of
 Keep the published URL in [Despia](https://despia.com/) stable while you move development to Claude Code. Start by proving which branch deploys to that URL. A working local preview alone cannot tell you what an existing customer will open.
 
 Put the verified ones in the project. Start with a short `CLAUDE.md` that points to the code and tells Claude Code how to check a change. Keep account credentials and signing material out of it.
+
+Choose the release instructions for the project you’re handing over, either a [Lovable deployment](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) or a [web app you deploy with Claude Code](https://blog.despia.com/publish-claude-code-web-app-ios-android).
 
 ## What should I take out of my old Lovable prompt?
 
