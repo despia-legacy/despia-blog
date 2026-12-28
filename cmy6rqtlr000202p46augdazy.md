@@ -5,8 +5,8 @@ seoDescription: "Build a working report and block demo for a community AI feed, 
 datePublished: 2026-12-28T04:20:07.623Z
 cuid: cmy6rqtlr000202p46augdazy
 slug: ai-app-store-review-report-block-community-feed
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/883db2ef-c5e9-4d3c-9420-1143c5b9d1e3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/883db2ef-c5e9-4d3c-9420-1143c5b9d1e3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b496c4c6-c99d-48ec-b2d7-9424527275ee.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b496c4c6-c99d-48ec-b2d7-9424527275ee.png
 tags: ai, javascript, ios
 
 ---
@@ -18,6 +18,8 @@ In [Despia](https://despia.com/), test the report flow from a notification as we
 Apple's [Guideline 1.2 on user-generated content](https://developer.apple.com/app-store/review/guidelines/#user-generated-content) covers filtering objectionable material, reporting offensive content, responding promptly, blocking abusive users and publishing contact information. This guide builds the visible part of that flow and shows what the server still needs to enforce.
 
 If the personal data in a prompt goes to a third-party AI provider, handle [permission before the AI request](https://blog.despia.com/what-does-apple-require-before-your-app-shares-data-with-ai) separately. A public reporting button cannot obtain consent for an earlier data transfer.
+
+Include the report and block controls when you [prepare your web app for App Store and Google Play review](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
 
 ## What should Report and Block actually do?
 
