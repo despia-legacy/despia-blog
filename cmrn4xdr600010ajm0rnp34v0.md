@@ -57,4 +57,8 @@ Complete the listings with screenshots of the installed apps, support informatio
 
 **Play Console**. Complete App access, Data safety, age and content declarations. Check [production testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465) for your account. After any required closed testing and production access approval, [create a production release](https://support.google.com/googleplay/android-developer/answer/9859348). Choose the tested bundle, distribution countries and release notes. Resolve any blocking errors and send pending changes for review under Publishing overview.
 
+## What can customers do once they install the app?
+
+[Send a push notification with OneSignal](https://blog.despia.com/despia-push-notifications-the-complete-onesignal-guide) when an order changes. Test it with the app closed. For a paid account, [check access with RevenueCat](https://blog.despia.com/revenuecat-without-webhooks-restore-and-a-server-check) and [give returning customers a Restore Purchases button](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). Try restoring on a second installation before asking anyone to buy again.
+
 [Start with your live app URL in Despia](https://despia.com/).
