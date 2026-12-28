@@ -5,20 +5,21 @@ seoDescription: "iOS build Error 65 means your Apple Bundle IDs are not register
 datePublished: 2026-07-01T11:53:55.586Z
 cuid: cmr20p2sm00000ai3df0oa5ck
 slug: ios-build-error-65-register-your-bundle-ids
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/11e2908d-1217-4746-9f04-c3565e96fb5c.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2329800-f437-473d-839e-d1d78eb66849.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2329800-f437-473d-839e-d1d78eb66849.png
 tags: ios-app, webview, pwa, ci-cd, appstore
 
 ---
 
-Your build ran the whole way to code signing and then stopped with `Error Code 65` and a note that provisioning profiles could not be created. Nothing is broken. The build reached the last step and found that the Bundle IDs it needs to sign against do not exist yet on your Apple Developer account, so Apple returned nothing and the signing step had no profile to use. You register the IDs once, rebuild, and it signs itself from then on.
+If your [Despia](https://despia.com/) iOS build stops with error 65, open the first detailed error above it. This guide covers the case where the log names an App ID or a provisioning profile. For a compiler error, start with the file and line in that message.
 
 ## What Error 65 actually means
 
-Error 65 is a generic archive failure from `xcodebuild`. The real cause is in the lines around it, and for a first iOS build it is almost always the same thing: provisioning profiles could not be generated because the App IDs are not registered.
+The exit code tells you the build failed. Copy the identifier in the signing error, including any extension suffix. Compare it with the identifiers registered under the Apple Developer team used for this build. An identifier that exists in a second team won’t solve a signing failure in the first.
 
 Provisioning profiles are created by Apple, not by Despia. Apple can only create a profile for a Bundle ID that already exists in your account, with the right capabilities enabled on it. If the core Bundle ID was never created, Apple has nothing to build a profile from, so the signing step fails and the archive dies with code 65. This is a registration gap, not a certificate problem, and revoking certificates will not fix it.
 
-## The two IDs almost every app needs
+## Which target needs a profile?
 
 You do not need to register everything at once. For a standard app with push notifications, two Bundle IDs cover it.
 
