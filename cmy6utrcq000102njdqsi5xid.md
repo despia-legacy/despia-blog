@@ -1,106 +1,135 @@
 ---
-title: "Move a PWABuilder App to Despia for Apple Age Checks"
-seoTitle: "Move a PWABuilder App to Despia for Apple Age Checks"
-seoDescription: "Move your PWABuilder app to Despia, add Apple Declared Age Range with JavaScript, test on an iPhone and submit an update to your App Store listing."
+title: "How to Add Apple Age Checks to a PWABuilder App With Despia"
+seoTitle: "How to Add Apple Age Checks to a PWABuilder App With Despia"
+seoDescription: "Move your PWABuilder iOS app to Despia. Keep the same PWA, add Apple Declared Age Range in JavaScript and ship an update through your App Store listing."
 datePublished: 2026-12-28T05:46:23.540Z
 cuid: cmy6utrcq000102njdqsi5xid
 slug: pwabuilder-ios-declared-age-range-audit
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0941f545-39e7-46ff-897e-a55bd7ffe230.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0941f545-39e7-46ff-897e-a55bd7ffe230.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddd9075-2cb7-467c-baf7-cdadb1fd86b7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddd9075-2cb7-467c-baf7-cdadb1fd86b7.png
 tags: ios, pwa
 
 ---
 
-If you used PWABuilder to put your web app on the App Store and now need Apple’s Declared Age Range API, you can keep your existing website, backend and user accounts. Point a new [Despia iOS app](https://despia.com/) at the same production URL, enable **Age Assurance**, then call the native API from the JavaScript you already ship.
+If you used PWABuilder to get your PWA onto the App Store, you already have most of what you need. Your website is live, your users have accounts and you have an iPhone app. Now you want to call Apple’s Declared Age Range API from JavaScript.
 
-Your PWA manifest and service worker don’t expose Apple’s native age range API to JavaScript. If your current wrapper doesn’t provide a bridge for that request, adding a script to the website alone won’t do it. Despia provides that bridge in the new iOS build. You can keep deploying the web project from the same repository.
+Where do you add it?
 
-We’ll build a **Check age range** button that displays whether a shared range meets an example threshold of 18. We’ll also handle a declined request and a range that doesn’t answer the question. You can choose a different threshold for your feature.
+Your manifest tells the app which page to open. It doesn’t give that page access to Apple’s native age range API. If your current wrapper doesn’t expose the feature, you can [use Despia to build the next version of your iPhone app](https://despia.com/) from the same PWA.
 
-## 1. Use your existing PWA as the source in Despia
+You keep your hosting, frontend and backend. Despia adds the native integration, and you call it from your existing settings page.
 
-Open the deployed PWA on your phone. Copy the HTTPS address a returning visitor should open, for example `https://app.example.com/home`. Use the actual page, rather than the manifest URL, a ZIP file or a PWABuilder download. If the manifest has a relative `start_url`, open it against the production site and copy the resulting address.
+To test the age request on iPhone, [build your existing PWA with Despia](https://blog.despia.com/publish-pwa-app-store-google-play-despia) and install it through TestFlight.
 
-1. [Create your project in Despia](https://despia.com/). In **Dynamic App Store Source**, enter that HTTPS URL.
-2. Set the app name, launch artwork and icon. For an update, use the **existing iOS bundle ID** from your App Store Connect record and the Apple team that owns it. For a new listing, register your new identifier and create the corresponding app record.
-3. In Despia Editor, open **App → Addons → Age Assurance** and enable it. Leave the existing PWABuilder release available while you test the replacement.
+## Take the URL you used in PWABuilder
 
-Your website can keep serving browser visitors during the migration. The next step adds a button to the web project. Only a supported installed build will enable it.
+Open your PWA on your phone and go to the page you want people to see when they launch the app. If your manifest has a `start_url` of `/app`, for example, your full address might be `https://example.com/app`.
 
-## 2. Enable Declared Age Range for the same iOS app
+1. Create your iOS project in [Despia](https://despia.com/).
+2. Paste that address into **Dynamic App Store Source**. Use the page customers actually open, without the manifest filename.
+3. Add your app name and icon. If you’re releasing an update, use the bundle ID and Apple team that own your current App Store listing.
+4. In the Despia Editor, open **App → Addons → Age Assurance** and turn it on.
 
-Open Apple’s [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list). Select the App ID matching the bundle ID you entered in Despia. Enable **Declared Age Range** under **Capabilities** and save. If the option is missing, check **Capability Requests** on the same identifier.
+There’s no PWABuilder ZIP to import. You’ll make the next change in the web project you already use to publish your PWA.
 
-Regenerate the [provisioning profile](https://developer.apple.com/account/resources/profiles/list) used to sign the build after enabling the capability. Make sure the next build uses that updated profile. A profile created before the capability was enabled can leave you with a signed app that still reports the feature as unavailable.
+## Enable Declared Age Range on your Apple App ID
 
-The [Despia Age Assurance reference](https://setup.despia.com/native-features/age-assurance) lists iOS 26.2 as the minimum for this integration. Plan a fallback for earlier devices. Test with a supported physical iPhone.
+Open [Apple’s Identifiers page](https://developer.apple.com/account/resources/identifiers/list) and select the App ID for that bundle. Under **Capabilities**, enable **Declared Age Range** and save. If you don’t see the option, check **Capability Requests** for the same identifier.
 
-## 3. Add the Despia SDK to your PWA
+Regenerate the [provisioning profile](https://developer.apple.com/account/resources/profiles/list) for the app and make sure your next build uses it. This is easy to miss when you’re updating an existing listing. Your previous profile may predate the capability.
 
-If your web app uses NPM, run this in the folder that contains its `package.json`.
+The [Despia Age Assurance guide](https://setup.despia.com/native-features/age-assurance) lists iOS 26.2 as the minimum for this integration. Keep your ordinary web experience available to visitors and people using an unsupported device.
+
+## Optional setup for Codex or Claude Code
+
+If you’re editing your PWA with a coding agent, [Despia MCP](https://setup.despia.com/mcp-server) lets it search the SDK documentation while it works. For example, it can check how to tell a declined request from a shared age range that falls below your threshold.
+
+Open a terminal in your PWA project and run just the command for your agent. If you prefer to edit the HTML yourself, skip to the SDK example.
+
+**[Codex CLI](https://developers.openai.com/learn/docs-mcp)**
 
 ```bash
-npm install despia-native
+codex mcp add despia-docs --url https://setup.despia.com/mcp
 ```
 
-Add these elements to a settings page you control. Put them in the top-level document. A widget running inside an iframe cannot initiate this request.
+**[Claude Code](https://code.claude.com/docs/en/mcp)**
+
+```bash
+claude mcp add --transport http despia-docs https://setup.despia.com/mcp
+```
+
+Start a new session and ask the agent to use `despia-docs` to find the Age Assurance callback and link to its source. Look for `window.onAgeAssuranceResult` in the answer. If the lookup fails, use the guide linked in the prompt or paste the relevant section into the chat.
+
+## Add the SDK to your PWA
+
+If you’re using an AI coding assistant, open your existing PWA project and paste this prompt.
+
+> Use despia-docs if connected. Check Despia’s Age Assurance guide at <https://setup.despia.com/native-features/age-assurance>. Find my settings page and check how the project loads JavaScript. Reuse the existing Despia SDK or add it once using NPM for a bundled app or the CDN for plain HTML.
+>
+> Show a Check age range button only when the Apple provider is available. On tap, use the documented check command with a threshold of 18. Match the callback to the request ID. Show separate messages for meeting the threshold, falling below it, declining to share and an inconclusive result. Keep the public lineup available to everyone. Show a late-show suggestion only for a confirmed true result and clear it before each new check. Keep the browser experience unchanged. Show me the changed files and list the steps I still need to complete in Despia and Apple Developer.
+
+If you publish HTML files, you can load the SDK from a CDN. Paste this example into a settings page you control, outside any iframe. Let’s use the answer to customize a public events calendar. Everyone sees the all-ages lineup. When the shared range meets the example threshold, the page also suggests a late show. Both listings are public.
+
+For this example we’ll ask one question. Does the shared range meet 18? Use the threshold appropriate to your own feature.
 
 ```html
-<button id="range" type="button" disabled>Check age range</button>
-<p id="answer" role="status">Device check unavailable here</p>
+<h3>Tonight’s lineup</h3>
+<p>6 PM · Open-air concert</p>
+<p id="late-show" hidden>10 PM · Late jazz set</p>
+<button type="button" id="check-age" hidden>Check age range</button>
+<p id="age-answer" role="status"></p>
+
+<script type="module">
+  import despia from 'https://cdn.jsdelivr.net/npm/despia-native/+esm'
+
+  const button = document.querySelector('#check-age')
+  const answer = document.querySelector('#age-answer')
+  const lateShow = document.querySelector('#late-show')
+  let pending = null
+
+  window.onAgeAssuranceResult = result => {
+    if (!pending || result?.requestId !== pending) return
+    pending = null
+    button.disabled = false
+
+    if (result.status === 'declined') {
+      answer.textContent = 'You chose not to share your range.'
+      return
+    }
+
+    const meetsAge = result.ok === true && result.status === 'shared'
+      ? result.gates?.['18'] : null
+
+    lateShow.hidden = meetsAge !== true
+    answer.textContent = meetsAge === true ? 'Meets 18' :
+      meetsAge === false ? 'Below 18' : 'No definite answer'
+  }
+
+  if (despia.ageAssuranceAvailable === true &&
+      despia.ageAssuranceProvider === 'apple') {
+    button.hidden = false
+    button.onclick = () => {
+      lateShow.hidden = true
+      pending = crypto.randomUUID()
+      button.disabled = true
+      answer.textContent = 'Waiting for your iPhone…'
+      despia('ageassurance://check?id=' + pending + '&gates=18')
+    }
+  }
+</script>
 ```
 
-Load the following module after that markup. For example, in a Vite project save it as `src/range.js` and add `<script type="module" src="/src/range.js"></script>` to the page. If your PWA already handles native age replies centrally, move the result handling into that existing handler. The window has one callback slot.
+Using a bundled web project? Run `npm install despia-native` in your web package. Move the script into the client module that runs after the button mounts and replace the CDN import with this NPM import.
 
 ```javascript
 import despia from 'despia-native'
-
-const check = document.querySelector('#range')
-const answer = document.querySelector('#answer')
-let pending = null
-
-window.onAgeAssuranceResult = verdict => {
-  if (!pending || verdict?.requestId !== pending) return
-  pending = null
-  check.disabled = false
-
-  if (verdict.status === 'declined') {
-    answer.textContent = 'You chose not to share your range.'
-    return
-  }
-
-  const gate = verdict.ok === true && verdict.status === 'shared'
-    ? verdict.gates?.['18'] : null
-
-  answer.textContent = gate === true ? 'The range meets 18.' :
-    gate === false ? 'The range is below 18.' :
-    'No definite answer available.'
-}
-
-if (despia.ageAssuranceAvailable === true &&
-    despia.ageAssuranceProvider === 'apple') {
-  check.disabled = false
-  answer.textContent = 'Ready to check on this iPhone.'
-  check.onclick = () => {
-    pending = crypto.randomUUID()
-    check.disabled = true
-    answer.textContent = 'Waiting for your iPhone…'
-    despia('ageassurance://check?id=' + pending + '&gates=18')
-  }
-}
 ```
 
-**Using plain HTML?** Put the JavaScript inside a `<script type="module">` block after the button. Replace just the first import with the CDN equivalent below. Use one import per module.
+Use one loading method. If you already handle `window.onAgeAssuranceResult` in your app, add the logic there so you don’t overwrite another screen’s callback.
 
-```javascript
-import despia from 'https://cdn.jsdelivr.net/npm/despia-native/+esm'
-```
+## What does Apple send back?
 
-Deploy the updated web files to the same HTTPS origin. If your service worker caches the page or bundle, test your normal update process. Confirm that a returning visitor receives the button before you test the native behavior.
-
-## 4. Read the result without guessing anyone’s age
-
-The app registers `window.onAgeAssuranceResult` before opening the system flow. That lets the person take time to respond. The SDK echoes the ID you sent. Here is a shortened, illustrative callback with a sample ID.
+The line that starts the request is `despia('ageassurance://check?id=' + pending + '&gates=18')`. The response comes back through the callback you registered above. Here’s an abbreviated example with an illustrative request ID.
 
 ```json
 {
@@ -108,41 +137,32 @@ The app registers `window.onAgeAssuranceResult` before opening the system flow. 
   "ok": true,
   "provider": "apple",
   "status": "shared",
-  "ageLower": 13,
-  "ageUpper": 15,
   "gates": { "18": false }
 }
 ```
 
-For a matching request, this example displays **The range is below 18.** The value you want is `verdict.gates['18']`. If you change the threshold, change the requested age, the property you read and the copy on screen together.
+For a matching request, the page shows **Below 18** and keeps the 6 PM concert visible. Change the sample gate to true in a local test and the 10 PM jazz set appears too. The late show is already in the HTML, so only use this pattern for public suggestions. You get the answer from `result.gates['18']`. The key is the age you asked about.
 
-| Result | What the screen should do |
-| --- | --- |
-| Shared range with `true` | Show that the range meets the threshold. |
-| Shared range with `false` | Show that the range falls below it. |
-| Shared range with `null` or a missing key | Keep the answer unresolved. |
-| Person declines sharing | Respect the choice and leave the rest of the page usable. |
-| Device unavailable or request fails | Keep the fallback visible. Never classify the person from an error. |
+Why check more than `result.ok`? A person can decline to share and the request can still complete successfully. Your app should respect that choice. A missing or `null` answer also leaves the question open. Neither outcome means the person is under 18.
 
-This is a display example. Client-side results can be modified. For protected features, design server-side enforcement separately. The API alone cannot establish legal compliance. If people share a device, clear the displayed result and call `despia('ageassurance://forget')` inside Despia on logout. Invalidate outstanding request IDs before switching users.
+If you change the threshold, update the request, the key you read and the label together. A common mistake is asking for 16 and still reading `result.gates['18']`.
 
-## 5. Build with Despia and test the update in TestFlight
+This example controls what the screen displays. A JavaScript value can be altered on the device. For protected actions, review [Despia’s server verification guidance](https://setup.despia.com/native-features/age-assurance#verifying-the-result-on-your-server) and choose the safeguards your product needs. The example doesn’t determine which legal requirements apply to your app.
 
-In **Publish → iOS → Build Settings**, choose **Add Development Team** if you haven’t connected it yet. Follow the [Despia iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic) to provide the App Store Connect **App Manager** API key, Key ID and Issuer ID. Keep the private key out of your PWA and repository.
+## Publish the web change and the iPhone update
 
-Select a fresh build number and the version for your intended release. Choose **Publish App** for iOS. Enabling Age Assurance links a native dependency, so a web deploy cannot update the old PWABuilder binary. After Apple processes the new build, make it available to your internal TestFlight group.
+Deploy your settings page to the same domain as before. Open it in Safari. The new button should stay hidden there. That’s intentional. It only appears when the installed Despia build reports that Apple’s provider is available.
 
-Run these checks on a dedicated test device before submitting.
+In Despia go to **Publish → iOS → Build Settings → Add Development Team**. Connect your App Store Connect App Manager key, Key ID and Issuer ID using the [iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic). Set the version you intend to submit, increase the build number and choose **Publish App** for iOS.
 
-1. **Upgrade path.** For an existing listing, start with the previous app and a test account. Install the TestFlight update over it. Verify sign-in, saved state, links and any push routing. Reusing the URL doesn’t guarantee local storage or session continuity.
-2. **Native request.** Visit settings on a supported iPhone. Expect **Ready to check on this iPhone.** Tap once and wait. Verify that the actual response replaces the waiting message. If sharing is declined, the app must not label the user underage.
-3. **Website.** Open the identical URL in Safari. The native action should stay unavailable. Your ordinary web experience should still work.
-4. **Missing capability.** If the installed app looks like Safari, inspect `despia.ageAssuranceReason`. For `not_configured`, check the addon, profile and build number. For `os_unsupported`, repeat on a supported iPhone.
+Once Apple processes the build, install it through TestFlight on a supported physical iPhone. Open the same settings page and tap **Check age range**. Test the response you receive and confirm the rest of the page stays usable if sharing is declined.
 
-## 6. Release the Despia build through your existing listing
+**Already have customers using the PWABuilder version?** Test an upgrade on a dedicated device before submitting. Check sign-in, locally saved work, push notifications and links people already use. Keeping your server accounts and URL doesn’t guarantee the previous app’s local session will carry over.
 
-In App Store Connect, open the matching app, create or select the version for this update and [choose the tested build](https://developer.apple.com/help/app-store-connect/manage-builds/choose-a-build-to-submit/). Update the listing and privacy responses for what you actually ship. Give App Review a working test login if needed and the exact steps to reach **Check age range**. Submit the version for review.
+If the button stays hidden, check `despia.ageAssuranceReason`. A `not_configured` response is a reason to verify the addon, signing profile and build number. For `os_unsupported`, switch to a supported device.
 
-After approval and release, users who install the update receive the Despia build. Browser visitors can continue using your PWA. If you also ship Android, the [Google Play Age Signals walkthrough](https://blog.despia.com/android-webview-play-age-verification-required) covers the separate Android setup and verification flow.
+Finally, open the existing listing in App Store Connect, [select the tested build](https://developer.apple.com/help/app-store-connect/manage-builds/choose-a-build-to-submit/) and tell App Review exactly where to find the new feature. Update the privacy information as needed and submit the version for review.
 
-[Start with your existing PWA URL in Despia](https://despia.com/). Your first milestone is one working native request from the same settings page you already maintain.
+After release, customers who install the update get the Despia build. You can keep publishing your PWA from the same repository.
+
+[Connect your existing PWA to Despia](https://despia.com/) to add the native age check to your next iPhone release.
