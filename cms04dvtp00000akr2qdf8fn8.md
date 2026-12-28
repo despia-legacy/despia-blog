@@ -5,8 +5,8 @@ seoDescription: "Connect a Lovable and Supabase app to native OneSignal push in 
 datePublished: 2026-07-25T08:41:21.777Z
 cuid: cms04dvtp00000akr2qdf8fn8
 slug: lovable-push-notifications-done-natively
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1aba0714-4cb2-4783-a3e6-9d3b5ea4c0d8.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1aba0714-4cb2-4783-a3e6-9d3b5ea4c0d8.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73e0c6b1-3900-40f0-aecb-1ee4af32a857.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73e0c6b1-3900-40f0-aecb-1ee4af32a857.png
 tags: android-app-development, webapp, pwa, ios-app-development, onesignal, lovable
 
 ---
