@@ -5,12 +5,15 @@ seoDescription: "Set up native OneSignal push notifications in a WebView app wit
 datePublished: 2026-07-05T15:36:39.779Z
 cuid: cmr7yexc800000ajlc2dq48q0
 slug: web-app-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/727e8af7-a630-4f2a-8d2b-d9d1fce2e860.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e3d0170-3a6d-46a0-b001-5dec2adf0873.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e3d0170-3a6d-46a0-b001-5dec2adf0873.png
 tags: website, webview, webapp, push-notifications, onesignal
 
 ---
 
 If your website already sends web push, you may wonder whether those subscriptions carry into an installed WebView app. Set up the native delivery channel separately.
+
+After configuring OneSignal, [install and publish the WebView app with Despia on both platforms](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
 ## Connect the right apps
 
