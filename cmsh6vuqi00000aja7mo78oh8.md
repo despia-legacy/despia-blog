@@ -5,12 +5,15 @@ seoDescription: "Budget for a Base44 app on the App Store and Google Play. Compa
 datePublished: 2026-08-06T07:23:24.414Z
 cuid: cmsh6vuqi00000aja7mo78oh8
 slug: base44-app-store-cost-the-real-10-year-math
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/00307de9-9fae-4487-8b9f-cea7968bd61f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c625459-5502-4a97-bc36-3c9ba43e104b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c625459-5502-4a97-bc36-3c9ba43e104b.png
 tags: android-app-development, ios, android, webapp, pwa, ios-app-development, capacitor, base44
 
 ---
 
 For a Base44 project, the first budget decision is whether you need both stores at launch. The second is which native features the release actually uses.
+
+For a realistic [Despia estimate](https://setup.despia.com/platform-support/base44), price the first year and the first renewal separately. Use the same release plan for both quotes. If the product needs subscriptions, include the time to configure and test store products on both platforms, even if the first build is inexpensive. If pricing excludes a feature, add its cost as a separate line instead of comparing the entry plans.
 
 ## What do the first builds cost?
 
