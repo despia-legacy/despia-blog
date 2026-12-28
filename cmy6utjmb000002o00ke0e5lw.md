@@ -5,8 +5,8 @@ seoDescription: "Turn an HTML mobile app into an iOS and Android build with Desp
 datePublished: 2026-12-28T05:46:13.494Z
 cuid: cmy6utjmb000002o00ke0e5lw
 slug: html-web-app-despia-age-assurance-cdn
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3ef85e22-9993-4a74-a1d6-57e168bb3321.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3ef85e22-9993-4a74-a1d6-57e168bb3321.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58d35d72-4e6f-4028-b073-640a4f14e08c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58d35d72-4e6f-4028-b073-640a4f14e08c.png
 tags: javascript, html
 
 ---
