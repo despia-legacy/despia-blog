@@ -5,7 +5,8 @@ seoDescription: "Despia is not Capacitor, so AI tools scaffold the wrong native 
 datePublished: 2026-07-15T08:09:12.384Z
 cuid: cmrlsu0fo00010akybe2hag0q
 slug: despia-is-not-capacitor-why-your-ai-gets-it-wrong
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/29d68fb4-ca4f-40fb-a6b9-b83bf1365c05.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0f78054-963c-4761-aa76-3964ab856a4b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0f78054-963c-4761-aa76-3964ab856a4b.png
 tags: webview, pwa, capacitor
 
 ---
