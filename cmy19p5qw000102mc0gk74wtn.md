@@ -5,8 +5,8 @@ seoDescription: "Add NFC to a WeWeb mobile app on iOS and Android. Load Despia f
 datePublished: 2026-12-24T07:56:06.086Z
 cuid: cmy19p5qw000102mc0gk74wtn
 slug: weweb-nfc-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cb5958f4-5f05-4748-bff0-43d87a531855.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cb5958f4-5f05-4748-bff0-43d87a531855.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a74af658-8866-4285-9c5c-d2edc4cda99d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a74af658-8866-4285-9c5c-d2edc4cda99d.png
 tags: javascript, ios, android, nfc, weweb
 
 ---
