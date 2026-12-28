@@ -5,8 +5,8 @@ seoDescription: "Add a Face ID confirmation to a v0 iPhone app using Despia Stor
 datePublished: 2026-12-27T15:30:00.000Z
 cuid: cmy609top000102nsaj2fbumj
 slug: v0-iphone-face-id-storage-vault
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/75d3a84e-6ce0-4958-9395-784a57afe7d3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/75d3a84e-6ce0-4958-9395-784a57afe7d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a24568f-b399-4dc5-b004-64eb1cc1d821.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a24568f-b399-4dc5-b004-64eb1cc1d821.png
 tags: javascript, mobile-development, v0
 
 ---
@@ -16,6 +16,8 @@ If you’ve built a dashboard in v0, how do you ask someone to confirm with Face
 [Despia Storage Vault](https://setup.despia.com/native-features/storage-vault#protect-a-sensitive-action-with-face-id) lets your JavaScript save a value that requires device authentication when you read it. In this guide you’ll build a small Next.js component that reveals a sample balance, hides it again when you leave the app and lets you retry after a cancellation.
 
 **Use this for a local display preference.** Your server still decides who can access an account. Hiding text in React provides no protection for data already delivered to the browser. A successful marker read is not a server credential.
+
+Use the iPhone steps in the [v0 guide to TestFlight and Google Play](https://blog.despia.com/v0-web-app-to-ios-android) to try Face ID in your installed Despia app.
 
 ## How the native call works
 
