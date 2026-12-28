@@ -5,15 +5,21 @@ seoDescription: "Save a Next.js image to the phone’s photo library with Despia
 datePublished: 2026-12-27T19:35:00.000Z
 cuid: cmy68znak000002pabxwtey01
 slug: nextjs-mobile-app-save-image-original-url
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/02693816-830d-4328-b7bf-00ed0032ef41.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/02693816-830d-4328-b7bf-00ed0032ef41.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e123b89-47dd-4d61-9053-2089894fdeab.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e123b89-47dd-4d61-9053-2089894fdeab.png
 tags: javascript, mobile-development, nextjs
 
 ---
 
 A customer saves a poster from your Next.js app and the downloaded image looks blurry. Before increasing the quality of every thumbnail, check which address the Save button sends to the phone.
 
+For a [Despia mobile app](https://despia.com/), keep the optimized Next.js preview in the list. Give the Save button the full-resolution file URL from the same record. That way people can browse fifty posters without downloading fifty originals.
+
+Try this with a poster whose dimensions you know. If the source is 2400 × 3600 and the preview is 400 × 600, you can tell which one reached Photos without judging the image by eye.
+
 A responsive image can display a smaller file than the original poster. Keep an explicit download address for the full-size image.
+
+Keep the image endpoint on your server when you [turn the Next.js project into an iOS and Android app](https://blog.despia.com/nextjs-mobile-app-server-rendering) with Despia.
 
 ## Pass the public asset to a Client Component
 
