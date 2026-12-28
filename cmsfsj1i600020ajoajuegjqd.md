@@ -5,8 +5,8 @@ seoDescription: "Run a Google Play closed test for a Lovable Android app. Track 
 datePublished: 2026-08-05T07:53:45.826Z
 cuid: cmsfsj1i600020ajoajuegjqd
 slug: lovable-google-play-closed-testing-12-testers-14-days
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20361c41-7320-4865-8414-0c6df39418af.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20361c41-7320-4865-8414-0c6df39418af.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/de2ba12f-d22e-4728-87f5-f3633083e034.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/de2ba12f-d22e-4728-87f5-f3633083e034.png
 tags: android-app-development, android, android-apps, googleplay
 
 ---
