@@ -5,8 +5,8 @@ seoDescription: "Fix the Google Play Billing Library warning in Despia. Check ve
 datePublished: 2026-07-22T08:08:00.603Z
 cuid: cmrvsvfpu000109kx4gul0tdu
 slug: fix-the-google-play-billing-library-warning-in-despia
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5b6213a-8b7f-4acd-be10-3722cef74ae1.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5b6213a-8b7f-4acd-be10-3722cef74ae1.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ff7f79b7-d7f0-4f2b-9d1b-d40ed40e3c9d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ff7f79b7-d7f0-4f2b-9d1b-d40ed40e3c9d.png
 tags: app-development, android-app-development, android-development, android, playstore, in-app-purchases, googleplay
 
 ---
