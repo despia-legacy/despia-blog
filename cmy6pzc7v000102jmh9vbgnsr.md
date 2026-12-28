@@ -1,125 +1,263 @@
 ---
-title: "Run a RevenueCat Paywall Test in a Base44 Android App"
-seoTitle: "Run a RevenueCat Paywall Test in a Base44 Android App"
-seoDescription: "Test a RevenueCat paywall in a Base44 Android app using Despia. Check offering IDs, app identity and fallback behavior before charging customers."
+title: "How to Sell Subscriptions in a Base44 Android App"
+seoTitle: "How to Sell Subscriptions in a Base44 Android App"
+seoDescription: "Sell subscriptions in your Base44 Android app with Despia and RevenueCat. Connect Google Play, open a paywall and verify paid access after checkout."
 datePublished: 2026-12-28T03:30:00.000Z
 cuid: cmy6pzc7v000102jmh9vbgnsr
 slug: base44-android-revenuecat-paywall-offering-test
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8b29919-2dd8-4990-9782-131eef2f23d0.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8b29919-2dd8-4990-9782-131eef2f23d0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5f760be7-a338-42de-9d09-baf2d6bc2d39.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5f760be7-a338-42de-9d09-baf2d6bc2d39.png
 tags: javascript, mobile-development, base44
 
 ---
 
-How do you check which Google Play subscription a customer will see in your Base44 mobile app? If you’re selling a digital subscription, you can keep the Base44 interface and install a [Despia Android build](https://despia.com/) with RevenueCat.
+If you’ve built your app in Base44 and want to sell a monthly subscription on Google Play, how do you get the native purchase screen to open when someone taps **Upgrade**?
 
-This walkthrough tests a particularly confusing failure. The paywall opens, but the subscription on it is the wrong one.
+You can keep your Base44 app, your login and the page you’ve already designed. [Despia](https://despia.com/) brings the native RevenueCat SDK into your Android app. RevenueCat presents your paywall, Google Play handles checkout and your Base44 account determines who should get access.
 
-## Make the test offering unmistakable
+We’ll take the flow all the way through the first paid action. A subscriber will be able to share a private PDF report from their phone.
 
-Connect the correct Play application and products to RevenueCat. Create a test offering with the identifier `android_test`. Add the intended package and publish a native paywall with a distinctive heading. Follow [Despia’s RevenueCat setup](https://setup.despia.com/payments/revenuecat/introduction) and install a purchasing-enabled build through your test track.
+Once you’ve connected the customer and configured the offering, this is the call behind your Upgrade button.
 
-Use a Google Play license tester and check that the purchase sheet shows a test payment method before confirming anything. Confirm the RevenueCat App User ID belongs to the intended test customer.
+```javascript
+despia('revenuecat://launchPaywall?offering=android_monthly')
+```
 
-## Request the exact offering before opening the paywall
+Let’s set up `android_monthly` and connect it to a real Base44 user.
 
-For this test, configure one monthly product in `android_test`. Keep a note of the actual ID returned for your Google Play product. Don’t assume the offering ID, package ID and product ID are interchangeable. The offering groups the options, the package connects an option to a product and an entitlement describes access.
+For the signed Play installation, follow the Android steps in the [Base44 guide to publishing with Despia on both stores](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
-Here is an abbreviated example of the catalog callback for a single-product test. The identifiers and prices are examples. Use the actual returned IDs in your checks.
+## What you need from Base44
+
+Publish your app from Base44. Copy the HTTPS address your customers use to sign in. [Create an Android app in Despia](https://despia.com/) and paste that URL into **Dynamic App Store Source**.
+
+Choose the Android package name for your app. If you already have a Play listing, use its existing package name and confirm you have the right upload signing credentials. You’ll use the same package name when connecting Google Play to RevenueCat.
+
+Now open your Base44 project and find the page where customers upgrade. If you already sell subscriptions on your website, keep the check for existing access. Someone who signed in with a valid plan should see their benefits immediately once your backend confirms them.
+
+## Create one subscription and one paywall
+
+There are three names people tend to mix up when setting this up for the first time.
+
+| Where you set it up | Example | What it does |
+| --- | --- | --- |
+| Google Play Console | Subscription `pro` with base plan `monthly` | Defines what Google sells and how often it renews. |
+| RevenueCat entitlement | `premium` | Identifies the benefit a paying customer receives. |
+| RevenueCat offering | `android_monthly` | Selects the group of packages and the paywall you want to present. |
+
+The names above are examples. Use your own identifiers consistently.
+
+1. In Google Play Console, create a subscription for your app, configure the monthly base plan, set its price and availability and activate the plan.
+2. In RevenueCat, open **Project settings → Apps → + New → Play Store**. Enter the package name and connect the [Google Play credentials for RevenueCat](https://www.revenuecat.com/docs/service-credentials/creating-play-service-credentials). Use a dedicated service account for purchase verification. Keep it separate from the account that uploads your Android builds.
+3. In RevenueCat, create the `premium` entitlement. Import your Google Play product and attach the intended subscription plan to that entitlement.
+4. Create an offering called `android_monthly` and add the product to its monthly package. Design and publish a paywall for that offering. For your first test, give it a heading you’ll recognize on the phone.
+
+Why does this distinction matter? You can add an annual plan later and attach it to the same `premium` entitlement. The Base44 page can keep checking one benefit, regardless of which billing period the customer chooses.
+
+## Connect RevenueCat to Despia
+
+In RevenueCat, open **Project settings → API keys** and copy the Android public SDK key. In Despia go to **App → Settings → Integrations → RevenueCat**. Enable the integration and enter the public SDK key for the matching platform. If you’re building for iOS too, use the separate iOS public SDK key for that app.
+
+Keep your Google service account file and private RevenueCat API keys out of Base44’s frontend and chat. The [Despia RevenueCat setup](https://setup.despia.com/payments/revenuecat/introduction) shows where each credential belongs.
+
+Create a new Android build. A web update can change your Upgrade button. The build is what gives that button access to the native billing SDK.
+
+## What should I tell Base44?
+
+**Optional setup for Base44 AI.** Connect [Despia MCP](https://setup.despia.com/mcp-server) so the builder can look up the difference between opening a paywall and checking whether a subscription is active. You can skip this and use the links in the prompt below.
+
+[Base44 requires a Builder plan or higher and a workspace owner or admin](https://docs.base44.com/documentation/account-and-billing/setting-up-a-custom-mcp) to add a custom MCP server.
+
+1. In the app editor’s AI chat, choose **+ → Connectors → Add custom MCP**. You can also open **Connectors** from the workspace sidebar. If these options haven’t rolled out to your account, check your account settings.
+2. Enter **Despia Docs** as the name and `https://setup.despia.com/mcp` as the URL.
+3. Under **Authentication**, select **Not required**. Leave custom headers empty and click **Add server**. You don’t need any RevenueCat credentials for documentation search.
+
+Paste this into the Builder chat for your existing app.
+
+> If Despia Docs is connected, use it to find the paywall command and the callback that returns active entitlements. Check the Despia RevenueCat setup guide at <https://setup.despia.com/payments/revenuecat/introduction> and the API reference at <https://setup.despia.com/payments/revenuecat/reference>. Use the documented commands and callbacks for Android. Tell me which dashboard settings I need to configure myself.
+>
+> Install the NPM package despia-native. Find the current signed-in user and my existing Upgrade button. Keep the website checkout unchanged. In the Despia Android app, identify the customer in RevenueCat using the stable account ID that my backend uses. Check existing access before showing an offer. Connect Upgrade to the android_monthly offering and add Manage subscription to the account page. Keep paid actions protected on the backend. Show me the changed files.
+
+If Base44 asks you to approve the dependency, review the package name and approve it.
+
+## Connect the purchase to the right Base44 account
+
+Use the same stable, opaque account ID on your server and in RevenueCat. If an integration already exists, keep its customer mapping. Using an email address or generating a new ID each time the page opens can separate a returning customer from their purchase.
+
+Here’s a working React example for a Despia build using RevenueCat bridge 2. Ask Base44 to put it in `MobilePlans.jsx`. Pass the signed-in account ID as a string in `userId`. Render this component only in the installed Android app, after your backend has confirmed the customer doesn’t already have access through another plan.
+
+The component owns the billing callbacks while it’s mounted. If your app already registers them globally, merge this logic there. Mount one copy per account and use the account ID as its React key.
+
+```jsx
+import { useEffect, useState } from 'react'
+import despia from 'despia-native'
+
+export default function MobilePlans({ userId }) {
+  const [status, setStatus] = useState('Checking account')
+  const [busy, setBusy] = useState(true)
+
+  useEffect(() => {
+    const ua = navigator.userAgent.toLowerCase()
+    if (!ua.includes('despia') || !ua.includes('android') || !userId) {
+      setStatus('Open the Android app and sign in')
+      return
+    }
+
+    window.onRevenueCatUser = account => {
+      if (!account?.ok || account.user !== userId || !account.registered) {
+        setStatus('Could not confirm this account')
+        return
+      }
+      despia('revenuecat://customer')
+    }
+
+    window.onRevenueCatCustomer = customer => {
+      const active = customer?.entitlements?.active
+      if (!customer?.ok || customer.user !== userId ||
+          !(customer.bridge >= 2) || !Array.isArray(active)) {
+        setStatus('Access unconfirmed')
+        setBusy(true)
+        return
+      }
+      setStatus(active.includes('premium') ? 'Premium active' : 'Free plan')
+      setBusy(false)
+    }
+
+    window.onRevenueCatResult = result => {
+      if (result?.source !== 'paywall') return
+      setStatus(result.cancelled ? 'Offer closed' : 'Checking access')
+      despia('revenuecat://customer')
+    }
+
+    window.onRevenueCatCenter = event => {
+      if (event?.event === 'dismissed') despia('revenuecat://customer')
+    }
+
+    despia('revenuecat://login?external_id=' + encodeURIComponent(userId))
+    return () => {
+      delete window.onRevenueCatUser
+      delete window.onRevenueCatCustomer
+      delete window.onRevenueCatResult
+      delete window.onRevenueCatCenter
+    }
+  }, [userId])
+
+  return <section>
+    <p role="status">{status}</p>
+    {status === 'Free plan' && <button type="button" disabled={busy}
+      onClick={() => {
+        setBusy(true)
+        despia('revenuecat://launchPaywall?offering=android_monthly')
+      }}>Upgrade</button>}
+    <button type="button" disabled={busy} onClick={() => {
+      setBusy(true)
+      despia('revenuecat://center')
+    }}>Manage subscription</button>
+  </section>
+}
+```
+
+For example, if your Base44 page already has a signed-in account called `user` and your backend uses `user.id` for RevenueCat, the component goes where you currently show the mobile upgrade action.
+
+```jsx
+<MobilePlans key={user.id} userId={String(user.id)} />
+```
+
+The native paywall displays the packages you configured. You don’t have to recreate the store’s purchase form in Base44. Configure RevenueCat Customer Center with a restore option so returning customers can use **Manage subscription**.
+
+On sign-out, remove the account panel and call `despia('revenuecat://logout')` inside the installed app before binding another account. Don’t switch accounts during an open purchase. If the build can’t confirm the account or access, the example keeps checkout disabled. Reopen the membership page after checking the connection and account mapping.
+
+## How does Base44 know the customer paid?
+
+A customer can close the paywall without buying. Even a completed transaction doesn’t tell you which benefit the customer should receive. The example requests the customer’s current access after the paywall closes.
+
+Here’s a shortened example of the response for a paying customer.
 
 ```json
 {
   "ok": true,
   "bridge": 2,
-  "products": [
-    {
-      "id": "premium:monthly",
-      "offering": "android_test",
-      "priceString": "$9.99",
-      "period": "P1M",
-      "currency": "USD"
+  "user": "acct_42",
+  "entitlements": {
+    "active": ["premium"]
+  }
+}
+```
+
+When the signed-in ID is `acct_42`, the page displays **Premium active**. The value to check is `customer.entitlements.active`. It’s an array, so use `active.includes('premium')`. Another benefit could appear first.
+
+If the same customer has an empty active list and no other subscription, the page shows **Free plan** and the Upgrade button. If the reply belongs to a different account, access stays unconfirmed.
+
+**What actually protects paid features?** Your backend. Before returning a premium record, verify the signed-in account and its access on the server. Use [RevenueCat webhooks](https://setup.despia.com/best-practices/backend/revenuecat/webhooks) to keep account access up to date after renewals, refunds and expiration. Never grant paid access just because the browser sent `premium: true`.
+
+## Let subscribers share a PDF straight from your Base44 app
+
+What should happen the moment someone pays? Give them the feature they just bought. For example, a customer looking at their monthly dashboard could tap **Share monthly report** and send a PDF to their accountant using Android’s native share sheet.
+
+You’ll need a PDF your app already generates and a private place to store it. If your paid feature is something else, keep the entitlement check and substitute your own action.
+
+### Ask Base44 for the protected report link
+
+> Use Despia Docs if connected. Read <https://setup.despia.com/native-features/file-sharing> and <https://setup.despia.com/best-practices/backend/revenuecat/webhooks>. Find our existing monthly PDF generator and entitlement records. If either is missing, tell me what we need before editing.
+>
+> Add a Base44 backend function called getMonthlyReport. Authenticate the request and derive the account from the session. Check the account’s current premium access on the server and select only its own latest monthly report. Return a short-lived signed HTTPS link as pdfUrl. If access is still syncing, return a pending state without a URL. Reject unauthorized requests. Never log the signed URL. Test with a second account.
+
+`getMonthlyReport` is a function you create in your own app. [Base44 backend functions](https://docs.base44.com/developers/backend/resources/backend-functions/overview) can identify the caller from the request. Your PDF storage provider determines how you sign the link.
+
+Here’s an illustrative success response. Replace the example host in the code below with your own file origin.
+
+```json
+{
+  "pdfUrl": "https://files.example.com/reports/monthly.pdf?signature=example"
+}
+```
+
+### Add the button beside Manage subscription
+
+Use your project's existing Base44 client import in `MobilePlans.jsx`. The snippet assumes that client is named `base44`. Add `const [reportNote, setReportNote] = useState('')` beside the other state declarations. Paste this inside the component’s section after the Manage subscription button.
+
+```jsx
+{status === 'Premium active' && <>
+  <button type="button" disabled={busy} onClick={async () => {
+    setBusy(true)
+    setReportNote('Preparing report…')
+    try {
+      const { data } = await base44.functions.invoke('getMonthlyReport', {})
+      if (data?.state === 'pending') {
+        setReportNote('Your subscription is syncing. Try again shortly.')
+        return
+      }
+      const pdf = new URL(data.pdfUrl)
+      if (pdf.origin !== 'https://files.example.com') throw new Error()
+      despia('sharefile://?src=' + encodeURIComponent(pdf.href))
+      setReportNote('')
+    } catch {
+      setReportNote('Report unavailable. Try again to request a new link.')
+    } finally {
+      setBusy(false)
     }
-  ]
-}
+  }}>Share monthly report</button>
+  <p role="status">{reportNote}</p>
+</>}
 ```
 
-`catalog.products[0].priceString` gives the localized display value for the first row. A real catalog can contain several products. For this test, deliberately fail if you get a second product so an unexpected annual plan can’t slip past your check. `P1M` is one month. Always compare the final terms and any introductory offer on the actual purchase sheet.
+[Base44’s invoke method](https://docs.base44.com/developers/references/sdk/docs/interfaces/functions) puts the returned JSON in `response.data`. The snippet extracts `data`, then uses `data.pdfUrl`. Encoding the whole URL keeps the signature’s query parameters together.
 
-## Build a test-only screen in Base44
+**Why might a report open on the website but fail on the phone?** [Despia downloads the PDF](https://setup.despia.com/native-features/file-sharing) without the browser’s cookies. The signed link must return the actual PDF over HTTPS with HTTP 200, `Content-Type: application/pdf` and a size of at most 20 MiB. A link to a sign-in page won’t work.
 
-Install `despia-native` with NPM in your web project. Put the following markup on a test page. For a React page, use `className` for any classes you add, and put the browser logic in a module that runs after these elements exist. Register only one owner of `window.onRevenueCatProducts`. Don’t run a second catalog request concurrently from your normal paywall.
+Each tap requests a fresh link. If a link expires during the native download, tap again. The JavaScript catches failures while requesting the link. It can’t tell you whether the customer sent the file.
 
-```html
-<h1>Android paywall check</h1>
-<button id="load" type="button">Check test offering</button>
-<p role="status" id="result"></p>
-<ul id="plans"></ul>
-<button id="open" type="button" disabled>Open test paywall</button>
-```
+## Publish the Android build and try the first purchase
 
-The browser module below assumes an installed Despia Android app and an already verified RevenueCat test account. Replace `premium:monthly` with your exact expected identifier. If your supported version requires `external_id`, keep its existing integration. This example deliberately stops for older bridges.
+Publish the Base44 changes to the URL you connected earlier. In Despia create a signed Android App Bundle with RevenueCat enabled. Use the [Google Play publishing guide](https://setup.despia.com/deployment/google-android/automatic) to distribute it through an internal testing track.
 
-```javascript
-import despia from 'despia-native'
+Install from Google Play with an eligible [license tester](https://developer.android.com/google/play/billing/test). Check that the purchase sheet offers a test payment method before confirming a transaction.
 
-const offering = 'android_test'
-const expected = 'premium:monthly'
-const ua = navigator.userAgent.toLowerCase()
-const native = ua.includes('despia') && ua.includes('android')
-const load = document.querySelector('#load')
-const open = document.querySelector('#open')
-const result = document.querySelector('#result')
-const plans = document.querySelector('#plans')
-let waiting = false
-load.disabled = !native
-if (!native) result.textContent = 'Open in the Android test build.'
+1. **Open Upgrade.** Confirm that the paywall has the heading you published and that Google Play displays the expected product, localized price and billing period. A fallback offering can make the wrong paywall look like a successful integration.
+2. **Close the offer.** A free account should still be free. Reopen it and complete a test purchase.
+3. **Share the monthly report.** Send a sample PDF to your own test account and open the attachment. Confirm that RevenueCat shows the entitlement for the correct account and that your backend allows the action once it has verified access.
+4. **Sign in with a second test account.** Confirm that the first customer’s paid data isn’t available to the second. Return to the original account and test restoration.
 
-window.onRevenueCatProducts = catalog => {
-  if (!waiting) return
-  waiting = false
-  load.disabled = false
-  open.disabled = true
-  const products = catalog?.products
-  if (!catalog?.ok || !Array.isArray(products) || !products.length) {
-    result.textContent = 'No plans. Check the offering ID and store configuration.'
-    return
-  }
-  for (const item of products) {
-    const row = document.createElement('li')
-    row.textContent = [item.id, item.offering, item.priceString, item.period].join(' · ')
-    plans.append(row)
-  }
-  if (!(catalog.bridge >= 2)) {
-    result.textContent = 'Current-user paywall support not confirmed.'
-    return
-  }
-  const matches = products.length === 1 && products[0].id === expected &&
-    products[0].offering === offering && products[0].period === 'P1M' &&
-    Boolean(products[0].priceString)
-  open.disabled = !matches
-  result.textContent = matches ? 'Expected monthly plan found.' : 'Plan mismatch.'
-}
-load.onclick = () => {
-  if (!native || waiting) return
-  waiting = true
-  load.disabled = open.disabled = true
-  plans.replaceChildren()
-  result.textContent = 'Loading…'
-  despia('revenuecat://products?offering=' + encodeURIComponent(offering))
-}
-open.onclick = () => {
-  if (!native || open.disabled) return
-  open.disabled = true
-  despia('revenuecat://launchPaywall?offering=' + encodeURIComponent(offering))
-}
-```
+Once that works, prepare your Google Play release. Your customers can now go from the Upgrade button you built in Base44 to a native Google Play purchase.
 
-Press **Check test offering**. You should see the product ID, offering, localized price and period on one row. If it stays on Loading, check the installed integration and whether another page replaced the callback. Reload the test page after correcting the issue.
-
-Change `expected` temporarily to a different ID. The row should still appear, with **Plan mismatch** and a disabled button. Restore the ID and try an offering name that doesn’t exist. This time expect an empty list.
-
-[Despia documents an optional fallback](https://setup.despia.com/payments/revenuecat/reference) to the current offering for an unknown name. If the normal paywall appears, check the identifier and fallback configuration before editing the design. Compare the offering with the catalog. A `products` request for an unknown offering returns `offeringNotFoundError` and empty lists, even when the native paywall can fall back.
-
-## Verify the outcome
-
-Compare the heading, localized price and period with the configured test plan. Dismiss the sheet. Premium content should stay locked on an unpaid account. Complete a sandbox purchase and refresh the customer’s active entitlements. Verify the same account on a second install. Paywall visibility alone proves neither a successful charge nor a right to access content.
+[Connect your Base44 app to Despia](https://despia.com/) and start with the subscription you want to sell.
