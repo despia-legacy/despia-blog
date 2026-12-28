@@ -5,8 +5,8 @@ seoDescription: "Add NFC to a Webflow mobile app with Wized and Despia. Use the 
 datePublished: 2026-12-24T07:56:07.211Z
 cuid: cmy19p6m6000002ny6oudc4gu
 slug: webflow-wized-nfc-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69ad1e89-11e4-4624-b234-bee29847a0fa.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69ad1e89-11e4-4624-b234-bee29847a0fa.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/54603d47-7403-4ab4-83f6-6e87d6cd1f07.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/54603d47-7403-4ab4-83f6-6e87d6cd1f07.png
 tags: javascript, ios, android, nfc, webflow
 
 ---
@@ -14,6 +14,8 @@ tags: javascript, ios, android, nfc, webflow
 If you’ve built your interface in Webflow and your app logic in Wized, where should you add NFC? Webflow can load the Despia SDK, Wized can start a scan when someone taps a button, and the native app built with Despia can access the phone’s reader.
 
 You can keep both projects where they are. The most important part of the setup is separating the click that starts a scan from the event that delivers what’s on the tag.
+
+For the installed app, [connect your published Webflow and Wized portal to Despia and build for both stores](https://blog.despia.com/webflow-wized-web-app-ios-android).
 
 ## Add Despia to your Webflow site
 
