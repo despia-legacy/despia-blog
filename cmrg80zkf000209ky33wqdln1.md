@@ -12,6 +12,10 @@ tags: mobile-app-development, login, auth, push-notifications, in-app-purchase, 
 
 If visitors should be able to try a Base44 app before signing in, first decide which records can be public and which ones need a private owner.
 
+When your Base44 project runs inside Despia, start by testing what a guest can do without a session. For example, allow a guest to draft a shopping list. At sign-in, show which list will be attached to the account and verify that a second sign-in cannot claim it again.
+
+Use the [Base44 mobile publishing guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) to test a fresh installation on iOS and Android before signing in.
+
 ## Audit one Base44 entity at a time
 
 Start with a public catalogue and a private saved list. A visitor might need to read the first without permission to change it. A saved list belongs to a particular person. A filter in the interface alone cannot enforce that boundary.
