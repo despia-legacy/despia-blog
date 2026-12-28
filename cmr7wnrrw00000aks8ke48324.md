@@ -5,14 +5,19 @@ seoDescription: "Troubleshoot OneSignal in a Lovable mobile app. Separate native
 datePublished: 2026-07-05T14:47:33.236Z
 cuid: cmr7wnrrw00000aks8ke48324
 slug: onesignal-push-on-a-lovable-app-the-simpler-path
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/d7a38cc9-186d-487f-9d62-6468af9d2adb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/815cd684-3129-4323-8c85-6db86970fc57.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/815cd684-3129-4323-8c85-6db86970fc57.png
 tags: webview, push-notifications, capacitor, onesignal, lovable
 
 ---
 
 If OneSignal works in your Lovable development workflow but a mobile build fails, first identify where it stops. A linker error before installation, a white screen at launch and an undelivered notification each need a different test.
 
+Check which project created the installed app. A missing native dependency in a separate mobile build cannot be fixed by changing the hosted Lovable site. In a Despia build, test the device permission before editing the notification sender.
+
 A [developer reported two different symptoms](https://www.reddit.com/r/lovable/comments/1tswg49/lovable_capacitor_onesignal_ios_push/) while adding OneSignal to a Capacitor project. This guide covers that optional integration route and an alternative using Despia. [Lovable’s own App Store workflow](https://docs.lovable.dev/features/mobile-apps-app-store) is a separate choice.
+
+Once the integration is set up, [publish the Lovable project as an iPhone and Android app](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
 
 ## Does the app fail to build or fail to open?
 
@@ -25,6 +30,12 @@ A [developer reported two different symptoms](https://www.reddit.com/r/lovable/c
 ## Check permission in a Despia build
 
 With the Despia SDK imported and OneSignal enabled in the installed build, run this inside an async button handler.
+
+For the installed Lovable project, run `npm install despia-native` in the web project and import the SDK once at the top of the client module.
+
+```javascript
+import despia from 'despia-native'
+```
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
