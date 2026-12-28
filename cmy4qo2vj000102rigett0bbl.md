@@ -1,7 +1,7 @@
 ---
 title: "How to Turn a Codex Web App Into an iOS and Android App"
 seoTitle: "How to Turn a Codex Web App Into an iOS and Android App"
-seoDescription: "Turn a Codex web app into an iOS and Android app with Despia. Verify your Git worktree, deploy the right version and test native feedback on your phone."
+seoDescription: "Turn a Codex web app into an iOS and Android app with Despia. Install your first build, add native shortcuts and publish to the App Store and Google Play."
 datePublished: 2026-12-26T18:14:27.718Z
 cuid: cmy4qo2vj000102rigett0bbl
 slug: codex-web-app-ios-android
@@ -11,68 +11,96 @@ tags: git, mobile-development, vercel, codex
 
 ---
 
-If you’ve built a web app with Codex, how do you get the version you’re looking at onto an iPhone or Android phone?
+If you’ve built a web app with Codex and want to publish it on the Apple App Store and Google Play, you can keep the website, backend and user accounts you already have. [Despia](https://despia.com/) takes the published URL of your web app and builds an iOS app and an Android app around it.
 
-Deploy your web app to a stable HTTPS address, [connect that address to Despia](https://despia.com/) and build the iOS and Android apps. You can keep your web interface and backend. The part worth checking first is whether your live address actually serves the changes Codex just made.
+You can try the first build before asking Codex to write any more code. Then we’ll use Codex to add two things your customers can try on their phones. They’ll be able to long-press the app icon to open their profile and feel a tap when a change is saved.
 
-In our local test, two copies of a project had the same Git commit ID. One showed **Mobile A** and the other showed **Mobile B**. Here’s how to catch that difference before you send a build to testers.
+## 1. Connect your Codex web app to Despia
 
-## Which version did Codex edit?
+[Open Despia Studio](https://v3.despia.com/) and create a project. On the project dashboard, look for **Dynamic App Store Source**. Paste the HTTPS address you want a customer to see when they tap your app icon.
 
-If you used a [Codex worktree](https://developers.openai.com/codex/app/worktrees/), the files in that session can differ from the ones open in your usual editor. Ask Codex to check the project before making another change.
+For example, suppose your marketing site lives at `https://example.com` and your customers use `https://app.example.com`. Enter **`https://app.example.com`**. If your dashboard lives at `https://example.com/app`, enter that address instead. Keep the normal sign-in checks in place.
 
-> Show me the working directory, current branch or detached HEAD, short commit ID and any changed files. Identify which folder contains the web app and which command builds it. Tell me what evidence you have that this revision is deployed. Leave the files unchanged.
+If the app only runs on your computer, ask Codex to help you put it online first. You can skip this prompt if customers already use your site.
 
-Run the same checks from your own terminal in the folder you normally deploy.
+> Read https://setup.despia.com/introduction and https://setup.despia.com/deployment/apple-ios/automatic. Help me publish my existing web app at a stable HTTPS address for Despia. Use the hosting setup my project already has. If I need to choose a host, explain what the app needs to run. Keep the backend and sign-in working. Show me the exact URL to paste into Dynamic App Store Source and what a signed-out customer should see there. Keep secrets out of the answer.
+
+Open the address on your phone. You should see your app or its sign-in page. If you see a hosting dashboard, copy the customer-facing URL from your host.
+
+## 2. Give the mobile app its name and icon
+
+In Despia, add the name you want under the icon and upload your app artwork. Choose an iOS **Bundle ID** and an Android **package name**. For example, a company that owns `example.com` might use `com.example.bookings`. Choose your own unique identifiers and keep them with your store account details.
+
+You’re ready to create a test build. Pick the phone you have in front of you. You can come back to the other platform from this same project.
+
+## 3. Install the Android app on your phone
+
+If you want to try the app on your own Android phone before creating a Google Play release, choose **APK**.
+
+1. In Despia, open **Publish App → Google Android**. Confirm the package name and build configuration.
+2. Choose **APK** for the build type and start the build. Download the finished APK from Despia to your test phone.
+3. Install your own build and tap its icon. Sign in with a test account, save something and reopen the app. You should see the same record when you sign in on your website.
+
+For Google Play, generate a signed **Android App Bundle (AAB)** instead. Upload the bundle to an internal testing release in Play Console and invite testers. They install from Google Play. [Despia’s Android guide](https://setup.despia.com/deployment/google-android/automatic) walks you through signing and the two build formats.
+
+## 4. Install the iPhone app through TestFlight
+
+For this route you’ll need access to the Apple Developer team that will publish the app. Use the same bundle ID in Despia and in the Apple app record.
+
+1. Follow [Despia’s iOS setup](https://setup.despia.com/deployment/apple-ios/automatic) to register the identifier and prepare the App Store Connect record.
+2. In Despia, go to **Publish → iOS → Build Settings → Add Development Team**. Connect the team using the [publishing credential instructions](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Keep the private key out of Codex and your repository.
+3. Choose **Publish App** for iOS. After Apple processes the upload, open the app in **App Store Connect → TestFlight**.
+4. Add the build to an internal testing group and invite an eligible tester. Open the invitation on the iPhone and install the app through TestFlight.
+
+At this point you can open the product from its own icon. The test release is separate from submitting it for public App Store review.
+
+## 5. Ask Codex to add native features
+
+Let’s use a screen your app already has. In this example it’s the customer profile. If people come back to check reservations, saved items or orders, use that page for the shortcut.
+
+You can paste the prompt below directly into Codex. To let Codex look up other features as you build, optionally connect [Despia’s documentation MCP](https://setup.despia.com/mcp-server) once from your terminal.
 
 ```bash
-git worktree list
-git status --short --branch
-git rev-parse --short HEAD
+codex mcp add despia-docs --url https://setup.despia.com/mcp
 ```
 
-Compare the directory names first. Then check the changed files. A commit ID describes committed work. The page running in a development server can also include edits you haven’t committed.
+Start a new Codex session after connecting. Here’s the implementation prompt.
 
-## Why does the preview look newer than the app?
+> Read https://setup.despia.com/native-features/quick-actions and https://setup.despia.com/native-features/haptic-feedback. Add a My profile shortcut to my existing web app for Despia. Register window.openProfile in the shared client entry point and use the actual profile route. Preserve sign-in and unsaved edits. Install despia-native from NPM and call the success haptic only after my server confirms a save. Keep the website working. Test a failed save and tell me exactly what to enter in Despia’s Quick Actions settings.
 
-We created a local Git repository with one HTML page, opened a second worktree on a feature branch and changed a visible label. We checked both files after each step.
+### Open the profile from the app icon
 
-| Step | Main worktree | Feature worktree | Same commit ID? |
-| --- | --- | --- | --- |
-| Edit the label in the feature folder | Mobile A | Mobile B | Yes |
-| Commit on the feature branch | Mobile A | Mobile B | No |
-| Fast-forward main to that commit | Mobile B | Mobile B | Yes |
+For a site with a profile at `/account/profile`, put this in the shared browser entry point. Replace the path with your own route. If the app renders on the server, load this code on the client.
 
-This test used Git locally. It stopped before deployment. Even the last row tells you nothing about what your production domain serves.
+```javascript
+window.openProfile = () => {
+  if (location.pathname !== '/account/profile') {
+    location.assign('/account/profile')
+  }
+}
+```
 
-For a Git-connected Vercel project, review the change and use your normal pull request process. Check [which branch deploys to production](https://vercel.com/docs/deployments/environments) and whether you need to promote the deployment manually. A preview can pass every test while the production domain still points to an earlier release.
+Publish the website. From another page in your own staging app, run `window.openProfile()` in the browser console. If a direct visit gives you a 404, fix the host’s route handling first.
 
-Open the production address on a phone. Look for a visible change you can identify, such as a new button label. If you see a Vercel team login, confirm you’re using the intended public deployment. Keep private previews protected.
+Open **Add-ons → Hard Coded → Quick Actions** in Despia. Choose **Add New**, enter **My profile**, choose an icon and set the JavaScript action to `window.openProfile()`. Leave Quick Link empty. Save and rebuild. The shortcut itself needs the new binary. The global function doesn’t need an SDK import.
 
-## How do I build the mobile app in Despia?
+On the installed build, close the app and long-press its icon. Choose **My profile**. Repeat while the profile is open with an unsaved edit. The URL check prevents a second navigation on the same path. If your app has an unsaved-changes guard elsewhere, use the router’s guarded navigation instead of a full page load.
 
-1. Create a project and enter the production URL. Choose the route a new customer should see first.
-2. Configure the app name, icons and platform identifiers. If you’re updating a published app, check the existing store identifiers before proceeding.
-3. For iPhone, follow the [iOS build guide](https://setup.despia.com/deployment/apple-ios/automatic) to connect your Apple developer account and prepare a build for TestFlight.
-4. For Android, follow the [Android build guide](https://setup.despia.com/deployment/google-android/automatic) and use the signed Android App Bundle for Google Play testing.
+### Add a native tap to a successful save
 
-Install the builds and check the same label again. Sign in and finish a task that reads or writes real data in a test account. Seeing the right label confirms which interface you reached. Completing the task checks that the backend works from the phone.
-
-## Can Codex add native features to my web app?
-
-Yes. For a first native interaction, add [success feedback](https://setup.despia.com/native-features/haptic-feedback) to an existing save action. Install the SDK with NPM in the web package you identified earlier.
+The shortcut calls your JavaScript function directly. For the haptic, use the [Despia SDK](https://setup.despia.com/introduction#quickstart). If Codex hasn’t already installed it, run this in your web app’s folder.
 
 ```bash
 npm install despia-native
 ```
 
-Import it in the client module that handles the save.
+Import it once in the browser module that saves the profile.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-## Wire an actual save action before testing the phone
+If your form already works, the only device call you need in its success path is `despia('successhaptic://')` inside the Despia check shown below. The complete example shows where it belongs.
 
 Ask Codex to find the project’s existing save endpoint and provide a sanitized example of its success and validation responses. Suppose your profile endpoint returns this JSON after committing the new display name.
 
@@ -139,8 +167,11 @@ Have Codex reproduce both responses with your test framework and check that the 
 
 Keep the visible confirmation for everyone. Deploy the updated web project, then try one successful save and one failed save. Only the successful one should request feedback. On React, you can also [check for duplicate requests before testing on a phone](https://blog.despia.com/react-mobile-app-haptics-cursor-codex).
 
-If you need to reach a screen before the main interface has opened, [connect an app icon shortcut to a global function](https://blog.despia.com/codex-mobile-app-icon-shortcuts). Ask Codex to check that the destination works after a cold start. A menu item can work in an open app and still fail if its handler lives inside a page that hasn’t loaded yet.
+## 6. Submit your app to the App Store and Google Play
 
-## When do I need a new build?
+Use the build that includes the shortcut for the final test. Start signed out, use the shortcut, sign in and save a new display name. Open the website with the same account and check the name there too.
 
-For a hosted app, a label change can reach customers through a web deployment. Adding a native capability that the installed build lacks requires a [new mobile build](https://setup.despia.com/editor/publishing-an-update). Record the web deployment and the installed build number separately. When someone reports an old screen, those two details tell you where to start looking.
+* **Apple App Store.** In App Store Connect, open the iOS version, select the tested build and complete the screenshots, privacy information and review details. Give the reviewer a working account if the app requires one. [Submit the version for review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
+* **Google Play.** Complete the store listing, app access instructions, Data safety information and other required declarations. Check [the testing requirements for your developer account](https://support.google.com/googleplay/android-developer/answer/14151465) before submitting a production release.
+
+Already have your web app online? [Create your Despia project](https://despia.com/), paste the address your customers use and build for the phone you want to test first.
