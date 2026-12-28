@@ -5,8 +5,8 @@ seoDescription: "Add Sign in with Apple to a Vue mobile app. Handle cached route
 datePublished: 2026-07-21T04:22:05.915Z
 cuid: cmru5d26700000aji3lua4yfa
 slug: vue-js-apple-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddb7c17-f797-4655-b7b9-24bf1887c4d7.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddb7c17-f797-4655-b7b9-24bf1887c4d7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dcb3562f-5b77-4163-a447-faec0c8585b1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dcb3562f-5b77-4163-a447-faec0c8585b1.png
 tags: vuejs, oauth, webview, webapp, pwa, vue-js
 
 ---
