@@ -13,6 +13,8 @@ tags: javascript, ios, android, bluetooth, svelte
 
 If you’re building a Svelte or SvelteKit app and need access to Bluetooth on iOS and Android, you can keep your existing web project. Despia gives your installed app native Bluetooth Low Energy support through `navigator.bluetooth`. You can use it directly in Svelte without installing a separate Bluetooth plugin.
 
+To test with a nearby Bluetooth device, [build your Svelte app for iOS and Android with Despia](https://blog.despia.com/sveltekit-web-app-ios-android).
+
 ## Where do you enable Bluetooth in SvelteKit?
 
 The native setting is in Despia. Connect your published SvelteKit URL, open **Addons → Bluetooth** and turn on **Enable Bluetooth**. Add an iOS permission message, save and install fresh iOS and Android builds on your test devices.
