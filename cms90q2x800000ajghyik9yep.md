@@ -5,7 +5,8 @@ seoDescription: "A Base44 app can fail upload on an invalid URL scheme derived f
 datePublished: 2026-07-31T14:08:47.965Z
 cuid: cms90q2x800000ajghyik9yep
 slug: base44-app-store-error-invalid-url-scheme-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/6e34fa9d-f893-4a83-9d3d-660de1d3fc51.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/074788d5-d852-466e-9cfd-66ab0609ccdd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/074788d5-d852-466e-9cfd-66ab0609ccdd.png
 tags: ios, ios-app-development, iosdevx, base44
 
 ---
