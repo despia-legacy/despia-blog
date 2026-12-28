@@ -5,7 +5,8 @@ seoDescription: "Decide whether to wrap a working web app or rebuild the mobile 
 datePublished: 2026-07-08T14:59:31.679Z
 cuid: cmrc7eq4n00000aja0icw68r5
 slug: convert-a-web-app-to-a-native-app-wrapper-or-rebuild
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/e196d9c3-0c36-4908-84da-ab9015636459.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20e066a7-db0a-4a9f-b7fa-6621c5149efa.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20e066a7-db0a-4a9f-b7fa-6621c5149efa.png
 tags: react-native, webview, webapp, appstore, googleplay
 
 ---
