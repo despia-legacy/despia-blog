@@ -5,12 +5,15 @@ seoDescription: "Use RevenueCat without webhooks for on-demand access checks in 
 datePublished: 2026-07-05T11:47:04.901Z
 cuid: cmr7q7oky000009kian7qc649
 slug: revenuecat-without-webhooks-restore-and-a-server-check
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/20520df5-facb-413f-a457-485fd2893df0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b6327fbd-8dd0-49aa-a520-0fe6d4e299b9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b6327fbd-8dd0-49aa-a520-0fe6d4e299b9.png
 tags: webview, revenuecat, hybridapp, webnative
 
 ---
 
 Can you use RevenueCat in a Despia mobile app without webhooks? Yes, if access is checked on demand. Refresh the interface from customer state and check protected operations on the server. A user-initiated purchase restore is a separate action.
+
+For test purchases on both devices, [build your web app for TestFlight and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
 
 ## Which subscription tasks need a webhook?
 
