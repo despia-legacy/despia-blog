@@ -12,6 +12,10 @@ tags: oauth, react-js, reactjs, webview, webapp, pwa
 
 Does your React web app show two Apple sign-in attempts or return to an empty account on iPhone? Trace the tap and the verified session separately.
 
+For a [Despia](https://despia.com/) app, test a React remount with the phone signed out. The Apple sheet should appear only after a deliberate tap. Once the person returns, let a single session listener decide which account screen to show.
+
+Use the iOS build steps in the [React guide to App Store and Google Play distribution](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) before trying native Apple sign-in.
+
 ## Should I call Apple from a React effect?
 
 Keep the interactive call in the button event. Loading Apple’s library is setup. Starting a sign-in requires the person’s choice. [React Strict Mode](https://react.dev/reference/react/StrictMode) can repeat effect setup in development, so an effect tied to a login flag is a poor place to launch the sheet.
