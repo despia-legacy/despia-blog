@@ -5,8 +5,8 @@ seoDescription: "Set up in-app purchases for a v0 mobile app with Despia and Rev
 datePublished: 2026-12-26T13:05:07.776Z
 cuid: cmy4fm9xr000102mu070ebcfa
 slug: v0-mobile-app-in-app-purchases-revenuecat
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2d994c09-734b-4f44-9973-0399e6e3afb6.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2d994c09-734b-4f44-9973-0399e6e3afb6.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc4bb60-15f5-4884-b26b-7681056e4f16.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc4bb60-15f5-4884-b26b-7681056e4f16.png
 tags: nextjs, subscriptions, v0, revenuecat
 
 ---
