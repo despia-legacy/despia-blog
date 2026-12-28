@@ -10,24 +10,29 @@ tags: webview, mobile-app, web-to-app, base44
 
 ---
 
-If your Base44 project already works on the web, you can use its published URL in Despia and prepare signed builds for the App Store and Google Play.
+Have your Base44 project open and ready to publish? [Despia](https://despia.com/) can turn the published web app into both store builds. Use this checklist if you’re the person submitting the listings and someone else built the project.
 
-## 1. Choose the project and owner
+## What to get from your Base44 builder
 
-Publish the app from Base44. Open the HTTPS URL in a clean session to confirm it’s the right deployment. Identify the Apple team and Google Play developer account that will own the listings. If the app already exists, verify the existing identifiers and signing arrangements.
+1. Ask for the published URL of the customer app. [Open Despia Studio](https://v3.despia.com/) and enter it in **Dynamic App Store Source**.
+2. Get a test login with sample records. Confirm that login works outside the Base44 editor. If an invitation is required, arrange one that still works when the reviewer arrives.
+3. Add the final artwork and name. Choose the iOS bundle ID and Android package name. Check which business owns the developer accounts.
 
-## 2. Generate test builds
+## Prepare both uploads
 
-Create the project in Despia with the published URL, app name and platform identifiers. Configure the native capabilities you use. Test sign-in and an actual user task in each installed build. If you sell digital access, set up [store billing and restoration](https://blog.despia.com/how-to-get-base44-in-app-purchases-approved) before submitting.
+| | iPhone | Android |
+| --- | --- | --- |
+| Create the record | [Register the identifiers](https://setup.despia.com/deployment/apple-ios/automatic) and choose the main ID in App Store Connect | Register the name from Project → Android → Bundle ID and create the Play listing |
+| Build in Despia | [Connect the App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) under Publish → iOS → Build Settings → Add Development Team, then publish for iOS | Open Publish App → Google Android and [download the signed AAB](https://setup.despia.com/deployment/google-android/automatic) |
+| Install | Assign the processed build to an internal TestFlight group and invite an eligible tester | Upload to Internal testing, complete signing, roll out and share the opt-in link |
+| Submit | Attach the build, click Add for Review and [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) | Complete [required testing](https://support.google.com/googleplay/android-developer/answer/14151465), select the tested bundle for [production](https://support.google.com/googleplay/android-developer/answer/9859348) and send changes for review |
 
-## 3. Prepare the store entries
+An APK is useful for a direct Android installation. Use the AAB for Play. Before submitting, add screenshots, privacy disclosures, support information and reviewer access to each listing. Check Data safety in Play Console.
 
-Use [the iOS release instructions](https://setup.despia.com/deployment/apple-ios/manual) to prepare the App Store Connect build. For [Google Play](https://setup.despia.com/deployment/google-android/manual), confirm the Android bundle, track and tester access. Capture screenshots of the actual release. Provide the privacy information and reviewer access that match the product.
+## Give the reviewer a short route into your app
 
-## 4. Check the installed update
+For a customer portal, a review note could say this.
 
-Test a second build over the first when possible. Check that saved work is available and a returning user lands on the correct account. Record the release number and published Base44 version together.
+> Sign in with the supplied test account. Open Requests, choose Sample Request and add a comment. Reopen the request to see the saved comment. The sample account is isolated from customer records.
 
-Before production, check [Google’s closed test requirements](https://blog.despia.com/base44-google-play-closed-testing-12-testers-14-days) and the [iPhone review checklist](https://blog.despia.com/base44-app-store-approval-the-rejection-checklist).
-
-Record the installed version and the account that owns each listing. Use those details to check the next update reaches the same customers. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/).
+Try those steps yourself on each store build. If the record is missing or a permission prompt blocks the task, correct the sample account before submission. [Follow the full Base44 walkthrough](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) for setup and native code.
