@@ -5,7 +5,8 @@ seoDescription: "Estimate the cost of a Lovable mobile app over one, five and te
 datePublished: 2026-08-06T07:28:16.435Z
 cuid: cmsh7242e00000aj6czrw98mv
 slug: lovable-mobile-app-cost-the-real-10-year-math
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/6561088f-6641-46f3-86de-0607a506346a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97d8762e-7a35-43a3-9431-00e451d668e4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97d8762e-7a35-43a3-9431-00e451d668e4.png
 tags: android-app-development, ios, android, webview, webapp, pwa, ios-app-development, capacitor, lovable
 
 ---
