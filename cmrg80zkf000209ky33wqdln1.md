@@ -5,7 +5,8 @@ seoDescription: "Offer guest access in a Base44 mobile app. Keep public content 
 datePublished: 2026-07-11T10:27:55.042Z
 cuid: cmrg80zkf000209ky33wqdln1
 slug: base44-loginless-mobile-app-anonymous-login
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/01318ac2-960b-47e8-99d0-4d1cc77ec9d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5f1cc07b-b089-4d36-818e-ee57358cd9c6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5f1cc07b-b089-4d36-818e-ee57358cd9c6.png
 tags: mobile-app-development, login, auth, push-notifications, in-app-purchase, base44
 
 ---
