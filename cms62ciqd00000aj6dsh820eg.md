@@ -12,13 +12,28 @@ tags: revenuecat, lovable, storekit
 
 If Lovable already sells subscriptions on your website, your mobile customers need a way to use the same account after buying through the App Store or Google Play.
 
+With [Despia](https://despia.com/), keep your existing Lovable site and connect its signed-in customers to RevenueCat in the mobile build. Start by choosing one test customer. A purchase should unlock the same account after sign-out and sign-in, even if the upgrade buttons differ between web and mobile.
+
 ## Keep one account across the website and phone
 
 Decide which backend user owns the subscription. Map that account to the RevenueCat customer before the purchase. A person who already has valid access on the website should see it when they sign in on the phone. Check the source of access before offering a second subscription.
 
+## Which screen will App Review see?
+
+Publish the Lovable changes to the URL your installed app uses. Start with a fresh review account and open the upgrade screen from each location below. A preview link can show a newer paywall than the one in the submitted build.
+
+| Entry point | What to verify in the installed app |
+| --- | --- |
+| First-run upgrade | The reviewer can see the store offer, price, billing period and working terms and privacy links before buying. |
+| Locked feature | Cancel the paywall. The feature stays locked and the user can get back to the previous screen. |
+| Account settings | Sign in as an existing web subscriber. Access should agree with the website before you offer another plan. |
+| Reinstall after a store purchase | Use [Restore Purchases](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) and check the entitlement before unlocking the feature. |
+
+In review notes, give the exact tap sequence from sign-in to the paywall. If a subscriber account hides it, provide a working account without a subscription so the reviewer can reach it.
+
 ## What should I tell Lovable?
 
-> Keep my existing browser checkout for eligible web visitors. In the installed Despia app, route the mobile upgrade action to RevenueCat. Use the signed-in account to load access. Check every upgrade link, including the empty state and Settings. Keep a restore option visible.
+> Read https://setup.despia.com/payments/revenuecat/reference first. Compare the customer ID used for opening the paywall with the one used to refresh access. Keep my existing browser checkout for eligible web visitors. In the installed Despia app, route the mobile upgrade action to RevenueCat. Use the signed-in account to load access. Check every upgrade link, including the empty state and Settings. Keep a restore option visible.
 
 These steps target the published web interface in a [Despia build](https://setup.despia.com/platform-support/lovable). A separate Lovable Expo project has a different integration path. Check the store rules before exposing external checkout links for digital products.
 
