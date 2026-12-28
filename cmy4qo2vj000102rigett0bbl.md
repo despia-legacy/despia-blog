@@ -54,7 +54,22 @@ For this route you’ll need access to the Apple Developer team that will publis
 
 At this point you can open the product from its own icon. The test release is separate from submitting it for public App Store review.
 
-## 5. Ask Codex to add native features
+## 5. Submit your iPhone app to the App Store
+
+In **App Store Connect → Apps**, open your app and choose the iOS entry you created. Under **Build**, select the build you tested in TestFlight. Upload screenshots of the app in use, complete the listing and privacy information, and provide a working review account if sign-in is required.
+
+Choose **Add for Review**. This puts the app into a draft submission. Open that submission and click **Submit for Review** to send it to Apple. [Apple’s submission guide](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) shows both steps.
+
+## 6. Publish your Android app on Google Play
+
+1. Create your app in Play Console. In Despia, build a signed **Android App Bundle (AAB)** with the package name you chose earlier. Keep your signing credentials safe.
+2. Upload the bundle to an internal test release. Have a tester install it from Google Play and sign in. Complete your store listing, app access instructions, Data safety form and other required declarations.
+3. Check [Google’s production access requirements](https://support.google.com/googleplay/android-developer/answer/14151465). If your account requires a closed test, complete it and apply for production access. An internal test alone won’t satisfy that requirement.
+4. When eligible, open **Test and release → Production**. [Prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) using the tested bundle from your library. Choose your countries or regions, add release notes and resolve any blocking errors. Check **Publishing overview** and send any pending changes for review.
+
+[Start your first build in Despia](https://despia.com/). If you’d like to include the features below in your first submission, add and test them before sending the app for review.
+
+## Optional before submission — add Home Screen shortcuts and haptics with Codex
 
 Let’s use a screen your app already has. In this example it’s the customer profile. If people come back to check reservations, saved items or orders, use that page for the shortcut.
 
@@ -166,12 +181,3 @@ form.onsubmit = async event => {
 Have Codex reproduce both responses with your test framework and check that the validation message leaves the attempted name in the input. Also test a server that returns an HTML error page. Parsing will fail, the user gets a retry message and the native command won’t run. Your backend remains responsible for verifying the account and validating the name.
 
 Keep the visible confirmation for everyone. Deploy the updated web project, then try one successful save and one failed save. Only the successful one should request feedback. On React, you can also [check for duplicate requests before testing on a phone](https://blog.despia.com/react-mobile-app-haptics-cursor-codex).
-
-## 6. Submit your app to the App Store and Google Play
-
-Use the build that includes the shortcut for the final test. Start signed out, use the shortcut, sign in and save a new display name. Open the website with the same account and check the name there too.
-
-* **Apple App Store.** In App Store Connect, open the iOS version, select the tested build and complete the screenshots, privacy information and review details. Give the reviewer a working account if the app requires one. [Submit the version for review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
-* **Google Play.** Complete the store listing, app access instructions, Data safety information and other required declarations. Check [the testing requirements for your developer account](https://support.google.com/googleplay/android-developer/answer/14151465) before submitting a production release.
-
-Already have your web app online? [Create your Despia project](https://despia.com/), paste the address your customers use and build for the phone you want to test first.
