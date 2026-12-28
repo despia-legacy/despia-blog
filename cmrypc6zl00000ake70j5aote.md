@@ -12,6 +12,12 @@ tags: ios, ios-app-developer, ios-app-development, eula, lovable, appreview
 
 If Apple flagged a missing Terms of Use link in your Lovable app, open the subscription screen from the same build and account the reviewer used. A working link in the Lovable preview tells you very little about the page that build loads.
 
+A Lovable project can have separate upgrade screens for the website and the [Despia mobile build](https://setup.despia.com/platform-support/lovable). Test both routes from the same free account.
+
+1. Open the upgrade action in the published browser version and copy the Terms destination.
+2. Open the corresponding screen on the iPhone. Check whether the link appears before checkout.
+3. Follow the link signed out. If it returns to the login form, make the intended terms page accessible without a customer session.
+
 ## What Guideline 3.1.2 requires
 
 [Apple’s subscription guidance](https://developer.apple.com/app-store/subscriptions/) covers the purchase screen and store metadata. Before purchase, make the subscription name, duration, price and any applicable unit price clear. Include working privacy policy and Terms of Use links in the app and in the metadata.
