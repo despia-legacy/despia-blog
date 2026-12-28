@@ -5,7 +5,8 @@ seoDescription: "Use your existing React DOM components in a Despia mobile app. 
 datePublished: 2026-07-23T10:34:34.590Z
 cuid: cmrxdjruw00000akq0ss03xd2
 slug: turn-a-react-web-app-into-a-mobile-app
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/8695d9f3-2fc1-4485-8188-34fd1d5141ee.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/46606824-b7ff-444f-89fe-8b12e4b48805.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/46606824-b7ff-444f-89fe-8b12e4b48805.png
 tags: react-js, reactjs, webview, webapp, pwa
 
 ---
@@ -63,3 +64,9 @@ If rendering the React component sends a second tap, move the [haptic request](h
 Open your longest screen in the installed build. Scroll to the last control and try its lower edge. If a fixed navigation bar blocks it, use the [WebView safe area test for Cursor or Codex](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) to compare the rendered bar height with the space your React layout leaves below the content.
 
 Try changing the system appearance while that screen stays open. If a header loses contrast, [check the status bar colors and theme CSS](https://blog.despia.com/react-mobile-app-dark-mode-status-bar). Then put the app in the background and return. If the layout looks right but its data is stale, [connect the foreground callback to your React refresh logic](https://blog.despia.com/react-mobile-app-refresh-foreground).
+
+## What happens when a customer returns to your React app?
+
+A useful test starts on another phone. [Send a push notification with OneSignal](https://blog.despia.com/react-push-notifications-with-onesignal-native), then refresh the affected React view when the app resumes. Check that the new data appears once and that an unfinished form stays intact.
+
+If the screen sells a digital upgrade, [add native purchases to React](https://blog.despia.com/how-to-get-react-in-app-purchases-approved) and test access after reopening the app. For a physical check-in instead, [connect a React button to the NFC reader](https://blog.despia.com/react-web-app-nfc).
