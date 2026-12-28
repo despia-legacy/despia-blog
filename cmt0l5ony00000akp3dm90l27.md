@@ -5,12 +5,17 @@ seoDescription: "Base44 apps can send push notifications. Why that alone does no
 datePublished: 2026-08-19T21:10:35.070Z
 cuid: cmt0l5ony00000akp3dm90l27
 slug: base44-push-notifications-and-apple-guideline-4-2
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/9021c391-6519-4edb-8ced-560a43e182e5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6459014d-ea8c-4630-9b1a-ea7584eeee8b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6459014d-ea8c-4630-9b1a-ea7584eeee8b.png
 tags: ios-apps, ios, webview, ios-app-development, no-code, ai-tools, ai-agents, base44
 
 ---
 
 Base44 apps can send push notifications, and the setup is documented and straightforward. Push alone does not satisfy Apple's guideline 4.2. Apple's own minimum functionality rejection letter names push notifications, Core Location and sharing as features that do not make an app robust enough on their own. Here is what does.
+
+For a [Despia app](https://despia.com/), start with [OneSignal’s native setup in Despia](https://setup.despia.com/native-features/onesignal/introduction) and choose an alert that opens a real customer task. A delivery alert should reach the right order after sign-in. Test a cancelled order too. Adding a permission prompt alone doesn’t resolve a minimum functionality concern.
+
+To try the notification flow before review, [install the Base44 app through TestFlight and Google Play testing](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) with Despia.
 
 ## What did Base44 actually ship?
 
@@ -259,4 +264,4 @@ A reason to choose Despia is an additional requirement such as using OneSignal f
 
 Base44 can scan your app, generate the IPA and the AAB, and add push notifications, and for apps that need nothing else that may be all you require. Despia is what you reach for when in-app purchases, biometrics, persistent storage, offline or background audio are core to the product rather than optional, from the same Base44 codebase you already have.
 
-[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com).
+[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com/).
