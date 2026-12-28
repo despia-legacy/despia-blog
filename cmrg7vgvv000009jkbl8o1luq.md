@@ -5,12 +5,17 @@ seoDescription: "Plan a mobile app without mandatory registration. Connect guest
 datePublished: 2026-07-11T10:23:37.551Z
 cuid: cmrg7vgvv000009jkbl8o1luq
 slug: loginless-mobile-apps-anonymous-login-iap-and-push
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/77fb6482-3017-41da-a01c-ec849bf10dfd.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/79edf0fb-423b-4591-ad36-384c49cd820d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/79edf0fb-423b-4591-ad36-384c49cd820d.png
 tags: mobile-app-development, login, auth, push-notifications, in-app-purchase
 
 ---
 
 Can people use a mobile app, buy a subscription and receive notifications without registering first? Yes, if you give the app a way to distinguish a guest from a returning customer.
+
+In Despia, you can keep a harmless display preference in [Storage Vault](https://setup.despia.com/native-features/storage-vault) and handle a subscription separately in RevenueCat. A local “trial used” flag can help choose what the screen shows. It cannot establish eligibility or prevent abuse on its own.
+
+For a first-run test without a browser session, [install your web app through TestFlight and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
 
 ## Choose the lightest identity you need
 
