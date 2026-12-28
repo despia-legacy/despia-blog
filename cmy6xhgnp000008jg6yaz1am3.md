@@ -15,11 +15,14 @@ Grok Build shows a working preview, but Publish reports a failed check. Can you 
 
 For a hosted mobile app, fix the publication first. The website is what customers will load. A new iOS or Android build can’t complete a failed web deployment.
 
+Once the customer URL opens, [turn your Grok Build project into an App Store and Google Play app](https://blog.despia.com/grok-build-mobile-app-ios-android) with Despia.
+
 ## Start with the failed check
 
 [Grok Build Apps](https://docs.grok.com/build/agents-window/cloud-agent/apps) runs checks during publication. Read the specific failure before asking the agent to rewrite the app. If a server dependency was accidentally placed in a browser component, use this prompt.
 
 ```text
+Read https://setup.despia.com/editor/publishing-an-update before making changes.
 Read the publish finding and name the affected component.
 Keep private configuration on the server. Return only the
 display fields the page needs. Show the files changed and
