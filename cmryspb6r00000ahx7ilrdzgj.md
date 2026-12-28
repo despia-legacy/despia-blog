@@ -12,7 +12,11 @@ tags: android-app-development, ios, android, ios-app-development, revenuecat, ap
 
 If Apple says your Restore Purchases button is missing, try opening the submitted build with an account that has no paid access. Can you reach Restore without starting a new purchase? Then check whether tapping it actually starts a restore or only reads the account’s current status.
 
+[Despia](https://despia.com/) provides different restore paths for [RevenueCat and direct store purchases](https://setup.despia.com/native-features/restore-purchase). Find the code that originally opened checkout. A restore action wired to the other billing integration can leave the account screen unchanged even if the user tapped the right button.
+
 [Apple’s App Review Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/) calls for a way to restore restorable in-app purchases. If you already check subscriptions at startup, a visible Restore Purchases action gives returning customers a way to ask the store to check again.
+
+After checking restore behavior, use the Apple section of the [web app guide to store submission](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) to select the tested build.
 
 ## Why can I see Restore Purchases when App Review can’t?
 
