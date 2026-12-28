@@ -1,20 +1,29 @@
 ---
 title: "RevenueCat Purchase Not Confirming? Check the Entitlement"
 seoTitle: "RevenueCat Purchase Not Confirming? Check the Entitlement"
-seoDescription: "Diagnose a stalled RevenueCat paywall in a Despia app. Check purchase results, customer identity and active entitlements before retrying."
+seoDescription: "Diagnose a stalled RevenueCat paywall in a Despia mobile app. Check purchase results, customer identity and active entitlements before you try again."
 datePublished: 2026-07-09T07:28:12.316Z
 cuid: cmrd6q67y00000ajfghpw3bf6
 slug: revenuecat-purchase-not-confirming-cause-and-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/409006b9-f42a-4794-add9-b31b4ef86206.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/525ce168-92e1-434e-acbf-dd0976ba3bdc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/525ce168-92e1-434e-acbf-dd0976ba3bdc.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, in-app-purchase
 
 ---
 
 Does your RevenueCat paywall keep spinning after a sandbox purchase? Check what the app is waiting for before starting a second transaction. A successful store test and a delayed backend update can happen together.
 
+In a [Despia build](https://despia.com/), separate the store confirmation from the application’s access check. If the customer has already paid, avoid starting another checkout. Compare the product ID in the purchase result with the entitlement attached to it in RevenueCat.
+
+For a store test installation, [use the iPhone and Android build steps in the web app guide](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## Is the paywall waiting for a backend update?
 
 Here is the pattern that breaks, and it is the pattern an AI coding tool writes by default. After the purchase, the app calls a backend function to confirm the subscription, polls it a few times, and only closes the paywall once that backend says `subscribed: true`.
+
+```javascript
+import despia from 'despia-native'
+```
 
 ```javascript
 // the pattern that spins forever in sandbox
