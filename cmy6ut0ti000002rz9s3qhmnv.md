@@ -5,13 +5,15 @@ seoDescription: "Publish your Replit app, connect its HTTPS deployment to Despia
 datePublished: 2026-12-28T05:45:49.118Z
 cuid: cmy6ut0ti000002rz9s3qhmnv
 slug: replit-mobile-app-age-assurance-old-build
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f34c34fe-2275-4e30-8bbc-b125db0f39b9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f34c34fe-2275-4e30-8bbc-b125db0f39b9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/436a4799-8de1-4a51-a831-100cab4042d3.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/436a4799-8de1-4a51-a831-100cab4042d3.png
 tags: javascript, ios, android
 
 ---
 
 If you’ve already built a web app on Replit, you can add Apple and Google age signals to the mobile version using the same project. [Despia](https://despia.com/) supplies the native library. Your Replit deployment supplies the page, the button and the code that displays the result.
+
+To try the age prompt on a phone, [publish your Replit app for iPhone and Android with Despia](https://blog.despia.com/replit-web-app-to-ios-android).
 
 ## From a Replit deployment to an installed mobile app
 
