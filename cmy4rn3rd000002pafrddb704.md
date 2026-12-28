@@ -51,7 +51,7 @@ All three finished with a successful response. Only the heading told us which lo
 
 Ask your cloud agent to review the project before changing its visibility.
 
-> Identify the first page a signed-out visitor should see. Explain which access checks belong to the host and which belong to our application. Point to the server checks that protect customer records. Leave sharing settings unchanged and flag anything you cannot verify from the repository.
+> Read <https://setup.despia.com/editor/publishing-an-update> for the hosted app workflow. Identify the first page a signed-out visitor should see. Explain which access checks belong to the host and which belong to our application. Point to the server checks that protect customer records. Leave sharing settings unchanged and flag anything you cannot verify from the repository.
 
 ## How do I create the mobile builds in Despia?
 
@@ -66,15 +66,19 @@ If a browser works but the installed app stops during sign-in, record the last s
 
 Yes. For a project using NPM, ask the agent to install `despia-native` in the web package. Connect [Despia’s documentation through MCP](https://blog.despia.com/despia-mcp-server-stop-burning-credits-on-bad-code) to look up the feature and its build requirements.
 
-## Build a native interaction that you can test signed out
+## Share an appointment option from the native share sheet
 
-Before connecting real customer data, add a public appointment-length selector in a staging project. This test isolates a tap, an ordinary web state change and a [light haptic request](https://setup.despia.com/native-features/haptic-feedback). It doesn’t require a real customer account or create a booking.
+Suppose a customer wants to send a 30-minute appointment option to a friend before booking. Keep your existing public booking page. Despia opens the [native share sheet](https://setup.despia.com/native-features/share-dialog) with a message and a link to that option. The customer chooses where to send it.
+
+> Use Despia Docs if connected and read <https://setup.despia.com/native-features/share-dialog>. Find my public booking route and its allowed duration IDs. Add Share to the existing picker. Send only the published booking origin, path and selected duration. Never include a preview token, session ID, name or private booking reference. Show how the receiving page handles an invalid duration.
 
 Ask Grok Build to add these elements to a test page. The JSON belongs to your web application. The native command doesn’t supply your booking options.
 
 ```html
 <fieldset id="durations"><legend>Appointment length</legend></fieldset>
 <p id="selection" role="status">Choose a duration</p>
+<button id="share" type="button" disabled>Share this option</button>
+<a id="public-link" hidden>Open booking page</a>
 <script type="application/json" id="choices">
 [
   { "id": "short", "minutes": 15 },
@@ -92,6 +96,9 @@ const choices = JSON.parse(document.querySelector('#choices').textContent)
 const group = document.querySelector('#durations')
 const selection = document.querySelector('#selection')
 const native = /despia/i.test(navigator.userAgent)
+const share = document.querySelector('#share')
+const link = document.querySelector('#public-link')
+const requested = new URLSearchParams(location.search).get('duration')
 for (const choice of choices) {
   const label = document.createElement('label')
   const input = document.createElement('input')
@@ -105,13 +112,33 @@ for (const choice of choices) {
   input.onchange = () => {
     if (!input.checked) return
     selection.textContent = 'Selected ' + choice.minutes + ' minutes'
-    if (native) despia('lighthaptic://')
+    const url = new URL('https://example.com/book')
+    url.searchParams.set('duration', choice.id)
+    link.href = url.href
+    link.hidden = false
+    share.disabled = !native
+    share.onclick = () => {
+      if (!native) return
+      const message = choice.minutes + ' minute appointment'
+      despia('shareapp://message?=' + encodeURIComponent(message) +
+        '&url=' + encodeURIComponent(url.href))
+    }
+  }
+  if (requested === choice.id) {
+    input.checked = true
+    input.dispatchEvent(new Event('change'))
   }
 }
 ```
 
-`choices[1].minutes` is 30. The radio value is `standard`, which stays the same if the visible label is translated. Choose 30, tap 30 again and choose 60. You should see two changes. Using `change` instead of a generic label click avoids sending a second request for the already checked option.
+Replace `https://example.com/book` with the public route that renders this picker. On the web, the customer can copy the displayed link. The native Share button becomes available after selection inside Despia.
 
-Run this on the published test URL in a signed-out phone browser before opening the installed build. If the browser stops at workspace sign-in, changing the SDK code won’t make the radio group reachable. If both screens work and only tactile feedback differs, check the installed runtime and device settings.
+`choices[1].minutes` is 30. Its ID is `standard`, so the link is `https://example.com/book?duration=standard`. Opening it selects the matching radio button. Nothing books an appointment or opens the share sheet automatically. A missing or unknown ID leaves the choice open.
 
-Keep the selected item visibly highlighted for everyone. Publish the web change to the same address and test the interaction on a supported device. If a feature requires a new native integration, follow [Despia’s update guide](https://setup.despia.com/editor/publishing-an-update) before testing it on an older installation.
+## Test both ends of the invitation
+
+Publish the change and install the build. Choose 30 minutes, tap Share and dismiss the sheet. The selected option should remain available. Now send a test link to another phone that has never signed in to Grok Build. If it opens the workspace login, check the destination origin. If the page opens with no selection, compare the received duration with the current list of IDs.
+
+Before accepting a real booking, check availability and price on the server. A shared link can be changed by its recipient. Opening the share sheet gives you no proof that a message was delivered.
+
+[Build the mobile app from your published Grok Build URL](https://despia.com/) and test the link from both iPhone and Android. Use [Despia’s update guide](https://setup.despia.com/editor/publishing-an-update) to check whether an older installation needs a new binary.
