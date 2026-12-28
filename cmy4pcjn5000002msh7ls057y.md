@@ -15,6 +15,8 @@ If you’ve built a web app with Claude Code and the first screen opens on your 
 
 You can keep your Vite frontend and your existing backend when you [turn the project into an iOS and Android app with Despia](https://despia.com/). Both addresses need to work away from your development machine.
 
+Once Claude Code has connected the production API, [use the deployed site to build and publish both mobile apps](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
+
 ## Is the page missing or just the data?
 
 Open the deployed site in a browser, open the Network panel and reload. Filter for Fetch/XHR. Select the request that should populate the screen and check the request URL, status and response type. Avoid sharing cookies or authorization headers.
