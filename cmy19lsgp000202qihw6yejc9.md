@@ -32,6 +32,7 @@ In Despia, enable **NFC** under **App → Addons**. Generate and install new bui
 Paste this prompt into the existing project along with the SDK calls below.
 
 ```plaintext
+Read https://setup.despia.com/connectivity/nfc before making changes.
 Keep my existing interface. Install despia-native from NPM.
 Remove any simulated scan timeout and placeholder tag data.
 Register window.onNFCEvent once in the browser before a scan.
