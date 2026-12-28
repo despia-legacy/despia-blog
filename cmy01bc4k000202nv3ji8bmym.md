@@ -5,8 +5,8 @@ seoDescription: "Get native Bluetooth in a Base44 mobile app with Despia. Connec
 datePublished: 2026-12-23T11:13:38.076Z
 cuid: cmy01bc4k000202nv3ji8bmym
 slug: base44-native-bluetooth-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c5620375-80d1-4ead-99c2-9d26b42d9fdb.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c5620375-80d1-4ead-99c2-9d26b42d9fdb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/da4688cb-420b-4626-980a-4be770c9a254.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/da4688cb-420b-4626-980a-4be770c9a254.png
 tags: javascript, ios, android, bluetooth, base44
 
 ---
@@ -14,6 +14,8 @@ tags: javascript, ios, android, bluetooth, base44
 If you’ve been trying to connect your Base44 app to a Bluetooth device, you may have already got it working in a desktop browser. Open the same page on an iPhone and the option to connect can disappear altogether. How do you get native Bluetooth into the mobile app without rebuilding your Base44 project?
 
 [Despia for Base44](https://setup.despia.com/platform-support/base44) lets you keep the project you have and add Bluetooth Low Energy (BLE) to the iOS and Android builds. You call `navigator.bluetooth` directly from Base44.
+
+For the first connection test, [take your Base44 app from a published URL to iOS and Android builds](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) with Despia.
 
 ## How does Base44 get access to the phone’s Bluetooth?
 
