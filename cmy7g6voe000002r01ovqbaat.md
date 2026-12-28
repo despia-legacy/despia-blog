@@ -5,8 +5,8 @@ seoDescription: "Publish a Cursor web app on the App Store and Google Play with 
 datePublished: 2026-12-28T15:44:27.599Z
 cuid: cmy7g6voe000002r01ovqbaat
 slug: cursor-web-app-first-ios-android-build
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a4e591ca-2f02-48cd-8fea-03fa9bd60c2d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a4e591ca-2f02-48cd-8fea-03fa9bd60c2d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c555773b-20ed-47d8-a09a-4f9242552280.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c555773b-20ed-47d8-a09a-4f9242552280.png
 tags: javascript, react, mobile-development
 
 ---
