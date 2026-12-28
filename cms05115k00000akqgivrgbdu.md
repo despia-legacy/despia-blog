@@ -5,7 +5,8 @@ seoDescription: "Compare Despia and Median for a Base44 mobile app. Test account
 datePublished: 2026-07-25T08:59:21.772Z
 cuid: cms05115k00000akqgivrgbdu
 slug: base44-to-app-despia-vs-median-co
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/8740f420-f702-41a9-9dd6-bcaaed7bb769.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5bb482c2-87d3-4091-a1ba-f0fafa300939.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5bb482c2-87d3-4091-a1ba-f0fafa300939.png
 tags: ios, android, webview, webapp, pwa, ios-app-development, base44
 
 ---
@@ -31,6 +32,12 @@ Despia lists $249 for one platform or $498 for both. Median has several tiers wi
 
 If your existing Base44 export already meets the brief, [check the built-in route first](https://blog.despia.com/base44-mobile-app-where-the-wrapper-stops).
 
-Price a one-store Base44 launch first. Then add the second platform and any billing integration you require there. Use equivalent release support for both quotes. Check [how to release updates](https://setup.despia.com/best-practices/updates/overview) when estimating build usage.
+Price a one-store Base44 launch first. Then add the second platform and any billing integration you require there. Use equivalent release support for both quotes.
 
-Prices checked December 24, 2026. Confirm the [Despia license and included build minutes](https://despia.com/) before budgeting. Figures are in US dollars and exclude taxes.
+## How much does the second platform add?
+
+Using the published Despia pack prices above, moving from one platform to both adds $249 to the license line. Budget separately for a second store account and another round of testing. Ask Median for the same platform coverage and list the plugins included in its quote.
+
+Before you choose, try the same Base44 account on both devices. Confirm that a purchase grants the access you expect after sign-in and that signing out clears the previous customer’s data. [Review the Despia plans](https://despia.com/) against those requirements.
+
+*US dollar pricing checked December 26, 2026. Taxes excluded.*
