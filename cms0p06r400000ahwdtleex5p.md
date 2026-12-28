@@ -12,6 +12,10 @@ tags: android-app-development, ios, android, webapp, pwa, ios-app-development, a
 
 Before you resubmit a Lovable app, run the rejection message against the installed version. A working editor preview can hide a missing route, permission or purchase.
 
+If you published the Lovable web project through Despia, open the submitted version through TestFlight before editing the site. Save the current deployment identifier and try the reviewer’s first three taps. That separates a broken website route from a capability missing in the installed app.
+
+For the build and upload steps, see [how to publish your Lovable web app with Despia](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
+
 ## Follow the reviewer’s path
 
 | Check | Repeat on the phone |
