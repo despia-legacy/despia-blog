@@ -11,36 +11,41 @@ tags: mobile-development, nextjs, vercel, v0
 
 ---
 
-If you’ve built your web app with v0, you’re probably wondering how to get it on the App Store and Google Play. Do you have to rebuild all those screens in React Native? And what happens to the Next.js backend you already have running on Vercel?
+If you’ve built your app in v0, you can publish it on the App Store and Google Play without rebuilding the interface in React Native. [Despia](https://despia.com/) builds the iOS and Android apps. Vercel keeps serving your Next.js pages, API routes and sign-in flow.
 
-Your screens stay in v0 and your backend stays on Vercel. [Despia](https://despia.com/) uses the web app you’ve already published to create your iPhone and Android apps. You can keep making changes in v0 and use the Despia SDK to add native features directly to your existing buttons and screens.
+## 1. Publish from v0 and connect the customer URL
 
-We’ll go from your Vercel URL to an installed app that reads steps from Apple Health and Android Health Connect and remembers your favorite dashboard view.
+[Publish your v0 project to Vercel](https://v0.app/docs/deployments). Copy the production HTTPS address. [Open Despia Studio](https://v3.despia.com/), create a project and paste it into **Dynamic App Store Source**.
 
-## 1. Which URL do I copy from v0?
+Suppose your landing page is `https://example.com` and your dashboard is `https://example.com/app`. Use the second address. Open it on your phone while signed out. After you sign in you should land on the dashboard, even if the browser had never visited your site.
 
-Open your project in v0 and [publish it to Vercel](https://v0.app/docs/deployments). If you’ve already published it, open the production domain in a private tab on your phone.
+If your dashboard reads orders from `/api/orders`, leave that endpoint on Vercel. You don’t need to copy the database into the phone. Give your app a display name and icon in Despia. Pick your iOS bundle ID and Android package name.
 
-Here’s a detail that can save you a lot of work. Let’s say you have these two pages.
+Planning to import step counts? Read the optional Health section below before building so you can include the required native configuration. Otherwise you can build now without installing an SDK in v0.
 
-- `https://example.com/` is where you explain the product and show your pricing.
-- `https://example.com/app` is where customers sign in and use the product.
+## 2. Get the iPhone app into TestFlight
 
-You probably want the second one. Open it while signed out. Sign in, refresh the page and open it again. If you land in the right place both times, you have a good starting URL for your mobile app.
+1. With your Apple Developer team, [register the identifiers your Despia build uses](https://setup.despia.com/deployment/apple-ios/automatic). Create the iOS app in App Store Connect and select the matching main bundle ID.
+2. Create an App Store Connect team API key with the **App Manager** role. In Despia open **Publish → iOS → Build Settings → Add Development Team**. [Upload the private .p8 file and enter the Key ID and Issuer ID](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Keep those credentials out of v0.
+3. Select **Publish App** for iOS. After processing, open **App Store Connect → TestFlight**. Assign the build to an internal group and invite an eligible tester.
+4. Install from TestFlight. Sign in and open a record you created on the web. Check that the installed app can load a second record without returning to the marketing page.
 
-Use a stable production domain you control. A link that asks someone to join your Vercel team won’t work for your customers.
+## 3. Build the Android app for Google Play
 
-## 2. Connect your v0 project to Despia
+In Despia, copy **Project → Android → Bundle ID**. Use this package name for registration in Play Console and create your listing. In **Publish App → Google Android**, [build a signed Android App Bundle](https://setup.despia.com/deployment/google-android/automatic) and download the AAB. An APK is useful if you just want to install directly on your own phone.
 
-[Create your app in Despia](https://despia.com/). Paste that HTTPS address into **Dynamic App Store Source**. Set the name people will see under your app icon, upload your artwork and choose your iOS bundle ID and Android package name.
+In Play Console go to **Testing → Internal testing → Create new release**. Upload the AAB, complete the signing prompts, add release notes and roll it out to your testers. Add their accounts and send the opt-in link. Have a tester install from Play and open the same dashboard.
 
-If you’re updating an app that’s already in the stores, check the identifiers and signing credentials for the existing listings first. You want customers to receive an update to the app they have installed.
+## 4. Submit your v0 app to both stores
 
-**What happens to my Next.js backend?** It stays on Vercel. For example, if your dashboard loads a customer’s orders through `/api/orders`, the installed app can still request that endpoint on your domain. Your database credentials stay on the server. You don’t need to export your dashboard as static HTML.
+Take screenshots from the installed builds. Complete each listing, privacy disclosures and access instructions. Give reviewers a working account with sample records if the dashboard requires sign-in.
 
-You’ll still want to sign in on a clean install. A session you created on your laptop won’t automatically sign you in on your phone.
+* **[App Store](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/)**. Attach the TestFlight build to the iOS app entry. Choose **Add for Review**, open the draft submission and choose **Submit for Review**. [See the v0 iPhone walkthrough](https://blog.despia.com/publish-v0-app-apple-app-store).
+* **[Google Play](https://support.google.com/googleplay/android-developer/answer/9859348)**. Check [closed testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465) for your account. Once you have production access, prepare a production release with the tested bundle, choose countries and regions, resolve blocking issues and send pending changes for review from **Publishing overview**. [Follow the Android walkthrough](https://blog.despia.com/publish-v0-android-app-google-play).
 
-## 3. Connect Apple Health and Android Health Connect with one Despia API
+[Build your v0 app in Despia](https://despia.com/). Here’s what you can add if your product already has an activity dashboard.
+
+## Optional — connect Apple Health and Android Health Connect with one Despia API
 
 Imagine someone opens the dashboard you built in v0, taps **Import my steps** and sees their busiest day of the week. On an iPhone the numbers come from Apple Health. On Android they come from Health Connect. **One button calls the same Despia API on both platforms.**
 
@@ -197,27 +202,7 @@ Add the switch just before the opening `<ul>`. The new view takes effect immedia
 
 Publish the dashboard to Vercel. On the website the component renders nothing. Now install the builds and try both features.
 
-## 4. Get the app on your iPhone
-
-In Despia, go to **Publish → iOS → Build Settings → Add Development Team**. You’ll need access to the Apple developer team that owns the app.
-
-Follow the [Despia iOS setup](https://setup.despia.com/deployment/apple-ios/automatic) to create an App Store Connect API key with the **App Manager** role. Upload the `.p8` file in Despia and enter the Key ID and Issuer ID. Keep that private file out of your v0 chat and Git repository.
-
-Choose **Publish App** for iOS. Once Apple processes the build, make it available to your internal testers in TestFlight. Open the invitation on your iPhone and install it.
-
-On a test iPhone with Apple Health step records, tap **Import my steps** and allow read access. Compare a completed day with the same date in Apple Health. Switch to the compact list, fully close the app and reopen it. The list preference should return when available. Import again to refresh the readings.
-
-Try a device with no accessible records. An empty HealthKit result alone cannot tell you whether the user declined access. Keep the rest of the dashboard available.
-
-## 5. Get the same project on Android
-
-Select Android in Despia. Follow the [Google Play setup](https://setup.despia.com/deployment/google-android/automatic) to configure the package name and signing for your app. Generate a signed Android App Bundle, also called an AAB.
-
-In Play Console, create an internal test release for that app, add the bundle and choose your testers. Share the opt-in link and install from Google Play with an eligible account.
-
-On an Android phone with Health Connect available and a source recording steps, tap **Import my steps**. Check the requested permission and compare a completed day with the Android source. If there’s no data, check the source and your app’s read access in Health Connect. Signing in with the same Vercel account won’t copy your iPhone’s step history to Android.
-
-## 6. What else can I ask v0 to add?
+## What else can I ask v0 to add?
 
 Once you’ve made your first native call, you can work on the features your customers have been asking for.
 
@@ -225,16 +210,7 @@ Once you’ve made your first native call, you can work on the features your cus
 - **“Can I upgrade from my phone?”** [Connect RevenueCat to v0](https://blog.despia.com/v0-mobile-app-in-app-purchases-revenuecat) and open a native paywall from your existing Upgrade button.
 - **“Can I send this to a friend?”** [Open the native share sheet](https://blog.despia.com/v0-native-share-sheet-nextjs) from a public product or listing page.
 
+- **“Can I unlock this on my iPhone?”** [Use Face ID with Storage Vault](https://blog.despia.com/v0-iphone-face-id-storage-vault) and test what happens if the customer cancels.
+- **“Can I keep a copy of the image?”** [Save it to the camera roll](https://blog.despia.com/v0-save-image-camera-roll) and open Photos to check the actual file.
+- **“Can I scan a tag to open this item?”** [Connect the v0 screen to NFC](https://blog.despia.com/v0-nfc-mobile-app) and try an unknown tag as well.
 For integrations such as OneSignal and RevenueCat, configure the provider in Despia and create a new build that includes its native SDK. A prompt in v0 can add the button and the JavaScript. The installed app also needs the native integration.
-
-## 7. Submit your app and keep building in v0
-
-For iOS, select the tested build on the app version in App Store Connect. Prepare screenshots of your actual app, the privacy details and any login instructions reviewers need. [Here’s the v0 App Store submission guide](https://blog.despia.com/publish-v0-app-apple-app-store).
-
-For Android, complete your store listing and declarations, check the [testing requirements for your developer account](https://support.google.com/googleplay/android-developer/answer/14151465) and submit the appropriate release for review. [Follow the v0 Google Play walkthrough](https://blog.despia.com/publish-v0-android-app-google-play).
-
-What happens when you want to change something next week? Try editing the wording on your profile page in v0. Publish the update to your production domain. When the installed app loads the fresh page, you’ll see the new wording there too.
-
-A new native permission, entitlement or SDK needs a compatible binary. Check [which changes can ship over the air](https://setup.despia.com/best-practices/updates/overview) before planning your next release.
-
-If your project is already live on Vercel, you can start right now. [Take your published v0 URL into Despia](https://despia.com/) and get the product you’ve already built onto your phone.
