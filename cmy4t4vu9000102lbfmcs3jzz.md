@@ -15,6 +15,8 @@ How do you let someone long-press your app icon and jump straight to a useful sc
 
 The shortcut lives in the installed app. The JavaScript decides what happens when someone chooses it. That distinction explains why deploying a new button to your website won’t add an item to the phone’s home screen menu.
 
+Set up the shortcut before you [build your Codex app for TestFlight and Google Play](https://blog.despia.com/codex-web-app-ios-android) with Despia.
+
 ## Give the shortcut a destination
 
 Start with a route that already works when opened directly. The example below uses `/search` on a site served from the domain root. Replace it with your own route.
@@ -29,7 +31,7 @@ Put this in the browser entry point that loads across the app. A function declar
 
 Try this prompt in Codex before accepting a change.
 
-> Find the earliest shared browser entry point. Expose openSearch on window there. Reuse our existing search destination and its authorization checks. Show me what happens on a direct request to that route before changing any routing configuration.
+> Read https://setup.despia.com/native-features/quick-actions first. Compare the handler registration point to the documented launch sequence. Explain where a pending destination waits for a session. Find the earliest shared browser entry point. Expose openSearch on window there. Reuse our existing search destination and its authorization checks. Show me what happens on a direct request to that route before changing any routing configuration.
 
 If direct requests fail, check [why a mobile route returns 404](https://blog.despia.com/nextjs-mobile-app-static-export-404) before connecting the shortcut.
 
