@@ -12,6 +12,8 @@ tags: ios, ios-app-developer, ios-app-development, appstore, appreview
 
 A purpose string is the sentence iOS displays when your app requests a protected resource. A placeholder can survive every web deployment until you rebuild the native app.
 
+On a Despia project, ask the person who owns the build to read the configured purpose string aloud while you walk through the feature. “Scan the barcode on your library card to add it to your account” explains a camera request. “We need camera access” leaves the customer guessing.
+
 ## What should the message say?
 
 Name the resource and the action a user just chose. Match the description to the actual handling of the data. For example, the following requests need different explanations.
