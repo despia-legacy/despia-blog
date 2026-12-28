@@ -10,66 +10,33 @@ tags: ios, ios-app-development, iosdevx, base44
 
 ---
 
-There is a specific kind of submission failure that feels much worse than it is. You upload the binary, and instead of the processing email you get a validation error naming a URL scheme, in a format Apple refuses, containing a string you have no memory of writing. It reads like a rejection. It is not one. Your app was never delivered, so nobody reviewed it, and the fix is a single field.
+If App Store Connect rejects your Base44 mobile app with an invalid URL scheme, you can usually keep the website address and display name. When you package that site with [Despia](https://despia.com/), you can choose the short name iOS uses to open the app from a link.
 
-## ITMS-90158 is a pipeline error, not a guideline
+After fixing the scheme, use the iOS steps in the [Base44 publishing walkthrough](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) to test the signed app before submission.
 
-```plaintext
-ERROR ITMS-90158: The following URL schemes found in your app are not in the correct format: [4fit]
-```
+## Which Base44 setting should I change?
 
-This comes out of Apple's delivery validation, which runs long before a human is involved. The rule it applies is old and simple, from RFC 1738: a scheme starts with a letter, and everything after it is letters, digits, periods, hyphens, or plus signs. Anything else is refused at the door.
+Start with the value quoted in Apple’s upload message. Three addresses can appear in the same sign-in journey. Only one goes in the URL Scheme field.
 
-ITMS-90155 is the adjacent error for a scheme that is formatted correctly but already claimed, which is what catches `fb` and a few other short prefixes no matter who is uploading.
+| Example | Where it belongs |
+| --- | --- |
+| https://example.com | The published Base44 website your app opens |
+| fitclub | The native scheme you enter in Despia |
+| fitclub://oauth/auth | An example return link that opens the installed app |
 
-The upside of both is that there is nothing to appeal and no review cycle burned. You change the value, upload again, and it processes. Google Play does not run this validation, which is why the Android build of the same app goes out fine and only iOS objects.
+An app named **4 Fit Club** can keep that name even if a generated scheme starts with a digit. Before editing the scheme, confirm the invalid value is actually yours. A provider SDK can register a separate scheme, and changing the main one won’t repair a different entry.
 
-## The value is derived from your app name
+## Build from the existing Base44 site
 
-Nobody sits down and chooses `4fit://`. The packaging step generates the scheme from the app name on the first build, and the name was chosen by whoever was thinking about the product rather than about a URL format specification. A fitness app called 4 Fit Club derives a value starting with a digit. A shop called Café Mode derives one with an accent in it. An internal tool called My\_App derives one with an underscore. All three are legal app names and none of them are legal schemes.
+1. Open the published site on a phone outside your Base44 editor session. Sign in with a test account and open a private page. Save that page name for the final check.
+2. In Despia, use the published URL for your app source. If you’re replacing a released build, confirm you have the correct store record, bundle identifier and signing access before proceeding.
+3. Open **App → Settings → Dynamic App Source**. In **URL Scheme**, enter a stable value such as `fitclub`. Use a distinct value for your own product. Omit the colon, slashes and path. [See the exact scheme settings](https://setup.despia.com/native-features/url-scheme).
+4. Check your sign-in return path. If you use a provider-managed HTTPS callback, keep that address where required. Only replace references that actually use the old scheme. Build and install a new iOS app.
 
-| App name | Derived value fails because | Set instead |
-| --- | --- | --- |
-| 4 Fit Club | Starts with a digit | `fitclub` |
-| My\_App | Underscores are outside the allowed set | `myapp` |
-| Café Mode | Accented characters are rejected | `cafemode` |
-| FB Tools | Claimed prefix, caught by ITMS-90155 | `fbtools` |
+## What should I test with a Base44 account?
 
-The obvious move is to rename the app until the derivation produces something valid. That is the wrong trade. App Store Connect accepts digits, spaces, and accents in a display name without complaint, and your product name should not be decided by a validator. Change the scheme, keep the name.
+Sign out and start a fresh login from the installed app. After the system browser closes, open the private page you recorded. Check for the correct test account and record, then close and reopen the app. A successful return to the app proves the link opened. It doesn’t prove your Base44 session was restored.
 
-## Whether you can fix this depends on what the packaging step exposes
+If the provider accepts the login but the browser stays open, check the final redirect against the scheme in the installed build. If the app opens signed out, inspect how your backend completes the session. Never share a full callback URL containing credentials.
 
-Search the error code and every answer describes the same procedure: open the iOS project, edit the CFBundleURLTypes entry in Info.plist, rebuild. That is the right answer for someone with an Xcode checkout on their machine. It is not an answer available to you. Your app is a web app in Base44, the native project is generated on your behalf, and a hand edit to a generated file is overwritten the next time it regenerates.
-
-Which reduces the question to one thing. Does the tool that builds your binary give you the scheme as a setting, or does it derive it silently from the name and leave you with nothing to change but the name? If the value is a black box, an invalid derivation is not something you can route around from inside your app. If it is a field, this is a thirty second edit and a rebuild.
-
-## Setting the scheme
-
-In Despia the scheme is a field. Open the Despia Editor, go to App, Settings, Dynamic App Source, and edit URL Scheme. Enter the value on its own, with no `://` and no path, so `fitclub` registers `fitclub://`. Then trigger a new build, because the scheme is compiled into the binary and the field on its own changes nothing. The build already in App Store Connect and the copy installed on your phone both still answer to the old value until you replace them.
-
-While you are choosing, pick something distinctive. Generic values like `app`, `mobile`, and `auth` clear validation and then compete with every other app that made the same choice. On a device where two apps claim the same scheme, iOS routes to whichever was installed first and Android shows a disambiguation dialog, and neither is something your code can detect or correct.
-
-## What breaks if you change the scheme after launch
-
-The scheme is the return path from a native authentication session. Social login opens the provider in ASWebAuthenticationSession on iOS and Chrome Custom Tabs on Android, both deliberately isolated from your app, and a link using your scheme is the only thing that closes the session and hands the tokens back.
-
-Change the scheme and forget the OAuth configuration, and login fails without producing an error anywhere. The provider screen loads, the user authenticates, and the session sits open with no route home.
-
-Two places hold the old value: the redirect URIs registered with each provider, and whatever fires the return link from your callback page. The first has to be updated in each dashboard. The second only bites you if the scheme is hardcoded there, which is avoidable. Carry it through the OAuth `state` parameter instead, since providers return `state` unchanged.
-
-```javascript
-// generating the OAuth URL
-const state = `${crypto.randomUUID()}|fitclub`  // csrf token, scheme
-
-// on /native-callback, inside the authentication session
-const scheme = state.includes('|') ? state.split('|')[1] : 'fitclub'
-window.location.href = `${scheme}://oauth/auth?access_token=${encodeURIComponent(token)}`
-```
-
-For a live app, register the new redirect URI alongside the old one before you ship the build. One binary registers one scheme, so users who have not updated keep answering to the old value and both have to work until adoption catches up. None of this applies before your first submission, which is the reason to check the value now rather than after you have an install base.
-
-## Get your Base44 app on the stores
-
-Your Base44 app stays the source of truth. Despia ships it as a real iOS and Android binary with native device access, updates the web layer over the air with no resubmission, and keeps the settings that decide whether a build clears validation as fields you can edit rather than files you cannot reach.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+[Upload the corrected iOS build](https://setup.despia.com/deployment/apple-ios/automatic) and verify its build number in App Store Connect. If Apple names another invalid entry, send the build number and the redacted scheme name to the team that generated the binary.
