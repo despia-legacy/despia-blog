@@ -5,7 +5,8 @@ seoDescription: "Convert a website into a mobile app with Despia. Check Apple Gu
 datePublished: 2026-06-28T10:20:28.826Z
 cuid: cmqxn1clb00000ajf5m0w3dc6
 slug: convert-a-website-to-a-mobile-app-without-rejection
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/2080f36e-8a9c-4d15-9b07-376d90f9ada6.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/059c359b-cc49-4c1b-907f-0ed44070dde1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/059c359b-cc49-4c1b-907f-0ed44070dde1.png
 tags: webview, appstore, web-native
 
 ---
@@ -46,5 +47,7 @@ Upload screenshots of the real flow and complete the listing, privacy and permis
 **App Store**. Select the tested build, choose **Add for Review** and [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). If Apple asks for changes, read the specific feedback and reproduce the issue before resubmitting.
 
 **Google Play**. Complete Data safety, app access and [required testing](https://support.google.com/googleplay/android-developer/answer/14151465). When eligible, use the tested bundle in a [production release](https://support.google.com/googleplay/android-developer/answer/9859348) and send outstanding changes for review. Apple and Google evaluate submissions independently.
+
+For example, if customers submit receipts, [add a native scanner with OCR](https://blog.despia.com/webapp-ocr-mobile-app). Give the reviewer a sample receipt and show where to check the extracted total.
 
 [Build your website’s mobile app in Despia](https://despia.com/).
