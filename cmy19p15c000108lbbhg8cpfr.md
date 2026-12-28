@@ -5,8 +5,8 @@ seoDescription: "Add NFC to a Replit mobile app with Despia. Read and write tags
 datePublished: 2026-12-24T07:56:00.140Z
 cuid: cmy19p15c000108lbbhg8cpfr
 slug: replit-nfc-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8b9a4300-dd8b-465d-99dd-f1ea86f88d60.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8b9a4300-dd8b-465d-99dd-f1ea86f88d60.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5668693-8fdb-46b4-a0f8-9c0c9862e198.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5668693-8fdb-46b4-a0f8-9c0c9862e198.png
 tags: javascript, ios, android, nfc, replit
 
 ---
