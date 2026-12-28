@@ -5,12 +5,15 @@ seoDescription: "TestFlight says No Builds Available on your iPhone? Check the i
 datePublished: 2026-07-08T14:46:26.783Z
 cuid: cmrc6xwic00010bkl8mumbsk6
 slug: testflight-build-not-showing-on-your-phone-here-s-why
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/1be30a86-0bb2-43f7-ba03-693dfabf888b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4bc365c1-45af-45ce-b506-aa4610b7a868.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4bc365c1-45af-45ce-b506-aa4610b7a868.png
 tags: ios, ios-app-development, ios-development, appstore, appreview, testflight
 
 ---
 
 If TestFlight says “No Builds Available” on your iPhone, ask the developer for the build number and the group that received it. A build can appear in App Store Connect while your group still has no version to install.
+
+If you’re the developer using Despia, check the uploaded build number and send the tester the exact version to look for. If you’re the tester, include the invitation type and your iOS version in your reply. Keep invitation links private.
 
 ## What can I check on my phone?
 
