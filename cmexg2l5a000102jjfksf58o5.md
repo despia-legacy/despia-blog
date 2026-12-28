@@ -5,8 +5,8 @@ seoDescription: "Compare a WeWeb PWA with an iOS or Android app built using Desp
 datePublished: 2025-08-29T23:09:01.198Z
 cuid: cmexg2l5a000102jjfksf58o5
 slug: weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1756508858406/4ca72e78-3373-47a9-a5bb-5e365222e01d.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1756508889190/8030ace7-1626-43ce-9e6c-e03cc0a83d5b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/451273bb-1140-4b72-baea-d25ef1382ade.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/451273bb-1140-4b72-baea-d25ef1382ade.png
 tags: native, no-code, weweb, despia
 
 ---
