@@ -5,8 +5,8 @@ seoDescription: "Connect a Lovable web app to native in-app purchases with Despi
 datePublished: 2026-07-29T12:30:55.985Z
 cuid: cms62ciqd00000aj6dsh820eg
 slug: how-to-get-lovable-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dd115cbd-aafd-4709-8da5-7751677ecc82.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dd115cbd-aafd-4709-8da5-7751677ecc82.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6a9dbe0b-9c4d-4c14-84e6-ec897af9f907.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6a9dbe0b-9c4d-4c14-84e6-ec897af9f907.png
 tags: revenuecat, lovable, storekit
 
 ---
