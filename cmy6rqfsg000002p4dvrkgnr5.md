@@ -5,8 +5,8 @@ seoDescription: "Build a cached visitor guide, test an offline iPhone relaunch a
 datePublished: 2026-12-28T04:19:49.713Z
 cuid: cmy6rqfsg000002p4dvrkgnr5
 slug: pwabuilder-ios-offline-screen-app-review
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bf307ba5-c448-4fc3-92a7-dcbe1146723e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bf307ba5-c448-4fc3-92a7-dcbe1146723e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58480e74-5088-4bfc-aa9f-c05b0ae4944b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58480e74-5088-4bfc-aa9f-c05b0ae4944b.png
 tags: javascript, ios, pwa
 
 ---
