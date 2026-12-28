@@ -5,7 +5,8 @@ seoDescription: "Add Google sign-in to a WebView mobile app with Despia. Configu
 datePublished: 2026-07-11T15:12:03.908Z
 cuid: cmrgi6ek200000aizgq8oak32
 slug: web-app-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/17f2f5f5-ae42-45d6-9d77-af610e3cc4e9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f9e84e1d-5f89-431b-8dac-8632704d8f24.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f9e84e1d-5f89-431b-8dac-8632704d8f24.png
 tags: html, webview, webapp, google-login
 
 ---
@@ -14,7 +15,7 @@ A Google login that works on your website can fail in an embedded browser. Despi
 
 Check what happens when the user cancels Google sign-in on the phone. Your button should become usable again without refreshing the website. If it stays disabled, inspect the return handling before changing your provider configuration.
 
-Use the same identifiers in your sign-in setup and the [Despia walkthrough for publishing iOS and Android apps](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+Use the same identifiers in your sign-in setup and the [Despia walkthrough for publishing iOS and Android apps](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
 ## Map the two redirects before you write code
 
