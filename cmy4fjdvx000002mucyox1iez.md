@@ -5,8 +5,8 @@ seoDescription: "Open a native share sheet from a v0 mobile app using Despia and
 datePublished: 2026-12-26T13:02:52.922Z
 cuid: cmy4fjdvx000002mucyox1iez
 slug: v0-native-share-sheet-nextjs
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4c44b68d-b0f8-4bb0-933f-bbc5b238d79c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4c44b68d-b0f8-4bb0-933f-bbc5b238d79c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b8416b92-3870-445f-91db-51b7a83351c9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b8416b92-3870-445f-91db-51b7a83351c9.png
 tags: javascript, react, nextjs, v0
 
 ---
