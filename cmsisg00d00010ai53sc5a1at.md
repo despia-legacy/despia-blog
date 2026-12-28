@@ -5,7 +5,8 @@ seoDescription: "Does your paywall work on iPhone but disappear on iPad? Check h
 datePublished: 2026-08-07T10:14:42.460Z
 cuid: cmsisg00d00010ai53sc5a1at
 slug: app-works-on-iphone-but-not-ipad-here-is-the-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/7126b4f5-1646-4206-806b-88c5ac4d3257.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97c1cf88-bf38-4711-80b1-c8335651f2b4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97c1cf88-bf38-4711-80b1-c8335651f2b4.png
 tags: ios, ios-app-development, ios-development, iosdevx
 
 ---
