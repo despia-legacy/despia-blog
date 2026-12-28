@@ -5,8 +5,8 @@ seoDescription: "Despia and Rork turn a Lovable app into a mobile app. One forks
 datePublished: 2026-06-26T09:41:54.233Z
 cuid: cmquqs1bf00000agcaxz68k6s
 slug: lovable-to-mobile-app-despia-vs-rork
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5084273f-c031-492f-a53f-6a730f06f596.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5084273f-c031-492f-a53f-6a730f06f596.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/385e3963-6820-4e73-8eda-32a6364cb48d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/385e3963-6820-4e73-8eda-32a6364cb48d.png
 tags: lovable, rork
 
 ---
