@@ -12,6 +12,8 @@ tags: android-app-development, ios, mobile-app-development, android, ios-app-dev
 
 Before paying for a different mobile build, list the phone actions your Base44 product actually needs. You can test most of the decision with one existing screen.
 
+For a quick comparison, publish one Base44 test page and open it in a Despia build. Pick an action that matters after installation, such as [scanning an NFC tag](https://setup.despia.com/connectivity/nfc). Test the same physical tag on both phones and record what happens after a cancelled scan. This gives you a concrete requirement to compare with your current build.
+
 ## Start with the built-in option
 
 Read [Base44’s current store preparation guide](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) and check the options in your account. Generate a test build if available. If it handles every required task, there’s no reason to change the release process just to add another dependency.
