@@ -5,8 +5,8 @@ seoDescription: "Add document scanning to a web app. Read multiple pages and pho
 datePublished: 2026-12-27T18:20:00.000Z
 cuid: cmy66c9su000108i969jqhhmo
 slug: webapp-ocr-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a7bc39f-b4a1-4299-9b26-82a678593165.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5a7bc39f-b4a1-4299-9b26-82a678593165.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8e8c4e26-c60d-4522-a12a-16ca8853128b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8e8c4e26-c60d-4522-a12a-16ca8853128b.png
 tags: javascript, ios, android, webview, ocr
 
 ---
