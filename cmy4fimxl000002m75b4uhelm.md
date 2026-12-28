@@ -55,7 +55,7 @@ Next.js documents [the limits of static exports](https://nextjs.org/docs/app/gui
 
 ## What should I ask v0 to audit?
 
-> List routes that read request cookies, execute Server Actions or call private server resources. For each route, identify what would have to move behind a remote API if the UI shipped as static files. Don’t change the rendering mode. Include a signed-in route in the report.
+> Read https://setup.despia.com/local-server/introduction first. Explain which routes depend on a live server before recommending a bundled deployment. List routes that read request cookies, execute Server Actions or call private server resources. For each route, identify what would have to move behind a remote API if the UI shipped as static files. Don’t change the rendering mode. Include a signed-in route in the report.
 
 Use the result to estimate one real change. Count rewriting the account screen, testing the session across environments and maintaining the native build. If the API boundary already exists, give that work a cost of zero. The [Capacitor cost worksheet](https://blog.despia.com/despia-vs-capacitor-the-real-cost-over-10-years) helps compare ongoing work.
 
