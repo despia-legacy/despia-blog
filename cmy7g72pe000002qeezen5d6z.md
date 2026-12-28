@@ -5,8 +5,8 @@ seoDescription: "Publish your Svelte or SvelteKit web app on iOS and Android wit
 datePublished: 2026-12-28T15:44:36.686Z
 cuid: cmy7g72pe000002qeezen5d6z
 slug: sveltekit-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a655154-26a9-4c07-85d4-9d038a58985c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a655154-26a9-4c07-85d4-9d038a58985c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2004c7b-27f2-44fa-8e8f-b9595dc6abb1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2004c7b-27f2-44fa-8e8f-b9595dc6abb1.png
 tags: javascript, mobile-development, svelte, sveltekit
 
 ---
