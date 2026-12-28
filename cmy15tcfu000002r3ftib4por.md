@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a Lovable mobile app with Despia. Use these
 datePublished: 2026-12-24T06:07:22.931Z
 cuid: cmy15tcfu000002r3ftib4por
 slug: lovable-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5c490084-77f5-41f7-93ef-584bb372ebe5.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5c490084-77f5-41f7-93ef-584bb372ebe5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8eb9e160-3d0e-42d1-a8db-151c29dcc20b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8eb9e160-3d0e-42d1-a8db-151c29dcc20b.png
 tags: admob, javascript, ios, android, lovable
 
 ---
@@ -15,7 +15,7 @@ If you’ve asked Lovable to integrate Google AdMob into your web app, you might
 
 You can do both without moving your project out of Lovable. We’ll use Despia to build the mobile apps and give Lovable the two JavaScript calls it needs to show an interstitial or a rewarded ad.
 
-For a device test outside the Lovable preview, [create your first store builds with Despia](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) and try both ad formats.
+To check what happens when someone closes the ad, [create a mobile build from your Lovable app](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) and use a test unit.
 
 ## What do you need to change in Lovable?
 
