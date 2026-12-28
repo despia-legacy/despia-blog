@@ -124,4 +124,6 @@ Where it stops being the right call is specific and testable. You sell subscript
 
 Despia ships that app to the App Store and Google Play as a real native binary, gives it the device access the stores expect, and updates it over the air, from the one codebase you already have.
 
+To compare the delivery paths yourself, [connect OneSignal to Base44](https://blog.despia.com/base44-push-notifications-with-onesignal-native). Try sending a message to one signed-in tester while a second tester confirms they receive nothing.
+
 [Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com/).
