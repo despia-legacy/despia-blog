@@ -5,8 +5,8 @@ seoDescription: "Build your first Lovable mobile app with Despia. Install it thr
 datePublished: 2025-09-04T01:37:30.967Z
 cuid: cmf4qktav000202jlef18boa7
 slug: building-your-first-native-mobile-app-with-lovabledev
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/397311a6-4d9b-4ea8-a615-c45903e7245a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/397311a6-4d9b-4ea8-a615-c45903e7245a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24966635-1b09-4039-85b0-ae7d50409212.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24966635-1b09-4039-85b0-ae7d50409212.png
 tags: lovable, vibe-coding, lovable-ai, despia
 
 ---
