@@ -5,7 +5,8 @@ seoDescription: "Add Sign in with Apple to a Vue mobile app. Handle cached route
 datePublished: 2026-07-21T04:22:05.915Z
 cuid: cmru5d26700000aji3lua4yfa
 slug: vue-js-apple-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/666dc77d-c4d9-4c46-a206-c8932950431d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddb7c17-f797-4655-b7b9-24bf1887c4d7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dddb7c17-f797-4655-b7b9-24bf1887c4d7.png
 tags: vuejs, oauth, webview, webapp, pwa, vue-js
 
 ---
@@ -13,6 +14,8 @@ tags: vuejs, oauth, webview, webapp, pwa, vue-js
 If Sign in with Apple succeeds on the first visit to your Vue login page but stops responding after navigation, check who owns the pending request.
 
 In your [Despia](https://despia.com/) iOS build, cancel the sign-in sheet once, leave the Vue route and come back. A button that works only after a full reload points to state kept by the page or a listener it registered.
+
+To check the Apple login sheet in an installed app, [take your Vue project through TestFlight](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
 
 ## Where does the Apple library belong in Vue?
 
