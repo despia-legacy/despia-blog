@@ -5,7 +5,8 @@ seoDescription: "RevenueCat cannot reach StoreKit inside a Base44 WebView, so th
 datePublished: 2026-07-05T14:14:56.575Z
 cuid: cmr7vhu09000009krevtlaz2c
 slug: revenuecat-on-base44-why-it-fails-and-the-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/744501d4-ea46-48d7-b6e5-8bc47df71974.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/eb240a99-05fc-4a03-bb8b-8e4d4f0b908b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/eb240a99-05fc-4a03-bb8b-8e4d4f0b908b.png
 tags: webview, appstore, googleplay, revenuecat, base44, storekit, android-billing
 
 ---
