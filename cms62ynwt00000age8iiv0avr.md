@@ -5,7 +5,8 @@ seoDescription: "Fix stale subscription access after a Vue paywall closes. Use D
 datePublished: 2026-07-29T12:48:09.123Z
 cuid: cms62ynwt00000age8iiv0avr
 slug: how-to-get-vue-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/bbd56151-95eb-49d8-9a48-0055dc7c01ea.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc61e83-8d9b-411f-a511-9882bd95e208.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc61e83-8d9b-411f-a511-9882bd95e208.png
 tags: vuejs, revenuecat, storekit
 
 ---
