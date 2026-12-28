@@ -5,14 +5,19 @@ seoDescription: "Some app changes ship over the air. Others need an App Store re
 datePublished: 2026-07-03T11:23:18.983Z
 cuid: cmr4uhf0900000ajdg63fd0fk
 slug: update-your-app-without-app-store-resubmission
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/abb7367f-f250-4a9c-b338-59301f46c459.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a45ec791-59f5-451c-8c4f-aae125464c86.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a45ec791-59f5-451c-8c4f-aae125464c86.png
 tags: webview, webapp, pwa, appreview
 
 ---
 
 Can you update your Despia mobile app without a new store submission? For a copy fix on an existing web screen, you can usually publish at your production URL. Changing what the signed app contains is a different release.
 
+Try this on a [Despia test project](https://despia.com/) before changing the live app. Update a help sentence on the website, then add an app icon shortcut in the native settings. Compare what appears on the existing installation with what appears after a rebuild. The shortcut is compiled into the binary.
+
 Check both the installed build and the applicable store rules before deployment. A technical ability to deliver an update doesn’t establish permission to ship it.
+
+If your app isn’t in the stores yet, [start with the first iOS and Android release](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) in Despia.
 
 ## What ships over the air and what needs a resubmission
 
