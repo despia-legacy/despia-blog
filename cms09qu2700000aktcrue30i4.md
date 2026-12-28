@@ -10,6 +10,8 @@ tags: webview, webapp, pwa
 
 ---
 
+If you already have a working web application, [Despia](https://despia.com/) can load it inside an installed iOS or Android app. Try a task that crosses the boundary between website and phone, such as [opening a native share sheet](https://setup.despia.com/native-features/share-dialog). Check the link on a second device where you aren’t signed in.
+
 A WebView app is a native mobile app that runs your existing web app inside the system browser engine, so your HTML, CSS, and JavaScript ship to the App Store and Google Play as a real installable binary. It is the architecture behind a large share of the apps people use every day, and it is also the one builders are most anxious about, because the first thing anyone asks is whether Apple will reject it. The honest answer sets up everything else on this page: a bare URL wrapper usually is rejected, and a WebView app with real native behavior usually is not. Roughly one in ten apps on the App Store and Google Play already ship a WebView container, per Appfigures, which scans stores for the SDKs apps use. It is a mainstream, allowed architecture, and the difference between the version that passes and the version that fails is specific and learnable.
 
 ## What a WebView app actually is
@@ -59,6 +61,8 @@ Two paths. You can hand-roll it with WKWebView and an Android WebView, or use Ca
 
 The other path is a runtime that gives you the native layer through your existing web code. Despia takes the web app you already built, ships it as a real iOS and Android binary, and exposes 50-plus native features through a single JavaScript function, so the native behavior that clears Guideline 4.2 is a call rather than a native rewrite.
 
+The WebView receives its push capability from the native integration. For account targeting on current Despia builds, use [`onesignal://login` with a server-issued token](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity). The unsigned identity call in the snippet is a legacy example.
+
 ```javascript
 import despia from 'despia-native'
 
@@ -67,11 +71,18 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 // Native behavior that turns a wrapped site into an app, from your web code
 if (isDespia) {
   despia('successhaptic://')                       // haptics on key actions
-  despia(`setonesignalplayerid://?user_id=${userId}`) // register for native push
+  // Legacy unsigned login only
+  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`) // register for native push
 }
 ```
 
 Web changes ship over the air, the build and store submission run from the browser without a Mac, and you can export a full Xcode and Android Studio project at any time, so the escape hatch is real. That combination, one codebase plus native capability, is what separates a WebView app that passes review from a wrapper that does not.
+
+## Which tasks need a native command?
+
+Start with what the customer is trying to finish. A report that looks correct inside the WebView can still print with menus and controls. A [hosted PDF print job](https://blog.despia.com/print-pdf-ios-android-webview) sends the document itself to the phone’s print dialog.
+
+For a ticket or pass, the issue may be the display itself. [Use scanning mode](https://blog.despia.com/webview-mobile-app-qr-code-screen-brightness) while the customer holds the code under a reader and restore normal brightness when they leave.
 
 ## WebView app FAQ
 
@@ -89,6 +100,6 @@ Web changes ship over the air, the build and store submission run from the brows
 
 ## Ship your web app as a real app
 
-If you built your product on the web, keep building there. Despia ships that app to the App Store and Google Play, gives it the native features that pass review, and updates it over the air, from the single codebase you already have.
+If you built your product on the web, keep building there. Despia ships that app to the App Store and Google Play, lets you add native features, and loads hosted web updates, from the single codebase you already have.
 
 [Learn more in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com).
