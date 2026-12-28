@@ -5,7 +5,8 @@ seoDescription: "Resolve a Guideline 3.1.2 subscription rejection. Compare local
 datePublished: 2026-07-09T12:30:09.594Z
 cuid: cmrdhihm400000aj9dvlifbrw
 slug: fix-guideline-3-1-2-subscription-eula-rejections
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/9d6b9901-f689-40d9-a4a1-98a60686b3b6.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8e260c1-0292-4317-87d7-c63d180f9fee.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8e260c1-0292-4317-87d7-c63d180f9fee.png
 tags: ios, ios-app-development, appstore, eula
 
 ---
