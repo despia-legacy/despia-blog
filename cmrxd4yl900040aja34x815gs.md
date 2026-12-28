@@ -96,6 +96,12 @@ Repeat the customer read after purchase or restoration and when the user request
 
 The label reads **Premium** because `customer.entitlements.active` contains the entitlement. A dismissed sheet alone proves nothing about payment. Check access separately on the backend before returning paid content. If you also sell physical goods, decide the checkout for each item under the applicable store rules. Don’t send the whole cart through the subscription button.
 
+## How can customers get back to the right screen?
+
+If a member receives a link to a paid lesson, [open that lesson in the Lovable mobile app](https://blog.despia.com/lovable-deep-links). Try it signed out. After login, verify the member’s access before showing the content.
+
+For a new lesson alert, [connect OneSignal to Lovable](https://blog.despia.com/lovable-push-notifications-with-onesignal-native). If subscribers also need to study without a connection, [plan what the app saves offline](https://blog.despia.com/lovable-offline-mode-service-workers-and-local-data) and check what happens when someone changes accounts.
+
 ## Test both releases
 
 1. On the website, verify the existing checkout still opens.
