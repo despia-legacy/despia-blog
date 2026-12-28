@@ -5,7 +5,8 @@ seoDescription: "Publish a Base44 web app on Google Play with Despia. Create an 
 datePublished: 2026-08-07T16:33:55.759Z
 cuid: cmsj5zokb00000ajbekdc7yef
 slug: convert-a-base44-app-to-android-and-publish-it
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/83599564-3a11-4840-bb0d-6f1f60dacc00.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/156c1f43-b085-4e16-acc1-8a655d3d23ca.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/156c1f43-b085-4e16-acc1-8a655d3d23ca.png
 tags: android-app-development, mobile-app-development, android, google-play, mobile-development, base44
 
 ---
@@ -42,5 +43,7 @@ Use a closed track when required. Ask testers to report problems with the invita
 Complete your store listing and upload screenshots from the installed app. Include your privacy policy, Data safety responses and any required declarations. Under App access give reviewers usable sign-in details, including the organization they should select. Use sample data without real customer records.
 
 When you have production access, [prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348). Choose the tested AAB from your library, select countries and regions and review any errors. Send outstanding changes for review from **Publishing overview**.
+
+Building a fitness app? [Connect Base44 to Android Health Connect](https://blog.despia.com/base44-android-health-connect-blood-glucose) before creating your test release. Ask a tester to decline access and verify the screen distinguishes unavailable data from a day with no recorded samples.
 
 [Build your Android app with Despia](https://despia.com/) or [publish the same Base44 project for iPhone](https://blog.despia.com/convert-a-base44-app-to-ios-and-publish-it).
