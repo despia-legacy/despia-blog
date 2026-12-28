@@ -10,11 +10,36 @@ tags: cdn, npm, webview, webapp, pwa
 
 ---
 
-If you already have a working website, you can test your first native interaction without moving the interface to a new framework. Start with a button you already have.
+Can you take a plain HTML, CSS and JavaScript web app to the App Store and Google Play without moving to React? Yes. [Despia](https://despia.com/) loads the site you already host. You can use a browser module for native actions later, even if your project has no build command.
 
-## Which URL do I use?
+## Start with the page your customers use
 
-Publish the page on your HTTPS domain. Check that it opens outside your editor, that a new visitor can sign in and that a narrow screen can display the whole form. Set that URL in Despia and install a test build on your phone.
+Publish your files on an HTTPS host. [Create a project in Despia](https://v3.despia.com/). Paste the published URL into **Dynamic App Store Source**. If `index.html` is a brochure and `planner.html` holds the interactive planner, use `https://example.com/planner.html`.
+
+Try entering a task, saving it and opening it again. If the planner relies on browser storage, don’t promise users that installing the app will import their browser’s saved tasks. For cross-device access, connect saved records to the customer account on your server.
+
+Choose the name under the icon, upload artwork and set the iOS bundle ID and Android package name. Keep the HTML on your host.
+
+## Try a direct Android install
+
+In **Publish App → Google Android**, [build an APK](https://setup.despia.com/deployment/google-android/automatic). Download it to your own phone and install it. Add a task and reopen the app. Confirm your scripts load, the Save button works and the task survives the restart.
+
+## Send the app to Google Play
+
+Copy the Android Bundle ID from the Despia project and register it as the package name in Play Console. Create the listing. Return to Despia and choose **AAB** for the store build. Upload the signed Android App Bundle to **Internal testing**, configure signing, add testers and roll out the test. Have someone install through the Play opt-in link.
+
+Complete the listing, Data safety, access details and any [testing required for production](https://support.google.com/googleplay/android-developer/answer/14151465). Use the tested bundle in a [production release](https://support.google.com/googleplay/android-developer/answer/9859348). Check Publishing overview for changes waiting to be sent for review.
+
+## Get the same HTML app onto the App Store
+
+1. [Set up the Apple identifiers](https://setup.despia.com/deployment/apple-ios/automatic). Choose your main bundle ID when creating the iOS app in App Store Connect.
+2. In Despia go to **Publish → iOS → Build Settings → Add Development Team**. Supply the [App Manager API key](https://setup.despia.com/deployment/apple-ios/publishing-credentials), Key ID and Issuer ID. Keep the .p8 file outside your web directory.
+3. Publish the iOS build. Once processed, assign it to an internal TestFlight group. Invite an eligible tester to try the planner on an iPhone.
+4. In App Store Connect add screenshots, privacy details, your tested build and instructions for creating and saving a task. Click **Add for Review** followed by [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
+
+## Optional — add a native interaction without NPM
+
+You can include this in your launch by testing it before review.
 
 ## Load the SDK from a CDN
 
