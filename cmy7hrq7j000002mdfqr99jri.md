@@ -5,8 +5,8 @@ seoDescription: "Add Restore Purchases to a Codex mobile app with Despia and Rev
 datePublished: 2026-12-28T16:28:39.887Z
 cuid: cmy7hrq7j000002mdfqr99jri
 slug: codex-revenuecat-restore-purchases-customer-center
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc7e40ed-8592-4548-97df-a8e59355d9fe.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dc7e40ed-8592-4548-97df-a8e59355d9fe.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/419d43bd-9444-4452-821b-4be225b074b1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/419d43bd-9444-4452-821b-4be225b074b1.png
 tags: javascript, mobile-development, codex
 
 ---
