@@ -5,7 +5,8 @@ seoDescription: "Base44 Google login done natively: Base44 auth cannot mint the 
 datePublished: 2026-07-11T13:18:49.353Z
 cuid: cmrge4ru500000akv8pw3h78x
 slug: base44-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0ad13e9b-1d10-49a1-91cf-7de5f9131c20.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3762b5cc-a826-4df8-8b23-a1552118828f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3762b5cc-a826-4df8-8b23-a1552118828f.png
 tags: webview, google-login, base44
 
 ---
