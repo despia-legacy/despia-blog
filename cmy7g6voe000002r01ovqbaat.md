@@ -130,3 +130,11 @@ export default function Units() {
 ```
 
 Have Cursor test three responses in your staging environment. A matching response should display **Saved metric**. A failed request and a mismatched response should show the retry message without sending the native command. Start the real control from the customer’s saved setting and keep any existing authentication and request protections in your API client.
+
+## Can Cursor help customers fill in a form?
+
+[Add a native document scanner to the Cursor project](https://blog.despia.com/cursor-mobile-app-native-document-scanner-ocr). Scan a two-page order and let the customer correct the recognized text before appending it to their notes. Cancel a second scan and check that the original work stays intact.
+
+## How can Cursor catch a duplicate tap?
+
+For a React project, [test the native haptic command with Cursor](https://blog.despia.com/react-mobile-app-haptics-cursor-codex). Save once and count the requests. Repeat with a failed response and expect none. If the test passes but tapping the lower edge of Save does nothing on iPhone, [check the button against the WebView safe area](https://blog.despia.com/webview-safe-area-bottom-bar-cursor-codex) before changing your handler.
