@@ -181,3 +181,11 @@ form.onsubmit = async event => {
 Have Codex reproduce both responses with your test framework and check that the validation message leaves the attempted name in the input. Also test a server that returns an HTML error page. Parsing will fail, the user gets a retry message and the native command won’t run. Your backend remains responsible for verifying the account and validating the name.
 
 Keep the visible confirmation for everyone. Deploy the updated web project, then try one successful save and one failed save. Only the successful one should request feedback. On React, you can also [check for duplicate requests before testing on a phone](https://blog.despia.com/react-mobile-app-haptics-cursor-codex).
+
+## What can Codex test before you ship?
+
+Give Codex two different ways to open the same screen. First, [add a shortcut to the app icon](https://blog.despia.com/codex-mobile-app-icon-shortcuts) and try it with the app fully closed. Then [test an NFC scan](https://blog.despia.com/codex-mobile-app-nfc-tests) while the app is running. Both paths should reach the intended record. Try a signed-out account too. Neither entry point should skip your access checks.
+
+For a booking screen, [connect OneSignal and ask for push permission after confirmation](https://blog.despia.com/codex-mobile-app-onesignal-push-permissions). Have Codex check that declining notifications leaves the booking in place. Then send a test alert to your own phone.
+
+For paying customers, [add RevenueCat Customer Center to the Codex app](https://blog.despia.com/codex-revenuecat-restore-purchases-customer-center). Try restoring after a reinstall and check what the plan label says when the restore finishes with no active entitlement.
