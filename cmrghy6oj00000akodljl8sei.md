@@ -5,7 +5,8 @@ seoDescription: "Connect Google sign-in to React DOM in a Despia app. Separate t
 datePublished: 2026-07-11T15:05:40.451Z
 cuid: cmrghy6oj00000akodljl8sei
 slug: react-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/1d7ef6fe-2cc4-4667-9fed-7bd18cea9dc2.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d87676d3-a569-41c8-b3e1-9637ba6d55a7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d87676d3-a569-41c8-b3e1-9637ba6d55a7.png
 tags: reactjs, webview, google-login
 
 ---
