@@ -15,7 +15,7 @@ If you’re looking for an AdMob plugin for Vue.js, the first thing to work out 
 
 With Despia, you can add that SDK to your iOS and Android builds and call it from a regular Vue component. You can keep your existing router, components and backend.
 
-For a device test outside the Vue preview, [create your first store builds with Despia](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) and try both ad formats.
+To test the ad after a Vue route change, [install the Vue app through TestFlight or Google Play](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app).
 
 ## How do you get AdMob into a Vue app?
 
