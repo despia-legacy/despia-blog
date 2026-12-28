@@ -5,12 +5,15 @@ seoDescription: "Connect a Lovable and Supabase app to native OneSignal push in 
 datePublished: 2026-07-25T08:41:21.777Z
 cuid: cms04dvtp00000akr2qdf8fn8
 slug: lovable-push-notifications-done-natively
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/a440ba74-0ffc-47f4-9049-f610dd36a534.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8e2d22c2-05c3-486e-9d06-a539cc131336.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8e2d22c2-05c3-486e-9d06-a539cc131336.png
 tags: android-app-development, webapp, pwa, ios-app-development, onesignal, lovable
 
 ---
 
 If your Lovable web app uses Supabase, how do you send an order update to the right customer’s phone? Start by separating two jobs. The installed app needs a push subscription. Your backend needs a reliable way to associate that subscription with the signed-in customer.
+
+To try a notification on each phone, [prepare your Lovable app for TestFlight and Google Play](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
 
 ## Where does Despia fit?
 
@@ -41,20 +44,12 @@ Create or select your OneSignal app. Configure the mobile platforms you plan to 
 4.  Optional, for rich push with images and buttons or delivery metrics: create an App Group `group.com.acme.myapp.onesignal` and add it to both bundle ids.
     
 5.  In OneSignal, under Settings, Push and In-App, Apple iOS, upload the `.p8`, enter the Key ID, Team ID, and your iOS bundle id, and save.
-    
 
-### 3\. Android: the Firebase Service Account key (FCM V1)
+### 3. Check the Firebase project behind your Lovable app
 
-Google retired the legacy FCM Server Key, so the current path is a Firebase Service Account JSON. The old Server Key and Sender ID fields no longer authorize sends.
+Use the Firebase project for the Android package in your Despia build. Configure the corresponding FCM service account in OneSignal. Keep the credential out of your Lovable client repository. Follow [Despia’s platform setup](https://setup.despia.com/native-features/onesignal/introduction) for the registration steps.
 
-1.  At console.firebase.google.com, create or pick a project and add an Android app with the same package name as your Despia app.
-    
-2.  In Project settings, Cloud Messaging, confirm the Firebase Cloud Messaging API (V1) is enabled.
-    
-3.  In Project settings, Service accounts, click Generate new private key. This downloads a JSON file. Keep it secure.
-    
-4.  In OneSignal, under Settings, Push and In-App, Google Android (FCM), upload that Service Account JSON and save.
-    
+If Android fails but iOS works, send a test to the specific Android subscription from OneSignal. If that reaches the phone, check how your Supabase session is mapped to an External ID before changing Firebase credentials.
 
 ### 4\. Wire OneSignal into Despia and rebuild
 
