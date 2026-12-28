@@ -26,6 +26,7 @@ In the Despia Editor, open **App → Addons**, enable **NFC** and install fresh 
 ## What do I ask Replit Agent?
 
 ```plaintext
+Read https://setup.despia.com/connectivity/nfc first.
 Add despia-native to the frontend project. Keep the native
 NFC commands in the browser. Use my existing Scan and Write
 buttons and register window.onNFCEvent once before either
