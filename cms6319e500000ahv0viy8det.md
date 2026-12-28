@@ -5,8 +5,8 @@ seoDescription: "Prepare native in-app purchases for a web app with Despia and R
 datePublished: 2026-07-29T12:50:10.278Z
 cuid: cms6319e500000ahv0viy8det
 slug: how-to-get-web-app-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c5a9e49b-6f2e-4ca7-9269-2895de312795.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c5a9e49b-6f2e-4ca7-9269-2895de312795.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/da97b020-58e3-4473-a3f0-64f43dd45b06.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/da97b020-58e3-4473-a3f0-64f43dd45b06.png
 tags: webview, revenuecat, storekit
 
 ---
