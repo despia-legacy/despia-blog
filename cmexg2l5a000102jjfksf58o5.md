@@ -1,7 +1,7 @@
 ---
-title: "WeWeb PWAs vs. WeWeb Native Apps with Despia: What You Really Need to Know"
-seoTitle: "WeWeb PWAs vs. WeWeb Native Apps with Despia: What You Really Need to "
-seoDescription: "Discover the differences between WeWeb PWAs and native apps built with Despia. Learn the pros, cons, and use cases for each approach."
+title: "WeWeb PWA or Native Mobile App With Despia?"
+seoTitle: "WeWeb PWA or Native Mobile App With Despia?"
+seoDescription: "Compare a WeWeb PWA with an iOS or Android app built using Despia. Test installation, offline behavior and the native features your customers need."
 datePublished: 2025-08-29T23:09:01.198Z
 cuid: cmexg2l5a000102jjfksf58o5
 slug: weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know
@@ -11,83 +11,59 @@ tags: native, no-code, weweb, despia
 
 ---
 
-If you’re building with **WeWeb**, you already have a big advantage: speed. You can launch complex applications in days, not months. But at some point, you’ll need to decide how your users actually experience that app:
+If you already have a WeWeb application, does it make sense to keep it as a PWA or put it on the App Store and Google Play? If your customers need a store installation and access to native phone features, you can connect the same published WeWeb project to [Despia](https://despia.com/).
 
-* As a **Progressive Web App (PWA)**, which runs in the browser.
-    
-* Or as a **native app** compiled and published through [**Despia**](https://despia.com).
-    
+You can keep the website available. That makes it possible to test a web installation and a store build with the same backend before deciding which experience to recommend to your customers.
 
-Both paths are valid, and both come with trade-offs. I’ve been digging into the differences - especially now that Despia has released a native WeWeb plugin - and here’s what I’ve found.
+## What should you compare?
 
----
+| Customer need | Test the PWA | Test the Despia build |
+| --- | --- | --- |
+| Open a link from a colleague | Check the URL in the browser and installed web experience | Test the corresponding app link on both platforms |
+| Use the app without a connection | Check exactly which requests the service worker can answer | Verify your selected offline configuration on the signed build |
+| Share a public page | Check navigator.share support and the copy-link fallback | Check the native share sheet and the receiving app |
+| Find the app in a store | Decide whether browser installation meets the requirement | Plan signing, store listing, submission and ongoing releases |
 
-## Why PWAs Still Matter
+Capabilities of an installed website differ across devices and browsers. Test your actual audience’s devices before assuming a feature is missing.
 
-PWAs get overlooked sometimes, but they’re still incredibly powerful. A WeWeb PWA is basically your app running in the browser, with the option for users to “install” it to their home screen.
+## Connect the published WeWeb site
 
-The upside is obvious:
+Use the published HTTPS address, outside the WeWeb editor. Sign in as an ordinary customer, visit a detail page and reload it. If a refresh returns an error, fix the route before making it a mobile destination.
 
-* You can launch instantly - no waiting on app store approval.
-    
-* You have one codebase that works across devices.
-    
-* Costs stay low, since all you need is hosting.
-    
+Set **Dynamic App Store Source** in your [Despia project](https://setup.despia.com/introduction) to the published address. Prepare test builds with the [iOS instructions](https://setup.despia.com/deployment/apple-ios/automatic) and [Android instructions](https://setup.despia.com/deployment/google-android/automatic).
 
-The downside is equally clear:
+## Try the same share action in both installations
 
-* Native integrations (Face ID, push notifications, offline databases, background tasks) are limited or inconsistent.
-    
-* You won’t be listed in the App Store or Google Play.
-    
-* Some users don’t think of a PWA as a “real app,” even if the experience is good.
-    
+If your WeWeb setup permits custom JavaScript, load the SDK on the published site using the documented [CDN option](https://setup.despia.com/native-features/share-dialog). This example uses the UMD script in the page head. Load it once before the button can be tapped. If your site restricts external scripts, check the content security policy or use an approved bundled integration.
 
-PWAs are perfect for early-stage projects, or tools that don’t rely on mobile hardware.
+```html
+<script src="https://cdn.jsdelivr.net/npm/despia-native/index.min.js"></script>
+```
 
----
+Place this JavaScript in the button’s existing asynchronous click action. Replace the sample URL with a public WeWeb page. Keep a regular link to that page visible so visitors can copy it if sharing is unavailable.
 
-## Where Despia Changes the Game
+```javascript
+const url = 'https://example.com/catalog'
+const message = 'See the current catalog'
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+const despia = globalThis.despia
 
-Despia has been around as a way to wrap WeWeb apps into native binaries. But the recent **native WeWeb plugin** makes it much smoother. You can now install Despia directly from the [WeWeb Marketplace](https://marketplace.weweb.io/libraries/1a493afa-9487-44e3-8cb9-8fe666fbf10e/), follow no-code-friendly guides, and tap into a huge range of native features.
+if (isDespia && typeof despia === 'function') {
+  despia('shareapp://message?=' + encodeURIComponent(message) +
+    '&url=' + encodeURIComponent(url))
+} else if (typeof navigator.share === 'function') {
+  try {
+    await navigator.share({ text: message, url })
+  } catch (error) {
+    if (error.name !== 'AbortError') console.warn('Use the public link instead')
+  }
+}
+```
 
-Here’s what that really means in practice:
+If the share sheet never appears, check whether the published page loaded the script and whether the action runs directly from a tap. When a customer dismisses the sheet, leave the current screen in place. For private content, share an authorized invitation instead of the current browser address.
 
-* You can build with WeWeb as usual, but also use native capabilities like biometric login, background location, NFC, Siri, push notifications, offline databases, and even GPU-based rendering.
-    
-* You still don’t need to touch Xcode or Android Studio. Despia handles the signing, builds, and submissions.
-    
-* Updates aren’t painful. Thanks to **over-the-air updates**, you can push changes live to your native app when you update your WeWeb project, similar to how CodePush works.
-    
+## Which route should you keep?
 
-In short: Despia takes away much of the friction that usually comes with going native.
+Ask a new user to install each version, share the catalog and open the shared link from a second phone. Then enable airplane mode and reopen the list. If it shows an old price, decide how you’ll tell the customer the data is stale. [Despia’s service worker guide](https://setup.despia.com/native-features/service-workers) covers the hosted cache path.
 
----
-
-## Comparing the Two
-
-When you strip away the technical details, the comparison looks like this:
-
-* **PWAs** are fast, lightweight, and cost-effective. Great for testing ideas or shipping tools that don’t depend on native features.
-    
-* **Despia native apps** give you app store visibility, access to everything a modern phone can do, and a more polished, native-like feel.
-    
-
-The big difference isn’t just functionality - it’s perception. An app in the App Store signals legitimacy in a way a PWA never will, even if the code behind them is the same.
-
----
-
-## So, Which Should You Choose?
-
-If you’re at the stage where you just need to validate an idea, go with a **PWA**. It’s the fastest and cheapest option.
-
-If you’re moving into production, want to reach a broader audience, or need serious device integration, then **Despia is the way forward**. The fact that you can now go native with minimal extra effort makes that decision even easier.
-
----
-
-## Final Thoughts
-
-I don’t see this as an either/or question anymore. The real power of WeWeb and Despia is that you can start as a PWA and upgrade to native when the time is right - without rebuilding your app or switching platforms.
-
-That flexibility is rare in app development, and it’s one of the reasons WeWeb + Despia is such an interesting combination for makers and teams right now.
+Keep the PWA as the main entry point if web distribution and the tested browser features meet the need. If store discovery or a native integration matters to the product, ship the Despia version alongside it. Record who will test the next website update against the installed builds.
