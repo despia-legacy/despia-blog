@@ -10,15 +10,41 @@ tags: webview, webapp, pwa, base44
 
 ---
 
-If you already have a Base44 web app, how do you get it on the App Store and Google Play and give people mobile features without starting again? You can use [Despia](https://despia.com/) to build iOS and Android apps from your published Base44 URL. Your pages, records and account logic stay in the web project.
+Have you finished your Base44 web app and want a customer to find it in the App Store or Google Play? With [Despia](https://despia.com/), you can publish both mobile apps from your existing Base44 URL. Keep the pages, data and account permissions you’ve already set up.
 
-Here’s a first release you can actually test. A customer opens a published listing in your app, taps **Share** and sends it through the phone’s native share sheet. The recipient should be able to open the listing without your login or a link to the Base44 editor.
+## Which Base44 link do I paste into Despia?
 
-## Which Base44 URL goes into Despia?
+Publish the app in Base44 and copy its customer-facing HTTPS address. [Create a Despia project](https://v3.despia.com/) and set **Dynamic App Store Source** to that URL. For a directory, open the searchable list instead of a link to one record. People can choose an item after launch.
 
-Start with the [published Base44 project](https://setup.despia.com/platform-support/base44). Open its HTTPS address in a private browser window. If the main product requires sign-in, check that you reach your customer login screen. If it requires access to your builder workspace, you have the wrong address.
+Open the URL in a private tab. A private directory should ask for a customer login. If you see the Base44 editor, copy the published link instead. [See the Base44 setup](https://setup.despia.com/platform-support/base44).
 
-Create a Despia project. Set **Dynamic App Store Source** to the stable address that should open when a customer taps the app icon. Keep your chosen bundle ID and Android package name with the release notes. If the app is already in a store, verify the existing identifiers, store accounts and signing setup before uploading a replacement.
+Upload your icon and set the display name. Choose an iOS bundle ID and Android package name under accounts you control. If you’d like users to share listings from their phones, follow the optional example below before your final store tests.
+
+## Get the Base44 app onto an iPhone
+
+Use your Apple Developer membership to [register the identifiers for the build](https://setup.despia.com/deployment/apple-ios/automatic). Create the app record in App Store Connect with the same primary bundle ID. Generate a team API key with App Manager access.
+
+In Despia go to **Publish → iOS → Build Settings → Add Development Team**. Upload the [private key file](https://setup.despia.com/deployment/apple-ios/publishing-credentials), supply the Key ID and Issuer ID and save. Choose **Publish App**. After Apple processes the upload, open TestFlight in App Store Connect, add the build to an internal testing group and invite an eligible tester.
+
+Install it from TestFlight. Save a listing to your favorites on the phone and open your account on the website. If the item is missing, check that you used the same Base44 account and that favorites are stored in your backend.
+
+## Create the Android listing and upload the app
+
+1. In **Project → Android → Bundle ID**, copy the package name. Register that exact value in Play Console and create your app.
+2. In **Publish App → Google Android**, select [Android App Bundle](https://setup.despia.com/deployment/google-android/automatic). Download the signed AAB. Choose APK only for a direct device install outside Play.
+3. In Play Console, create a release on **Internal testing**. Upload the AAB, complete signing and roll out to your test list. Share the opt-in link. Test with a second account and verify that it cannot see the first account’s private favorites.
+
+## Send the two builds for review
+
+Prepare screenshots and a reviewer account with sample listings. Describe how to search, save and reopen an item. Complete the privacy forms for each store.
+
+**Apple**. Attach the tested build to your app in App Store Connect and choose **Add for Review**. Open the submission and [submit it to App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/).
+
+**Google**. Finish App access and Data safety. Check [whether closed testing is required](https://support.google.com/googleplay/android-developer/answer/14151465) before applying for production. Once eligible, [prepare your production release](https://support.google.com/googleplay/android-developer/answer/9859348) with the tested AAB and send pending changes for review.
+
+## Optional — let customers share a Base44 listing
+
+A link sent to a friend should open the public listing without exposing the sender’s account. Here’s how to add the phone’s share sheet.
 
 ## Give Base44 the native share documentation
 
@@ -65,15 +91,6 @@ Place this JSX in the existing client-rendered listing view, after the record lo
 
 This example accepts lowercase slugs separated by hyphens. For the sample data, the recipient should get `https://example.com/listing/summer-workshop`. The phone chooses which share destinations are available. Dismissing the sheet doesn’t mean somebody sent the link.
 
-## Publish and verify the first build
+Publish the Base44 page. Send a listing to a phone that has never signed into your app. Check that the recipient can open the public details and that any private actions still require authorization. Cancel the share sheet and confirm that the same listing remains open.
 
-1. Publish the updated Base44 site. Open the public listing from a different browser with no active session. Confirm it exposes only the intended information.
-2. Follow [Despia’s iOS setup](https://setup.despia.com/deployment/apple-ios/automatic) to configure the Apple identifiers and publishing credentials. Install the uploaded build through TestFlight.
-3. Follow [the Android setup](https://setup.despia.com/deployment/google-android/automatic) for your Play Console account. Install the bundle through a test track.
-4. Try a public listing, a private listing and a missing record. In a test environment, open the public page with a harmless preview query. Share to a second phone and confirm the query didn’t travel with it.
-
-If the sheet opens but the recipient sees a login page, check the public route directly. Avoid granting anonymous access to the entire entity to make one link work. If the Share button is missing, check the installed build, the deployed site, visibility and slug in that order.
-
-## What happens after the test?
-
-Submit the tested versions through the respective store consoles. Provide review access for signed-in features and describe the app’s main task. A share sheet by itself cannot guarantee approval. For a paid product, the next useful step is to [connect the Base44 account to its subscription](https://blog.despia.com/base44-in-app-purchases-without-webhooks-revenuecat) so a returning subscriber can pick up where they left off.
+If customers also find listings in person, [use NFC in Base44](https://blog.despia.com/base44-nfc-mobile-app) to open a listing from a physical tag. Compare the record with the one reached through the shared link.
