@@ -5,7 +5,8 @@ seoDescription: "Set up push notification deep linking in a Despia WebView app w
 datePublished: 2026-07-07T05:27:59.304Z
 cuid: cmra7jvaj00000ajggh3x7fdq
 slug: push-notification-deep-linking-in-a-webview-app
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/f9a55987-8c1b-4a87-9253-0535d1c92d91.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/fe73808e-0454-478f-b90e-6c1abadbd9dc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/fe73808e-0454-478f-b90e-6c1abadbd9dc.png
 tags: android-app-development, ios, android, push-notifications, ios-app-development, onesignal, deeplinking
 
 ---
@@ -13,6 +14,8 @@ tags: android-app-development, ios, android, push-notifications, ios-app-develop
 If your push notification opens the app but leaves you on the home screen, check the destination in two places. First open the route directly in a browser. Then tap a test notification on your phone and check whether the address changes inside the app.
 
 Those two checks tell you whether to look at the deployed page, the OneSignal message or the router in your WebView.
+
+Use the [WebView app publishing steps](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) to get a Despia build onto both phones before testing a notification tap.
 
 ## How do I open a specific screen from a OneSignal push?
 
