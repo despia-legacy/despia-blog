@@ -1,16 +1,21 @@
 ---
-title: "Base44 Push Notifications Not Working? Check Your Mobile Build"
-seoTitle: "Base44 Push Notifications Not Working? Check Your Mobile Build"
+title: "Base44 Push Notifications Not Working? Check the Build"
+seoTitle: "Base44 Push Notifications Not Working? Check the Build"
 seoDescription: "Diagnose missing Base44 push notifications on iOS and Android. Check the installed build, device permissions and OneSignal subscription in Despia."
 datePublished: 2026-07-05T15:04:37.593Z
 cuid: cmr7x9q6500000ajrhf9y0wyt
 slug: base44-push-notifications-the-native-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/5b2a59f5-a2a3-43d7-bb17-7b5c18b5160a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e11c88d-65d6-4138-9fe9-10b2d915ee93.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4e11c88d-65d6-4138-9fe9-10b2d915ee93.png
 tags: firebase, ios, android, webview, push-notifications, pwa, onesignal, appstore, googleplay, base44
 
 ---
 
 Can Base44 send native push notifications? Yes. To diagnose a missing notification, start by checking whether the phone is running a browser installation, a Base44 store build or a Despia build with OneSignal.
+
+Use the [installed Despia build](https://despia.com/) for this check. If a test from the OneSignal dashboard reaches the subscription but your Base44 action fails, record the backend response without including the API key. A successful request and a delivered notification are separate events.
+
+If you still need an installed build, [connect Base44 to Despia and prepare the App Store and Google Play releases](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
 ## Where to look for the subscription
 
@@ -30,6 +35,8 @@ The Despia build includes native OneSignal integration. You still need to config
 
 Because the SDK is already in the binary, the device registers with OneSignal automatically at launch. You link the signed-in user to their device with one call, on every authenticated load:
 
+On a current build, verify the device subscription first, then use [signed `onesignal://login`](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) for customer targeting. Keep the token signing key on your server. The helper below covers an older build with legacy login only.
+
 ```javascript
 import despia from 'despia-native'
 
@@ -38,7 +45,8 @@ const isDespia = navigator.userAgent.toLowerCase().includes('despia')
 // Link the signed-in user to this device on every authenticated load.
 function linkPushUser(userId) {
   if (isDespia) {
-    despia(`setonesignalplayerid://?user_id=${userId}`)
+    // Legacy unsigned login only
+    despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
   }
 }
 ```
@@ -92,7 +100,7 @@ The [full OneSignal setup is in the docs](https://setup.despia.com/native-featur
 
 ## The one thing people get wrong
 
-The mistake is not a missing register step. Registration is automatic, so anything telling you to hand-roll a `registerpush://` call is wrong and does nothing. The real requirement is calling `setonesignalplayerid://` on every authenticated load. Link the user once at signup and never again, and a reinstall or a new device leaves OneSignal with no external ID to target, so your backend sends land nowhere. Treat it like an identify call: run it whenever you know who the user is.
+Automatic device registration and customer identity are separate. If you disabled automatic registration, follow the [permission setup](https://setup.despia.com/native-features/onesignal/reference) for your custom prompt. Restore the signed-in identity when a new session starts.
 
 ## The three paths, side by side
 
@@ -112,4 +120,4 @@ Use Base44’s built-in notifications when they cover your needs. Choose Despia 
 
 Keep the Base44 app. Despia ships it to the App Store and Google Play as a native binary, gives it native OneSignal push and 50+ other device features through one JavaScript call, and updates the web layer over the air without a resubmission.
 
-[Read the OneSignal setup in the docs](https://setup.despia.com/native-features/onesignal/introduction) or [start building at despia.com](https://despia.com).
+[Read the OneSignal setup in the docs](https://setup.despia.com/native-features/onesignal/introduction) or [start building at despia.com](https://despia.com/).
