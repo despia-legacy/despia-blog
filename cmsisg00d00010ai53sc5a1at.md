@@ -12,6 +12,8 @@ tags: ios, ios-app-development, ios-development, iosdevx
 
 If your paywall opens on iPhone but the same button disappears on iPad, look at the condition that shows it. A check for the word `iPhone` can exclude iPad customers and still let an iPhone browser through. In [Despia](https://despia.com/), detect the installed runtime separately from the screen size.
 
+To put the same build on an iPhone and iPad, follow the TestFlight steps in the [web app publishing guide](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## How do I tell whether it’s a device check?
 
 Open the same account and subscription screen on both devices. Look for a condition like this in the web project.
