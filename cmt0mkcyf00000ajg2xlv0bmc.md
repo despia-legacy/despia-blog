@@ -12,6 +12,8 @@ tags: android-app-development, ios, android, ios-app-developer, ios-app-developm
 
 There are two ways to get a Base44 app onto the App Store and Google Play, and they differ less in how hard they are than in what you end up holding afterwards. This is a guide to the decisions that determine whether the app is an asset you control or an output of a platform you rent.
 
+To check what you’ll own, start with the [Despia and Base44 setup](https://setup.despia.com/platform-support/base44). Before you [create a mobile build in Despia](https://despia.com/), ask your team to show who can publish a site update, who controls each store listing and who can produce the next signed build. Missing access to any one of those can interrupt a release.
+
 ## What does owning a mobile app actually mean?
 
 **Five things, and they are separable. The developer accounts, the app identifier, the address the app loads, the backend behind that address, and the native project itself.**
