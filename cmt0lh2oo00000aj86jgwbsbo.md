@@ -12,6 +12,8 @@ tags: android-app-development, ios, android, ios-app-developer, webview, ios-app
 
 These two get compared as if they compete, and for about 90% of their surface they do not. Base44 builds the app. Despia ships it to the App Store and Google Play as a real native binary. The overlap is one step, the last one, and that is the only place a comparison means anything.
 
+You can check the [Despia integration for Base44](https://setup.despia.com/platform-support/base44) on the published URL without moving the website. In a [Despia test build](https://despia.com/), try the most difficult action first. If you need a saved preference, test a missing value on first launch and a return visit before you choose a release workflow.
+
 ## Are Despia and Base44 competitors?
 
 **Only at the final step. Base44 is an AI app builder: you describe what you want, it writes and hosts the app, and it is good at that.**
@@ -122,4 +124,4 @@ Where it stops being the right call is specific and testable. You sell subscript
 
 Despia ships that app to the App Store and Google Play as a real native binary, gives it the device access the stores expect, and updates it over the air, from the one codebase you already have.
 
-[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com).
+[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com/).
