@@ -12,11 +12,28 @@ tags: reactjs, webview, google-login
 
 If your React page opens Google successfully but signing in starts a second login, check which component starts the browser and which one reads the result.
 
+In the [Despia](https://despia.com/) build, count button taps and browser launches separately. One tap followed by two launches suggests that a React effect or route change is starting the flow again. Two taps while the button stays active require a different fix.
+
 ## Keep the user action separate from restoration
 
 Start the request from a button. Avoid launching the browser when a component mounts or when an effect observes a missing user. In development, [Strict Mode](https://react.dev/reference/react/StrictMode) can run setup again. In production a route replacement can also remount the login page.
 
 Keep session recovery in a stable part of the app. After the user comes back, wait for the auth client to finish before rendering a signed-out redirect.
+
+## Where does the second Google login start?
+
+Record four events in order during one attempt. Use labels only and keep the callback URL and credentials out of the logs.
+
+1. The sign-in button receives a tap.
+2. The app asks Despia to open Google.
+3. The auth client finishes processing the return.
+4. The protected route decides where to send the user.
+
+If you see **one tap and two browser launches**, inspect the button, its parent form and any effect that opens Google. A submit button can trigger both a click handler and a form submission. Give the launch to one handler.
+
+If you see **one launch and a redirect to login before step three**, give the route a pending state. Render a loading screen until the session check finishes. Treat a confirmed signed-out result separately from a check still in progress.
+
+If step three never arrives, verify the provider return route against the [Despia Google setup](https://setup.despia.com/native-features/oauth/google) before rewriting the React component.
 
 ## Test with a direct link
 
