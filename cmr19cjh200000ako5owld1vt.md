@@ -5,8 +5,8 @@ seoDescription: "Respond to a Sign in with Apple rejection in a WebView app. Che
 datePublished: 2026-06-30T23:08:21.031Z
 cuid: cmr19cjh200000ako5owld1vt
 slug: fix-sign-in-with-apple-rejection-in-a-webview-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51c75947-b999-40c0-9aaf-5caa5c22f9cc.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51c75947-b999-40c0-9aaf-5caa5c22f9cc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20e76653-9b3e-4e2e-ab80-9a8af4e03ce0.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20e76653-9b3e-4e2e-ab80-9a8af4e03ce0.png
 tags: webview, appst
 
 ---
