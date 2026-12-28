@@ -1,25 +1,31 @@
 ---
-title: "Handle Google Play Verification in an Android WebView App"
-seoTitle: "Android WebView Age Signals and verification_required"
-seoDescription: "Show a Google Play verification option only when Despia reports support. Handle a repeated verification request without triggering a prompt loop."
+title: "Add Google Play Age Signals to an Android WebView App"
+seoTitle: "Add Google Play Age Signals to an Android WebView App"
+seoDescription: "Add Google Play Age Signals to an Android WebView app with Despia. Request a range, offer Play verification once and handle an unresolved result safely."
 datePublished: 2026-12-28T05:46:15.099Z
 cuid: cmy6utkva000007l97ah3bf58
 slug: android-webview-play-age-verification-required
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/973f0832-2a70-4134-ad62-03e31b0588a4.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/973f0832-2a70-4134-ad62-03e31b0588a4.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b8367d6-364a-483b-ac20-35615b561a5f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b8367d6-364a-483b-ac20-35615b561a5f.png
 tags: javascript, android
 
 ---
 
-Your Android WebView app asks for an age range. Google Play replies `verification_required`. Should the page immediately ask again?
+If you want to add Google Play Age Signals to your Android WebView app, you can keep the web interface you already built. [Despia](https://despia.com/) packages your HTTPS site with the native integration. From the page you can ask Play for an age signal and offer the user a way to complete verification when Play requires it.
 
-A repeated check can put someone back at the same screen. With [Despia](https://despia.com/), you can offer one explicit **Continue with Google Play** action and wait for the next result. This guide shows how to stop if verification remains unresolved.
+For a first Play release, follow the Android section of the [Despia WebView guide to Google Play and the App Store](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
+
+## Connect the site you already run
+
+Create an Android app in Despia, enter the live launch page in **Dynamic App Store Source** and set the package name that belongs to your Play listing. For an existing app, confirm your upload signing setup before planning an update. A new package name creates a different app.
+
+Think of the integration as two user actions. **Check range** requests a signal. **Continue with Google Play** appears only when Play reports that verification is needed and the build supports that command. The second action gives the person control over opening the verification flow.
 
 ## Configure the Android provider first
 
 Review [Google Play Age Signals](https://developer.android.com/google/play/age-signals/use-age-signals-api). In Play Console open **Policy and programs → App content → Age signals**, review the terms and set the age boundaries relevant to your app. This example tests 18.
 
-Enable **App → Addons → Age Assurance** in Despia Editor. Increase the version code, rebuild and install the updated Android app. In your web project run `npm install despia-native`. Adding JavaScript to an arbitrary WebView can’t supply the native provider this example needs.
+Enable **App → Addons → Age Assurance** in Despia Editor. Increase the version code and install an Android test build. In the web project run `npm install despia-native`.
 
 ## Give the user a choice
 
@@ -97,3 +103,9 @@ Here’s the key part of a synthetic callback. Use the current request ID in you
 3. Repeat with a successful shared reply and `gates["18"]` set to false. Expect **Below 18**. The distinction matters because an incomplete verification says nothing about someone’s actual age.
 
 The [Despia reference](https://setup.despia.com/native-features/age-assurance) documents no equivalent resolution flow for an iOS decline. Keep that action hidden when the feature is absent. If the user leaves the system flow without a callback, avoid launching a second operation automatically. Provide a way back to the rest of the app and test recovery on a physical device.
+
+## Put the tested build on Google Play
+
+Use [Despia’s Android publishing steps](https://setup.despia.com/deployment/google-android/automatic) to generate a signed AAB. Roll it out to an internal testing track, join with a test account and install from Play. Test once with a definitive answer and once without one. If verification remains pending after the second tap, leave restricted actions unavailable under your product policy. Test access decisions on your backend independently of this display.
+
+When the test version behaves as expected, prepare the release in the same Play listing. [Connect the Android project in Despia](https://despia.com/) before changing anything in your web frontend.
