@@ -5,7 +5,8 @@ seoDescription: "Diagnose offline loading in Despia. Test the Local Server manif
 datePublished: 2026-07-03T09:42:26.402Z
 cuid: cmr4qvose00000aj8969gcgcs
 slug: despia-offline-not-working-local-server-vs-pwa
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/dbb704f1-7829-4777-a6e8-9141d72974af.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/602c4465-0fa2-496c-a3f6-d4e59cffaa22.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/602c4465-0fa2-496c-a3f6-d4e59cffaa22.png
 tags: webview, webapp, pwa
 
 ---
