@@ -5,8 +5,8 @@ seoDescription: "Learn how a WebView app works, connect your web app to Despia a
 datePublished: 2026-07-25T11:11:24.106Z
 cuid: cms09qu2700000aktcrue30i4
 slug: webview-apps-what-they-are-and-how-to-ship-one
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/21549c0a-efa7-40e7-8ee5-85068861d2c0.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/21549c0a-efa7-40e7-8ee5-85068861d2c0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69227bbf-0f94-4291-8f03-a7ea276ae39a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69227bbf-0f94-4291-8f03-a7ea276ae39a.png
 tags: webview, webapp, pwa
 
 ---
