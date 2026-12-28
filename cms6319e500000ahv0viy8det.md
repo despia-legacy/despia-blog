@@ -12,6 +12,10 @@ tags: webview, revenuecat, storekit
 
 If you’re turning a web app into a paid mobile app, start by identifying what people buy and where they use it. That determines which checkout you should build.
 
+If you choose a [Despia mobile build](https://despia.com/), trace a single purchase from the product identifier to the account that receives access. A product, a RevenueCat package and an entitlement can have three different names. Write down each one before testing the upgrade button.
+
+Start with the app identifiers in the [Despia publishing guide for iOS and Android](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) so each store product belongs to the intended app.
+
 ## Does my existing checkout work?
 
 Digital features and subscriptions used inside the app generally require the store’s billing system unless an exception or applicable program allows another route. Physical goods and real-world services follow different rules. Check [Apple’s purchasing rules](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s payments policy](https://support.google.com/googleplay/android-developer/answer/9858738) for the storefront and product involved.
