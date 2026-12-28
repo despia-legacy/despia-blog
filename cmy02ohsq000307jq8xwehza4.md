@@ -15,6 +15,8 @@ If you’ve turned your Lovable website into a mobile app, you probably want the
 
 You can do that with your existing HTTPS URLs. Apple calls them Universal Links and Google calls them App Links. Here’s how to connect both to your Lovable project with Despia.
 
+Set up the identifiers in the [Lovable publishing guide for iPhone and Android](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) before associating your domain.
+
 ## Why does my Lovable link still open in the browser?
 
 Before your JavaScript can do anything, the phone has to know that your app is allowed to open links for that domain. The signed mobile app declares the domain, and a file on your website identifies the app. Both sides have to match.
