@@ -5,7 +5,8 @@ seoDescription: "Fix the Google Play Billing Library warning in Despia. Check ve
 datePublished: 2026-07-22T08:08:00.603Z
 cuid: cmrvsvfpu000109kx4gul0tdu
 slug: fix-the-google-play-billing-library-warning-in-despia
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0abe4fdc-7799-4fcc-82fc-4d34ab32fe8b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5b6213a-8b7f-4acd-be10-3722cef74ae1.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5b6213a-8b7f-4acd-be10-3722cef74ae1.png
 tags: app-development, android-app-development, android-development, android, playstore, in-app-purchases, googleplay
 
 ---
@@ -13,6 +14,8 @@ tags: app-development, android-app-development, android-development, android, pl
 If Play Console says your app must use Google Play Billing Library version 8.0.0 or later, check which Android release the notice identifies before you rebuild. Compare its version code with the bundle you intend to ship. An older release and your latest test build can have the same customer-facing version name.
 
 For a Despia mobile app, updating the `despia-native` NPM package on your website won’t replace the Android billing library inside an existing app bundle. If the native dependency needs updating, you need a new Android build that contains a supported version.
+
+For the bundle upload steps, use the Google Play section of the [web app publishing walkthrough](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
 
 ## Which Google Play Billing Library version do I need?
 
