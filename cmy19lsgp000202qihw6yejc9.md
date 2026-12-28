@@ -5,8 +5,8 @@ seoDescription: "Add NFC to a v0 mobile app with Despia. Keep your Vercel deploy
 datePublished: 2026-12-24T07:53:28.907Z
 cuid: cmy19lsgp000202qihw6yejc9
 slug: v0-nfc-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a50036ee-6cea-44f8-8170-d1256d0b9bde.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a50036ee-6cea-44f8-8170-d1256d0b9bde.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0f4d4cc-8338-4936-ad8f-e0dad6fd6806.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0f4d4cc-8338-4936-ad8f-e0dad6fd6806.png
 tags: javascript, ios, android, nfc, v0
 
 ---
