@@ -20,6 +20,8 @@ Take a web screen that your team updates frequently. Add one field and one valid
 
 Choose a gesture, navigation pattern or native interaction you want to feel different from the website. If the existing screen and a supported Despia action deliver the intended experience, keeping one interface reduces duplicated work. If the phone needs a fundamentally different flow, a dedicated mobile project can justify the extra maintenance.
 
+For an offline task, [test a Lovable edit without a network connection](https://blog.despia.com/lovable-offline-mode-service-workers-and-local-data). Restore the connection and check whether the change appears exactly once on a second phone.
+
 ## Before moving existing users
 
 Keep a record of the app identifiers, signing owner, login provider and incoming link domains. Test the migration as an update over the current installation. A fresh install won’t expose every continuity problem.
