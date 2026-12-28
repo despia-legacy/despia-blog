@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a Replit mobile app with Despia. Show nativ
 datePublished: 2026-12-24T06:07:30.102Z
 cuid: cmy15thzd000102nyg04v8jr0
 slug: replit-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/475247b0-326d-4346-a24b-38b879731582.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/475247b0-326d-4346-a24b-38b879731582.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b3b414e8-2ce9-4e31-8981-7d136097bd07.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b3b414e8-2ce9-4e31-8981-7d136097bd07.png
 tags: admob, javascript, ios, android, replit
 
 ---
