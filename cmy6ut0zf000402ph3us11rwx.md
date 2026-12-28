@@ -25,7 +25,7 @@ Look for the React DOM page that renders your settings or account screen. This g
 
 Paste this into Lovable to locate the right file.
 
-> Find the web account settings component. Show which routes mount it and whether the project already assigns window.onAgeAssuranceResult. Keep the browser fallback visible. Do not change auth, add a birthday field, or infer native support from screen width.
+> Read https://setup.despia.com/native-features/age-assurance first. Explain what forgetting a result changes on the device and what account data remains on our server. Find the web account settings component. Show which routes mount it and whether the project already assigns window.onAgeAssuranceResult. Keep the browser fallback visible. Do not change auth, add a birthday field, or infer native support from screen width.
 
 ## Add one React card to the web page
 
