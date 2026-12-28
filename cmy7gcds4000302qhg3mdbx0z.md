@@ -5,8 +5,8 @@ seoDescription: "Take your PWA from a hosted URL to TestFlight and Google Play w
 datePublished: 2026-12-28T15:48:44.350Z
 cuid: cmy7gcds4000302qhg3mdbx0z
 slug: publish-pwa-app-store-google-play-despia
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a2f86f1c-1330-4962-975c-9f0f04dbd2e9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a2f86f1c-1330-4962-975c-9f0f04dbd2e9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa0648d-40c3-41b4-873d-833dff79b20c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa0648d-40c3-41b4-873d-833dff79b20c.png
 tags: javascript, mobile-development, pwa
 
 ---
