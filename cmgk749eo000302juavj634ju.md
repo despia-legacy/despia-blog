@@ -10,17 +10,27 @@ tags: lovable
 
 ---
 
-If you’ve finished a Lovable web app and want to put it on the Apple App Store, you can use [Despia](https://despia.com/) to build a signed iOS app from the website you already publish. You’ll use Lovable for the customer experience, Despia for the iPhone build and App Store Connect for testing and review.
+If your Lovable web app is ready for customers, [Despia](https://despia.com/) can build the iPhone app and deliver it to App Store Connect. We’ll use a Saved items page to show how to test the same account across the website and iPhone.
 
-We’ll also give returning customers a shortcut. A long press on the app icon will open their saved items. That gives you a concrete way to test the difference between launching the app on a new phone and returning with a signed-in account.
+## Connect Lovable to Despia
 
-## 1. Publish the Lovable project your customers should open
+Publish the Lovable web project. [Open Studio](https://v3.despia.com/) and enter the published URL in **Dynamic App Store Source**. Start at your usual customer landing page. Open the site as a test customer and save one item. We’ll make the Saved screen reachable directly from the app icon in the optional example below.
 
-In Lovable, publish your changes and copy the live HTTPS address. On an iPhone, open that address in a private Safari tab. Create a test account, save an item and open the Saved screen. Reload that exact page. If the site shows a hosting error when you reload, fix direct navigation before you point a shortcut at it.
+Choose a name and icon. [Register your iOS identifiers](https://setup.despia.com/deployment/apple-ios/automatic) and create an App Store Connect record with the matching main bundle ID. If you want the shortcut for launch, configure it below before you build.
 
-Create your Despia app and enter the live URL in **Dynamic App Store Source**. Keep the app’s starting page separate from the Saved route. A regular tap should still open the normal product.
+## Deliver the Lovable app to TestFlight
 
-## 2. Add an iPhone shortcut in the web project
+In **Publish → iOS → Build Settings → Add Development Team**, [connect your Apple team](https://setup.despia.com/deployment/apple-ios/publishing-credentials) with an App Manager API key, its .p8 file, Key ID and Issuer ID. Use **Publish App** for iOS. After processing, assign the build to an internal TestFlight group and invite an eligible tester.
+
+Install through TestFlight and sign in with the same account. Open Saved and look for the item you picked on the website. Remove it and check that the website reflects the change. If you’re using the shortcut, try the signed-out case below too.
+
+## Submit to the App Store
+
+Upload screenshots showing how to save and retrieve an item. Provide a review login and complete the listing and privacy information. Select the build you tested. Choose **Add for Review** and then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). For Android, [follow the Lovable guide to both stores](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
+
+## Optional — open Saved directly from the iPhone icon
+
+## Add an iPhone shortcut in the web project
 
 For a Lovable project using client-side React, suppose the existing route is `/saved`. Check the path in the router before copying the code. Use this prompt in Lovable. You can optionally [connect the documentation MCP](https://setup.despia.com/lovable/connect-mcp) to let the editor look up the API.
 
@@ -38,7 +48,7 @@ window.openSaved = () => {
 
 If your project uses hash routing or has unsaved forms, adapt the destination to your existing router and navigation guard. The function requests a page. It never gives someone access to a record. Your normal sign-in and database checks still apply.
 
-## 3. Connect the icon to the function in Despia
+## Connect the icon to the function in Despia
 
 Open **Add-ons → Hard Coded → Quick Actions** in Despia and choose **Add New**. Pick a suitable icon, use **Saved items** for the label, leave Quick Link empty and put this exact line in the JavaScript field.
 
@@ -48,15 +58,7 @@ window.openSaved()
 
 For this shortcut, the native runtime calls your global function directly. You don’t need an NPM import. Save and build a new iOS version. [Quick Actions](https://setup.despia.com/native-features/quick-actions) are compiled into the app, so publishing the website alone cannot add the icon menu.
 
-## 4. Get the signed build into TestFlight
-
-Use an Apple Developer membership with access to the correct team. Follow [Despia’s automatic iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic) for the app identifier, capabilities, store record and credentials. For an existing app, match the bundle identifier already attached to that record.
-
-Configure the publishing key through the [credential settings](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Keep the private key out of Lovable prompts, source files and browser code. Trigger the build and check the version and build number in App Store Connect after processing.
-
-Assign the build to your test group. If the developer can install it but an invited customer can’t, [check the TestFlight group and build](https://blog.despia.com/testflight-no-builds-available-for-external-testers).
-
-## 5. Run the shortcut test on an iPhone
+## Run the shortcut test on an iPhone
 
 | Start here | What you should see |
 | --- | --- |
@@ -66,9 +68,3 @@ Assign the build to your test group. If the developer can install it but an invi
 | App already displaying Saved | Tapping the shortcut leaves the screen usable |
 
 If the menu item is missing, check the build number. If the shortcut appears but nothing opens, compare the editor snippet with the function name, including capitalization. Try it after closing the app completely. If it works only after a normal launch, check when the shared entry module registers the function.
-
-## 6. Submit the iOS version for review
-
-In App Store Connect, open the iOS version and attach the build you tested. Complete the product information, screenshots, privacy details, age rating and review contact information. Provide a working review account when needed and explain how to reach the app’s main task. Review [Apple’s guidelines](https://developer.apple.com/app-store/review/guidelines/) for your product, including minimum functionality.
-
-If App Store Connect asks you to [add an app version](https://blog.despia.com/app-store-connect-says-add-an-app-version-for-the-selected-platform), confirm the iOS version is actually in the submission. A successful TestFlight install is a milestone before submission. Apple still evaluates the product as a whole.
