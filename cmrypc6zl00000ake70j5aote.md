@@ -5,7 +5,8 @@ seoDescription: "Fix a Lovable subscription paywall after Apple flags missing te
 datePublished: 2026-07-24T08:52:22.513Z
 cuid: cmrypc6zl00000ake70j5aote
 slug: lovable-eula-rejection-fix-guideline-3-1-2
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/21e10a75-2f14-42a1-bebd-997b121e4ae7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24c3de92-8ed2-49ef-aa12-fa0097b47f90.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24c3de92-8ed2-49ef-aa12-fa0097b47f90.png
 tags: ios, ios-app-developer, ios-app-development, eula, lovable, appreview
 
 ---
@@ -17,6 +18,8 @@ A Lovable project can have separate upgrade screens for the website and the [Des
 1. Open the upgrade action in the published browser version and copy the Terms destination.
 2. Open the corresponding screen on the iPhone. Check whether the link appears before checkout.
 3. Follow the link signed out. If it returns to the login form, make the intended terms page accessible without a customer session.
+
+The [Lovable publishing walkthrough](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) shows where to test the installed paywall and submit the iPhone build.
 
 ## What Guideline 3.1.2 requires
 
