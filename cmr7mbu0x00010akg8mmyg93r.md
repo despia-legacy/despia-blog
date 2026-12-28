@@ -5,7 +5,8 @@ seoDescription: "Build a Lovable mobile app with Despia using the published URL.
 datePublished: 2026-07-05T09:58:20.109Z
 cuid: cmr7mbu0x00010akg8mmyg93r
 slug: convert-lovable-to-a-mobile-app-for-ios-and-android
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/f638aa12-f53c-42d7-a293-c42c06991d47.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e2357dc0-8f7a-47be-8eb7-feaebc91a978.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e2357dc0-8f7a-47be-8eb7-feaebc91a978.png
 tags: webview, capacitor, web-to-app, wrapper, lovable, vibe-coding, website-to-app, pwa-builder, webnative, webview-wrapper
 
 ---
