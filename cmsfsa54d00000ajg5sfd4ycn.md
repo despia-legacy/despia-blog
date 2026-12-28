@@ -5,12 +5,15 @@ seoDescription: "Find out who needs 12 testers for 14 days on Google Play, how c
 datePublished: 2026-08-05T07:46:50.610Z
 cuid: cmsfsa54d00000ajg5sfd4ycn
 slug: 12-testers-for-14-days-passing-google-play-s-gate
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/3794fa44-b42b-4189-9a94-c1e523ca384f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7493f737-f07c-4b61-abd5-8bbafad68ac0.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7493f737-f07c-4b61-abd5-8bbafad68ac0.png
 tags: android-app-development, android, android-apps, googleplay
 
 ---
 
 [Google’s closed testing requirement](https://support.google.com/googleplay/android-developer/answer/14151465) applies to personal developer accounts created after November 13, 2023. At least 12 testers must remain opted in continuously for at least 14 days before you apply for production access.
+
+If you’re publishing through [Despia](https://despia.com/), use the Android bundle for your existing Play listing. Copy its version code into your test notes. A friend who tried a preview URL can give valuable feedback, but that visit does not enroll them in your Play test. A missing opt-in can leave you short even if everyone tried the app.
 
 ## What actually counts toward the 14 days?
 
