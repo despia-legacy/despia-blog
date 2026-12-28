@@ -5,16 +5,21 @@ seoDescription: "Let people try a Lovable mobile app as guests and register late
 datePublished: 2026-07-11T10:30:05.229Z
 cuid: cmrg83s0500000akp8g5h0dgq
 slug: lovable-loginless-mobile-app-anonymous-login-iap-push
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/ee12ac3e-1f53-4b48-aa55-6aa53073f071.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5447a25-f7ca-4ea4-b469-cade69e8eb2e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5447a25-f7ca-4ea4-b469-cade69e8eb2e.png
 tags: mobile-app-development, login, auth, push-notifications, in-app-purchase, lovable
 
 ---
 
 If you want to remove the sign-up wall in Lovable, start with one action people can complete as a guest. Then decide what must survive an account upgrade.
 
+With [Despia](https://despia.com/), a small device preference can make a guest’s second visit easier. Decide separately which records need a server-side owner before the guest creates an account. A saved preference is never proof of identity.
+
+Try guest checkout in the installed apps as you [prepare Lovable for the App Store and Google Play](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) with Despia.
+
 ## What should I ask Lovable to change?
 
-> Let a guest complete the first task without a registration form. If the task creates private data on the server, use the existing auth provider’s supported guest session. Keep access rules on the backend. Offer account recovery before the user leaves.
+> Read https://setup.despia.com/native-features/storage-vault first. Specify what survives sign-out on a shared phone and what a guest must never be able to read. Let a guest complete the first task without a registration form. If the task creates private data on the server, use the existing auth provider’s supported guest session. Keep access rules on the backend. Offer account recovery before the user leaves.
 
 Verify that the current auth provider supports that flow. Making every record publicly readable to remove a login prompt exposes other people’s data.
 
@@ -31,3 +36,7 @@ Return the user to a verified sign-in flow. Keep unsaved work available until th
 Use the [guest identity checklist](https://blog.despia.com/loginless-mobile-apps-anonymous-login-iap-and-push) to verify private data, billing and notification ownership independently.
 
 After linking a guest in Lovable, reload the published site and confirm the same subscription still belongs to the signed-in customer. Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. [Test the installed app with Despia](https://despia.com/).
+
+1. Interrupt sign-up. If account creation fails, leave the guest’s work available for retry.
+2. Complete sign-up and confirm the account owns a single copy of the work.
+3. Sign in as a different test user on that phone and check that no private guest record appears.
