@@ -118,6 +118,6 @@ Read one tag, then close the second scan without reading anything. If your workf
 
 ## Add NFC to WeWeb
 
-If the script loads but the phone never starts scanning, [compare your WeWeb PWA and installed build](https://blog.despia.com/weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know) before debugging the tag.
+If you still need the installed app, [follow the WeWeb publishing steps for iOS and Android](https://blog.despia.com/weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know) and test the tag on a compatible phone.
 
 [See Despia’s NFC guide](https://setup.despia.com/connectivity/nfc) or [build your WeWeb app for iOS and Android](https://despia.com/).
