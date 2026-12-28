@@ -10,133 +10,70 @@ tags: webview, webapp, pwa, base44
 
 ---
 
-Base44 builds the web app. Despia converts it into a native mobile app you publish to the App Store and Google Play, from the same codebase, with native billing, push, and 50+ device features. This walks the full path: add the package, detect the runtime, call your first native feature, and ship.
+If you already have a Base44 web app, how do you get it on the App Store and Google Play and give people mobile features without starting again? You can use [Despia](https://despia.com/) to build iOS and Android apps from your published Base44 URL. Your pages, records and account logic stay in the web project.
 
-## Add the package through the Builder chat
+Here’s a first release you can actually test. A customer opens a published listing in your app, taps **Share** and sends it through the phone’s native share sheet. The recipient should be able to open the listing without your login or a link to the Base44 editor.
 
-Base44 does not have a terminal. You add npm packages by asking the Builder AI, which installs and wires them into your project. Open the Builder chat and send:
+## Which Base44 URL goes into Despia?
 
-```plaintext
-Install the npm package despia-native.
+Start with the [published Base44 project](https://setup.despia.com/platform-support/base44). Open its HTTPS address in a private browser window. If the main product requires sign-in, check that you reach your customer login screen. If it requires access to your builder workspace, you have the wrong address.
+
+Create a Despia project. Set **Dynamic App Store Source** to the stable address that should open when a customer taps the app icon. Keep your chosen bundle ID and Android package name with the release notes. If the app is already in a store, verify the existing identifiers, store accounts and signing setup before uploading a replacement.
+
+## Give Base44 the native share documentation
+
+You can add [Despia’s optional documentation MCP](https://setup.despia.com/mcp-server) through [Base44’s custom MCP settings](https://docs.base44.com/documentation/account-and-billing/setting-up-a-custom-mcp) if available in your workspace. Use `https://setup.despia.com/mcp` for the server. The connector helps the builder read the current API. The app still needs its own JavaScript integration.
+
+Paste this into the builder.
+
+> Read https://setup.despia.com/native-features/share-dialog and https://setup.despia.com/platform-support/base44. Identify the existing public listing route and the field that holds its public slug. Install despia-native from NPM. Add the native share action to the published listing view only. Keep the web share action in a normal browser. Never send the current location, preview parameters, customer IDs or private attachments. Show me how a signed-out recipient is authorized to view the public fields.
+
+## Choose the public record, not the current browser URL
+
+For an example project, assume an existing public route at `/listing/:slug` and a record named `listing`. These field names are an example of your application data. Adapt them to the actual entity in Base44.
+
+```json
+{"slug":"summer-workshop","visibility":"public","title":"Summer workshop"}
 ```
 
-Approve the request when Base44 prompts you, then publish the app so the change takes effect. One note specific to Base44: once a package is installed it stays in the project, so there is nothing to undo if you change your mind, an unused package does not call any native feature by itself.
+The route here uses `listing.slug`. The database must independently enforce which records and fields are public. Hiding a button can’t protect a private record. If your entire product is private, use a public landing page or a deliberately designed invitation flow instead.
 
-After it installs, import the default export wherever you call native features:
+## Open the iOS or Android share sheet
+
+Add the import at the top of your existing React page. If you use the repository directly, install it with `npm install despia-native`.
 
 ```javascript
 import despia from 'despia-native'
 ```
 
-After the Base44 builder adds `despia-native`, confirm the matching integration is enabled in Despia. Rebuild for a newly added native SDK, then compare the installed version with the one that includes the integration.
+Place this JSX in the existing client-rendered listing view, after the record loads. Replace `https://example.com` with your production origin and adapt the path. Keep your existing browser share link outside the mobile branch.
 
-## Detect the Despia runtime
-
-Native calls only do something inside the Despia app. In a browser preview they are no-ops, which is what you want, but it means you should gate every call so the same code runs cleanly on the web version of your Base44 app.
-
-For Despia apps, use the user agent check:
-
-```javascript
-const ua = navigator.userAgent.toLowerCase()
-const isDespia = ua.includes('despia')
-const isDespiaIOS = isDespia && (ua.includes('iphone') || ua.includes('ipad'))
-const isDespiaAndroid = isDespia && ua.includes('android')
+```jsx
+{navigator.userAgent.toLowerCase().includes('despia') &&
+  listing?.visibility === 'public' &&
+  /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(listing.slug ?? '') && (
+    <button type="button" onClick={() => {
+      const link = new URL('/listing/' + listing.slug, 'https://example.com')
+      const message = encodeURIComponent('Take a look at this listing')
+      const url = encodeURIComponent(link.href)
+      despia('shareapp://message?=' + message + '&url=' + url)
+    }}>
+      Share
+    </button>
+  )}
 ```
 
-Put this in one shared helper and import it. Base44 regenerates component code as you prompt, so keep detection in a stable file the AI is not rewriting on every turn.
+This example accepts lowercase slugs separated by hyphens. For the sample data, the recipient should get `https://example.com/listing/summer-workshop`. The phone chooses which share destinations are available. Dismissing the sheet doesn’t mean somebody sent the link.
 
-## Call your first native feature
+## Publish and verify the first build
 
-The three call shapes cover everything, and the features worth shipping first are push, purchases, and biometric storage.
+1. Publish the updated Base44 site. Open the public listing from a different browser with no active session. Confirm it exposes only the intended information.
+2. Follow [Despia’s iOS setup](https://setup.despia.com/deployment/apple-ios/automatic) to configure the Apple identifiers and publishing credentials. Install the uploaded build through TestFlight.
+3. Follow [the Android setup](https://setup.despia.com/deployment/google-android/automatic) for your Play Console account. Install the bundle through a test track.
+4. Try a public listing, a private listing and a missing record. In a test environment, open the public page with a harmless preview query. Share to a second phone and confirm the query didn’t travel with it.
 
-For push, identify the account after the session has been restored on each authenticated load.
+If the sheet opens but the recipient sees a login page, check the public route directly. Avoid granting anonymous access to the entire entity to make one link work. If the Share button is missing, check the installed build, the deployed site, visibility and slug in that order.
 
-Use [verified identity](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) for a new mobile app. The backend supplies a JWT for the current Base44 user, then the client calls `onesignal://login`. Only use the unsigned example below for an older build with legacy login enabled.
+## What happens after the test?
 
-```javascript
-// Legacy unsigned login only
-if (isDespia) despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`)
-```
-
-Promise, for calls that read device state. Check entitlements straight from the native store, no backend:
-
-```javascript
-async function checkEntitlements() {
-    const data   = await despia('getpurchasehistory://', ['restoredData'])
-    const active = (data.restoredData ?? []).filter(p => p.isActive)
-    if (active.some(p => p.entitlementId === 'premium')) unlockPremium()
-}
-```
-
-Callback, for native events. Assign `window.onXxx` outside the gate so the runtime can reach it, then re-check on every purchase:
-
-```javascript
-window.onRevenueCatPurchase = checkEntitlements
-checkEntitlements()
-```
-
-Storage Vault is the other one to reach for early. It survives reinstall and can lock a value behind Face ID:
-
-```javascript
-await despia('setvault://?key=sessionToken&value=abc123&locked=true')
-
-// reading a locked key triggers the biometric prompt
-const { sessionToken } = await despia('readvault://?key=sessionToken', ['sessionToken'])
-```
-
-## The two things Base44 builders miss
-
-First, changes do not go live until you hit Publish. If a native call is not firing on device, confirm you published after the last edit.
-
-Second, get the payment rail right. Digital goods, subscriptions, premium tiers, credits, ad removal, have to go through Apple and Google billing. Stripe for digital content gets you rejected. Despia ships RevenueCat for exactly this, launched from your web code:
-
-```javascript
-if (isDespia) {
-    despia(`revenuecat://launchPaywall?external_id=${userId}&offering=default`)
-}
-```
-
-For physical goods and services consumed outside the app, you can choose a processor such as Stripe. Neither store requires Stripe specifically. Check [Apple’s guidelines](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) for your product.
-
-```javascript
-async function checkoutCart() {
-    const res = await fetch('/api/create-payment-intent', { method: 'POST' })
-    const { publishable_key, client_secret } = await res.json()
-    if (isDespia) {
-        despia(`stripe://payment?publishable_key=${publishable_key}&payment_intent_client_secret=${client_secret}`)
-    }
-}
-```
-
-## Let Base44 write correct Despia code
-
-The single biggest thing you can do for code accuracy is connect the Despia MCP. It feeds the Builder AI the real API surface so it writes correct scheme names instead of guessing. Add it to your account once, under your profile at Settings, MCP connections, Add custom MCP. Name it Despia, set the URL to `https://setup.despia.com/mcp`, leave authentication as Not required, then Test and add. This needs a Builder plan or higher.
-
-After that, a prompt like "register the signed-in user for push with despia-native" generates the real call instead of an invented one.
-
-If you cannot use MCP, the second-best option is to paste the relevant feature pages from `setup.despia.com` straight into the Builder chat before you prompt. Same source of truth, more manual.
-
-## Start from the boilerplate
-
-Heads up, this is an advanced setup. You are replacing Base44's built-in auth with your own: backend functions, your own JWTs, and an `Account` entity you manage. It is the right path for native Google login on Base44, but it is more involved than a typical Base44 feature, so budget the time and lean on the template rather than typing it all from scratch. If you only ship on the web, Base44's built-in Google login is simpler and perfectly fine, you only need this because native apps do.
-
-The boilerplate is a production-grade, store-review-ready starter, not just an auth snippet. It runs on Base44's backend (serverless functions, entities, email) and already handles the points Apple and Google most often reject hybrid apps for, a strong foundation rather than a guarantee of approval: native Google Sign-In and Sign in with Apple, guest device accounts so the app is usable without forcing signup, in-app account deletion, deny-all row-level security on every entity, push, RevenueCat, and an iOS-style UI. Auth is fully self-owned: an `Account` entity you control and your own HS256 JWTs signed server-side.
-
-```bash
-git clone https://github.com/despia-native/base44-native-oauth
-cd base44-native-oauth
-npm install
-npm install -g base44@latest
-```
-
-There are three places to edit, nothing else is hardcoded. Set your Despia deep-link scheme in `src/config/app-config.js`. Add your secrets in the Base44 dashboard under Settings, Environment Variables, never in the repo: `JWT_SECRET` (long, random, and stable, since changing it signs everyone out), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY` and `RESEND_FROM` for password-reset email, and `APP_BASE_URL`. Push and Sign in with Apple add their own keys (`ONESIGNAL_APP_ID`, `ONESIGNAL_REST_API_KEY`, and `APPLE_SERVICES_ID`) when you turn those features on. Then register the Google redirect URI (`APP_BASE_URL` plus `/native-callback.html`) and your scheme with the `oauth/auth` path in Despia. Run `base44 dev` to work locally and publish from the dashboard.
-
-On security, the template does the right things. Google runs as real native OAuth: the system browser handles consent, a single-use code returns over the deep link, and the backend exchanges it server-side with the `id_token` audience checked against your client id to block token substitution. The `JWT_SECRET` never leaves the backend, passwords are PBKDF2-hashed with per-user salts, every entity is deny-all RLS, and every function verifies the JWT and re-checks the role against the live `Account` record before touching data. The session persists in the Despia Storage Vault, so it survives reinstall. Since you own the stack, the one value you must guard is `JWT_SECRET`: keep it strong, stable, and in Base44 secrets. One gap to close before you open signups to the public: the auth endpoints (login, register, password reset) ship without app-level rate limiting, so add per-IP or per-email throttling before you scale.
-
-One production rule the template bakes in, and one to keep in your own code: never let an awaited `despia()` call block the UI. The bridge has no guaranteed callback, so if the native side does not answer (feature off, older build, web preview), an awaited call can hang for 15 to 30 seconds, which reads as a frozen app and is a rejection risk. The template caps every awaited bridge read at two seconds and lets the work finish in the background, so a dead bridge degrades to a fallback instead of a freeze. Fire-and-forget calls like haptics and paywall launches need none of this.
-
-## Get it on the stores
-
-Take the Base44 app you already built and ship it to iOS and Android without a Mac or Xcode. Code signing and submission run from the browser, and web updates reach users over the air with no store review.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+Submit the tested versions through the respective store consoles. Provide review access for signed-in features and describe the app’s main task. A share sheet by itself cannot guarantee approval. For a paid product, the next useful step is to [connect the Base44 account to its subscription](https://blog.despia.com/base44-in-app-purchases-without-webhooks-revenuecat) so a returning subscriber can pick up where they left off.
