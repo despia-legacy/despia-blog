@@ -5,8 +5,8 @@ seoDescription: "Share mobile app instructions across Claude Code, Cursor and Co
 datePublished: 2026-12-26T14:07:22.306Z
 cuid: cmy4hubja000002qh90euaetx
 slug: agents-md-mobile-app-claude-code-cursor-codex
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/06bdb97d-0f97-4fde-93e4-3dd75bf9e347.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/06bdb97d-0f97-4fde-93e4-3dd75bf9e347.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/19342b8c-0c93-4f8d-945d-24bf0da55bfc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/19342b8c-0c93-4f8d-945d-24bf0da55bfc.png
 tags: mobile-development, cursor, codex, claude-code
 
 ---
@@ -24,6 +24,7 @@ If you already have a file, add a section to it. Replace the brackets with the p
 ```text
 ## Mobile app
 
+Read https://setup.despia.com/editor/publishing-an-update before proposing release changes.
 Our web app lives in [directory]. Run [test command] there.
 The production web address is [public HTTPS origin].
 Despia loads that site in our iOS and Android apps.
@@ -55,7 +56,7 @@ If you’re still deciding how to distribute the app, [create a Despia project](
 
 Keep any Claude-specific instructions alongside the import. Check your project instructions setting if you already load both files.
 
-If you use Grok Build Apps, add the intended audience to the shared instructions. For example, “Customers should reach our own login without a workspace account. Ask before changing hosting visibility.” Use the [first-screen test for Grok Build mobile apps](https://blog.despia.com/grok-build-mobile-app-ios-android) to check the published result from a fresh session.
+If you use Grok Build Apps, add the intended audience to the shared instructions. For example, “Customers should reach our own login without a workspace account. Ask before changing hosting visibility.” Use the [Grok Build mobile publishing guide](https://blog.despia.com/grok-build-mobile-app-ios-android) to check the published result from a fresh session.
 
 ## Will a teammate receive the same instructions?
 
@@ -80,7 +81,7 @@ Review the contents before sharing them. Commit the intended files and check tha
 
 ## What if both tools see the instructions but the phone shows old code?
 
-Check the path of the working directory in each session. A second worktree can have the same instructions and a different set of uncommitted changes. Use the [Codex worktree and deployment check](https://blog.despia.com/codex-web-app-ios-android) to compare the edited page with the version your production domain serves before you change the instructions again.
+Check the path of the working directory in each session. A second worktree can have the same instructions and a different set of uncommitted changes. For the first store release, pick the walkthrough for your project in [Claude Code](https://blog.despia.com/publish-claude-code-web-app-ios-android), [Cursor](https://blog.despia.com/cursor-web-app-first-ios-android-build) or [Codex](https://blog.despia.com/codex-web-app-ios-android).
 
 ## Check the files in the actual commit
 
@@ -119,7 +120,7 @@ If both files are committed but `pendingChanges` is true, compare the local vers
 
 Open a fresh session in each tool and ask this question.
 
-> Without editing files, identify the web project and the production origin from our instructions. We want offline support for a Next.js account page. Which change belongs in the website, which belongs in Despia and how will we test the installed app?
+> Read https://setup.despia.com/native-features/service-workers first. Document which requests the current worker intercepts and which changes need a new mobile build. Without editing files, identify the web project and the production origin from our instructions. We want offline support for a Next.js account page. Which change belongs in the website, which belongs in Despia and how will we test the installed app?
 
 Compare the answer with [Despia’s service worker documentation](https://setup.despia.com/native-features/service-workers). The website supplies and registers the worker. You select PWA under Offline Support in Despia, increase the version code and install a fresh build. A useful test starts online, loses connectivity and checks what a signed-in customer sees.
 
