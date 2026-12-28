@@ -5,8 +5,8 @@ seoDescription: "Fix a Claude Code mobile app that loads but shows no data. Chec
 datePublished: 2026-12-26T17:37:29.959Z
 cuid: cmy4pcjn5000002msh7ls057y
 slug: claude-code-mobile-app-vite-api-url
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6bf475d-868d-4925-8277-0d0d522c64c1.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6bf475d-868d-4925-8277-0d0d522c64c1.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1bb1418-8a9c-498d-ae5a-871c0324af56.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1bb1418-8a9c-498d-ae5a-871c0324af56.png
 tags: javascript, vite, claude-code
 
 ---
@@ -15,7 +15,7 @@ If you’ve built a web app with Claude Code and the first screen opens on your 
 
 You can keep your Vite frontend and your existing backend when you [turn the project into an iOS and Android app with Despia](https://despia.com/). Both addresses need to work away from your development machine.
 
-Once Claude Code has connected the production API, [use the deployed site to build and publish both mobile apps](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
+Use the [Vite deployment guide](https://blog.despia.com/vite-web-app-ios-android) to check the API address in the production build, then [publish your Claude Code app for iPhone and Android](https://blog.despia.com/publish-claude-code-web-app-ios-android).
 
 ## Is the page missing or just the data?
 
