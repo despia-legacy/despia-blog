@@ -5,12 +5,15 @@ seoDescription: "Add subscriptions to a Base44 mobile app using Despia and Reven
 datePublished: 2026-07-05T11:00:18.512Z
 cuid: cmr7ojj5c00000akq3sqghp91
 slug: base44-in-app-purchases-without-webhooks-revenuecat
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/ecbf0d76-f6ad-4e99-a9e6-98e9e402ef63.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e46d4cd4-84cb-4703-ad71-40593367b246.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e46d4cd4-84cb-4703-ad71-40593367b246.png
 tags: mobileapp, revenuecat, base44
 
 ---
 
 Want to sell subscriptions in a Base44 mobile app without maintaining a copy of every purchase? With Despia and RevenueCat, you can display the current plan in your Base44 project and verify paid requests in a backend function. This uses the Despia build, separate from Base44’s own iOS purchase integration.
+
+Use the store setup in the [Base44 conversion guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) to test paid access in the iPhone and Android installations.
 
 ## Does the Base44 record belong to the subscriber?
 
