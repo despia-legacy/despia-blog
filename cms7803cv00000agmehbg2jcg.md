@@ -5,8 +5,8 @@ seoDescription: "Compare Base44 mobile publishing with Despia using concrete che
 datePublished: 2026-07-30T07:57:00.042Z
 cuid: cms7803cv00000agmehbg2jcg
 slug: base44-mobile-app-where-the-wrapper-stops
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/87b64c2c-2089-453d-911b-84defa5e33c7.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/87b64c2c-2089-453d-911b-84defa5e33c7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ec4a982-be22-45e1-9e6d-ef821f16d661.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ec4a982-be22-45e1-9e6d-ef821f16d661.png
 tags: android-app-development, ios, mobile-app-development, android, ios-app-development, ai-tools, base44
 
 ---
