@@ -11,144 +11,56 @@ tags: react-native, flutter
 
 ---
 
-Building mobile apps used to require deep technical expertise, but today's frameworks have made it more accessible than ever. Whether you're a business owner looking to understand your options, a no-code enthusiast wanting to level up, or a developer evaluating new tools, this guide will help you understand the key differences between three popular options: Despia, React Native, and Flutter.
+Should you turn your existing web app into a mobile app with [Despia](https://despia.com/), rebuild the interface in React Native or start with Flutter? Take the screen that earns your revenue and work out what you can keep. The most expensive difference is often the amount of working product your team has to recreate and maintain.
 
-## True Hybrid Frameworks vs Basic Wrappers: Understanding the Difference
+## How much of the existing product can you reuse?
 
-Before diving into comparisons, it's important to understand that not all mobile development solutions are created equal:
+Imagine a booking application with a calendar, a payment screen and a customer account. The backend can serve all three approaches. The interface is where the work differs.
 
-**Basic Wrappers** simply package HTML, CSS, and JavaScript into a mobile container without any performance enhancements or native integration. These basic wrappers earned a bad reputation due to poor performance, clunky user experience, and limited access to device features.
-
-**Despia** is fundamentally different - it's a true hybrid framework that combines a custom-built engine with hardware acceleration and a JavaScript bridge (similar to React Native). This puts Despia much closer to React Native and Flutter in architecture than to basic wrappers, delivering significantly better performance and native feature access.
-
-## The Basics: What These Frameworks Actually Do
-
-In simple terms, here's what each framework is about:
-
-**Despia** is a true hybrid framework that uses familiar technologies (HTML, CSS, JavaScript) but enhances them with hardware acceleration and native capabilities. The big advantage? A JavaScript bridge similar to React Native for accessing native features plus instant updates without waiting for app store approvals.
-
-**React Native** lets you build mobile apps using JavaScript that look and feel like they were built with traditional mobile development tools. It connects JavaScript with native components through a bridge architecture.
-
-**Flutter** is Google's solution that uses its own language called Dart. It's known for creating beautiful, smooth animations and consistent looks across different devices using its own rendering engine.
-
-## Understanding the Differences: A Simple Comparison
-
-Let's compare what matters most when choosing between these options:
-
-| **What to Consider** | **Despia** | **React Native** | **Flutter** |
+| Decision | Despia | React Native | Flutter |
 | --- | --- | --- | --- |
-| **How it works** | Custom engine with hardware acceleration and JS bridge | JavaScript bridge to native components | Dart with Skia graphics engine |
-| **What you'll be writing** | HTML, CSS, JavaScript (standard skills) | JavaScript with React components | Dart (a separate language to learn) |
-| **App updates** | ✅ Instant updates without app store approval | ⚠️ Requires tools like CodePush or Expo | ❌ Requires new app store submission |
-| **Offline use** | ⚠️ Limited (improvements coming!) | ✅ Works well offline | ✅ Works well offline |
-| **App size** | ✅ Smaller downloads | Medium-sized downloads | Larger downloads |
-| **How it looks and feels** | Smooth with hardware acceleration | Authentic native feel | Consistent across devices |
-| **Learning curve** | Easy if you know HTML/CSS/JS | Moderate with React knowledge | Steeper (requires learning Dart) |
+| Existing web pages | Keep the web interface in the mobile runtime | A native UI typically replaces DOM elements with mobile components | A Flutter UI typically recreates screens with widgets |
+| Existing code | Reuse browser code, web styles and server routes | Share compatible JavaScript or TypeScript logic where browser APIs aren’t required | Reuse backend APIs and implement client logic in Dart where needed |
+| Device integration | Check the documented Despia feature and required build settings | Check the framework API, package or native module | Check a plugin or platform integration |
+| Design changes | A hosted screen can share its implementation with the website | Decide how the mobile components and website stay aligned | Decide whether Flutter also owns the web interface |
 
-## What Sets Despia Apart?
+These are common starting points. React Native and Flutter projects can embed web content too. Compare [React Native’s component model](https://reactnative.dev/docs/intro-react-native-components) and [Flutter’s architecture](https://docs.flutter.dev/resources/architectural-overview) with the [Despia runtime](https://setup.despia.com/introduction) before estimating a rewrite.
 
-Despia brings some unique advantages that might make it the right choice for your project:
+## Where does Despia save the most work?
 
-### 1\. Familiar Technologies Without Compromise
+Consider changing a booking. You already have a route that checks availability, displays a price and updates the booking on the server. If it works well on a phone, you can publish that URL in Despia and add a native shortcut back to the customer’s reservations. The web team keeps the existing booking rules and the same tests for the form.
 
-If you already know HTML, CSS, and JavaScript, you'll feel right at home with Despia. There's no new language to learn, but unlike basic wrappers, you get hardware acceleration and a sophisticated bridge for native features.
+For a small proof of concept, register this on the first browser page the app loads. Use an existing protected route. This version assumes a full page navigation is safe and that the server handles direct visits.
 
-### 2\. Works With Popular Tools and Frameworks
+```javascript
+window.openReservations = () => {
+  if (window.location.pathname !== '/reservations') {
+    window.location.assign('/reservations')
+  }
+}
+```
 
-One of Despia's biggest advantages is that you can build with virtually any framework or tool you already love. Unlike React Native and Flutter (which force you to use their own specific frameworks), Despia lets you use:
+In Despia, choose **Add-ons → Hard Coded → Quick Actions → Add New**. Set the label to **My reservations**, leave Quick Link blank and enter `window.openReservations()` in the JavaScript field. Save and install a new build. [Quick Actions](https://setup.despia.com/native-features/quick-actions) call your function directly, so this example needs no NPM package.
 
-* **No-code tools** like WeWeb
-    
-* **Visual builders** like Nordcraft (formerly Toddle)
-    
-* **Popular frameworks** like React, Vue, or Angular
-    
-* **Any JavaScript library** from the vast npm ecosystem
-    
+Try the shortcut with an expired session. The customer must sign in before any private reservation appears. Try it again during an unsaved edit. If the form loses work, connect the shortcut to your existing router’s confirmation flow before you ship.
 
-This means you can leverage existing skills, tools, and code rather than starting from scratch.
+## When would I choose React Native?
 
-### 3\. Instant App Updates
+Consider React Native if you want a mobile interface built from native components and your team already maintains React and TypeScript. Estimate the calendar separately. Logic that calculates dates may transfer cleanly, while a browser calendar that measures DOM elements or depends on CSS needs a different implementation. Prototype keyboard behavior and accessibility with the mobile calendar you actually intend to use.
 
-This is a game-changer for many businesses. With Despia, you can update your app's look and functionality instantly without going through app store approval processes. Fix a bug or launch a new feature immediately.
+## When would I choose Flutter?
 
-### 4\. Native Feature Access
+Consider Flutter if you want to own a custom widget interface across platforms and the team is comfortable working in Dart. Start with the most specialized interaction, such as dragging a booking between time slots. Confirm that the necessary plugins and accessibility behavior fit the product. Include the cost of maintaining your current website if it stays separate.
 
-Unlike basic approaches, Despia gives you access to device features like native contacts, location services, app clips, and push notifications through simple JavaScript (`window.despia = "method://"`).
+## How do you compare performance without guessing?
 
-### 5\. Smaller App Size
+1. Use the same midrange phone, test account, network and representative dataset for each candidate.
+2. Time a cold start until the calendar accepts a tap. Separately measure the delay between selecting a slot and seeing a confirmed reservation.
+3. Disconnect the network during a save. Check for a useful error, retained form values and duplicate bookings after retry.
+4. Record the engineering time to change one booking rule, update both mobile platforms and verify the website still behaves correctly.
 
-Despia apps tend to be smaller in file size, which means quicker downloads and less storage space on users' devices.
+A framework name cannot predict the speed of your calendar. If the wait comes from an availability query, changing the interface alone may leave it untouched.
 
-## When to Choose Each Option
+## Choose the smallest project that answers the decision
 
-Here's a simple guide to help you decide:
-
-### Despia Is Your Best Choice When:
-
-* You want to update your app frequently without waiting for approvals
-    
-* Your team already knows HTML, CSS, and JavaScript
-    
-* You like working with CSS-based animations
-    
-* You're looking for a smaller, lighter app
-    
-* You want to use tools like WeWeb or Nordcraft
-    
-* You need to make quick changes based on user feedback
-    
-
-Despia works well for AI wrappers, business apps, content-focused applications, and situations where frequent updates are important.
-
-### React Native Makes Sense When:
-
-* You want your app to have that truly "native" feel
-    
-* Your team already knows React
-    
-* Offline functionality is essential from day one
-    
-* You're building something with complex interactions
-    
-
-React Native is often used for social media apps and applications with complex forms and interactions.
-
-### Flutter Is Ideal When:
-
-* You're building something with lots of animations and graphics
-    
-* You want your app to look exactly the same on all devices
-    
-* You're starting fresh and willing to learn a new approach
-    
-* Performance is your top priority
-    
-* You're creating a visually rich experience
-    
-
-Flutter excels at creating visually stunning apps, games, and experiences where animations and graphics are central.
-
-## Performance Comparison
-
-**Despia** enhances performance through hardware acceleration, making it significantly better than basic wrappers. Its custom engine and optimizations deliver smooth experiences for most business applications.
-
-**React Native** delivers good performance overall, though the JS-to-native bridge introduces some latency during complex interactions.
-
-**Flutter** shines brightest in performance with its compiled rendering engine and GPU acceleration, offering smooth 60fps animations and transitions.
-
-## The Bottom Line: Choosing Your Framework
-
-Each of these frameworks can help you build great mobile apps, but they each have different strengths:
-
-**Despia** offers a true hybrid approach that balances familiarity (using HTML, CSS, and JavaScript), powerful features (like instant updates), and performance (through its hardware-accelerated engine). Unlike basic wrappers, Despia's architecture with a JavaScript bridge for native features puts it closer to React Native in capability while maintaining simplicity.
-
-**React Native** continues to be a reliable choice for creating apps with a truly native feel while still using JavaScript, making it popular for many major social and commerce apps.
-
-**Flutter** excels in creating beautiful, consistent user interfaces with smooth animations, making it ideal for visually rich applications.
-
-The good news is that mobile app development has become more accessible than ever before. Whether you're a business owner looking to create your first app, someone with basic coding skills looking to expand your capabilities, or a developer evaluating new tools, there's a framework that can work for your needs.
-
-> Remember, the "best" framework isn't about what's technically superior - it's about what helps you and your team build and maintain your app most effectively.
-
-*What are your experiences with mobile app development? Are you considering using Despia for your next project? Share your thoughts in the comments below!*
+For an existing web product, start by [building the deployed site in Despia](https://despia.com/) and testing your hardest workflow. If that meets your requirements, you have a path to [iOS](https://setup.despia.com/deployment/apple-ios/automatic) and [Android](https://setup.despia.com/deployment/google-android/automatic) without replacing the booking UI. If a required device integration or interaction falls short, you have a specific requirement to evaluate in React Native or Flutter.
