@@ -1,6 +1,6 @@
 ---
-title: "What Does Apple Require Before Your App Shares Data With AI?"
-seoTitle: "What Does Apple Require Before Your App Shares Data With AI?"
+title: "App Store Review for Apps Sharing Personal Data With AI"
+seoTitle: "App Store Review for Apps Sharing Personal Data With AI"
 seoDescription: "Build a working consent preview for an iOS AI app, inspect the exact JSON payload and test that canceling sends no personal data to the AI provider."
 datePublished: 2026-12-28T04:00:38.444Z
 cuid: cmy6r1rgx000002p963azfjvw
@@ -11,6 +11,8 @@ ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bdbcf50b-
 ---
 
 If you're turning a web app into an iPhone app and a button sends personal data to a third-party AI service, the important moment comes **before the request leaves your app**. Apple requires clear disclosure of where that data goes and explicit permission before sharing it. A link to a privacy policy doesn't give someone a choice at the point of use.
+
+In a [Despia](https://despia.com/) mobile app you can add that decision to the web screen where someone taps Generate. Put the check before the upload, including file previews or background requests that might already send the same data.
 
 Here's how to build and test that choice for a writing assistant. The same test works for a résumé editor, a support inbox or a meeting summary tool. Start with [App Review Guidelines 5.1.1 and 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/). Other rules can apply depending on your audience, data and features.
 
