@@ -28,6 +28,7 @@ Despia supplies that access on the configured HTTPS page in your installed app. 
 Now give Lovable this prompt.
 
 ```plaintext
+Read https://setup.despia.com/connectivity/web-bluetooth first.
 Use the Despia documentation for Web Bluetooth. Add a
 Connect button and open the native picker directly on tap.
 Keep the selected device in memory while this page is open.
