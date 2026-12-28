@@ -5,8 +5,8 @@ seoDescription: "Set up native OneSignal push notifications in a WebView app wit
 datePublished: 2026-07-05T15:36:39.779Z
 cuid: cmr7yexc800000ajlc2dq48q0
 slug: web-app-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e3d0170-3a6d-46a0-b001-5dec2adf0873.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e3d0170-3a6d-46a0-b001-5dec2adf0873.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/77a5b327-2255-4500-a43e-4deda47d3416.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/77a5b327-2255-4500-a43e-4deda47d3416.png
 tags: website, webview, webapp, push-notifications, onesignal
 
 ---
