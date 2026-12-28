@@ -5,25 +5,33 @@ seoDescription: "Compare Lovable’s Expo workflow with shipping your existing w
 datePublished: 2026-07-30T07:31:36.069Z
 cuid: cms773fgb00010ahq1l74dfr9
 slug: lovable-to-mobile-app-how-to-get-on-the-stores
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0cb51af0-bc77-4255-967c-f2ab435b9700.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ce686cc-df39-4087-87db-fc2f66b012cf.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ce686cc-df39-4087-87db-fc2f66b012cf.png
 tags: android-app-development, ios, android, ios-app-development, ai-tools, appstore, ai-agents, googleplay, lovable
 
 ---
 
-A Lovable project can reach the stores through more than one route. The right first step is deciding whether you want the phone to use your existing web screens.
+If your Lovable website already works well on a phone, you can take that interface to both app stores with [Despia](https://despia.com/). You keep one set of pages for the website and the installed apps.
 
-## If you want a dedicated mobile interface
+## Which Lovable project should I use?
 
-[Lovable’s mobile workflow](https://docs.lovable.dev/features/mobile-apps) builds with Expo and React Native. It can share data with the web app while giving the phone a separate interface. Test the screens that matter most and identify who will maintain each version.
+[Lovable’s mobile workflow](https://docs.lovable.dev/features/mobile-apps) lets you build a dedicated mobile interface with Expo and React Native. If that’s the project you’ve built, use its mobile publishing workflow. The Despia route below starts with the hosted web app.
 
-## If you want to keep your published screens
+Publish the web project. [Create an app in Studio](https://v3.despia.com/) and set **Dynamic App Store Source** to the published URL. If you’ve built a restaurant app, pick the route that displays the menu and lets customers order. Try changing an item’s availability in Lovable’s connected backend and reopening the menu.
 
-Despia loads the web project you already maintain. Publish your production URL, connect it in Despia and configure the native integrations required by the product. Install both builds before taking store screenshots. A change to a web form can reach the app through the next page load. A change to a native SDK requires another binary.
+## One menu, two store listings
 
-## What do the stores need?
+Set the name, icon and platform identifiers in Despia. The two accounts can use the same menu and order history. Each store needs its own app record.
 
-Keep the Apple and Google developer accounts under the intended owner. Decide on stable app identifiers, provide the privacy information required for the services you use, prepare screenshots and give reviewers access to gated screens. For Android, check [closed testing eligibility](https://blog.despia.com/lovable-google-play-closed-testing-12-testers-14-days). For iPhone, work through the [review checklist](https://blog.despia.com/lovable-app-store-approval-the-rejection-checklist).
+1. **Apple**. [Register your bundle identifiers](https://setup.despia.com/deployment/apple-ios/automatic), then choose the main one in App Store Connect. Use **Publish → iOS → Build Settings → Add Development Team** to [connect the App Manager API key](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Publish the iOS build and assign it to an internal TestFlight group after processing. Invite an eligible team member to try a test order.
+2. **Google**. Register the package name from **Project → Android → Bundle ID** in Play Console and create the app. Choose **Publish App → Google Android**. An APK works for a direct test. [Build a signed AAB](https://setup.despia.com/deployment/google-android/automatic) and upload it to an internal testing release for Play. Complete signing, roll out and install from the tester invitation.
 
-If you’ve chosen the web route, follow the [Lovable build walkthrough](https://blog.despia.com/convert-lovable-to-a-mobile-app-for-ios-and-android).
+## Check the order before you open to customers
 
-Start with the release that has the more demanding integration. Check its account and device requirements before copying the setup to the second store. See [Despia for Lovable](https://setup.despia.com/platform-support/lovable). [Test the installed app with Despia](https://despia.com/).
+Mark an item unavailable while it’s in the test cart. Try checking out on both phones. The server should reject the unavailable item and the menu should explain how to finish the order. Give reviewers a way to run the flow without placing a real delivery.
+
+Add screenshots, privacy disclosures and review access. In App Store Connect attach the build, use **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). In Play Console complete Data safety and any [required closed test](https://support.google.com/googleplay/android-developer/answer/14151465). When eligible, [create a production release](https://support.google.com/googleplay/android-developer/answer/9859348) using the tested bundle and submit pending changes.
+
+For a product that sells digital subscriptions, [see the Lovable and RevenueCat walkthrough](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
+
+When an order is ready, [notify the customer with OneSignal](https://blog.despia.com/lovable-push-notifications-with-onesignal-native). Use a [Lovable deep link](https://blog.despia.com/lovable-deep-links) to bring them back to that order and check that another account cannot open it.
