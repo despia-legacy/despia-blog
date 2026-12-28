@@ -5,8 +5,8 @@ seoDescription: "Base44 generates your bundle ID and package name, and they are 
 datePublished: 2026-08-19T21:38:18.984Z
 cuid: cmt0m5ck700000ai3b2r24meb
 slug: base44-bundle-id-and-package-name-what-to-know
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b42a35a7-6a01-40be-b81c-0e8a957a9575.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b42a35a7-6a01-40be-b81c-0e8a957a9575.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/970731bc-09ad-4e9e-9873-cf8102538957.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/970731bc-09ad-4e9e-9873-cf8102538957.png
 tags: android-app-development, ios, android, ios-app-developer, ios-app-development, base44
 
 ---
