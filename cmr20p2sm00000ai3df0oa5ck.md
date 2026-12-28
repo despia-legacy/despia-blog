@@ -5,8 +5,8 @@ seoDescription: "iOS build Error 65 means your Apple Bundle IDs are not register
 datePublished: 2026-07-01T11:53:55.586Z
 cuid: cmr20p2sm00000ai3df0oa5ck
 slug: ios-build-error-65-register-your-bundle-ids
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2329800-f437-473d-839e-d1d78eb66849.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d2329800-f437-473d-839e-d1d78eb66849.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/14869ef8-62d0-4488-b36f-fb6f2a3024bc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/14869ef8-62d0-4488-b36f-fb6f2a3024bc.png
 tags: ios-app, webview, pwa, ci-cd, appstore
 
 ---
