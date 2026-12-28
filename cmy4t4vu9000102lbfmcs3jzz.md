@@ -5,8 +5,8 @@ seoDescription: "Add app icon shortcuts to a mobile app built with Codex. Config
 datePublished: 2026-12-26T19:23:30.987Z
 cuid: cmy4t4vu9000102lbfmcs3jzz
 slug: codex-mobile-app-icon-shortcuts
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b05925e2-e697-4a6d-b20a-8fb0fa90b441.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b05925e2-e697-4a6d-b20a-8fb0fa90b441.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6b6fa912-9564-4886-bf8a-ba83c9af104c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6b6fa912-9564-4886-bf8a-ba83c9af104c.png
 tags: javascript, mobile-development, codex
 
 ---
