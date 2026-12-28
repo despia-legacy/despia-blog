@@ -13,6 +13,8 @@ tags: admob, javascript, ios, android, replit
 
 If you’ve built a web app on Replit and want to monetize it with Google AdMob, installing a package in the Replit Shell is only part of the setup. Google’s Mobile Ads SDK has to run on the user’s iPhone or Android device. In this guide we’ll show you how to add it through Despia while keeping your frontend and backend on Replit.
 
+For a device test outside the Replit preview, [create your first store builds with Despia](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) and try both ad formats.
+
 ## Can I keep hosting my app on Replit?
 
 Yes. [Publish your Replit web app](https://docs.replit.com/cloud-services/deployments/about-deployments) and paste its public HTTPS URL into [Despia](https://setup.despia.com/platform-support/replit). If you have a custom domain, use the URL you plan to keep after release.
