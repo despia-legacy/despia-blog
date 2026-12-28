@@ -112,7 +112,7 @@ We requested the tool list directly from Despia’s public endpoint. It returned
 
 Try this in your coding assistant before making any changes.
 
-> Use the Despia MCP documentation search. Find the editor setting for a website that already registers a service worker. Return the source link, the setting and the steps needed to test it in an installed app. Leave the code unchanged.
+> Use the Despia MCP documentation search. Check <https://setup.despia.com/native-features/service-workers> and <https://setup.despia.com/editor/publishing-an-update>. Find the editor setting for a website that already registers a service worker. Return the source link, the setting and the steps needed to test it in an installed app. Leave the code unchanged.
 
 Look for a search call in the tool history. Compare the answer with the source. It should direct you to **App > Settings > Offline Support**, select **PWA**, increase the version code and install a fresh build. Your website still supplies the worker.
 
@@ -136,3 +136,5 @@ if (isDespia) despia('successhaptic://')
 Keep the visible success message for browser users. If the suggested code introduces a second native framework just to vibrate the phone, ask the assistant which documented requirement led to that change. Check that a failed save never reaches the success command.
 
 A lookup can add context to a request. To judge whether it saves your team credits, compare the total prompts, corrections and test builds required to get a working feature. The final check is still a successful save and a failed save on the installed app.
+
+Try the same workflow on the Save action. Ask the agent to link the exact [haptic feedback command](https://setup.despia.com/native-features/haptic-feedback) to the successful response from your server. Tap Save with an invalid field first. Only a corrected, accepted submission should reach the native call. If the agent put it on the button’s initial click, move it into the success branch.
