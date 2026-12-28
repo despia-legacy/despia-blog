@@ -5,8 +5,8 @@ seoDescription: "Build a Muse Code subscription selector with Despia and Revenue
 datePublished: 2026-12-27T13:30:34.517Z
 cuid: cmy5vyunk000002nwfcso21j1
 slug: muse-code-revenuecat-localized-prices
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9eb1759c-40a7-4248-af25-42a310077636.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9eb1759c-40a7-4248-af25-42a310077636.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/71a90299-5ae8-4a6a-a42b-8a4c53c15f88.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/71a90299-5ae8-4a6a-a42b-8a4c53c15f88.png
 tags: javascript, mobile-development, meta
 
 ---
