@@ -12,6 +12,10 @@ tags: html, webview, webapp, google-login
 
 A Google login that works on your website can fail in an embedded browser. Despia can send the login to the platform’s authentication browser and return to your app.
 
+Check what happens when the user cancels Google sign-in on the phone. Your button should become usable again without refreshing the website. If it stays disabled, inspect the return handling before changing your provider configuration.
+
+Use the same identifiers in your sign-in setup and the [Despia walkthrough for publishing iOS and Android apps](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## Map the two redirects before you write code
 
 Start at your Google OAuth client. Register the exact callback address required by your authentication backend. For hosted authentication, this is often a provider URL. Next, configure where that provider should send the person after it finishes. That second destination needs to return control to your installed app.
