@@ -29,6 +29,10 @@ claude
 
 Give Claude Code a read-only task first.
 
+If Claude Code already has [Despia Docs](https://setup.despia.com/mcp-server) connected, it can check what moves with the source code. To add it, run `claude mcp add --transport http despia-docs https://setup.despia.com/mcp` in a separate terminal in this repository. Start a fresh session and check `/mcp`. You can also skip setup and use the link in the prompt.
+
+> Use despia-docs if available. Review <https://setup.despia.com/lovable/ownership>. Separate what you can verify in Git from what I need to check in Lovable, my hosting dashboard and Despia. Flag any redirect or sign-in setting tied to the current production domain.
+>
 > Read package.json, the lockfile and deployment configuration. Identify the package manager, build command, production host and any server routes. List the environment variable names required to run the app without printing their values. Show where despia-native is imported. Don’t edit or deploy anything.
 
 Compare its answer with the deployment you use today. [Lovable’s hosting guide](https://docs.lovable.dev/tips-tricks/self-hosting) distinguishes React and Vite projects from newer TanStack Start projects that run server code. A static host may serve a page while leaving the server actions it depends on unavailable.
