@@ -5,8 +5,8 @@ seoDescription: "Convert your Base44 web app into a native mobile app and publis
 datePublished: 2026-07-23T10:13:12.379Z
 cuid: cmrxcsai500000aj83yk876qo
 slug: turn-a-base44-web-app-into-a-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/04e0db4e-959d-4f50-9717-0e72dda2489e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/04e0db4e-959d-4f50-9717-0e72dda2489e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/012a1756-9190-490b-9292-fd4f9ed3edaa.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/012a1756-9190-490b-9292-fd4f9ed3edaa.png
 tags: webview, webapp, pwa, base44
 
 ---
