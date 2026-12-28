@@ -19,7 +19,7 @@ With Despia, you can check the JavaScript request and the result handling separa
 
 Open your existing web project and give Codex the following task.
 
-> Find the Scan button and the client code that handles NFC results. Show me the exact command sent on one tap. Test the read, cancellation and error paths with simulated events. Verify that rendering the page sends no command. Report device checks separately and leave deployment settings alone.
+> Read https://setup.despia.com/connectivity/nfc first. Match each test event to a documented NFC callback field and identify what still needs a physical tag. Find the Scan button and the client code that handles NFC results. Show me the exact command sent on one tap. Test the read, cancellation and error paths with simulated events. Verify that rendering the page sends no command. Report device checks separately and leave deployment settings alone.
 
 If you use the same instructions for several changes, keep the testing rule in the project’s [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/). For the actual API, give Codex the [Despia NFC reference](https://setup.despia.com/connectivity/nfc).
 
