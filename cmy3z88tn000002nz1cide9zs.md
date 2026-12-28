@@ -25,6 +25,16 @@ If a shared package owns the import, inspect that package instead. And if your p
 
 Open the repository root and switch to [Claude Code’s plan mode](https://code.claude.com/docs/en/common-workflows). Give it a question it can answer from the files.
 
+If you want Claude Code to check the SDK while it traces the import, run this optional [Despia Docs setup](https://setup.despia.com/mcp-server) in a terminal at the repository root before starting Claude Code.
+
+```bash
+claude mcp add --transport http despia-docs https://setup.despia.com/mcp
+```
+
+Use `/mcp` in Claude Code to check the connection. The documentation describes the SDK. Only your repository and hosting settings can tell Claude which workspace actually gets deployed.
+
+> Use despia-docs if connected. Consult <https://setup.despia.com/platform-support/claude-code> for the SDK setup and <https://setup.despia.com/native-features/haptic-feedback> for the Save action.
+>
 > Find the Save button in the customer app and the package that owns it. Read the root and workspace manifests, the lockfile and the deployment configuration. Where is despia-native declared? Which directory does production install from? Cite the files you used. If the deployment root is only in a hosting dashboard, say what I need to check. Don’t edit anything yet.
 
 Compare the answer with your host’s actual install and build commands. A deployment that installs the whole repository can behave differently from one that copies a single workspace.
