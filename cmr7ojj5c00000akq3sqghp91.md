@@ -1,7 +1,7 @@
 ---
 title: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
 seoTitle: "Base44 In-App Purchases Without Webhooks (RevenueCat)"
-seoDescription: "Check RevenueCat access in a Base44 mobile app with Despia. Verify paid requests in a backend function without waiting for a webhook."
+seoDescription: "Add subscriptions to a Base44 mobile app using Despia and RevenueCat. Check plan status, handle an empty response and protect paid actions on your backend."
 datePublished: 2026-07-05T11:00:18.512Z
 cuid: cmr7ojj5c00000akq3sqghp91
 slug: base44-in-app-purchases-without-webhooks-revenuecat
@@ -22,15 +22,52 @@ Start with [RevenueCat products, offerings and SDK setup](https://blog.despia.co
 
 Keep the Base44 user and RevenueCat identity aligned. Run the check after login finishes. If a restored customer sees the free plan, compare the ID associated with the original purchase and the identity active in the installed build.
 
-Reuse the SDK import in the Base44 client. This lookup checks `premium` for the current customer. Verify protected data separately on the server.
+## Put a plan check on the Base44 account screen
+
+Ask Base44 to install the NPM package `despia-native` and add the import below to the signed-in account module. These controls use React state. Import `useState` from React and put this declaration with the component’s other hooks.
 
 ```javascript
-window.onRevenueCatCustomer = customer => {
-  if (!customer.ok) return
-  console.log(customer.entitlements.active.includes('premium'))
-}
-if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
+import despia from 'despia-native'
 ```
+
+Declare membership state at the top of the component.
+
+```javascript
+const [membership, setMembership] = useState('Check membership');
+```
+
+Use this button inside the mobile section of the component’s returned JSX. First confirm the purchase and account screens use the same RevenueCat user. This example gives the account screen ownership of the customer callback for one signed-in session. If a billing provider already owns it, reuse that listener.
+
+```jsx
+<button type="button" onClick={() => {
+  if (!navigator.userAgent.toLowerCase().includes('despia')) {
+    setMembership('Open the installed app')
+    return
+  }
+  setMembership('Looking up your plan…')
+  window.onRevenueCatCustomer = customer => {
+    const active = customer?.entitlements?.active
+    if (!customer?.ok || !Array.isArray(active)) {
+      setMembership('Plan unavailable. Retry')
+      return
+    }
+    setMembership(active.includes('premium') ? 'Premium member' : 'Free member')
+  }
+  despia('revenuecat://customer')
+}}>{membership}</button>
+```
+
+Use your actual entitlement ID in place of `premium`. Here are three partial responses for testing the label, in order.
+
+```json
+[
+  {"ok":true,"entitlements":{"active":["premium"]}},
+  {"ok":true,"entitlements":{"active":[]}},
+  {"ok":false}
+]
+```
+
+Each callback receives one object. The expected results are **Premium member**, **Free member** and **Plan unavailable. Retry**. Your backend should never accept any of these labels as proof of payment. Before switching accounts, finish the pending read, clear the displayed plan and bind the new billing identity.
 
 Try a protected Base44 action as a second account after restoring the first account’s purchase. On a failed [customer lookup](https://setup.despia.com/payments/revenuecat/reference), let the user try again. Keep [the restore control](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) independent of the Base44 access check. The SDK may return cached data.
 
