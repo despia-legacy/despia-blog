@@ -5,8 +5,8 @@ seoDescription: "Convert your web app to iOS and Android with Despia. Connect yo
 datePublished: 2026-07-16T06:35:31.177Z
 cuid: cmrn4xdr600010ajm0rnp34v0
 slug: convert-your-web-app-to-ios-and-android-apps
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/41810c24-8053-4cc9-8ba0-3e8a0762188d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/41810c24-8053-4cc9-8ba0-3e8a0762188d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/295f7574-05e7-4167-bb74-432842e9f3c6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/295f7574-05e7-4167-bb74-432842e9f3c6.png
 tags: webview, pwa
 
 ---
