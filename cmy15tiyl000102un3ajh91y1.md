@@ -15,6 +15,8 @@ If you’ve searched for a way to integrate Google AdMob into a React app, you�
 
 You can keep your React components, routing and backend. Despia builds your web project into an iOS and Android app with Google Mobile Ads included, so you can display native ads directly from your React code.
 
+Keep test ads enabled while you [prepare the iPhone and Android releases](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) from your hosted React project.
+
 ## Why a React Native AdMob package won’t work in React DOM
 
 A React Native package expects a React Native app on the other end of the JavaScript call. Installing that dependency in a React website doesn’t give the browser access to Google’s iOS or Android SDK.
