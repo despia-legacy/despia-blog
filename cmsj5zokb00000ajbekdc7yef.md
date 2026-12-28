@@ -1,7 +1,7 @@
 ---
 title: "Convert a Base44 App to Android and Publish It"
 seoTitle: "Convert a Base44 App to Android and Publish It"
-seoDescription: "How to convert a Base44 app to an Android app and publish it to Google Play, including the 12-tester rule and the deadlines that block uploads."
+seoDescription: "Publish a Base44 web app on Google Play with Despia. Create an Android App Bundle, invite testers and check whether your account needs closed testing."
 datePublished: 2026-08-07T16:33:55.759Z
 cuid: cmsj5zokb00000ajbekdc7yef
 slug: convert-a-base44-app-to-android-and-publish-it
@@ -10,163 +10,37 @@ tags: android-app-development, mobile-app-development, android, google-play, mob
 
 ---
 
-Google Play is usually described as the easier store. For a Base44 builder shipping their first app it now takes longer than iOS, and not for technical reasons. A rule for new personal accounts adds a fixed two-week wait that no amount of preparation removes, and almost nobody finds out until they are ready to launch.
+You can keep the app you built in Base44 and publish it on Google Play with [Despia](https://despia.com/). Your Base44 deployment still serves the screens and customer data. Despia creates the Android package your testers install.
 
-You can generate an Android App Bundle in Base44. If you need Google Play Billing or want to use OneSignal, this guide walks through building the same published app with Despia.
+## Publish the right Base44 address
 
-This guide covers both halves: the conversion, then the submission. Start the tester clock first and finish the app while it runs.
+Use the [Base44 publishing setup](https://setup.despia.com/platform-support/base44). Open your published URL in a fresh browser session. Try a regular member account instead of the builder account. If the product needs an invitation, create one for a tester.
 
-## Start the tester clock before anything else
+[Open Studio](https://v3.despia.com/), create a project and enter that URL in **Dynamic App Store Source**. Choose your app name and icon. If your product serves multiple organizations, use a shared sign-in route so each customer reaches the right workspace.
 
-This is the scheduling insight the whole guide turns on, so it goes first.
+## Generate the Android file
 
-You need 12 testers opted in and running a closed test for 14 consecutive days. The count was 20 until December 2024. Internal testing does not count. The clock only starts once your closed testing release has cleared review and 12 people have actually opted in, so the day you upload is not day one.
+1. In Despia go to **Project → Android → Bundle ID**. Register that exact package in your verified Play Console account and create the app. Use a package name your business controls.
+2. Open **Publish App → Google Android**. For a direct install on a test phone, choose APK. For Play select **AAB**. Follow [the Android build instructions](https://setup.despia.com/deployment/google-android/automatic) and download your signed Android App Bundle.
+3. In **Play Console → Testing → Internal testing**, create a release. Complete the signing steps and upload the AAB. Add release notes and roll out the test.
+4. Select the test group and send the opt-in link. The Google account that accepts the invitation can differ from the email your tester uses to sign in to Base44.
 
-Since spring 2026 Google also rejects production access for insufficient engagement even when the count is right, so testers who install and never open the app are not enough. Unresolved crashes and ANRs in the pre-launch report trigger rejections too.
+## Give your testers a real customer task
 
-Sources disagree on whether dropping below 12 resets the clock. The wording is continuous coverage and the published guidance conflicts, so recruit 15 to 25 and the question never arises. If you do not have that many willing testers, [Testers Community](https://www.testerscommunity.com/) exists for this and runs 16 days rather than 14 for buffer.
+For a team app, invite two members to different workspaces. Have each create one record on Android. Ask them to reopen it from the web app and then try the other workspace’s private link. The server should refuse unauthorized access even when someone knows the address.
 
-So: get any working build of your Base44 app into closed testing, start the clock, and spend the two weeks adding the features below.
+If login returns to a browser without a session in the installed app, test the actual provider’s callback before continuing. [Despia’s Base44 sign-in guide](https://blog.despia.com/base44-google-login-native-sign-in) covers a Google login path.
 
-## Account setup
+## Does my Play account need 12 testers?
 
-$25 once, for the lifetime of the account.
+[Google’s closed testing rule](https://support.google.com/googleplay/android-developer/answer/14151465) applies to personal developer accounts created after November 13, 2023. At least 12 testers must remain opted in continuously for 14 days before you apply for production access. A list of invitations alone doesn’t meet that condition. Internal tests are separate.
 
-The account type decides whether the tester rule applies to you. Personal accounts created after 13 November 2023 must complete closed testing. Organization accounts verified with a D-U-N-S number are exempt, so if this is a company, register the D-U-N-S and open an organization account rather than starting personal and migrating.
+Use a closed track when required. Ask testers to report problems with the invitation flow, roles and saving data. Record the changes you made so you can answer the production access questions accurately.
 
-Every account completes identity verification with a name and address that Google displays on your store listing. Worth knowing before you sign up as an individual.
+## Publish to customers
 
-Your package name is permanent once an app exists under it, and it must match what you use in Firebase, because a mismatch there produces push failures that look like anything except a naming problem.
+Complete your store listing and upload screenshots from the installed app. Include your privacy policy, Data safety responses and any required declarations. Under App access give reviewers usable sign-in details, including the organization they should select. Use sample data without real customer records.
 
-## What Base44 gives you and what it does not
+When you have production access, [prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348). Choose the tested AAB from your library, select countries and regions and review any errors. Send outstanding changes for review from **Publishing overview**.
 
-Base44 does generate store files. From the Mobile app tab you can produce a Google Play ready AAB, download it, and upload it to a Play Console release. So the question is not whether you can get a bundle. It is what is inside it.
-
-[Base44 documents Android push through Firebase](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). Its own Android build does not currently include Google Play Billing.
-
-Decide whether the native integrations you need are in that bundle before uploading your first release.
-
-**What converting actually means here.** Nothing is regenerated and nothing is rewritten. Your Base44 project stays exactly where it is and keeps being the thing you edit. The runtime ships it as a signed Android bundle and hands the web layer the device, so push, fingerprint unlock and Play Billing become available from the code you already have. One codebase, not two, and web changes keep going out over the air with no new upload.
-
-If you’re weighing a dedicated Android interface, estimate the changes required for your existing web screens and the ongoing work to maintain both clients. Compare the options in [the full conversion guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
-
-## Add the features worth testing
-
-Play's relevant policy is Spam and Minimum Functionality, plus a webviews rule that turns on ownership: you must own the site your app loads. That is a lower bar than Apple's, but the app still has to be worth installing, and shipping something worth testing is also what gets you real engagement during the 14 days.
-
-Base44 has no terminal, so ask the Builder AI to install `despia-native`, approve the prompt, and publish.
-
-First confirm the Android test device appears in the intended OneSignal project. For current builds, use [`onesignal://login` with a backend-signed JWT](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity) after Base44 restores the session. The older unsigned command below is for legacy builds only.
-
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// the bridge has no guaranteed callback, so a read must never block the UI
-const capped = (p, ms = 2000) =>
-  Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))])
-
-async function onAuthenticatedLoad() {
-  const user = await base44.auth.me()
-  if (!isDespia) return
-
-  // Legacy unsigned login only
-  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(user.id)}`)
-
-  const push = await capped(despia('checkNativePushPermissions://', ['nativePushEnabled']))
-  if (push && !push.nativePushEnabled) despia('settingsapp://')
-}
-```
-
-Use the same Android package name in Firebase and Despia. Follow [OneSignal’s Firebase setup](https://documentation.onesignal.com/docs/en/android-firebase-credentials) to upload the service account JSON to OneSignal. Keep that private file out of the web app.
-
-Never leave an awaited bridge call uncapped. With no guaranteed callback it can hang for 15 to 30 seconds, which reads as a frozen app and shows up in your pre-launch report as an ANR.
-
-## The bundle and signing
-
-Play takes an Android App Bundle, not an APK, for new apps.
-
-Play App Signing holds the release key: you upload with an upload key, Google re-signs with the app signing key it holds, and that key never sits on your laptop waiting to be lost. Losing an upload key is recoverable. Losing a self-managed app signing key is not.
-
-If your build runs in the browser, the bundle is produced and uploaded for you and there is no Android Studio in your path.
-
-## The declarations, and the one people underestimate
-
-Play front-loads paperwork that Apple asks for later.
-
-**Store listing.** Title, short and full description, screenshots from a device at the required sizes, feature graphic, icon.
-
-**Content rating.** A questionnaire generating per-region ratings. Answer honestly, since a wrong answer found later can pull the listing.
-
-**Target audience and content.** Whether the app targets children. If it does, Families policy applies and it is extensive.
-
-**Ads declaration.** Including ads served by any SDK you added.
-
-**Data safety.** The underestimated one. You declare what you collect, what you share, whether it is encrypted in transit, and whether users can request deletion. It must cover everything your app and every SDK inside it collects, including your Base44 backend, analytics, attribution and push. Google compares the declaration to observed behaviour, and a mismatch is a policy violation rather than a form error.
-
-**Privacy policy.** A real, reachable URL that matches those answers.
-
-## Selling anything digital
-
-Digital goods go through Google Play's billing system. On Base44 that is the same RevenueCat call your iOS build uses, with one entitlement across both catalogs:
-
-```javascript
-if (isDespia) {
-  despia(`revenuecat://launchPaywall?external_id=${user.id}&offering=default`)
-} else {
-  window.location.href = `https://pay.rev.cat/<your_token>/${encodeURIComponent(user.id)}`
-}
-```
-
-Three Android differences that cause real bugs. A purchase not acknowledged within three days is automatically refunded by Google and access revoked, silently. Subscriptions nest as product, then base plan, then offer, so your catalog is not a copy of the App Store one. And testing requires an upload to a track signed by Play plus license testers, because a browser preview or an unsigned build never resolves products, which is the usual reason behind "my products are not showing up".
-
-The Base44 setup, including the version that needs no webhooks, is [here](https://blog.despia.com/base44-in-app-purchases-without-webhooks-revenuecat).
-
-Commission rates are in flux following the Epic litigation and Google's external-link programs, so check current terms rather than a number from a blog post.
-
-## Two deadlines that block uploads
-
-Both are enforced at upload, not at runtime, so nothing breaks until the day you try to ship.
-
-From 31 August 2026, new apps and updates must target Android 16, API level 36, with an extension available to 1 November. Apps below the threshold stop being discoverable to new users on newer devices, and this repeats annually.
-
-From the same date, anything selling digital goods must use Play Billing Library 8 or later, same extension. PBL 9 shipped in May 2026.
-
-If you own the native project, both are your job every year. If the runtime is maintained upstream, both are a rebuild you trigger from the browser.
-
-## Native Google Sign-In
-
-Base44's built-in Google login is browser-based. It works, but on a phone users expect the system sheet, and a web sign-in page inside your own app is where your product stops feeling like an app.
-
-Native sign-in means owning your auth: your own `Account` entity, your own JWTs signed in a Base44 backend function, and the system browser handling consent with a single-use code coming back over your deep link. Start from [the open source boilerplate](https://github.com/despia-native/base44-native-oauth), which ships it along with guest device accounts, in-app account deletion and deny-all row-level security. The [full guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) covers it.
-
-## Timeline and rollout
-
-Signup and identity verification: a day or two, longer for organization verification. First closed testing release through review: hours to a few days. Closed testing: 14 consecutive days minimum, realistically 16 to 20 with the opt-in ramp. Production access questionnaire: about ten questions, reviewed in days.
-
-Three to four weeks end to end for a new personal account, and the app is the small part.
-
-Use staged rollout when you get there. A crash that only appears on one manufacturer's Android build reaches 5% of your users instead of all of them, and you can halt a Play rollout, which you cannot do on the App Store.
-
-That matters more on Android than people expect: Samsung, Huawei, Xiaomi and OnePlus apply aggressive background restrictions by default, which is why a hand-rolled background feature works on a Pixel and nowhere else. Despia handles delivery across those manufacturers with no extra configuration, but test on a Samsung before widening a rollout regardless.
-
-## Common questions
-
-**Can Base44 publish to Google Play on its own?** Base44 generates the AAB. You upload it to Play Console and complete the required testing and release steps.
-
-**Do I really need 12 testers?** Only for personal accounts created after 13 November 2023. D-U-N-S-verified organization accounts are exempt, and internal testing does not count.
-
-**Do I need Android Studio?** No. The bundle is built, signed and uploaded from the browser. You need your own Play Console account because the app ships under your name.
-
-**Will Google reject a Base44 app for being web-based?** Not for that. The webview rule turns on whether you own the site being loaded, and minimum functionality asks whether the app is worth installing.
-
-**Does my Base44 backend change?** No. Entities, auth and functions stay where they are and the Android app calls them over HTTPS exactly as the web app does.
-
-**Can I ship Android only?** Yes. Licensing is per app per OS. Most people add iOS because the same Base44 codebase already serves it.
-
-## Get it on Google Play
-
-Take the Base44 app you already built and ship it to Android with push, purchases and device access, from one codebase. Signing and submission run from the browser.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+[Build your Android app with Despia](https://despia.com/) or [publish the same Base44 project for iPhone](https://blog.despia.com/convert-a-base44-app-to-ios-and-publish-it).
