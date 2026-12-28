@@ -15,6 +15,8 @@ If you’re trying to integrate NFC into Next.js, you’ll quickly run into a qu
 
 You can keep your Next.js app running on Vercel or your existing host. With Despia, the installed iOS and Android apps provide the native reader. Only the part of your interface that starts a scan and receives the result needs to run on the client.
 
+Keep the lookup on your server when you [build and publish your Next.js app for both stores](https://blog.despia.com/nextjs-mobile-app-server-rendering) with Despia.
+
 ## Do I have to export my Next.js app as static HTML?
 
 No. Use your deployed production URL in Despia. Server Components, Route Handlers and the rest of your backend can stay on the server. A Route Handler can process a value after the phone reads it, but it can’t start a scan on that phone.
