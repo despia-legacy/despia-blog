@@ -5,8 +5,8 @@ seoDescription: "Turn a Replit web app into an iPhone and Android app with Despi
 datePublished: 2026-12-28T15:44:36.638Z
 cuid: cmy7g72ns000102kw7bvm6qbs
 slug: replit-web-app-to-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/14dac358-aea9-44cd-91cd-f5bbec3309db.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/14dac358-aea9-44cd-91cd-f5bbec3309db.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5cb58c57-27e4-41b7-8bf9-24203f764cd7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5cb58c57-27e4-41b7-8bf9-24203f764cd7.png
 tags: javascript, mobile-development, replit
 
 ---
