@@ -1,342 +1,91 @@
 ---
 title: "Building Your First Native Mobile App with Lovable.dev"
 seoTitle: "Building Your First Native Mobile App with Lovable.dev"
-seoDescription: "Learn how to build and deploy native iOS and Android apps in 30 minutes using Lovable's AI-powered development and Despia's one-click publishing."
+seoDescription: "Build your first Lovable mobile app with Despia. Install it through TestFlight and Google Play, add a local reminder and prepare both store submissions."
 datePublished: 2025-09-04T01:37:30.967Z
 cuid: cmf4qktav000202jlef18boa7
 slug: building-your-first-native-mobile-app-with-lovabledev
-cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1756949661655/dd76b9ee-c7e7-4a55-98fb-804ec30f1fa1.png
-ogImage: https://cdn.hashnode.com/res/hashnode/image/upload/v1756949743403/b8f94725-5659-4919-953d-dec312aacba9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3948e958-7983-455d-a67f-0e355f233ce7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3948e958-7983-455d-a67f-0e355f233ce7.png
 tags: lovable, vibe-coding, lovable-ai, despia
 
 ---
 
-A lot of developers have been asking about the fastest way to get started with Despia. Here's a workflow that's been working really well: using Lovable.dev to build your React app, then bringing it into Despia for native deployment.
+Built a task list in Lovable? You can publish the same project as an iPhone and Android app with [Despia](https://despia.com/). We’ll install it first, then add a reminder that brings someone back to their tasks.
 
-## The Setup
+## Connect your existing task list
 
-Lovable.dev is an AI-powered development environment that generates React applications from natural language. It's particularly useful for Despia because it outputs clean, production-ready React code that integrates perfectly with our SDK.
+Publish the site in Lovable. Copy the published URL for the list, such as `https://example.com/tasks`. [Create a Despia project](https://v3.despia.com/) and paste the address into **Dynamic App Store Source**. Verify the route works after signing in from a fresh tab. [See the Lovable setup](https://setup.despia.com/platform-support/lovable).
 
-Here's the basic workflow we'll walk through:
+Set the app name, icon and mobile identifiers. If reminders are part of your launch, follow the example below before the final test and submission.
 
-## Start with Your Idea
+## Build the iPhone and Android apps
 
-Go to Lovable.dev and describe what you want to build. Be specific about features. For this example, let's build a habit tracker:
+**iPhone**. Follow [Despia’s Apple setup](https://setup.despia.com/deployment/apple-ios/automatic) to register the identifiers and create your App Store Connect record. Open **Publish → iOS → Build Settings → Add Development Team**. [Connect the App Manager API key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and publish. Assign the processed build to an internal TestFlight group and invite an eligible tester.
 
-*"Build a habit tracking app with daily check-ins, streak counters, and statistics. Include a clean interface with cards for each habit."*
+**Android**. Use the package name under **Project → Android → Bundle ID** to register the app in Play Console. Create the listing. Under **Publish App → Google Android**, choose APK for direct testing or [generate a signed AAB for Google Play](https://setup.despia.com/deployment/google-android/automatic). Upload it to Internal testing, set up signing and roll out the release. Send your testers the opt-in link.
 
-Lovable generates the entire React application instantly. You get components, routing, state management - everything's already wired up.
+## Get your task list into the stores
 
-## Integrate the Despia SDK
+1. Create a task and mark it complete. Open it again on the website. If notifications are enabled, also try declining permission. The task list should still work.
+2. Complete the listings, screenshots and privacy disclosures. Give reviewers a sample task and access to a test account.
+3. Attach your iOS build, click **Add for Review** and [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). On Play finish Data safety and [required tests](https://support.google.com/googleplay/android-developer/answer/14151465), then [prepare a production release](https://support.google.com/googleplay/android-developer/answer/9859348) and send the changes for review.
 
-Once you have your base app, add the Despia SDK to enable native features:
+## Optional — bring customers back with a local reminder
 
-```bash
-npm install despia-native
-```
+Replace the sample tasks URL with your published route. Check [local notification setup](https://setup.despia.com/native-features/offline-push) and test notification permission on the installed device.
 
-Now you can enhance your app with native capabilities. Here's what that looks like in practice:
+## Ask Lovable to add the button
 
-```javascript
-import despia from 'despia-native';
+> Read https://setup.despia.com/native-features/offline-push and https://setup.despia.com/platform-support/lovable first. Install despia-native from NPM in my web project. Find the existing task list and add one optional reminder button for the installed app. Use a 60 second delay for testing. Do not schedule anything during render. Keep private task names out of notification text. Show me the published route that opens from the notification.
 
-// When user completes a habit
-const markHabitComplete = async (habitId) => {
-  // Native haptic feedback
-  await despia('successhaptic://');
-  
-  // Update your state
-  setHabits(prev => ...);
-  
-  // Send local notification for tomorrow
-  await despia('sendlocalpushmsg://push.send?s=86400&msg=Time for your daily habits!');
-};
-```
+You can also [connect Despia’s documentation MCP](https://setup.despia.com/lovable/connect-mcp) so Lovable can look up the integration directly. If you work from your own checkout, run `npm install despia-native` in the Lovable project.
 
-## Common Integration Points
+## Schedule a local reminder from React
 
-Based on what we've seen from developers, here are the most useful native features to add to a Lovable-generated app:
-
-### Haptic Feedback
-
-Add tactile responses to important interactions:
+Add this component in the client part of your project. It assumes permission is already granted. The user chooses when to create the reminder. No push server is involved in scheduling it.
 
 ```javascript
-// Button presses
-await despia('lighthaptic://');
+import { createElement, useEffect, useState } from 'react'
+import despia from 'despia-native'
 
-// Success states
-await despia('successhaptic://');
+export default function TaskReminder() {
+  const [mobile, setMobile] = useState(false)
+  const [sent, setSent] = useState(false)
 
-// Errors or warnings
-await despia('errorhaptic://');
-```
+  useEffect(() => {
+    setMobile(navigator.userAgent.toLowerCase().includes('despia'))
+  }, [])
 
-### Local Notifications
-
-For scheduled notifications without a backend:
-
-```javascript
-const scheduleReminder = async (seconds, message) => {
-  await despia(`sendlocalpushmsg://push.send?s=${seconds}&msg=${message}`);
-};
-```
-
-Despia includes OneSignal integration for push notifications. Here's how to connect users to your backend:
-
-```javascript
-// Get the OneSignal player ID from Despia
-const setupPushNotifications = async () => {
-  // Register for push notifications
-  await despia('registerpush://');
-  
-  // Get OneSignal player ID
-  const data = await despia('getonesignalplayerid://', ['onesignalplayerid']);
-  const playerId = data.onesignalplayerid;
-  
-  // Send to your backend to link with user
-  await fetch('https://api.yourapp.com/users/link-onesignal', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      userId: getCurrentUserId(),
-      oneSignalPlayerId: playerId
-    })
-  });
-};
-```
-
-On your backend, store this relationship:
-
-```sql
--- Simple linking table
-CREATE TABLE user_push_tokens (
-  user_id VARCHAR(255),
-  onesignal_player_id VARCHAR(255),
-  created_at TIMESTAMP
-);
-```
-
-Now you can send targeted push notifications from your backend:
-
-```javascript
-// Backend API example - send notification to specific user
-const sendPushToUser = async (userId, message) => {
-  // Get player ID from your database
-  const playerId = await db.query(
-    'SELECT onesignal_player_id FROM user_push_tokens WHERE user_id = ?',
-    [userId]
-  );
-  
-  // Send via OneSignal API
-  await fetch('https://onesignal.com/api/v1/notifications', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': 'Basic YOUR_ONESIGNAL_API_KEY'
-    },
-    body: JSON.stringify({
-      app_id: 'YOUR_ONESIGNAL_APP_ID',
-      include_player_ids: [playerId],
-      contents: { en: message },
-      headings: { en: 'New Update' }
-    })
-  });
-};
-```
-
-### Local Notifications
-
-For scheduled notifications without a backend:
-
-```javascript
-const scheduleReminder = async (seconds, message) => {
-  await despia(`sendlocalpushmsg://push.send?s=${seconds}&msg=${message}`);
-};
-```
-
-### In-App Purchases
-
-Monetize with RevenueCat integration:
-
-```javascript
-const upgradeToPro = async () => {
-  const userId = getUserId();
-  await despia(`revenuecat://purchase?external_id=${userId}&product=pro_monthly`);
-};
-```
-
-## Testing Your Integration
-
-The Despia simulator shows you exactly how your app will behave on actual devices. This is crucial for testing haptics, notifications, and other native features that don't work in a browser.
-
-A helpful pattern is to check if you're running in Despia:
-
-```javascript
-const isDespia = navigator.userAgent.includes('despia');
-
-const saveData = async (data) => {
-  if (isDespia) {
-    await despia('lighthaptic://');
-  }
-  // Continue with save logic
-};
-```
-
-## Performance Considerations
-
-When combining Lovable output with Despia, keep these points in mind:
-
-1. **State Management** - Lovable typically uses React state. This works perfectly with Despia's native runtime.
-    
-2. **Asset Optimization** - Lovable generates optimized images, but consider using native caching:
-    
-    ```javascript
-    await despia(`savethisimage://?url=${imageUrl}`);
-    ```
-    
-3. **Navigation** - Lovable's React Router works seamlessly. Add haptics to route changes for better UX:
-    
-    ```javascript
-    const navigate = (path) => {
-      despia('lighthaptic://');
-      history.push(path);
-    };
-    ```
-    
-
-## Deployment Options
-
-After integrating Despia features into your Lovable app, you have two powerful deployment options:
-
-### Option 1: Direct URL Link (Recommended for Speed)
-
-Simply link your Lovable app URL directly to Despia:
-
-1. Get your Lovable app URL (e.g., `https://your-app.lovable.app`)
-    
-2. Paste it into [Despia.com](https://despia.com/)
-    
-3. Configure your native settings
-    
-4. Click "Publish"
-    
-
-Your app now enjoys **over-the-air updates** - any changes you make in Lovable instantly appear in your published app without resubmitting to app stores.
-
-### Option 2: Self-Hosted URL
-
-If you prefer to self-host:
-
-1. Export from Lovable and deploy to your own hosting
-    
-2. Link your live URL to Despia (e.g., `https://your-domain.com`)
-    
-3. Configure and publish
-    
-
-This gives you complete control while still enabling instant OTA updates whenever you update your hosted code.
-
-The entire process typically takes about 30 minutes. Despia automates the entire deployment pipeline, so you don't need Xcode, Android Studio, or any knowledge of app store submission processes.
-
-## Real Example: Task Manager
-
-Here's a complete component showing Lovable + Despia integration:
-
-```javascript
-import React, { useState } from 'react';
-import despia from 'despia-native';
-
-function TaskList() {
-  const [tasks, setTasks] = useState([]);
-  
-  const addTask = async (task) => {
-    // Haptic feedback
-    await despia('lighthaptic://');
-    
-    // Add to state
-    setTasks([...tasks, task]);
-    
-    // Schedule reminder
-    if (task.reminder) {
-      await despia(`sendlocalpushmsg://push.send?s=3600&msg=Task due: ${task.name}`);
+  if (!mobile) return null
+  return createElement('button', {
+    type: 'button',
+    disabled: sent,
+    onClick: () => {
+      const seconds = 60
+      const body = encodeURIComponent('Open your task list')
+      const title = encodeURIComponent('Task reminder')
+      const url = encodeURIComponent('https://example.com/tasks')
+      despia('sendlocalpushmsg://push.send?s=' + seconds +
+        '=msg!' + body + '&!#' + title + '&!#' + url)
+      setSent(true)
     }
-  };
-  
-  const completeTask = async (id) => {
-    // Success feedback
-    await despia('successhaptic://');
-    
-    // Update task
-    setTasks(tasks.map(t => 
-      t.id === id ? {...t, complete: true} : t
-    ));
-    
-    // Take screenshot for sharing
-    await despia('takescreenshot://');
-  };
-  
-  return (
-    <div>
-      {tasks.map(task => (
-        <TaskCard 
-          key={task.id}
-          task={task}
-          onComplete={() => completeTask(task.id)}
-        />
-      ))}
-    </div>
-  );
+  }, sent ? 'Reminder requested' : 'Remind me in one minute')
 }
 ```
 
-## Common Patterns
+Render `<TaskReminder />` next to the list heading. The order of the fields matters. The command starts with the delay in seconds, then uses `=msg!` before the message and `&!#` between the remaining fields. Encode each value separately so a query in the destination can’t become part of the command.
 
-Through working with developers, we've identified patterns that work well:
+**Reminder requested** means the button sent the command. It does not confirm delivery. The disabled button prevents an immediate second tap while that component remains mounted. It doesn’t cancel a notification or persist across visits.
 
-**Progressive Enhancement** - Start with core functionality in Lovable, then layer on native features where they add value.
+## Check each part on a phone
 
-**Feature Detection** - Always check if running in Despia before calling native APIs.
+| Test | What to look for |
+| --- | --- |
+| Open the site in a browser | The task list still works without the native button |
+| Allow notifications and tap once | One request appears in the UI |
+| Put the app in the background | Look for Task reminder after the delay, allowing for device delivery settings |
+| Tap while signed out | Your login flow runs before private tasks become visible |
+| Disable notifications and retry | The app still works. Don’t treat the request as proof of delivery. |
 
-**User Feedback** - Use haptics liberally. Users expect tactile feedback in native apps.
-
-## Debugging Tips
-
-When something isn't working:
-
-1. Check the Despia console for any SDK errors
-    
-2. Verify you're using the correct command format: `feature://action?params`
-    
-3. Test in the Despia simulator, not just your browser
-    
-4. Make sure the SDK is properly imported
-    
-
-If you want to continue development locally, [move your Lovable project to Claude Code](https://blog.despia.com/move-off-lovable) and verify the existing deployment before switching hosts.
-
-## Next Steps
-
-Once you're comfortable with the basic integration:
-
-* Explore widgets for home screen presence
-    
-* Implement background location for fitness apps
-    
-* Add Siri shortcuts for quick actions
-    
-* Set up push notifications with OneSignal
-    
-
-The combination of Lovable's rapid development and Despia's native capabilities means you can build production apps faster than ever. The key is starting simple and progressively adding native features where they enhance the user experience.
-
-## Resources
-
-* [Despia SDK Documentation](https://docs.despia.com/)
-    
-* [NPM Package Documentation](https://www.npmjs.com/package/despia-native)
-    
-* [Lovable.dev](https://lovable.dev/)
-    
-
-Have questions about integrating Lovable with Despia? Check out our docs at [docs.despia.com](https://docs.despia.com/) or reach out to our team at [support@despia.com](mailto:support@despia.com)
+If the notification arrives but opens a blank screen, visit the destination directly and check the hosting fallback and authentication redirect. A locally scheduled notification can arrive without a connection. The linked page may still need the network.
