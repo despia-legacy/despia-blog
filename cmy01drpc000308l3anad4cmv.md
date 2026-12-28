@@ -5,8 +5,8 @@ seoDescription: "Add native Bluetooth in a Svelte mobile app with Despia. Connec
 datePublished: 2026-12-23T11:15:31.580Z
 cuid: cmy01drpc000308l3anad4cmv
 slug: sveltekit-bluetooth-ble-svelte-5
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/370aa7bf-c14d-4f38-81f0-d43ec263feee.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/370aa7bf-c14d-4f38-81f0-d43ec263feee.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/48123bbd-4d8b-433a-b35f-95d3b56e6650.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/48123bbd-4d8b-433a-b35f-95d3b56e6650.png
 tags: javascript, ios, android, bluetooth, svelte
 
 ---
