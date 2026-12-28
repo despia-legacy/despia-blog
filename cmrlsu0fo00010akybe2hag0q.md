@@ -14,6 +14,8 @@ You describe the app, the AI builds the web part in minutes, then you ask for pu
 
 This is one of the most common issues builders hit when they use an AI tool to add native features to a Despia app. It is not a Despia bug and it is not your mistake. It is a training-data problem, and once you see why it happens the fix is short.
 
+If your starting point is a deployed site, [connect the URL to Despia and build for the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## Your AI defaults to Capacitor, and you can see why
 
 Capacitor and Cordova have close to a decade of public documentation, tutorials, and Stack Overflow answers online. When a model is asked to turn a web app native, that is the pattern it has seen most, so that is the pattern it reaches for. Despia's context is not in the training data by default. It has to be supplied.
@@ -117,7 +119,8 @@ https://setup.despia.com/llms.txt
 At minimum, add one instruction to your system prompt:
 
 ```text
-This app uses Despia, not Capacitor or Cordova. Despia has its own native
+Read https://setup.despia.com/mcp-server for the optional documentation connection.
+This app uses Despia. Despia has its own native
 runtime and API. Never use window.despia, window.Capacitor, or Capacitor
 plugins. Detect the runtime with navigator.userAgent and call native
 features through the despia-native package. Reference only setup.despia.com.
@@ -130,3 +133,5 @@ Any of the three stops the hallucination at the source. The MCP is the one that 
 If you are going to keep building in your web stack, keep building there. Despia ships that app to the App Store and Google Play, gives it native device access through one JavaScript call, and updates it over the air, from the one codebase you already have. It is a native runtime, not Capacitor, and the code has to match.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
+
+[Open the hosted project in Despia](https://despia.com/) and test the exact device action your agent changed. If it fails, compare the installed build with the [current setup instructions](https://setup.despia.com/introduction) before adding a second runtime.
