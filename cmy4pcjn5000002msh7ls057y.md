@@ -28,7 +28,7 @@ Open the deployed site in a browser, open the Network panel and reload. Filter f
 
 ## What should I ask Claude Code to check?
 
-> Trace the first failing request from the visible screen to the line that constructs its URL. Identify the Vite mode, the variable name and any fallback to localhost. Show only the public origin. Keep private values out of the report. Check whether a development proxy handles this route locally before proposing a change.
+> Read https://setup.despia.com/platform-support/claude-code first. Distinguish an HTTP error from a successful HTML response returned in place of a script. Trace the first failing request from the visible screen to the line that constructs its URL. Identify the Vite mode, the variable name and any fallback to localhost. Show only the public origin. Keep private values out of the report. Check whether a development proxy handles this route locally before proposing a change.
 
 If your app deliberately uses a same-origin path such as `/api/catalog`, check that your production host actually routes it to the backend. A local proxy can hide a missing production route.
 
