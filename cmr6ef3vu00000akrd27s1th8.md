@@ -1,7 +1,7 @@
 ---
 title: "How to Add a RevenueCat Paywall to a WebView App"
 seoTitle: "How to Add a RevenueCat Paywall to a WebView App"
-seoDescription: "Add in-app purchases to a web app shipped with Despia. Build a RevenueCat paywall, launch it natively, and keep Stripe for web checkout."
+seoDescription: "Add in-app purchases to a web app shipped with Despia. Build a RevenueCat paywall, launch it natively and keep your existing website checkout separate."
 datePublished: 2026-07-04T13:29:09.767Z
 cuid: cmr6ef3vu00000akrd27s1th8
 slug: how-to-add-a-revenuecat-paywall-to-a-webview-app
@@ -10,7 +10,9 @@ tags: webview, iap, playstore, appstore, revenuecat
 
 ---
 
-You built a web app, wired up Stripe, and now you want it on the App Store and Google Play with a working subscription. The moment you try to sell that subscription inside the native app, you hit a wall: Apple and Google will not let you charge for digital goods through Stripe. This post walks the real path, from store products to a live paywall, using RevenueCat inside a Despia app, while your Stripe checkout stays exactly where it is for the web.
+If you already sell subscriptions on your website, [Despia](https://despia.com/) can open a native RevenueCat paywall in your iOS and Android builds. Keep the account ID consistent across devices. Before testing a purchase, verify the product, the billing interval and the localized amount on each store’s confirmation sheet.
+
+To try the paywall with store products, [prepare a WebView app for TestFlight and Google Play](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) in Despia.
 
 ## Why you cannot just use Stripe in the app
 
