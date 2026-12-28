@@ -12,6 +12,8 @@ tags: android-app-development, android, android-studio, playstore, playconsole, 
 
 If Google Play says “Version code 1 has already been used. Try another version code,” first check whether the bundle you want is already in Play Console. If it is, you may be able to select that upload for your release. If the app changed, build a new bundle with a higher version code.
 
+Open the last Android release in Despia and compare its numeric version code with the highest code already uploaded in Play Console, including test tracks. For example, if production uses 40 but an internal build already uses 42, choose an unused higher code such as 43 for the next release.
+
 Changing the filename or the version name customers see won’t change the integer inside the Android App Bundle.
 
 ## Where do I find the version code Google Play already has?
