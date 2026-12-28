@@ -13,7 +13,7 @@ tags: javascript, ios, android, webview, ocr
 
 Looking for a way to scan a document in your web app without uploading the image to an OCR service? Despia can open the phone’s document camera and return recognized text to your page on iOS and Android. Users can also choose an existing photo.
 
-Use a sample receipt when you [test and submit your web app to the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) with Despia.
+Use a sample receipt when you [test and submit your web app to the App Store and Google Play](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) with Despia.
 
 ## What does a multi-page scan return?
 
