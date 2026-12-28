@@ -33,6 +33,7 @@ You might see this called a polyfill. The useful part is that Base44 can write o
 Start with this prompt. It keeps the connection request tied to a tap, which is important for opening the picker.
 
 ```plaintext
+Read https://setup.despia.com/connectivity/web-bluetooth before making changes.
 Add a Connect Bluetooth button to my existing app. In its
 async click handler, call navigator.bluetooth.requestDevice
 directly from the tap. Check that the API exists before
