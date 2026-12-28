@@ -14,6 +14,8 @@ If you used Base44 to build an iPhone app for a client and Apple rejected it und
 
 In this guide we'll work through a client handoff, the difference between 4.2 and 4.2.6, and where it makes sense to keep the Base44 web app and add a mobile workflow with [Despia](https://despia.com/).
 
+If you choose Despia for your submission, [connect the existing Base44 app and build it under your own store accounts](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
+
 ## Does Apple want a different submitter or a better app?
 
 Read the full message in App Store Connect. Under [Apple's minimum functionality rules](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality), 4.2.6 addresses apps made with commercial templates or app generation services. Apple says these apps must be submitted directly by the provider of the content. The guideline also discusses a single aggregated app that hosts multiple providers. It doesn't say that every app built with Base44 fails review.
