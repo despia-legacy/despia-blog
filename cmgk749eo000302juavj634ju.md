@@ -1,7 +1,7 @@
 ---
 title: "Lovable to App Store"
 seoTitle: "Lovable to App Store"
-seoDescription: "Take a Lovable web app to the Apple App Store with Despia. Follow the steps from your published project to an iOS build and submission."
+seoDescription: "Take a Lovable web app to the Apple App Store with Despia. Connect your published project, test a signed iOS build in TestFlight and prepare for review."
 datePublished: 2025-10-10T01:56:47.136Z
 cuid: cmgk749eo000302juavj634ju
 slug: lovable-to-app-store
@@ -10,182 +10,65 @@ tags: lovable
 
 ---
 
-## Who this is for
+If you’ve finished a Lovable web app and want to put it on the Apple App Store, you can use [Despia](https://despia.com/) to build a signed iOS app from the website you already publish. You’ll use Lovable for the customer experience, Despia for the iPhone build and App Store Connect for testing and review.
 
-Non-technical founders, entrepreneurs, and hustlers who want an App Store presence without learning Swift or wrestling with Xcode.
+We’ll also give returning customers a shortcut. A long press on the app icon will open their saved items. That gives you a concrete way to test the difference between launching the app on a new phone and returning with a signed-in account.
 
-## What You will Ship
+## 1. Publish the Lovable project your customers should open
 
-* A real iOS app powered by your React UI
-    
-* Native features through Despia, including push notifications, biometrics, haptics, share sheet, contacts, widgets, in-app purchases with RevenueCat, and more
-    
-* An App Store listing with TestFlight builds and a repeatable release pipeline
-    
+In Lovable, publish your changes and copy the live HTTPS address. On an iPhone, open that address in a private Safari tab. Create a test account, save an item and open the Saved screen. Reload that exact page. If the site shows a hosting error when you reload, fix direct navigation before you point a shortcut at it.
 
-## At a Glance
+Create your Despia app and enter the live URL in **Dynamic App Store Source**. Keep the app’s starting page separate from the Saved route. A regular tap should still open the normal product.
 
-* Build your product in Lovable using simple English prompts.
-    
-* Add native features through Despia to make the app feel truly native.
-    
-* Include a bottom mobile menu bar with tabs like Home, Search, Create, Inbox, and Profile.
-    
-* Meet Apple's minimum functionality guideline 4.2 by delivering useful app-like features, not just a website wrapper.
-    
-* Expect a fast, responsive experience as modern web views are GPU-accelerated and run smoothly at sixty frames per second.
-    
+## 2. Add an iPhone shortcut in the web project
 
----
+For a Lovable project using client-side React, suppose the existing route is `/saved`. Check the path in the router before copying the code. Use this prompt in Lovable. You can optionally [connect the documentation MCP](https://setup.despia.com/lovable/connect-mcp) to let the editor look up the API.
 
-## Step 1 - Build with Lovable in Plain English
+> Read https://setup.despia.com/native-features/quick-actions. Find the route showing the signed-in customer’s saved items. Register window.openSaved in the earliest shared browser entry point. Keep the existing sign-in guard. Use the router if the current page contains unsaved work. Test the shortcut with a signed-out account, an active account and an empty list. Do not create a second Saved screen.
 
-Describe the product exactly as you would brief a teammate. For example, a simple CRM with contacts, notes, and reminders. Lovable generates the React codebase and lets you iterate quickly as you refine flows and copy. Add a short project knowledge section so the app structure anticipates deep links, push, and in-app purchases.
+Here’s the small version for an app where navigating away can safely reload the page. Put it in the browser entry module, outside a page that mounts only after the user opens Saved.
 
-### Pro tip
-
-Write your goals, user stories, and native features you plan to use so Lovable scaffolds screens and components with a mobile-first layout.
-
----
-
-## Step 2 - Add Native Superpowers with Despia
-
-**This is what Apple looks for!** Add at least two meaningful native capabilities tied to your core journey.
-
-### Good Starters
-
-* Push notifications for reminders or updates
-    
-* Face ID or Touch ID to secure sensitive screens
-    
-* Haptics for clear tactile feedback on key actions
-    
-* RevenueCat for subscriptions or one-time purchases
-    
-* Share sheet for sharing content
-    
-* Contacts picker when your flow involves people or invites
-    
-* Widgets for quick access actions
-    
-
-These are true native calls and integrate safely with device hardware and system UI.
-
----
-
-## Step 3 - Design for Mobile use a Bottom Menu Bar
-
-Even if your web app has a top navbar, give the app a native feel with a bottom menu bar. Common tabs include Home, Search, Create, Inbox, and Profile. Make sure to respect safe areas so the interface looks great on all iPhone models. This simple change improves usability and shows App Review that you've created a real app experience, not just a basic website wrapper.
-
----
-
-## Step 4 - Connect Despia and Ship to TestFlight
-
-* Link your Apple Developer account inside Despia
-    
-* Register the main bundle identifier and any helper bundles for notifications, share extensions, widgets, and app clips when used
-    
-* Add the required app groups one time
-    
-* Create your App Store Connect listing and paste the Apple identifier back into Despia
-    
-* Publish to deliver a build to TestFlight, then invite testers and iterate
-    
-
-**Over-the-air content updates allow you to change the UI text and logic in your React app without needing a full binary resubmission, as long as the configuration remains the same.**
-
----
-
-## Apple Minimum Functionality - What it Really Means!
-
-Guideline 4.2 requires apps to be useful and feel like real apps. To meet this, include the following:
-
-* Real navigation with a bottom tab bar or menu bar
-    
-* At least two important native integrations, such as push notifications and biometrics, or in-app purchases and a share sheet
-    
-* Deep links that open the correct screens inside your app instead of in mobile Safari when needed
-    
-* Some offline capability for key screens so the app isn't useless without an internet connection
-    
-* A simple settings screen with options for privacy policy, version info, sign out, and notification toggles
-    
-
-Following this checklist helps avoid the common rejection of "this is just a website."
-
----
-
-## Debunking Web View Myths in 2025
-
-1. **Myth One: Web Views are slow and janky**  
-    **Reality:** Modern runtimes are GPU-accelerated and deliver smooth 60fps on native devices. With Lovable and Despia, the bridge queues commands efficiently and works with the device UI like a first-class citizen.
-    
-2. **Myth Two: Apple hates Web Views**  
-    **Reality:** Apple rejects thin wrappers that feel like a website. **Apple approves apps that include native features, deep links, thoughtful navigation, and real in-app flows. This is exactly what minimum functionality requires.**
-    
-3. **Myth Three: You Cannot Monetize**  
-    **Reality:** You can. Use RevenueCat for purchases and subscriptions, and pair it with push notifications for lifecycle messaging. These integrate into your Lovable app through Despia native calls.
-    
-
----
-
-## A Weekend Launch Plan
-
-* **Day 1:**
-    
-    1. Scaffold your app in Lovable with a crisp product prompt
-        
-    2. Add 2-3 native features like Push, Haptics, or RevenueCat **(our top pick!)**
-        
-    3. Add the bottom tab bar and adjust your mobile layout with safe area spacing
-        
-* **Day 2:**
-    
-    1. In Despia, link your Apple account, create bundle identifiers and app groups, then create the App Store listing and publish to TestFlight
-        
-    2. Test your flows, polish copy, upload screenshots, and submit for review once the fundamentals are solid
-        
-
----
-
-## Common gotchas and quick fixes
-
-1. **Provisioning or Bundle Errors:** Make sure your main bundle and helper bundles exist and are linked to the correct app group before building.
-    
-2. **Rejected for Minimum Functionality:** Add the tab bar, enable push notifications or biometrics, add a share sheet or contacts, and mention these in your App Review notes.
-    
-3. **TestFlight Build Not Appearing:** Confirm internal testers are set up and give Apple some time to process the build.
-    
-
----
-
-## Copy and Paste Prompt Starter for Lovable
-
-```plaintext
-- Goal: A Clean Mobile First App with Native Features for App Store Launch - Excusively using Despia Native as the Native Runtime Bridge (Read and Examine: https://lovable.despia.com)
-
-- Primary Screens: Home Feed, Search, Create, Inbox, Profile, Settings
-
-- Native features (Read all the pages below and follow them closely - add the sample prompts from them into the README.md)
-1. Push Notifications (https://lovable.despia.com/default-guide/native-features/onesignal and/or https://lovable.despia.com/default-guide/native-features/local-push),
-2. Haptics (https://lovable.despia.com/default-guide/native-features/haptic-feedback),
-3. Deep Links (https://lovable.despia.com/default-guide/native-features/deeplinking),
-4. Share Sheet (https://lovable.despia.com/default-guide/native-features/social-share-dialog),
-5. RevenueCat via Despia (https://lovable.despia.com/default-guide/native-features/revenuecat)
-
-- Navigation: Bottom Tab Bar with 5 Tabs + Safe Area Spacing using: https://lovable.despia.com/default-guide/native-features/fullscreen-safe-area
-
-- Performance: Smooth Scrolling, Quick Transitions and Responsive Taps
+```javascript
+window.openSaved = () => {
+  if (window.location.pathname !== '/saved') {
+    window.location.assign('/saved')
+  }
+}
 ```
 
----
+If your project uses hash routing or has unsaved forms, adapt the destination to your existing router and navigation guard. The function requests a page. It never gives someone access to a record. Your normal sign-in and database checks still apply.
 
-If another developer will maintain the app after review, [move development from Lovable to Claude Code](https://blog.despia.com/move-off-lovable) without changing the deployed URL just to change editors.
+## 3. Connect the icon to the function in Despia
 
-## Next Step
+Open **Add-ons → Hard Coded → Quick Actions** in Despia and choose **Add New**. Pick a suitable icon, use **Saved items** for the label, leave Quick Link empty and put this exact line in the JavaScript field.
 
-Open your Lovable project, add your product prompt, and include the bottom menu bar. Request Lovable to integrate Face ID and haptics using Despia, link Despia to your Apple account, and publish to TestFlight.
+```javascript
+window.openSaved()
+```
 
-### You are closer to your App Store icon than you think! 🚀📲
+For this shortcut, the native runtime calls your global function directly. You don’t need an NPM import. Save and build a new iOS version. [Quick Actions](https://setup.despia.com/native-features/quick-actions) are compiled into the app, so publishing the website alone cannot add the icon menu.
 
-* Use [https://despia.com](https://despia.com) to Ship your Lovable App to the AppStore in a Weekend!
+## 4. Get the signed build into TestFlight
+
+Use an Apple Developer membership with access to the correct team. Follow [Despia’s automatic iOS publishing guide](https://setup.despia.com/deployment/apple-ios/automatic) for the app identifier, capabilities, store record and credentials. For an existing app, match the bundle identifier already attached to that record.
+
+Configure the publishing key through the [credential settings](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Keep the private key out of Lovable prompts, source files and browser code. Trigger the build and check the version and build number in App Store Connect after processing.
+
+Assign the build to your test group. If the developer can install it but an invited customer can’t, [check the TestFlight group and build](https://blog.despia.com/testflight-no-builds-available-for-external-testers).
+
+## 5. Run the shortcut test on an iPhone
+
+| Start here | What you should see |
+| --- | --- |
+| Fresh installation, signed out | Normal sign-in before any private records appear |
+| Signed in with a saved item | Long-press the icon and choose Saved items to open that item’s list |
+| Second test account with no items | An empty list without the first customer’s records |
+| App already displaying Saved | Tapping the shortcut leaves the screen usable |
+
+If the menu item is missing, check the build number. If the shortcut appears but nothing opens, compare the editor snippet with the function name, including capitalization. Try it after closing the app completely. If it works only after a normal launch, check when the shared entry module registers the function.
+
+## 6. Submit the iOS version for review
+
+In App Store Connect, open the iOS version and attach the build you tested. Complete the product information, screenshots, privacy details, age rating and review contact information. Provide a working review account when needed and explain how to reach the app’s main task. Review [Apple’s guidelines](https://developer.apple.com/app-store/review/guidelines/) for your product, including minimum functionality.
+
+If App Store Connect asks you to [add an app version](https://blog.despia.com/app-store-connect-says-add-an-app-version-for-the-selected-platform), confirm the iOS version is actually in the submission. A successful TestFlight install is a milestone before submission. Apple still evaluates the product as a whole.
