@@ -5,12 +5,15 @@ seoDescription: "Run a Google Play closed test for a Lovable Android app. Track 
 datePublished: 2026-08-05T07:53:45.826Z
 cuid: cmsfsj1i600020ajoajuegjqd
 slug: lovable-google-play-closed-testing-12-testers-14-days
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/7ae93cfc-77f5-447f-b612-f16efa3fefa5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20361c41-7320-4865-8414-0c6df39418af.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/20361c41-7320-4865-8414-0c6df39418af.png
 tags: android-app-development, android, android-apps, googleplay
 
 ---
 
 If your Lovable project changes during a Google Play closed test, record which version each tester actually used. A Play build number can tell only part of the story.
+
+To create the AAB you’ll upload, [follow the Google Play section of the Lovable publishing guide](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
 
 ## Does the account need a closed test?
 
