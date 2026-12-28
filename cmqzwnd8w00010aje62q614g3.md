@@ -5,8 +5,8 @@ seoDescription: "Compare Capacitor and Despia for a hosted Lovable web app. Chec
 datePublished: 2026-06-30T00:25:04.984Z
 cuid: cmqzwnd8w00010aje62q614g3
 slug: lovable-capacitor-vs-despia-for-native-apps
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6440d22-2f32-4b65-b4dd-38aa414bfad9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6440d22-2f32-4b65-b4dd-38aa414bfad9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a41c471-ad7d-4035-9f7f-123b55758d3c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a41c471-ad7d-4035-9f7f-123b55758d3c.png
 tags: webview, webapp, capacitor, wrapper, lovable, lovable-capacitor-vs-despia-for-native-apps, webtoapp
 
 ---
