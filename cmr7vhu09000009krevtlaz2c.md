@@ -10,15 +10,17 @@ tags: webview, appstore, googleplay, revenuecat, base44, storekit, android-billi
 
 ---
 
-A builder on the RevenueCat community forum hit a wall that a lot of Base44 users hit: they wanted App Store subscriptions, Base44 only integrates Stripe, Apple does not allow Stripe for digital goods, and every attempt to wire in RevenueCat threw errors. The [full thread is here](https://community.revenuecat.com/sdks-51/i-cannot-add-revenuecat-on-base44-as-a-subscription-paywall-please-help-7701). RevenueCat's staff answer was correct about the cause, and it also pointed straight at the fix without naming it. This post fills in the fix.
+If a RevenueCat paywall fails to open in your Base44 mobile app, check the installed runtime first. In [this RevenueCat community question](https://community.revenuecat.com/sdks-51/i-cannot-add-revenuecat-on-base44-as-a-subscription-paywall-please-help-7701), a builder ran into problems adding a third-party subscription integration. Here’s what to verify before changing your products.
+
+For the [Despia route](https://despia.com/), install the version that contains the RevenueCat integration. Sign into the same Base44 account that selected the plan and open the paywall from that screen. If a paywall appears but contains no plans, check the offering before changing the bridge.
 
 ## Why RevenueCat cannot see the App Store from a Base44 app
 
-The diagnosis in that thread is right. When Base44 exports for the App Store, it produces a native iOS wrapper, but your actual app runs inside a WebView. RevenueCat's iOS SDK is native code that talks directly to Apple's StoreKit framework. StoreKit is what shows the purchase sheet, validates the receipt, and manages the subscription. None of that exists in a WebView on its own.
+[Base44’s store documentation](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) distinguishes its iOS purchase integration from third-party SDKs. You can sell through Apple In-App Purchase in a Base44 build, but Base44 doesn’t support adding the RevenueCat plugin to that binary.
 
-So the missing piece is not RevenueCat. It is the native billing connection inside the Base44 app. Base44 does not ship a native bridge to StoreKit or to the RevenueCat SDK, which means there is nothing for the JavaScript in your web app to call. Errors like the one the original poster saw are the symptom. The web layer is trying to reach a native API that was never compiled into the binary.
+If your plan depends on RevenueCat, check which app was installed before debugging product identifiers. A web deployment cannot add a missing native SDK.
 
-This is not a Base44 flaw so much as a property of any web-in-a-WebView build. The App Store purchase flow is native by design, and Apple will not accept Stripe or any web checkout for digital purchases under Guideline 3.1.1.
+For the approach below, use the Despia build on the phone and configure the RevenueCat keys for the correct platforms.
 
 ## RevenueCat's own answer already described the solution
 
@@ -50,22 +52,17 @@ function openPaywall(userId) {
 }
 ```
 
-Checking what a user owns is a direct query to the native store, no backend required:
+After configuring the correct user, check customer state in the client module that imports Despia. Register the callback once before making a request.
 
 ```javascript
-async function checkEntitlements() {
-  const data = await despia('getpurchasehistory://', ['restoredData'])
-  const active = (data.restoredData ?? []).filter(p => p.isActive)
-
-  if (active.some(p => p.entitlementId === 'premium')) unlockPremium()
+window.onRevenueCatCustomer = customer => {
+  if (!customer.ok) return
+  console.log(customer.entitlements.active.includes('premium'))
 }
-
-// Run on load, and again whenever a purchase confirms.
-checkEntitlements()
-window.onRevenueCatPurchase = checkEntitlements
+if (navigator.userAgent.toLowerCase().includes('despia')) despia('revenuecat://customer')
 ```
 
-`launchPaywall` opens the native RevenueCat paywall you configured in the dashboard. `getpurchasehistory://` reads active entitlements straight from StoreKit or Play Billing. The `onRevenueCatPurchase` callback fires when the store confirms a transaction. That is the native bridge the RevenueCat forum answer said you needed, provided by the runtime instead of by hand.
+Replace `premium` with the entitlement identifier. Refresh after purchases and account changes. Customer information can be cached. Verify protected access on the server. See the [current API](https://setup.despia.com/payments/revenuecat/reference).
 
 ## What the setup actually looks like
 
@@ -92,4 +89,4 @@ The RevenueCat SDK is compiled into the binary, so saving the keys is not enough
 
 Keep the Base44 app you already built. Despia ships it to the App Store and Google Play as a native binary, gives it the native RevenueCat SDK and 50+ other device features through one JavaScript call, and updates the web layer over the air without a resubmission.
 
-[Read the RevenueCat setup in the docs](https://setup.despia.com/payments/revenuecat/introduction) or [start building at despia.com](https://despia.com).
+[Read the RevenueCat setup in the docs](https://setup.despia.com/payments/revenuecat/introduction) or [start building at despia.com](https://despia.com/).
