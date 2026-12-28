@@ -38,6 +38,7 @@ Go back to your project and paste the following into the chat.
 
 ```plaintext
 Use the Despia MCP server to look up Haptic Feedback.
+Check https://setup.despia.com/native-features/haptic-feedback for the command.
 Show me the NPM package, the exact call for a light haptic
 and the documentation link. Do not change the project yet.
 ```
@@ -64,6 +65,7 @@ Publish your Lovable project and open it inside an installed Despia app on a com
 ## What should I ask Lovable when I add the next feature?
 
 ```plaintext
+Read https://setup.despia.com/mcp-server for the connection details.
 Use Despia MCP to check the current guide for the feature
 I’m asking for. Tell me what I need to enable in Despia
 Studio, whether it requires a new build and the shortest
@@ -82,7 +84,7 @@ Ask it to cite the setup page and list the steps that happen outside your web pr
 A documentation lookup can tell you the right command. It cannot tell you whether the button fires twice, or whether a generated effect runs when the page opens. Give Lovable a screen with a visible outcome you can check before testing on a phone.
 
 ```text
-Use the Despia Haptic Feedback reference. Add a light tap to the
+Read https://setup.despia.com/native-features/haptic-feedback. Add a light tap to the
 existing view selector only when the selection changes. Keep the
 selected label visible in the browser. Do not send feedback on
 initial load, on a repeated selection or in a render effect.
@@ -141,3 +143,11 @@ The call column applies to the installed Despia app. In an ordinary browser all 
 ## Connect your Lovable project
 
 [Follow the Despia MCP setup](https://setup.despia.com/lovable/connect-mcp) or [turn your Lovable web app into an iOS and Android app](https://despia.com/).
+
+## What if the MCP tool is unavailable in Lovable?
+
+Open the feature page yourself and paste the relevant section into the same project chat. Give Lovable one action to inspect.
+
+> Read <https://setup.despia.com/native-features/haptic-feedback>. Find the existing interaction in my Lovable project. Show me where the SDK is loaded and exactly which event runs the command. Keep the browser behavior and avoid firing a second request when the component renders again.
+
+Check the proposed change against that page. If the agent invented a method, correct the command before using a build to test it.
