@@ -13,6 +13,8 @@ tags: apple, javascript, ios, webview
 
 If you’ve been trying to add an Apple Wallet button to your web app, you’ll need a signed pass and a way to present it on the iPhone. Despia opens Apple’s native pass sheet from your existing interface. The user can inspect the pass and decide whether to add it.
 
+For the iPhone build, start with the Apple section of the [Despia guide to publishing your web app on both stores](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
+
 ## Can I reuse passes my website already issues?
 
 Yes, if the app can retrieve the signed pass directly. A button that downloads a pass on the website can keep its browser behavior. For the installed Despia app, send the URL to the native sheet.
