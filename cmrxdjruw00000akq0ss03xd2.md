@@ -5,8 +5,8 @@ seoDescription: "Use your existing React DOM components in a Despia mobile app. 
 datePublished: 2026-07-23T10:34:34.590Z
 cuid: cmrxdjruw00000akq0ss03xd2
 slug: turn-a-react-web-app-into-a-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/46606824-b7ff-444f-89fe-8b12e4b48805.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/46606824-b7ff-444f-89fe-8b12e4b48805.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51acb72a-93db-47b9-95c3-9366b4950c22.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/51acb72a-93db-47b9-95c3-9366b4950c22.png
 tags: react-js, reactjs, webview, webapp, pwa
 
 ---
