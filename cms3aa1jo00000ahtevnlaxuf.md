@@ -5,7 +5,8 @@ seoDescription: "Replace placeholder iOS purpose strings with clear camera, micr
 datePublished: 2026-07-27T13:49:38.802Z
 cuid: cms3aa1jo00000ahtevnlaxuf
 slug: placeholder-purpose-strings-fix-the-5-1-1-rejection
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/9b4a92bf-a38a-4ed6-93c2-4affffe9317a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/230704a6-6b23-43f9-9a5c-26311ee7d2c2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/230704a6-6b23-43f9-9a5c-26311ee7d2c2.png
 tags: ios, ios-app-developer, ios-app-development, appstore, appreview
 
 ---
