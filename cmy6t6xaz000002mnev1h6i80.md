@@ -165,3 +165,9 @@ Optionally connect [Despia Docs](https://setup.despia.com/mcp-server) as a remot
 > Read <https://setup.despia.com/native-features/storage-vault> and <https://setup.despia.com/native-features/haptic-feedback>. Save only a public branch ID when the customer chooses Remember. Restore it as a suggestion on the next visit. Locate the pickup selector and show me where a selection is accepted. Keep the existing API request, accessible labels and error handling. Send one light haptic in Despia after a changed selection is accepted. Show me the diff and point out what happens on a rejected change, initial load and repeat tap.
 
 If customers need the choice after a restart, save the stable ID with the order. When the order loads, find the record with `data.locations.find(place => place.id === order.pickupId)`. If it’s missing, ask for a new selection. Silently selecting the first row could send the order to the wrong branch.
+
+## What can you add to the pickup screen?
+
+Let customers [set a short reminder on their phone](https://blog.despia.com/muse-code-local-reminders-without-server) while they wait. If staff scan a collection code, [make the QR ticket easier to scan](https://blog.despia.com/muse-code-qr-ticket-screen-brightness) and check that brightness returns to normal when the customer leaves the screen.
+
+For the order history, [open a PDF receipt inside the app](https://blog.despia.com/muse-code-open-native-pdf-preview). Try returning from the receipt and check that the same order is still selected.
