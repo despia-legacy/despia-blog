@@ -12,11 +12,15 @@ tags: ai, android-app-development, ios, android, ios-app-developer, ios-app-deve
 
 Base44 documents the constraints of its mobile app openly. The problem is that they sit across a submission guide, an FAQ accordion and a troubleshooting section, so nobody reads them in one sitting and most people meet them at submission time. Here they are together.
 
+The most useful comparison is the feature your next customer needs. If that’s scanning a tag, try [Despia’s NFC flow](https://setup.despia.com/connectivity/nfc) on an installed [Despia build](https://despia.com/) and compare it with the options currently available in your Base44 project. Check a real tag, a cancellation and a second scan before committing to a build path.
+
 None of what follows is a defect. It is the shape of a version-one wrapper inside a much larger product, and Base44's documentation says the platform continues to expand native feature coverage. The useful question is not whether a constraint will lift eventually. It is whether it is lifted on the day you need to ship.
+
+If your feature list calls for Despia, [start with the published Base44 app and build for iOS and Android](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
 ## What native features does the Base44 mobile app support?
 
-**A web view around your published app, plus push notifications. That is the whole list. Base44's own FAQ states it directly and names full offline mode and HealthKit as unsupported.**
+[Base44’s mobile app guide](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores) covers native push notifications on iOS and Android and Apple In-App Purchase on iOS. Check which store you plan to sell through before choosing a build.
 
 The FAQ adds that some native capabilities may need additional review by Apple or Google depending on which permissions your app requests.
 
@@ -26,13 +30,13 @@ That does not mean push is worthless to a submission. It means it is one input a
 
 ## Can you sell subscriptions through a Base44 mobile app?
 
-**Not compliantly today. Base44's documentation states that Stripe must not be used for digital goods inside the mobile app, and that an app using Stripe for digital content is rejected.**
+**Yes on iOS.** For a subscription, create the product in App Store Connect and give the product ID to Base44’s AI chat. Generate new iOS files and test the subscription in TestFlight.
 
-A StoreKit and Play Billing integration is described as in progress. Both stores require their own billing systems for digital content, so this is not a Base44 rule, it is the platform rule every app has to meet. Our [guide to selling subscriptions from a Base44 app](https://blog.despia.com/base44-revenuecat-setup-storekit-and-play-billing) covers the compliant setup in full.
+Base44 currently documents no Google Play Billing integration in its Android build. Selling a plan on your website and selling it inside a Play-distributed app are separate decisions.
 
-Read carefully, that line is not a warning about a risky pattern. It is a description of a closed path. If your product sells subscriptions, in-app features, credits or any other digital content, the built-in wrapper has no route to the stores until the native billing integration ships.
+If you want subscribers on both stores to unlock the same account, compare the [Despia RevenueCat setup](https://setup.despia.com/payments/revenuecat/reference). Check the entitlement after purchase and again after signing in on a second device.
 
-The distinction that matters: physical goods and services consumed outside the app are fine on Stripe, and guideline 3.1.3(e) actually requires a payment method other than in-app purchase for them. It is digital content specifically that must go through StoreKit and Play Billing.
+For physical goods or services consumed outside the app, see [Apple’s payment rules](https://developer.apple.com/app-store/review/guidelines/) and [Google Play’s policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) before choosing a processor.
 
 ## Can you change the bundle ID or signing key?
 
@@ -89,8 +93,8 @@ If your team has never handled an App Review rejection, the difference between a
 
 | Constraint | Base44 mobile app | Despia |
 | --- | --- | --- |
-| Native features | Web view plus push notifications | Over 50 capabilities via one JavaScript function |
-| Digital purchases | No compliant path yet | RevenueCat paywalls, purchases and Customer Center |
+| Native features | Includes push and Apple In-App Purchase | JavaScript access to native SDKs |
+| Digital purchases | Apple In-App Purchase on iOS. No built-in Google Play Billing | RevenueCat on iOS and Android |
 | Bundle ID | Generated, not changeable | Chosen by you at project creation |
 | Entry URL | Selected automatically | Any URL you control |
 | Permissions | Set by AI scan, not editable | Declared per app |
@@ -103,7 +107,7 @@ The last row is the hardest to put in a table and the easiest to feel. Despia's 
 
 ## When do none of these limitations matter?
 
-**When your app sells nothing digital, needs no offline capability, requests no unusual permissions, and will never move off Base44.**
+**When the platforms and features you need are covered.** For example, an iPhone app selling subscriptions may already have the purchase flow it needs.
 
 Add one more condition: the app is substantial enough on its own that push is a nice addition rather than the entire native story.
 
