@@ -12,6 +12,8 @@ tags: webview, pwa, iap, appstore
 
 Did App Review report that your WebView paywall doesn’t work? Check the payment method, product availability and restore flow separately. This guide covers StoreKit purchases through RevenueCat in a Despia build.
 
+For a [Despia release](https://despia.com/), test the [RevenueCat product and entitlement](https://setup.despia.com/payments/revenuecat/reference) against the store account you use for review. If an old subscriber sees a purchase screen, check restoration and customer identity before offering another purchase.
+
 ## Why Apple rejected you
 
 Compare the review message with these three checks.
@@ -52,6 +54,12 @@ One more thing that catches people: RevenueCat needs a live store product. A san
 Here is the single biggest code mistake. The RevenueCat scheme launches a native sheet. It does not return a StoreKit response, there is no promise to await, no callback baked into the call. If you wrap it in an async handler waiting for a result, or expect a return value before continuing, it silently does nothing in environments like the review sandbox while still looking fine on your own device. That is the "works on TestFlight, broken for the reviewer" bug, exactly.
 
 Launch the paywall and let it go:
+
+For a RevenueCat paywall in the web client, run `npm install despia-native` in the web project and import the SDK once at the top of the client module.
+
+```javascript
+import despia from 'despia-native'
+```
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
