@@ -5,8 +5,8 @@ seoDescription: "Take your web app from Windows or Linux to TestFlight with Desp
 datePublished: 2026-12-28T04:20:01.430Z
 cuid: cmy6rqotm000202kz8grp9q0q
 slug: ship-ios-app-without-mac-testflight-build-check
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/88ac0ac2-361f-452b-8f39-66653ef63eaf.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/88ac0ac2-361f-452b-8f39-66653ef63eaf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2963ccb7-cb6f-4fd0-ae98-e3e033c0d44b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2963ccb7-cb6f-4fd0-ae98-e3e033c0d44b.png
 tags: ios, web-development, testflight
 
 ---
