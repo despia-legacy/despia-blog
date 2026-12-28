@@ -5,8 +5,8 @@ seoDescription: "Publish a Vite web app to the App Store and Google Play with De
 datePublished: 2026-12-28T15:47:18.689Z
 cuid: cmy7gajpe000002nscxrhc0dy
 slug: vite-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d07d4099-6224-4b0c-adca-1c23e4ab821c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d07d4099-6224-4b0c-adca-1c23e4ab821c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7f4b5951-df5b-42eb-8836-66b63be7dce8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7f4b5951-df5b-42eb-8836-66b63be7dce8.png
 tags: javascript, mobile-development, vite
 
 ---
