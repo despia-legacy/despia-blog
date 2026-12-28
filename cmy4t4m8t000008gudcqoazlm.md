@@ -5,8 +5,8 @@ seoDescription: "Fix the file picker in a WebView mobile app with Despia. Use HT
 datePublished: 2026-12-26T19:23:18.508Z
 cuid: cmy4t4m8t000008gudcqoazlm
 slug: webview-mobile-app-file-picker-accept
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4420f5f-0cca-47fa-adb0-97ea5dd01822.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4420f5f-0cca-47fa-adb0-97ea5dd01822.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a6059567-7e06-404a-94bc-62941d01892d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a6059567-7e06-404a-94bc-62941d01892d.png
 tags: web-development, html, claude-code
 
 ---
