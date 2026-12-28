@@ -12,6 +12,10 @@ tags: vuejs, revenuecat, storekit
 
 If your Vue paywall closes and the page still shows the upgrade button, check which component owns the customer information. A cached view can keep showing an old value.
 
+In a [Despia](https://despia.com/) build, compare the plan shown in two places immediately after dismissing the RevenueCat paywall. If Settings shows Premium while the cached Vue screen still offers an upgrade, start with the state shared by those views.
+
+For a store-connected test of the Vue paywall, [build your Vue app for TestFlight and Google Play](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
+
 ## Check the Vue route before changing billing
 
 Purchase a test product, leave the subscription screen and open it again. Compare the account screen and the original view. When only one view shows access, inspect which one reads the latest entitlement.
