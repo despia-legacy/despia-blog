@@ -5,8 +5,8 @@ seoDescription: "Set up Lovable deep links with Despia. Configure iOS Universal 
 datePublished: 2026-12-23T11:51:51.560Z
 cuid: cmy02ohsq000307jq8xwehza4
 slug: lovable-deep-links
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6c73fce6-6009-45ff-b720-8620e22880c4.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6c73fce6-6009-45ff-b720-8620e22880c4.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7dbcaae6-4adb-42ab-a603-4e9b0aa29f22.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7dbcaae6-4adb-42ab-a603-4e9b0aa29f22.png
 tags: ios, android, ios-app-development, deep-linking, lovable
 
 ---
