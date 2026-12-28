@@ -5,8 +5,8 @@ seoDescription: "Publish your v0 web app on Google Play with Despia. Register th
 datePublished: 2026-12-26T13:04:55.970Z
 cuid: cmy4fm0tw000102qce8jxdyil
 slug: publish-v0-android-app-google-play
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57a38d4e-6ce5-4734-ac81-861680e7b54b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57a38d4e-6ce5-4734-ac81-861680e7b54b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4b83c6f-fd33-4b0b-b7c2-dd085e931859.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4b83c6f-fd33-4b0b-b7c2-dd085e931859.png
 tags: android, google-play, nextjs, v0
 
 ---
