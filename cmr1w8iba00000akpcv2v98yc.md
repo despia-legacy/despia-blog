@@ -5,7 +5,8 @@ seoDescription: "Google Play warns about missing native debug symbols in your An
 datePublished: 2026-07-01T09:49:04.067Z
 cuid: cmr1w8iba00000akpcv2v98yc
 slug: app-bundle-debug-symbols-warning-safe-to-ignore
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/108778bf-44ee-4bed-ab47-0d4b51c57886.jpg
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b9976016-d32d-4654-905f-64994bf97d32.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b9976016-d32d-4654-905f-64994bf97d32.png
 tags: android, googleplay
 
 ---
