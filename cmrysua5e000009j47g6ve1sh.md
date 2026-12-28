@@ -5,8 +5,8 @@ seoDescription: "Fix a missing Restore Purchases control in a Lovable iOS app bu
 datePublished: 2026-07-24T10:30:25.265Z
 cuid: cmrysua5e000009j47g6ve1sh
 slug: lovable-restore-purchases-fix-guideline-3-1-1
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d8f050b-4340-469d-a35d-076872326714.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d8f050b-4340-469d-a35d-076872326714.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ad42a5b9-8cc8-49cf-973c-f599c1959851.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ad42a5b9-8cc8-49cf-973c-f599c1959851.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, lovable, appreview
 
 ---
