@@ -12,7 +12,11 @@ tags: webview, webapp, pwa
 
 You watched the setup video, filled in every field, pushed a build, and now TestFlight opens to "Unable to connect to server. Please check your internet." Your internet is fine. The build is fine. What happened is that you turned on offline support, skipped the warning the dashboard showed you, and the app is now trying to serve itself from a place that has nothing in it.
 
+For the JavaScript examples, check which document is active when the network fails. An offline page that opens successfully can still depend on a live API for its data. Show a clear unavailable state instead of displaying a stale record as current.
+
 Start with the route you expect to work offline. Does the app shell load? Does the screen have any data? A successful launch and a successful request for fresh data are separate tests.
+
+For a hosted PWA, [follow the store installation steps](https://blog.despia.com/publish-pwa-app-store-google-play-despia) and repeat the test on each phone with the network disabled.
 
 ## The two offline modes, and what each one really does
 
@@ -49,6 +53,12 @@ npm install --save-dev @despia/local
 ```
 
 Then wire it into your build. Vite:
+
+For the page that tests the native bridge, run `npm install despia-native` in the web project and import the SDK once at the top of the client module.
+
+```javascript
+import despia from 'despia-native'
+```
 
 ```javascript
 // vite.config.js
