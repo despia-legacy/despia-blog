@@ -12,6 +12,8 @@ tags: ios, ios-app-developer, webview, ios-app-development, appstore, appreview
 
 A WebView can show a different product tomorrow at the same URL. If App Review flags your app under 5.6, establish exactly what the submitted version displays.
 
+For a [Despia](https://despia.com/) app, pair the installed version with the [hosted release](https://setup.despia.com/best-practices/updates/overview) it loaded. For example, if the app opened a different checkout after a website deploy, identify the redirect or flag responsible before changing the binary.
+
 ## Separate the website from the signed app
 
 Record the start URL, final host after redirects and build number. Install the submitted version on a clean device. Try the public path and the review account. Look for unavailable pages, misleading redirects and links that stop responding inside the WebView.
