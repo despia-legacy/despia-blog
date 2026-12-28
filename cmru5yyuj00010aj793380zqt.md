@@ -1,7 +1,7 @@
 ---
 title: "Lovable Apple Login (Native Sign-In)"
 seoTitle: "Lovable Apple Login (Native Sign-In)"
-seoDescription: "Lovable Apple login done natively: the native Apple sign-in sheet on iOS, the OAuth bridge on Android, and Lovable Cloud holding the session."
+seoDescription: "Set up Apple login in a Lovable mobile app with Despia. Check Lovable Cloud account settings, preserve browser access and test the native Supabase flow."
 datePublished: 2026-07-21T04:39:08.031Z
 cuid: cmru5yyuj00010aj793380zqt
 slug: lovable-apple-login-native-sign-in
@@ -10,324 +10,93 @@ tags: apple, reactjs, webview, auth, webapp, lovable, vibe-coding
 
 ---
 
-Adding Sign in with Apple to a Lovable mobile app starts with two questions. Where does your project finish authentication, and which route is responsible for restoring the signed-in session? A TanStack Start project and an older Vite project can put that logic in different files. The Legacy Lovable section below covers the older routing setup.
+If you want the native Apple sign-in sheet in a Lovable mobile app, first find out who verifies the customer’s Apple credential. [Despia](https://despia.com/) can present the sheet on iPhone. Whether your current login accepts the result depends on how Lovable Cloud or your own Supabase project is configured.
 
-When a third-party service authenticates the primary account on iOS, review [Guideline 4.8 and its exceptions](https://developer.apple.com/app-store/review/guidelines/). If it applies, the alternative login must meet Apple’s requirements for limited data collection, email privacy and advertising consent. Check these settings even if you already offer another login button.
+**Keep the existing web Services ID.** Replacing it with an iOS bundle ID in a single field can break sign-in on the website.
 
-## Three platforms, one token
+Follow the [Lovable publishing guide](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) to register the app identity you’ll use for Sign in with Apple.
 
-There are two ways in but one credential. On iOS the SDK opens the native sheet in place; on the web the identical call opens a browser popup; both hand you an Apple `id_token` in the JS callback. On Android the SDK cannot open a sheet, so Chrome Custom Tabs runs the Apple screen and returns the `id_token` through the deeplink. Whichever platform, the app ends with the same Apple `id_token` and calls `supabase.auth.signInWithIdToken({ provider: 'apple' })`. One code path, no second flow to reason about.
+## Which Lovable account settings do you have?
 
-## Apple Developer Console setup
+Open **More → Users** in Lovable. Compare what you see with [Lovable’s authentication guide](https://docs.lovable.dev/features/authentication#new-and-classic-user-accounts) and the [Despia Apple setup](https://setup.despia.com/native-features/oauth/apple).
 
-1.  Under Certificates, Identifiers and Profiles, open your App ID and enable Sign In with Apple.
-    
-2.  Create a Services ID, for example `com.yourcompany.yourapp.webauth`. That value is the `clientId` in the code below. The Services ID drives web and JS Sign in with Apple, while the App ID capability from step 1 enables the native app side.
-    
-3.  Configure the Services ID: enable Sign In with Apple, set the Primary App ID, add your app's domain, and register the Return URLs, comma-delimited, `https://` required, no wildcards, exact string match with the trailing slash included. Which URLs depends on your Android variant, and mixing them up is the number one rejection cause. Apple's registered Return URL is where Apple itself returns; your `redirect_to` is where Supabase forwards afterwards, allowlisted in Lovable Cloud, Auth, URL Configuration, not with Apple; and the deeplink is how the result re-enters the app, Apple never sees it.
-    
-    *   Always register `https://yourapp.com/` for the JS SDK popup on iOS and web.
-        
-    *   Direct Apple variant: also register your callback route, `https://yourapp.com/api/public/apple-callback`, since that is the `redirect_uri` your server route sends. On the legacy stack it is the edge function URL instead.
-        
-    *   Supabase-brokered variant: also register Supabase's callback, `https://YOUR-PROJECT.supabase.co/auth/v1/callback`, because Apple returns to Supabase, not to you. Your `native-callback.html` is never registered with Apple in this variant, it only goes in the redirect allowlist as the `redirect_to` target.
-        
-4.  No `.p8` key. This flow verifies Apple's `id_token` directly, so login needs no Sign in with Apple private key. (A `.p8` is only needed for the server-side OAuth redirect flow or token revocation, not for the `id_token` method used here.)
-    
-5.  In Lovable Cloud, open Users, Auth Providers, Apple, and add your Services ID to the authorized client IDs, so `signInWithIdToken` accepts tokens issued for it. Because this is the `id_token` flow, that is all it needs, no `.p8` and no client secret to generate or rotate.
-    
+| What you see | What to do next |
+| --- | --- |
+| Signups chart and Settings | For classic accounts with one Services ID field, keep the working browser-based Apple flow in the iOS app. |
+| Accounts and a new authentication notice | Look under Sign-in methods → Apple for iOS bundle IDs. Confirm your exact bundle ID, developer team, external build support and any App Attest requirements with Lovable. |
+| You manage Supabase Auth directly | Keep the web Services ID and allow the iOS bundle ID as a client ID in the Apple provider before testing native credentials. |
 
-## Load the SDK and detect the platform
+If Lovable manages your Apple credentials, review [Lovable’s migration instructions](https://docs.lovable.dev/features/apple-auth#managed-sign-in-with-apple) before App Store submission. Arrange another working way into existing accounts before a credential change. Use a test customer with saved data so you can identify an accidental duplicate account.
 
-Before copying the Lovable examples, locate the existing session store and the route that runs after sign-in. Connect the examples to your own database and error handling. They are integration fragments, so test a rejected login as well as a successful one.
+## Ask Lovable to find the existing login
 
-The snippets below show the complete authentication flow, but intentionally leave application-specific database, session, routing, and error-handling functions for you to connect to your existing stack.
+> Read https://setup.despia.com/native-features/oauth/apple and https://docs.lovable.dev/features/apple-auth. Find the current Apple button, the client it calls and the listener that opens the signed-in screen. Identify the account provider without printing any secrets. Keep existing redirect URLs and browser sign-in. If the provider configuration is outside this repository, list the settings I must check first.
 
-```html
-<script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
-```
+On a TanStack Start project, keep the native call in the browser click action. In a Vite app, check whether the login page and a global session listener both redirect after success. Pick one owner for navigation.
 
-Install the SDK with `bun add despia-native`, then derive the three platform constants once:
+## Native Apple login with your own Supabase project
+
+Use this section only if your provider accepts both client IDs and verifies the nonce. For Lovable Cloud classic accounts, keep your current browser flow.
+
+Publish your Lovable site and enter its HTTPS URL in **Dynamic App Store Source**. Enable Sign in with Apple for the iOS identifier and rebuild with the matching provisioning profile. Install through [TestFlight](https://setup.despia.com/deployment/apple-ios/automatic). Test from the top-level login page on the configured origin.
+
+Use your existing React Apple button with the following client-side handler. This example assumes `supabase` is your configured client, `startExistingLogin` is the website or Android sign-in action already used in your project, and your auth listener handles successful navigation. Replace those names with the ones Lovable found. Add `busy` and `message` to the component using React’s `useState`.
 
 ```javascript
-const ua = navigator.userAgent.toLowerCase()
-const isDespia = ua.includes('despia')
-const isDespiaIOS = isDespia && (ua.includes('iphone') || ua.includes('ipad'))
-const isDespiaAndroid = isDespia && ua.includes('android')
-const isWeb = !isDespia
-```
+const [busy, setBusy] = useState(false)
+const [message, setMessage] = useState('')
 
-## One sign-in handler for all three platforms
-
-iOS and web get the `id_token` straight from the SDK popup and hand it to Supabase. Android fetches an Apple OAuth URL from a server route and opens the bridge; the `id_token` comes back later on `/auth`. `usePopup: true` is required in the Despia WebView: redirect mode blanks the WebView there and gets App Store rejections. On a plain web browser redirect mode works, but keeping `usePopup: true` for both is simplest.
-
-```javascript
-import despia from 'despia-native'
-import { supabase } from '@/integrations/supabase/client'
-
-async function signInWithApple() {
-  // iOS + Web: Apple's JS SDK popup (native sheet on iOS, browser popup on web)
-  if (isDespiaIOS || isWeb) {
-    const nonce = crypto.randomUUID() // bind this sign-in to the token Supabase receives
-    window.AppleID.auth.init({
-      clientId: 'com.yourcompany.yourapp.webauth', // your Services ID
-      scope: 'name email',
-      redirectURI: window.location.origin + '/',   // must match the registered return URL exactly
-      usePopup: true,                              // required, redirect mode blanks the WebView
-      nonce,
+async function continueWithApple() {
+  if (busy) return
+  setBusy(true)
+  setMessage('')
+  try {
+    const apple = window.webkit?.messageHandlers?.despiaAppleAuth
+    if (typeof apple?.postMessage !== 'function') {
+      await startExistingLogin()
+      return
+    }
+    const reply = await apple.postMessage({ scope: 'name email' })
+    const { id_token, nonce } = reply?.authorization ?? {}
+    if (!id_token || !nonce) {
+      setMessage('No complete credential. Please try again.')
+      return
+    }
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'apple', token: id_token, nonce
     })
-
-    const response = await window.AppleID.auth.signIn()
-    const { error } = await supabase.auth.signInWithIdToken({
-      provider: 'apple',
-      token: response.authorization.id_token,
-      nonce, // same nonce Supabase verifies against the token
-    })
-    if (error) throw error
-    return
-  }
-
-  // Android: no native sheet exists, run the Apple screen in Chrome Custom Tabs
-  if (isDespiaAndroid) {
-    const res = await fetch('/api/public/apple-url', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ deeplink_scheme: 'myapp' }), // Despia > Publish > Deeplink
-    })
-    const { url } = await res.json()
-    despia(`oauth://?url=${encodeURIComponent(url)}`)
-    // sign-in resumes on /auth when the deeplink lands with the id_token
+    if (error || !data?.session) setMessage('Unable to verify this account.')
+  } catch (error) {
+    setMessage(error?.message === 'popup_closed_by_user'
+      ? 'Cancelled'
+      : 'Sign-in did not finish. Try again.')
+  } finally {
+    setBusy(false)
   }
 }
 ```
 
-Apple only returns the user's name and email on the very first sign-in, so if you store a display name, read `response.user` from that first response and persist it then, later logins omit it. In your click handler, catch and swallow `user_cancelled_authorize`, the cancellation error Apple documents, and you may also handle `popup_closed_by_user` defensively for older integrations. Either means the person dismissed the sheet. One historical wrinkle: iOS 17.1 briefly rendered an HTML form instead of the native sheet inside WKWebView, fixed in 17.2, and sign-in kept working either way.
+Bind your existing button to the handler. For a simple development test, put these elements in the component’s returned interface.
 
-## The Android URL: a TanStack server route
-
-Lovable's current default is TanStack Start, so app-internal logic can live in a server route. (A Supabase Edge Function works too, since Lovable Cloud is Supabase underneath, and that is the shape the Legacy section uses.) This route builds the Apple authorize URL directly, so Android ends on the same `signInWithIdToken` exchange as iOS, one code path across all three platforms. The deeplink scheme rides in `state` so the `POST` callback handler can read it back, and `response_mode: 'form_post'` delivers the result to `/api/public/apple-callback`. Set `APP_BASE_URL` to your stable published host, `project--<id>.lovable.app`, not a preview URL, and register that exact `/api/public/apple-callback` URL with Apple, since Apple does exact-match on the redirect and a preview host breaks it.
-
-One note on the path. TanStack server routes are not gated by the framework itself, but some Lovable templates add global auth middleware that fronts `/api/*`, and Android calls this route before the user has a session. If your project applies such a guard, a gated path would 401 in production, so a clearly public prefix is the safe default. If it does not, the exact path does not matter, just keep it consistent.
-
-```ts
-// src/routes/api/public/apple-url.ts  (public path, in case your template gates /api/*)
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/api/public/apple-url')({
-  server: {
-    handlers: {
-      POST: async ({ request }) => {
-        const { deeplink_scheme } = await request.json()
-
-        const url = 'https://appleid.apple.com/auth/authorize?' + new URLSearchParams({
-          client_id: 'com.yourcompany.yourapp.webauth',              // your Services ID
-          redirect_uri: `${process.env.APP_BASE_URL}/api/public/apple-callback`, // the POST handler below, registered with Apple
-          response_type: 'code id_token',
-          response_mode: 'form_post',                                // required with name/email scopes
-          scope: 'name email',
-          state: deeplink_scheme,                                    // the callback reads this back
-        })
-
-        return Response.json({ url })
-      },
-    },
-  },
-})
+```jsx
+<>
+  <button type="button" onClick={continueWithApple} disabled={busy}>
+    Continue with Apple
+  </button>
+  <p role="status">{message}</p>
+</>
 ```
 
-Two Lovable specifics. Read `process.env` inside the handler rather than at module scope; if Lovable deploys your server route to a Workers-style runtime, env is bound per request and a module-scope read can be undefined at import time, so reading inside the handler is reliable either way. And this is a TanStack server route with `process.env`, not a Deno edge function; if you would rather keep server logic in a Supabase Edge Function, that works too, and the Legacy section shows that shape.
+The important distinction is between `reply.authorization` and `data.session`. The first gives you the Apple credential. The second tells you Supabase established a session. Use the returned nonce unchanged. Keep verification enabled and keep tokens out of error messages and logs.
 
-One Apple rule shapes this route. Apple hard-requires `response_mode: 'form_post'` the moment you request the `name` or `email` scope, and a static callback file cannot read a POST body. So the Return URL is a second server-route handler, `/api/public/apple-callback`, whose `POST` reads Apple's body, `id_token`, `state` carrying the scheme, and a `user` JSON field on the very first authorization only, that is where the name comes from on Android, and answers with a tiny HTML bridge page firing `myapp://oauth/auth?id_token=...&full_name=...`. It is intentionally public, Apple calls it, and it only relays, `signInWithIdToken` still verifies the token. Two footnotes: skipping the name and email scopes makes `fragment` legal again and a static callback file suffices, and letting Supabase broker the Android leg sidesteps all of this, Apple then form\_posts to Supabase's server and your static callback receives the token pair in the hash like the Google flow.
+The native call needs no Apple JS import. If your existing browser path relies on Apple JS, keep that setup for the browser. On Android, verify the [system browser and return flow](https://setup.despia.com/native-features/oauth/apple) before relying on the fallback.
 
-## The callback layer, three files that work together
+## What should I test before changing the live button?
 
-When debugging the Lovable callback, identify which window loaded it. On Android the Custom Tab and the installed WebView do not share sessionStorage. Let the callback page return control to the app and let the app’s own route restore its state. Keep private credentials out of return URLs and logs.
+1. Sign in on the website and save a recognizable record.
+2. Cancel the iPhone sheet once. The existing button should become usable again.
+3. Sign in on the iPhone with the same linked identity. Check the original record, close the app and open it again.
+4. Open the website in a fresh browser session. A failure there after native setup is a reason to recheck the web Services ID.
+5. With a different test customer, choose Hide My Email. Confirm the account stays separate and no records from the first customer appear.
 
-The Android leg does not hand the token back through one file. It is three cooperating pieces, and missing any one makes the token silently vanish. iOS and web never touch this layer, they exchange the `id_token` inline from the popup. This is the Android return path only.
-
-### 1\. public/native-callback.html, the return page
-
-Apple redirects the in-app browser here with the `id_token` in the hash and the scheme in `state`. This static page forwards the `id_token` through the `oauth/` deeplink and offers a tappable fallback for schemes that need a user gesture. It must be a real static file at `public/native-callback.html`, not a TanStack route.
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Signing you in…</title>
-</head>
-<body style="margin:0;background:#0d0c10;color:#f4f2ee;font-family:-apple-system,sans-serif;text-align:center">
-  <p style="margin-top:42vh;font-size:15px">Signing you in…</p>
-  <p><a id="continue" style="display:none;color:#ff5c1f;font-size:16px;font-weight:600;text-decoration:none">Continue to app</a></p>
-  <script>
-    // Apple fragment mode returns the id_token in the hash; the scheme rides in state.
-    var q = new URLSearchParams(location.search);
-    var hash = new URLSearchParams(location.hash.slice(1));
-
-    var scheme = q.get('deeplink_scheme') || hash.get('state') || q.get('state') || '';
-    var idToken = hash.get('id_token') || '';
-    var error = hash.get('error') || q.get('error') || '';
-
-    var query = idToken
-      ? 'id_token=' + encodeURIComponent(idToken)
-      : 'error=' + encodeURIComponent(error || 'no_token');
-
-    if (scheme && /^[a-z][a-z0-9+.-]*$/i.test(scheme)) {
-      // Native: hand the id_token to the app via its deep link (Despia path oauth/auth).
-      var deeplink = scheme + '://oauth/auth?' + query;
-      location.href = deeplink;
-      // Custom schemes can require a user gesture — offer a tappable fallback.
-      var btn = document.getElementById('continue');
-      btn.href = deeplink;
-      btn.style.display = 'inline-block';
-    } else {
-      // Web (no scheme in state): same origin — continue to the in-app /auth page.
-      location.replace('/auth?' + query);
-    }
-  </script>
-</body>
-</html>
-```
-
-Check how the return link is assembled. In this example the app expects `myapp://oauth/auth`. Removing the `oauth/` segment changes the route. Verify the registered scheme and the landing path together when testing the Lovable deployment.
-
-### 2\. Boot-time capture, before the router mounts
-
-When Despia reopens the app, the deeplink lands as a history URL change on any path, often `/`, and the WebView does not reload. TanStack Start has no hand-written entry file to hook, so run this as an inline script in the `<head>` of `index.html`, before the router mounts. It stashes the `id_token` and normalizes the URL to `/auth` so the route guard cannot eat it. Prefer `index.html` over `shellComponent` in `__root.tsx`: the shell runs during SSR where `sessionStorage` and `location.hash` do not exist, so if you must use it, gate the whole thing behind `typeof window !== 'undefined'`.
-
-```html
-<!-- inline in index.html <head>, runs before the router mounts -->
-<script>
-  (function () {
-    var h = new URLSearchParams(location.hash.slice(1));
-    var p = new URLSearchParams(location.search);
-    var hasToken = h.get('id_token') || p.get('id_token') || h.get('error') || p.get('error');
-    if (hasToken) {
-      sessionStorage.setItem('pending_oauth', location.search + location.hash);
-      window.history.replaceState(null, '', '/auth');
-    }
-  })();
-</script>
-```
-
-### 3\. /auth must be a public route
-
-This is the Lovable-specific footgun. In the TanStack template the protected gate lives at `src/routes/_authenticated/route.tsx` and redirects unauthenticated users to `/auth`. So `/auth` has to be a top-level public route at `src/routes/auth.tsx`, not under `_authenticated/`. Put it under the gate and the token-carrying URL bounces before `signInWithIdToken` ever runs.
-
-The route reads whatever was stashed at boot, or the live URL if nothing was stashed, since the token can arrive as a later history change while `/auth` is already mounted. It watches `popstate` and `hashchange`, then exchanges the `id_token`, the same call iOS and web make.
-
-```tsx
-// src/routes/auth.tsx  (public, NOT under _authenticated/)
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useEffect } from 'react'
-import { supabase } from '@/integrations/supabase/client'
-
-export const Route = createFileRoute('/auth')({ component: Auth })
-
-function Auth() {
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    let done = false
-
-    const complete = async () => {
-      if (done) return
-      const stash = sessionStorage.getItem('pending_oauth')
-      const src = stash || (location.search + location.hash)
-      const h = new URLSearchParams((src.split('#')[1] || ''))
-      const p = new URLSearchParams(src.split('#')[0].replace(/^\?/, ''))
-      const idToken = h.get('id_token') || p.get('id_token')
-      const error = h.get('error') || p.get('error')
-      if (error) { done = true; sessionStorage.removeItem('pending_oauth'); return navigate({ to: '/login' }) }
-      if (!idToken) return // keep watching, it may still be arriving
-
-      done = true
-      sessionStorage.removeItem('pending_oauth')
-      const { error: sessErr } = await supabase.auth.signInWithIdToken({ provider: 'apple', token: idToken })
-      navigate({ to: sessErr ? '/login' : '/' })
-    }
-
-    complete()
-    window.addEventListener('popstate', complete)
-    window.addEventListener('hashchange', complete) // hash-only change, popstate does not fire
-    return () => {
-      window.removeEventListener('popstate', complete)
-      window.removeEventListener('hashchange', complete)
-    }
-  }, [navigate])
-
-  return <p>Signing you in...</p>
-}
-```
-
-## Legacy Lovable (Vite + React Router)
-
-Older Lovable projects run a different stack: Vite, React, and React Router DOM, with the Supabase client at `src/integrations/supabase/client.ts`, server logic in Supabase Edge Functions under `supabase/functions/`, and static assets in `public/`. No TanStack, no server routes, no file-based routing. The Apple flow is the same shape, but the wiring differs. Here is the delta.
-
-The Apple provider is still configured in Lovable Cloud, Auth, Providers, Apple, never by logging into Supabase directly, and the callback HTML still lives at `public/native-callback.html`, served verbatim by Vite. What changes:
-
-The Android URL builder is a real Supabase Edge Function on this stack, at `supabase/functions/apple-auth-url/index.ts`. It is Deno, so it imports from `deno.land/std` and reads `Deno.env.get(...)`, and its secrets go in Lovable Cloud, Edge Functions, Secrets, not `supabase secrets set`. Set `APP_BASE_URL` to your stable published host and register that exact `native-callback.html` URL with Apple, since Apple exact-matches the redirect.
-
-```ts
-// supabase/functions/apple-auth-url/index.ts
-import { serve } from 'https://deno.land/std/http/server.ts'
-
-serve(async (req) => {
-  const { deeplink_scheme } = await req.json()
-
-  const url = 'https://appleid.apple.com/auth/authorize?' + new URLSearchParams({
-    client_id: Deno.env.get('APPLE_CLIENT_ID')!,        // your Services ID
-    redirect_uri: `${Deno.env.get('APP_BASE_URL')}/functions/apple-callback`, // a second edge function, the form_post target
-    response_type: 'code id_token',
-    response_mode: 'form_post', // required with name/email scopes
-    scope: 'name email',
-    state: deeplink_scheme,
-  })
-
-  return Response.json({ url })
-})
-```
-
-Calling it through `supabase.functions.invoke` handles CORS for you, so the function above stays lean. If you ever hit it cross-origin by hand instead, add `Access-Control-Allow-Origin` and answer the `OPTIONS` preflight. The client calls it with `supabase.functions.invoke`, not `fetch('/api/...')`, since that path does not exist here. The Apple handler lives in `src/lib/apple-auth.ts`, imports the client from `@/integrations/supabase/client` (there is no `lovable.auth`), and keeps the one-token flow: iOS and web call `signInWithIdToken`, Android invokes the function and opens the bridge.
-
-```ts
-// src/lib/apple-auth.ts
-import despia from 'despia-native'
-import { supabase } from '@/integrations/supabase/client'
-
-const ua = navigator.userAgent.toLowerCase()
-const isDespiaAndroid = ua.includes('despia') && ua.includes('android')
-
-export async function signInWithApple() {
-  if (isDespiaAndroid) {
-    const { data } = await supabase.functions.invoke('apple-auth-url', { body: { deeplink_scheme: 'myapp' } })
-    despia(`oauth://?url=${encodeURIComponent(data.url)}`)
-    return
-  }
-
-  window.AppleID.auth.init({
-    clientId: 'com.yourcompany.yourapp.webauth',
-    scope: 'name email',
-    redirectURI: window.location.origin + '/',
-    usePopup: true,
-  })
-  const response = await window.AppleID.auth.signIn()
-  const { error } = await supabase.auth.signInWithIdToken({ provider: 'apple', token: response.authorization.id_token })
-  if (error) throw error
-}
-```
-
-The rest maps cleanly: the SDK script tag goes in `index.html` at the project root (no `__root.tsx`), the `/auth` return page is a normal React Router route at `src/pages/AuthCallback.tsx`, and only frontend `import.meta.env.VITE_*` values are exposed to the client, so the Apple Team ID, Key ID, and private key stay in the Edge Function's secrets and never touch frontend code. Do not reach for `@supabase/ssr` on this stack; the plain `@supabase/supabase-js` client already wired in `src/integrations/supabase/client.ts` is all you need.
-
-One bug to avoid in the callback file: decode the `state` before you trust it. Apple returns it URL-encoded, so `decodeURIComponent` it first, then read the scheme, rather than splitting the raw string.
-
-## The things that trip people up
-
-`/auth` must be a public route at `src/routes/auth.tsx`, not under `_authenticated/`, or the gate redirects away the token before sign-in runs. `usePopup: true` is required in the Despia WebView, where the redirect variant shows a blank white screen and fails review (plain web browsers handle redirect mode fine). The SDK script tag must load before your app script, and only over HTTPS, which rules out the HTTP Local Server offline mode, switch to PWA offline support instead. The `redirectURI` in `AppleID.auth.init` must match a registered return URL character for character, trailing slash included. App-internal URL building goes in a TanStack server route with `process.env` on the current stack, or a Supabase Edge Function if you prefer, and either must be reachable before sign-in. And the Android deeplink still lives or dies by the `oauth/` prefix and a static `native-callback.html` in `public/`.
-
-## Ship both logins together
-
-Apple next to Google is exactly the pairing iOS review expects, and on this setup they share one bridge pattern, one callback file, and one `/auth` route. Take your Lovable app to iOS and Android with both sign-ins built for review. Code signing and submission run from the browser, no Mac and no CLI.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com/native-features/oauth/apple)
+If Apple accepts the tap but Supabase rejects the result, check the allowed audience and nonce flow before changing the button design. If Supabase succeeds but the screen returns to login, inspect the route guard and session restoration. For review-specific concerns, see [the sign-in rejection guide](https://blog.despia.com/fix-sign-in-with-apple-rejection-in-a-webview-app).
