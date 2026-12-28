@@ -1,7 +1,7 @@
 ---
 title: "WebView Apps: What They Are and How to Ship One"
 seoTitle: "WebView Apps: What They Are and How to Ship One"
-seoDescription: "A WebView app runs your web code in a native shell. Here is what that means, whether Apple allows it, and how to ship one that passes review in 2026."
+seoDescription: "Learn how a WebView app works, connect your web app to Despia and build for the App Store and Google Play. Test file access, navigation and sign-in."
 datePublished: 2026-07-25T11:11:24.106Z
 cuid: cms09qu2700000aktcrue30i4
 slug: webview-apps-what-they-are-and-how-to-ship-one
@@ -10,73 +10,38 @@ tags: webview, webapp, pwa
 
 ---
 
-If you already have a working web application, [Despia](https://despia.com/) can load it inside an installed iOS or Android app. Try a task that crosses the boundary between website and phone, such as [opening a native share sheet](https://setup.despia.com/native-features/share-dialog). Check the link on a second device where you aren’t signed in.
+A WebView app displays web pages inside an installed mobile application. If you have a working web product, [Despia](https://despia.com/) can package that experience for the App Store and Google Play and let your JavaScript request native features.
 
-A WebView app is a native mobile app that runs your existing web app inside the system browser engine, so your HTML, CSS, and JavaScript ship to the App Store and Google Play as a real installable binary. It is the architecture behind a large share of the apps people use every day, and it is also the one builders are most anxious about, because the first thing anyone asks is whether Apple will reject it. The honest answer sets up everything else on this page: a bare URL wrapper usually is rejected, and a WebView app with real native behavior usually is not. Roughly one in ten apps on the App Store and Google Play already ship a WebView container, per Appfigures, which scans stores for the SDKs apps use. It is a mainstream, allowed architecture, and the difference between the version that passes and the version that fails is specific and learnable.
+## How do I get my website into the WebView?
 
-## What a WebView app actually is
+[Create a Despia project](https://v3.despia.com/). Set **Dynamic App Store Source** to the published URL of the signed-in product. Keep authorization on your server. If a user is signed out, your site should offer sign-in and take them back to the requested screen.
 
-A WebView is a browser engine embedded inside a native app container. On iOS that engine is WKWebView, and on Android it is the Chromium-based System WebView. A WebView app loads your web content into that engine and wraps it in a native binary that the stores accept and users install like any other app.
+Add your app name, icon and platform identifiers. For a document portal a good first task is opening an invoice, attaching a supporting file and checking the response. Try the task on your phone before submitting. A set of links to pages with no useful interaction can run into [Apple’s minimum functionality guideline](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality).
 
-It is not a browser tab, because it ships as its own app with its own icon, native container, and access to device features. It is not a progressive web app either. A PWA is still web distribution: it cannot be listed in the App Store, and on iOS it only receives push if the user adds it to the home screen by hand. A WebView app is native distribution with a web-rendered interface, which is a different thing from both.
+## How do I publish a WebView app?
 
-The practical appeal is that you keep one codebase. The web app you already built stays the source of truth, and the native shell gives it store distribution and device capability without a second project written in Swift or Kotlin.
+1. **iOS**. [Register your Apple IDs for the app and extensions](https://setup.despia.com/deployment/apple-ios/automatic). Create the App Store Connect listing with the main bundle ID. In Despia **Publish → iOS → Build Settings → Add Development Team**, [connect the App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials) and publish for iOS. Invite an eligible tester to the processed build through an internal TestFlight group.
+2. **Android**. Register your package from **Project → Android → Bundle ID** in Play Console and create the app. Choose **Publish App → Google Android**. An APK is suitable for direct testing. [Build a signed AAB](https://setup.despia.com/deployment/google-android/automatic) for Play and upload it to an internal release. Complete signing, roll it out and install via the invitation.
+3. **Review**. Supply sample files, sign-in details, privacy disclosures and screenshots. Attach the tested iOS build and choose **Add for Review** followed by [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). On Play complete Data safety, App access and [required testing](https://support.google.com/googleplay/android-developer/answer/14151465). Use the tested AAB in a [production release](https://support.google.com/googleplay/android-developer/answer/9859348) and send pending changes for review.
 
-## WebView app vs native app vs PWA
+## Does the WebView need a plugin to attach a file?
 
-|  | WebView app | Native app | PWA |
-| --- | --- | --- | --- |
-| Codebase | Your existing web app | Separate Swift and Kotlin | Your existing web app |
-| Store distribution | App Store and Google Play | App Store and Google Play | Not on the App Store |
-| Device features | Through a native bridge | Full, direct | Limited, more on Android than iOS |
-| Push on iOS | Yes, native APNs | Yes | Only for a home-screen PWA |
-| Updates | Web layer over the air | Store review each release | Instant |
-| Build cost | Low, one codebase | High, two codebases | Low |
+For an existing HTML form, start with a file input. Here’s a small example you can add to a test page. It shows the selected name without sending a document anywhere.
 
-## Will Apple reject a WebView app?
-
-This is the question behind most WebView searches, so here is the direct version. Apple's Guideline 4.2, minimum functionality, is the rule that matters. It rejects apps that offer nothing beyond a repackaged website. If your app loads a URL and does nothing else, it is very likely to be rejected, and no tool can promise otherwise for a bare wrapper.
-
-The fix is not a trick, it is giving the app genuine native behavior so it is an app, not a bookmark. In practice that means things a website cannot do: native navigation, push notifications, biometric login, offline handling, haptics, native sharing. Apple explicitly allows apps that use the system WebView framework properly and deliver an app-like experience beyond a mirrored website. Reviewers are looking for utility that a browser tab does not provide, and a handful of real native features clears that bar for most apps.
-
-One point of confusion worth clearing up: people read that "WebView is deprecated" and panic. What Apple deprecated is the old UIWebView, years ago, and it no longer accepts apps that use it. WKWebView, the modern engine every current WebView app uses, is fully supported and is the sanctioned way to render web content in an app. A WebView app built on WKWebView is not using anything deprecated.
-
-## Can a WebView app do push, payments, and offline?
-
-These are the follow-up questions, and the answers decide whether the architecture fits your product.
-
-Push notifications: yes, real ones. A WebView app receives native push over APNs on iOS and FCM on Android, which reaches the lock screen even when the app is closed. This is different from web push and is one of the native features that helps clear Guideline 4.2.
-
-Payments: it depends on what you sell. If you sell digital goods or subscriptions used inside the app, Apple's Guideline 3.1.1 generally requires its In-App Purchase system. If you sell physical goods or services, you use your existing processor like Stripe, and Apple's IAP does not apply. The rules around external purchase links have been shifting since 2024, so confirm the current guideline for your category before you build around it.
-
-Offline: yes, with a real native runtime that can cache content and assets, rather than showing the browser's dinosaur when the connection drops. Offline handling is itself one of the behaviors reviewers look for.
-
-## Do WebView apps update without App Store review?
-
-Mostly, yes, and this is one of the architecture's biggest advantages. Because your interface is web content, changes to it can load without shipping a new binary, the same way a website updates. This does not violate Apple's Guideline 2.5.2, which forbids downloading and executing native code, because you are updating web content, not installing new native executables. You still submit a new build when you add a genuinely new native capability, which for most apps is once or twice a year rather than every release.
-
-## How to build a WebView app
-
-Two paths. You can hand-roll it with WKWebView and an Android WebView, or use Capacitor, and take on the native project yourself: a Mac, Xcode, signing certificates, and a second codebase to maintain, with push and billing as things you wire up by hand. For a team with native developers that wants that control, it is a legitimate route.
-
-The other path is a runtime that gives you the native layer through your existing web code. Despia takes the web app you already built, ships it as a real iOS and Android binary, and exposes 50-plus native features through a single JavaScript function, so the native behavior that clears Guideline 4.2 is a call rather than a native rewrite.
-
-The WebView receives its push capability from the native integration. For account targeting on current Despia builds, use [`onesignal://login` with a server-issued token](https://setup.despia.com/native-features/onesignal/reference#jwt-verified-identity). The unsigned identity call in the snippet is a legacy example.
-
-```javascript
-import despia from 'despia-native'
-
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// Native behavior that turns a wrapped site into an app, from your web code
-if (isDespia) {
-  despia('successhaptic://')                       // haptics on key actions
-  // Legacy unsigned login only
-  despia(`setonesignalplayerid://?user_id=${encodeURIComponent(userId)}`) // register for native push
-}
+```html
+<label for="receipt">Attach a PDF or photo</label>
+<input id="receipt" type="file" accept="application/pdf,image/*">
+<output id="selection" for="receipt">No file selected</output>
+<script>
+  const receipt = document.querySelector('#receipt')
+  receipt.addEventListener('change', () => {
+    document.querySelector('#selection').textContent =
+      receipt.files[0]?.name || 'No file selected'
+  })
+</script>
 ```
 
-Web changes ship over the air, the build and store submission run from the browser without a Mac, and you can export a full Xcode and Android Studio project at any time, so the escape hatch is real. That combination, one codebase plus native capability, is what separates a WebView app that passes review from a wrapper that does not.
+Pick a sample PDF and look for its filename. Try a photo, then cancel the picker and confirm the displayed name still matches the selection. The accept attribute guides the picker. Validate type, size and authorization on the server before saving a real upload. See the [WebView file picker guide](https://blog.despia.com/webview-mobile-app-file-picker-accept) for device tests.
 
 ## Which tasks need a native command?
 
@@ -84,22 +49,6 @@ Start with what the customer is trying to finish. A report that looks correct in
 
 For a ticket or pass, the issue may be the display itself. [Use scanning mode](https://blog.despia.com/webview-mobile-app-qr-code-screen-brightness) while the customer holds the code under a reader and restore normal brightness when they leave.
 
-## WebView app FAQ
+## What if customers need to capture information?
 
-**Are WebView apps allowed on the App Store?** Yes. Apple allows WebView apps that use WKWebView and provide an app-like experience with native functionality. A bare website wrapper with no native features is what gets rejected under Guideline 4.2.
-
-**Why do WebView apps get rejected?** Almost always Guideline 4.2, minimum functionality: the app offers nothing beyond the mobile website. Adding native navigation, push, offline support, and similar features resolves it.
-
-**Is WebView deprecated?** UIWebView is deprecated and no longer accepted. WKWebView, which modern WebView apps use, is current and fully supported.
-
-**What is the difference between a WebView app and a native app?** A native app is written in Swift or Kotlin. A WebView app runs your web code inside a native shell. With a solid native layer, users generally cannot tell the difference.
-
-**Can a WebView app send push notifications?** Yes, native push over APNs and FCM, delivered even when the app is closed.
-
-**Is a WebView app the same as a PWA?** No. A PWA is web distribution and cannot be listed in the App Store. A WebView app is a native binary distributed through the stores.
-
-## Ship your web app as a real app
-
-If you built your product on the web, keep building there. Despia ships that app to the App Store and Google Play, lets you add native features, and loads hosted web updates, from the single codebase you already have.
-
-[Learn more in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com).
+For a receipt, [scan the document and extract text](https://blog.despia.com/webapp-ocr-mobile-app) so the customer can correct the total before saving. For a field note, [dictate into an editable text field](https://blog.despia.com/webapp-speech-mobile-app). If the reading comes from a nearby sensor, [connect the WebView app to a Bluetooth device](https://blog.despia.com/html-web-bluetooth-ble-javascript) and try disconnecting it mid-reading. Keep the last recorded value visibly separate from a new one.
