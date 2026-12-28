@@ -5,8 +5,8 @@ seoDescription: "Build a Lovable restaurant app with one menu for web, iOS and A
 datePublished: 2026-12-28T16:00:00.000Z
 cuid: cmy7gqzsz000008l5bjbwgxu9
 slug: lovable-restaurant-app-one-menu-web-mobile
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f08a8ce9-2ff9-4d88-ab9c-616692121b45.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f08a8ce9-2ff9-4d88-ab9c-616692121b45.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1c1710f1-4fa6-4401-afed-40875d761d27.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1c1710f1-4fa6-4401-afed-40875d761d27.png
 tags: react, mobile-development, lovable
 
 ---
@@ -139,5 +139,7 @@ In the branch handling that response, read `const problem = await response.json(
 Connect the published menu URL to Despia and install a test build. Put rice and salad in the cart on a phone. Mark salad unavailable from the restaurant dashboard. Submit the old cart.
 
 The restaurant should receive no order until the customer picks another side. Keep rice selected and identify which side needs replacing. Repeat in a browser.
+
+Once the kitchen marks an order ready, [send a native push notification from your Lovable app](https://blog.despia.com/lovable-push-notifications-with-onesignal-native). Have the customer [open the order through a deep link](https://blog.despia.com/lovable-deep-links) and verify the total still matches the receipt.
 
 If you want a distinct phone ordering experience, Lovable’s native screens may justify the extra interface work. If the point is to keep the QR menu and app identical, [Despia’s hosted update workflow](https://setup.despia.com/editor/publishing-an-update) lets you maintain that rule in one place. Native build settings still have their own release cycle.
