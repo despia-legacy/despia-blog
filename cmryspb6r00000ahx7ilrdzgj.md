@@ -5,8 +5,8 @@ seoDescription: "Fix a missing Restore Purchases button under Apple Guideline 3.
 datePublished: 2026-07-24T10:26:33.337Z
 cuid: cmryspb6r00000ahx7ilrdzgj
 slug: restore-purchases-button-missing-fix-guideline-3-1-1
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5f4663f-9aa1-4a87-9d3f-596a11ed3401.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5f4663f-9aa1-4a87-9d3f-596a11ed3401.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b395c72a-12de-4938-a658-692da489d5ac.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b395c72a-12de-4938-a658-692da489d5ac.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, appreview
 
 ---
