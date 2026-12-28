@@ -15,9 +15,7 @@ If you want to build a mobile app with v0 and publish it on the App Store and Go
 
 In this guide we’ll start with a blank project and build **Pocket Walks**. You choose how much time you have, browse walks that fit, open a route and save it. Inside the installed app, a successful save triggers a native haptic. In the browser, the same button still works.
 
-![Pocket Walks in a mobile browser showing the 30 minute filter and a saved walk](https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a28dbbe-f241-419d-8f8a-519574afc14f.png)
-
-These are screenshots of the running example in a mobile-sized Chromium browser. The walks are fictional sample data. We’ll cover what we tested locally and what you need to check on an actual phone. Allow additional time for account setup, builds and store review.
+The walks are fictional sample data. Allow additional time for account setup, builds and store review.
 
 **Already have a v0 project?** Keep your screens. Start with the Vercel deployment section and use the save button as a pattern for your first native interaction. If your app already authenticates users, pay particular attention to the section about signing in on a fresh install.
 
