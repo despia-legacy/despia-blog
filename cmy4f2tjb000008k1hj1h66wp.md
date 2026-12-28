@@ -13,6 +13,8 @@ tags: javascript, web-development, android, claude-code
 
 You’ve moved your web app to a new host. The homepage loads, your customers can sign in, but a link in an email opens the browser instead of your mobile app. Before changing your React router or asking Claude Code to rewrite navigation, check what your new host serves under `/.well-known/`.
 
+In [Despia](https://despia.com/), compare the host in the installed build’s link configuration with the host in the actual message. A redirect that makes the home page look healthy in Safari can hide a missing association file on the original domain. Test the URL someone received before testing its final destination.
+
 We reproduced a hosting mistake where both verification files returned HTTP 200 and neither one contained JSON. The response body told us why. The site was sending its homepage for every unknown path.
 
 ## What should my domain return?
@@ -53,7 +55,7 @@ These six requests tested delivery only. We used placeholder JSON with no valid 
 
 Start in the repository that builds your deployed website. Give [Claude Code](https://setup.despia.com/platform-support/claude-code) the failing path and the response type, then ask it to trace the file through deployment.
 
-> Locate both association files in the source tree and production build output. Check whether the deployment includes the hidden .well-known directory. Trace the order of static file handling, authentication redirects and the single-page fallback. Show the smallest change that serves these two public JSON files directly. Keep login protection on private routes. Leave the app IDs and signing fingerprints unchanged.
+> Read <https://setup.despia.com/native-features/deeplinking>. Locate both association files in the source tree and production build output. Check whether the deployment includes the hidden .well-known directory. Trace the order of static file handling, authentication redirects and the single-page fallback. Show the smallest change that serves these two public JSON files directly. Keep login protection on private routes. Leave the app IDs and signing fingerprints unchanged.
 
 If the files are missing from the production output, correct the static asset copy step. If they’re present but you get the homepage, give the two exact paths priority over the fallback. Deploy to a test host first, then repeat the requests on the production hostname.
 
