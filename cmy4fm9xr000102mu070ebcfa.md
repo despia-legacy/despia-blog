@@ -5,15 +5,23 @@ seoDescription: "Set up in-app purchases for a v0 mobile app with Despia and Rev
 datePublished: 2026-12-26T13:05:07.776Z
 cuid: cmy4fm9xr000102mu070ebcfa
 slug: v0-mobile-app-in-app-purchases-revenuecat
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ee932969-2525-45da-966f-e2e36c4e3c4b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ee932969-2525-45da-966f-e2e36c4e3c4b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2d994c09-734b-4f44-9973-0399e6e3afb6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2d994c09-734b-4f44-9973-0399e6e3afb6.png
 tags: nextjs, subscriptions, v0, revenuecat
 
 ---
 
 If your v0 app already has paying customers on the web, what happens when one of them installs your iOS app and taps Upgrade?
 
+You can keep your Next.js pricing page and use [Despia](https://despia.com/) to open RevenueCat’s native paywall only for accounts that need it. Start with two test accounts. One has an active web plan. The other has never subscribed.
+
+If you’re working in v0, paste this into the project chat.
+
+> Consult <https://setup.despia.com/payments/revenuecat/introduction> and <https://setup.despia.com/payments/revenuecat/reference>. Trace the existing account check before my Upgrade button. Keep web checkout unchanged. In Despia, show an active customer’s benefits immediately after server verification. For an eligible free account open the native paywall. Recheck access after checkout, cancellation and restoration. Never grant access just because the paywall closed.
+
 Check their existing access before opening a paywall. A customer who already has the same benefits should be able to sign in and use them. For someone who wants to subscribe in the mobile app, [Despia](https://despia.com/) can present a native RevenueCat paywall from the pricing screen you built in v0.
+
+Match the store identifiers you use here with the ones you choose when you [publish your v0 app on iOS and Android](https://blog.despia.com/v0-web-app-to-ios-android) with Despia.
 
 ## Connect the products to the right account
 
