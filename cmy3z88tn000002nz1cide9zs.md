@@ -15,7 +15,7 @@ If Claude Code added `despia-native` to your web app and the import works locall
 
 That difference matters if your hosting service installs only the web client’s dependencies. We reproduced the failure with two workspaces and fixed it without changing the import.
 
-Once the right workspace builds, [connect its hosted URL to Despia and publish to the App Store and Google Play](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+With the SDK in the web package, [take your Claude Code project from its hosted URL to both stores](https://blog.despia.com/publish-claude-code-web-app-ios-android).
 
 ## Which package should own the Despia SDK?
 
