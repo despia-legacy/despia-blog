@@ -1,7 +1,7 @@
 ---
-title: "Building a Complete iOS App with Apple Sign-In, In-App Purchases, and Push Notifications in Under 2 Hours"
-seoTitle: "Building a Complete iOS App with Apple Sign-In, In-App Purchases, and Push Notifications in Under 2 Hours"
-seoDescription: "Follow an iOS app build with Despia covering Apple sign-in, in-app purchases and push notifications in one walkthrough."
+title: "Build an iOS App With Apple Login, Purchases and Push"
+seoTitle: "Build an iOS App With Apple Login, Purchases and Push"
+seoDescription: "Follow an iOS app build with Despia covering Apple sign-in, in-app purchases and push notifications. Check the current setup links before you start."
 datePublished: 2025-09-10T20:03:38.008Z
 cuid: cmfeeqefr000202jjbnruaycl
 slug: building-a-complete-ios-app-with-apple-sign-in-in-app-purchases-and-push-notifications-in-under-2-hours
@@ -10,239 +10,94 @@ tags: native, lovable, despia
 
 ---
 
+If you’re building an iPhone app with Lovable, Supabase and [Despia](https://despia.com/), the moment of truth comes after a customer buys a plan and opens the app again. Does Apple login bring them back to the correct account? Is their paid access still there? Will a notification open the right screen?
+
+Here’s how to connect those three parts of the app. The original workshop is below. Use the current setup links in each section for today’s configuration.
+
 %[https://www.youtube.com/watch?v=lvtdUK7ucFo&t=4210s] 
 
-Building a production-ready mobile app with authentication, payments, and real-time features typically takes weeks. But what if you could build it in an afternoon? In this tutorial, we'll walk through creating a complete iOS application with native Apple Sign-In, in-app purchases, and push notifications using Lovable, Supabase, and Despia.
+## Start with one customer and one test record
 
-## What We'll Build
+Publish the Lovable site and enter its HTTPS address in Despia under **Dynamic App Store Source**. Create a test customer and save a record with an unmistakable name. Use a second test account with no records. Keep private keys, service-role credentials and push API secrets in the backend.
 
-By the end of this tutorial, you'll have a fully functional iOS app featuring:
+Make a short identity map before integrating the stores.
 
-* **Native Apple Sign-In** with the beautiful Apple JS modal (no ugly redirects)
-    
-* **In-app purchases** with RevenueCat integration
-    
-* **Real-time UI updates** via WebSockets with fallback polling
-    
-* **Push notifications** for purchase confirmations
-    
-* **Secure backend** with proper row-level security
-    
-* **Cross-device sync** for user accounts and purchases
-    
+| System | Value to verify |
+| --- | --- |
+| Supabase | The authenticated user ID that owns the record |
+| RevenueCat | The app user ID associated with that customer |
+| OneSignal | The external ID signed by your backend for the same account |
 
-## Why This Approach Matters
+These identifiers can use the same stable application ID where appropriate. The device subscription ID is a separate value. Neither an email address nor a device identifier is sufficient proof that the current person owns the account.
 
-Most tutorials show you basic OAuth flows that redirect to external URLs, breaking the native app experience. We'll implement Apple JS directly to maintain that polished, native feel users expect from iOS apps.
+## 1. Sign in with Apple
 
-## Setting Up the Foundation
+For a project where you administer Supabase, keep your existing web Services ID, configure the iOS bundle ID for native credentials and keep nonce verification enabled. Enable the Apple capability on the matching identifier and include it in the signed iOS build.
 
-### 1\. Create Your Lovable Project
+If you’re using Lovable Cloud, check [which Apple login configuration your project supports](https://setup.despia.com/native-features/oauth/apple) first. The [Lovable sign-in walkthrough](https://blog.despia.com/lovable-apple-login-native-sign-in) includes a complete button handler.
 
-Start with a blank Lovable project and connect it to Supabase. Lovable will automatically detect that you haven't created any tables yet and guide you through the setup process.
+Sign out after saving your record. Return with Apple, including a test with Hide My Email. Confirm the same record appears. Resolve any duplicate user before connecting a purchase to that identity.
 
-### 2\. Configure Apple Developer Account
+## 2. Add the native subscription
 
-Head to your Apple Developer Console and create the necessary identifiers:
+Create the subscription in App Store Connect. In RevenueCat, associate that product with an entitlement, add its package to an offering and configure the paywall. [Connect RevenueCat to Despia](https://setup.despia.com/payments/revenuecat/introduction) and install the updated build.
 
-**Create a Service ID:**
+Run `npm install despia-native` in your web project. For a small account panel, mount these controls in the signed-in client view.
 
-1. Go to Identifiers → Services IDs → Create new
-    
-2. Description: "My App Apple Auth"
-    
-3. Identifier: `com.yourcompany.myapp.appleauth`
-    
-4. Configure Sign in with Apple
-    
-5. Add your domains and return URLs:
-    
-    * Domains: Your Lovable app URLs (both published and preview)
-        
-    * Return URL: [`https://yourapp.com/oauth/apple`](https://yourapp.com/oauth/apple)
-        
+```html
+<button id="plans" type="button" hidden>See plans</button>
+<button id="check" type="button" hidden>Refresh membership</button>
+<output id="membership" aria-live="polite"></output>
+```
 
-**Enable Apple Sign-In for Your App ID:**
+Run this module after the controls mount and the billing customer is identified. If the app already owns the customer callback, update that listener instead of replacing it.
 
-1. Find your main App ID in the console
-    
-2. Enable "Sign in with Apple" capability
-    
-3. Configure as primary App ID
-    
+```javascript
+import despia from 'despia-native'
 
-**Create an Authentication Key:**
+const isDespia = navigator.userAgent.toLowerCase().includes('despia')
+const plans = document.querySelector('#plans')
+const check = document.querySelector('#check')
+const membership = document.querySelector('#membership')
 
-1. Go to Keys → Create new key
-    
-2. Name: "My App Apple Auth"
-    
-3. Enable "Sign in with Apple"
-    
-4. Download the key file (you can only do this once!)
-    
+if (isDespia) {
+  check.hidden = false
+  window.onRevenueCatCustomer = customer => {
+    const ids = customer?.entitlements?.active
+    if (!customer?.ok || !Array.isArray(ids)) {
+      membership.textContent = 'Plan unavailable. Refresh to retry.'
+      plans.hidden = true
+      return
+    }
+    const paid = ids.includes('premium')
+    plans.hidden = paid
+    membership.textContent = paid ? 'Premium active' : 'Free plan'
+  }
+  plans.onclick = () => { if (isDespia) despia('revenuecat://launchPaywall') }
+  check.onclick = () => { if (isDespia) despia('revenuecat://customer') }
+  despia('revenuecat://customer')
+}
+```
 
-### 3\. Implement Apple Sign-In with Lovable
+Here is a partial response for a test subscriber.
 
-The key insight here is that we need to use Apple JS instead of Supabase's built-in OAuth to maintain the native experience:
+```json
+{"ok":true,"entitlements":{"active":["premium"]}}
+```
 
-<div data-node-type="callout">
-<div data-node-type="callout-emoji">💡</div>
-<div data-node-type="callout-text">Set up login with Apple using Apple JS. I need to use Apple JS because it's mandatory for my use case to avoid redirects that break the native workflow.</div>
-</div>
+The panel hides **See plans** because `customer.entitlements.active` includes your example entitlement. Use the ID configured in your project. Check it again after a purchase or restore. The manual refresh helps you test the screen while you connect the [purchase callbacks](https://setup.despia.com/payments/revenuecat/reference). Verify each premium server action independently on your backend.
 
-Lovable will analyze your requirements and create a comprehensive implementation plan:
+## 3. Deliver a notification to the right account
 
-* Configure Apple Developer credentials
-    
-* Implement Apple JS SDK integration
-    
-* Create custom authentication flow
-    
-* Set up database schemas
-    
-* Handle user profile management
-    
+Configure the iOS push credentials and matching OneSignal app through [the Despia push setup](https://setup.despia.com/native-features/onesignal/introduction). Install the build with the required capabilities. Grant permission on the test phone and send a harmless message to its test subscription.
 
-## Implementing the Payment System
+For account targeting, use [OneSignal’s signed identity flow in Despia](https://setup.despia.com/native-features/onesignal/reference). The backend should derive the external ID from the signed-in session and issue the token. Bind it after sign-in and clear the binding on logout. A submitted login event alone doesn’t establish successful delivery.
 
-### 4\. Set Up RevenueCat Integration
+Send a second message to the customer identity. Open it after signing out. A protected route should ask for the right session before displaying private records. Keep payment confirmation independent of notification delivery.
 
-With authentication working, we can add in-app purchases. Use the Despia documentation prompt for RevenueCat:
+## Release test
 
-<div data-node-type="callout">
-<div data-node-type="callout-emoji">💡</div>
-<div data-node-type="callout-text">The purchase gives users 10 coins. Set up the webhooks to add coins to the users' logged-in account in Supabase via RevenueCat webhooks.</div>
-</div>
-
-This creates:
-
-* A `user_coins` table linked to authenticated users
-    
-* RevenueCat webhook endpoint for purchase events
-    
-* Automatic coin crediting system
-    
-* Real-time UI updates when purchases complete
-    
-
-### 5\. Configure RevenueCat Webhooks
-
-In your RevenueCat dashboard:
-
-1. Go to Integrations → Webhooks
-    
-2. Add your Lovable webhook URL
-    
-3. Set up authentication headers for security
-    
-4. Select "All Events" to capture purchases, renewals, and refunds
-    
-
-## Adding Real-Time Features
-
-### 6\. Implement WebSocket Reliability
-
-The challenge with real-time features is handling network interruptions. We implement a robust system:
-
-* **Primary**: Supabase WebSocket subscriptions for instant updates
-    
-* **Fallback**: Polling every 30 seconds if WebSockets fail
-    
-* **Aggressive mode**: Enhanced polling for 5 minutes after purchase attempts
-    
-* **Smart reconnection**: Exponential backoff with automatic retry logic
-    
-
-### 7\. Add Push Notifications with OneSignal
-
-For the ultimate user experience, we add native push notifications:
-
-<div data-node-type="callout">
-<div data-node-type="callout-emoji">💡</div>
-<div data-node-type="callout-text">Implement OneSignal Player ID binding on app load for logged-in users. When the user does a RevenueCat payment event, send a push notification confirming their purchase.</div>
-</div>
-
-This creates:
-
-* Device registration system linking OneSignal Player IDs to users
-    
-* Server-side push notification triggers
-    
-* Purchase confirmation notifications
-    
-* Cross-device notification support
-    
-
-## Security Best Practices
-
-### 8\. Implement Row-Level Security
-
-Lovable's security scanner will identify potential vulnerabilities:
-
-* **Issue**: Edge functions with excessive database access
-    
-* **Solution**: Implement proper RLS policies
-    
-* **Result**: Users can only access their own data
-    
-
-### 9\. Handle Edge Cases
-
-Real-world apps need to handle complex scenarios:
-
-* **Email changes**: Users changing their iCloud email but keeping the same Apple account
-    
-* **Device switching**: Maintaining access across iPhone, iPad, Mac
-    
-* **Network issues**: Graceful degradation when connectivity is poor
-    
-* **Purchase failures**: Proper error handling and retry mechanisms
-    
-
-## The Results
-
-What you get is remarkable:
-
-* **Native experience**: Beautiful Apple Sign-In modal, no external redirects
-    
-* **Instant feedback**: Real-time coin updates and push notifications
-    
-* **Cross-platform sync**: Works seamlessly across all Apple devices
-    
-* **Production ready**: Proper security, error handling, and performance optimization
-    
-* **Development speed**: Built in under 2 hours instead of weeks
-    
-
-## Key Takeaways
-
-1. **Use Apple JS over standard OAuth** for native iOS apps to maintain the polished user experience
-    
-2. **Implement robust fallback systems** - WebSockets are great when they work, but you need polling as backup
-    
-3. **Security scanning is essential** - AI can build fast, but you need to verify security practices
-    
-4. **Real-time updates require multiple strategies** - combine WebSockets, polling, and push notifications
-    
-5. **Testing edge cases matters** - plan for network issues, device changes, and user behavior variations
-    
-
-## What's Next?
-
-This foundation gives you everything needed for a production iOS app. You could extend it with:
-
-* Subscription management
-    
-* Advanced analytics
-    
-* Social features
-    
-* Content delivery
-    
-* Advanced notification targeting
-    
-
-The combination of Lovable's AI development, Supabase's backend infrastructure, and Despia's native capabilities makes it possible to build sophisticated mobile apps in record time without sacrificing quality or security.
-
-**The future of app development is here, and it's faster than you think.**
+1. Install through [TestFlight](https://setup.despia.com/deployment/apple-ios/automatic) and purchase using the appropriate test environment.
+2. Close the app and sign back in. Check the saved record and plan together.
+3. Use the second account. Confirm it sees neither the original record nor premium access. Verify a notification meant for the previous user doesn’t reach this installation.
+4. Restore with the original customer and confirm the result against your backend. Give App Review a route to the plan screen and restore control.
