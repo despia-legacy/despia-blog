@@ -5,8 +5,8 @@ seoDescription: "Add Apple and Google age checks to a Lovable web app with Despi
 datePublished: 2026-12-28T05:45:49.368Z
 cuid: cmy6ut0zf000402ph3us11rwx
 slug: lovable-web-app-native-age-range-react
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4f3821be-f064-42fb-8bd0-1430f8d6e1ae.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4f3821be-f064-42fb-8bd0-1430f8d6e1ae.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/636bdee2-2ebe-466d-b171-1df7e341bf64.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/636bdee2-2ebe-466d-b171-1df7e341bf64.png
 tags: ios, react, android
 
 ---
