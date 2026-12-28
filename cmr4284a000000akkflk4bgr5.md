@@ -5,8 +5,8 @@ seoDescription: "App Review keeps rejecting your app because the In-App Purchase
 datePublished: 2026-07-02T22:12:15.932Z
 cuid: cmr4284a000000akkflk4bgr5
 slug: in-app-purchases-not-submitted-for-review-the-fix
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6abf076-5813-4412-92a3-98eb44cd9e1b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6abf076-5813-4412-92a3-98eb44cd9e1b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4fc44124-7f7f-4e68-8827-98a782b21170.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4fc44124-7f7f-4e68-8827-98a782b21170.png
 tags: webview, iap, appstore, revenuecat
 
 ---
