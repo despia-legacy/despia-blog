@@ -63,3 +63,5 @@ if (isDespia) despia('lighthaptic://')
 An ordinary browser should keep its normal behavior. If the installed app gives no feedback, check the phone’s haptic settings and the loaded deployment before assuming the package failed. For a visible device workflow, [read an NFC tag](https://blog.despia.com/web-app-nfc-javascript-ios-android) on supported hardware.
 
 Try the button with the same HTTPS page in a browser and in an installed build. Both should keep the visible action. Compare the device response with the [haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Create a Despia build from your web URL](https://despia.com/).
+
+For a page that needs a result back from the phone, [request an age signal from plain HTML](https://blog.despia.com/html-web-app-despia-age-assurance-cdn). Try declining the request. Check that the page leaves the result unknown instead of displaying a guessed age. If you put that button in a fixed footer, [check the spacing around the home indicator](https://blog.despia.com/making-your-despia-app-feel-super-native-with-css) on a small screen.
