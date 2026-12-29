@@ -5,8 +5,8 @@ seoDescription: "window.despia is undefined in your app because it is not a publ
 datePublished: 2026-07-28T04:30:38.478Z
 cuid: cms45r0by00000bkw9kxj04wj
 slug: window-despia-is-undefined-what-to-call-instead
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/53775a5a-944d-45fa-8ef0-8ff194ca33ad.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/53775a5a-944d-45fa-8ef0-8ff194ca33ad.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e8deeafa-c98d-4056-a3dc-2fe72d6e0813.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e8deeafa-c98d-4056-a3dc-2fe72d6e0813.png
 tags: cursor, lovable, vibecoding, claude-code, base44
 
 ---
