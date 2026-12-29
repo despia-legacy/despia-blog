@@ -85,6 +85,6 @@ Use a route that exists on the deployed Base44 site. For a production event, der
 
 Sign in as test user A, confirm the linked ID and send a message. Sign out, then sign in as B. After verifying the updated subscription, send a fresh message to A and another to B. This installation should receive only the new B message. If it gets both, inspect the identity transition before enabling sends to customers.
 
-[Build your Base44 mobile app with Despia](https://despia.com/) using the published site and repeat the test on iOS and Android.
+[Build your Base44 mobile app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-push-notifications-done-natively&utm_content=home_1) using the published site and repeat the test on iOS and Android.
 
 If your review feedback mentions minimum functionality, [see how push fits into a Base44 Guideline 4.2 response](https://blog.despia.com/base44-push-notifications-and-apple-guideline-4-2). Show what the user can actually do after opening the notification.
