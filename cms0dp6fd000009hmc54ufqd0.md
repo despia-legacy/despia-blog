@@ -5,12 +5,21 @@ seoDescription: "Reproduce the App Store reviewer’s experience in a Base44 app
 datePublished: 2026-07-25T13:02:05.279Z
 cuid: cms0dp6fd000009hmc54ufqd0
 slug: base44-app-store-approval-the-rejection-checklist
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/da3f7699-a50e-47e4-a513-140a4aecd395.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0813491-ba56-45e6-9421-6e532011a2bc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b0813491-ba56-45e6-9421-6e532011a2bc.png
 tags: android-app-development, ios, android, ios-app-development, wix, base44, appreview
 
 ---
 
 If your Base44 app works for you but fails for App Review, compare the reviewer’s access with your own. The project owner can have more permissions than a new customer.
+
+In a Despia build, a Base44 administrator can see a working screen while another customer sees a blank list. Try this sequence before changing the layout.
+
+1. Create a sample record through the normal customer flow.
+2. Close the app and open the same record again from the customer account.
+3. Try the record from a second account without permission. A missing ownership check is a separate bug from an empty review account.
+
+If you still need an iOS build for this checklist, [connect Base44 to Despia and install through TestFlight](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
 ## Try three account states
 
@@ -29,3 +38,5 @@ If your build came from a different publisher workflow, confirm which package yo
 See the [Base44 release sequence](https://blog.despia.com/convert-base44-to-a-mobile-app-and-publish-it) when a replacement binary is required.
 
 Use the Base44 role assigned to the review account. If your walkthrough depends on administrator data, supply suitable sample records for that role. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+
+If the reviewer specifically cites 4.2.6, start with [the Base44 template-app rejection guide](https://blog.despia.com/base44-app-rejected-by-apple-check-guideline-4-2-6-first). Keep the original review message beside you as you check who submitted the app.
