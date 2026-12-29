@@ -5,8 +5,8 @@ seoDescription: "Resolve a Guideline 3.1.2 subscription rejection. Compare local
 datePublished: 2026-07-09T12:30:09.594Z
 cuid: cmrdhihm400000aj9dvlifbrw
 slug: fix-guideline-3-1-2-subscription-eula-rejections
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8e260c1-0292-4317-87d7-c63d180f9fee.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8e260c1-0292-4317-87d7-c63d180f9fee.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/40e1c076-75f9-4444-9f03-b404da363233.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/40e1c076-75f9-4444-9f03-b404da363233.png
 tags: ios, ios-app-development, appstore, eula
 
 ---
@@ -41,4 +41,4 @@ See [Apple’s subscription guidance](https://developer.apple.com/app-store/subs
 
 Correct listing text in App Store Connect. If a hosted page was broken, open it from the submitted build to confirm the fix. A correction inside the packaged app requires a new build. Follow the instructions in Apple’s message for resubmission.
 
-Use the [review response example](https://blog.despia.com/guideline-3-1-2-eula-rejection-the-fast-fix) to describe the exact location you changed. For an app using [Despia](https://despia.com/), check the [build update instructions](https://setup.despia.com/editor/publishing-an-update) before deciding whether to rebuild.
+Use the [review response example](https://blog.despia.com/guideline-3-1-2-eula-rejection-the-fast-fix) to describe the exact location you changed. For an app using [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=fix-guideline-3-1-2-subscription-eula-rejections&utm_content=home_1), check the [build update instructions](https://setup.despia.com/editor/publishing-an-update) before deciding whether to rebuild.
