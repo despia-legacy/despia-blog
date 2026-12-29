@@ -5,8 +5,8 @@ seoDescription: "Publish your Replit app, connect its HTTPS deployment to Despia
 datePublished: 2026-12-28T05:45:49.118Z
 cuid: cmy6ut0ti000002rz9s3qhmnv
 slug: replit-mobile-app-age-assurance-old-build
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/436a4799-8de1-4a51-a831-100cab4042d3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/436a4799-8de1-4a51-a831-100cab4042d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/77212670-b7e4-4ed3-8090-1fc6363e3f71.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/77212670-b7e4-4ed3-8090-1fc6363e3f71.png
 tags: javascript, ios, android
 
 ---
