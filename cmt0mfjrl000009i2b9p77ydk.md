@@ -5,7 +5,8 @@ seoDescription: "The documented constraints of the Base44 mobile app, from nativ
 datePublished: 2026-08-19T21:46:14.893Z
 cuid: cmt0mfjrl000009i2b9p77ydk
 slug: base44-mobile-app-limitations-worth-knowing-first
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/521622ae-c471-4f66-8820-397836abc2cc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/828e93ec-de70-4e9c-bf09-fbc7f9e0275d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/828e93ec-de70-4e9c-bf09-fbc7f9e0275d.png
 tags: ai, android-app-development, ios, android, ios-app-developer, ios-app-development, ai-tools, appstore, aitools, googleplay, base44, appreview
 
 ---
@@ -120,3 +121,5 @@ That describes a real and reasonable category of app, and for it the built-in pa
 Base44 can scan your app against store guidelines, generate the IPA and the AAB, and add push notifications, and for apps that need nothing else that may be everything. Despia is what you reach for when the list above is not optional, from the same Base44 codebase you already have.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
+
+Once you know which features you need, [connect the existing Base44 web app to Despia](https://blog.despia.com/turn-a-base44-web-app-into-a-mobile-app) and test one of those features in an installed build.
