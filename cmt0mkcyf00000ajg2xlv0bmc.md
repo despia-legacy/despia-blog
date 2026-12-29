@@ -11,11 +11,11 @@ tags: android-app-development, ios, android, ios-app-developer, ios-app-developm
 
 ---
 
-If an agency is turning your Base44 web app into a mobile app, whose name goes on the App Store listing? With [Despia](https://despia.com/) you can use your own Apple and Google developer accounts. Give the people helping you the access they need while keeping the accounts with your business.
+If an agency is turning your Base44 web app into a mobile app, whose name goes on the App Store listing? With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=how-to-build-a-base44-mobile-app-you-own&utm_content=home_1) you can use your own Apple and Google developer accounts. Give the people helping you the access they need while keeping the accounts with your business.
 
 ## Start with a URL your team controls
 
-Publish your project in Base44. If you have a custom domain, make sure someone at your business can manage its DNS. [Create the Despia project](https://v3.despia.com/) and set **Dynamic App Store Source** to the published URL. Open it as an ordinary customer to check that signing in doesn’t require a builder account.
+Publish your project in Base44. If you have a custom domain, make sure someone at your business can manage its DNS. [Create the Despia project](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=how-to-build-a-base44-mobile-app-you-own&utm_content=studio_1) and set **Dynamic App Store Source** to the published URL. Open it as an ordinary customer to check that signing in doesn’t require a builder account.
 
 Choose a display name and app icon. Before creating store records, ask the owner of each account to confirm these details.
 
@@ -46,3 +46,5 @@ Before handing over the app, ask the new owner to [send a Base44 test notificati
 ## What happens at handover?
 
 Have someone on your team open the Base44 editor, Despia Studio and both store consoles without using an agency login. If any account is missing, resolve it while both sides are available. Control of a store listing doesn’t establish ownership of the source code, creative assets or customer data. Confirm those separately in your agreement.
+
+Taking over an existing listing? [Find the Base44 bundle ID and Android package name](https://blog.despia.com/base44-bundle-id-and-package-name-what-to-know) in the existing release before creating another identifier.
