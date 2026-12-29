@@ -5,12 +5,15 @@ seoDescription: "Check whether your Base44 Android app needs Google Play closed 
 datePublished: 2026-08-05T07:55:20.145Z
 cuid: cmsfsl2a100020ajmbqochph4
 slug: base44-google-play-closed-testing-12-testers-14-days
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/90d801d1-868a-4202-8441-a5eeea57f109.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2c870b36-b916-40c3-b153-49c1d561d763.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2c870b36-b916-40c3-b153-49c1d561d763.png
 tags: android-app-development, android, android-apps, googleplay
 
 ---
 
 If your Base44 app opens from a shared link, you’ve tested the website. Google Play closed testing requires a release on the Play track and testers who actually opt in.
+
+If you need the signed bundle first, follow the Android steps in the [Base44 App Store and Google Play walkthrough](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
 ## Do I need 12 testers?
 
@@ -28,4 +31,4 @@ Keep the version installed from Play and the Base44 deployment together in your 
 
 Check your current eligibility in [Play Console’s testing guide](https://support.google.com/googleplay/android-developer/answer/14151465).
 
-Ask one Base44 tester to join the track, install through Play and complete a task with a regular app account. Record any difference between tester enrollment and app sign-in. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/).
+Ask one Base44 tester to join the track, install through Play and complete a task with a regular app account. Record any difference between tester enrollment and app sign-in. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-google-play-closed-testing-12-testers-14-days&utm_content=home_1).
