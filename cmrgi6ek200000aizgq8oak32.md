@@ -5,8 +5,8 @@ seoDescription: "Add Google sign-in to a WebView mobile app with Despia. Configu
 datePublished: 2026-07-11T15:12:03.908Z
 cuid: cmrgi6ek200000aizgq8oak32
 slug: web-app-google-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2b1e8e83-aa31-45fa-8096-a667a53b92d3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2b1e8e83-aa31-45fa-8096-a667a53b92d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cbe478b2-f478-4fb0-8e74-cbdd6f2de87e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/cbe478b2-f478-4fb0-8e74-cbdd6f2de87e.png
 tags: html, webview, webapp, google-login
 
 ---
