@@ -5,8 +5,8 @@ seoDescription: "Learn how Despia runs a web app on iOS and Android, connects Ja
 datePublished: 2025-07-23T17:59:37.402Z
 cuid: cmdg9q6ka000k02lh25m86qt2
 slug: what-is-despia
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/be2b5b9d-943c-4f5e-9abd-2c9cd8b98428.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/be2b5b9d-943c-4f5e-9abd-2c9cd8b98428.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/12f4f926-c5d2-43ed-bbf5-9684381257c9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/12f4f926-c5d2-43ed-bbf5-9684381257c9.png
 tags: apple, ios, mobile-app-development, native, android
 
 ---
@@ -77,3 +77,5 @@ Read [the update guide](https://setup.despia.com/best-practices/updates/overview
 Start with [TestFlight on iOS](https://setup.despia.com/deployment/apple-ios/automatic) and [a Google Play test track](https://setup.despia.com/deployment/google-android/automatic). Open the PDF, dismiss it, return to your previous screen and test the ordinary website too. Then choose the next capability based on a customer task, such as restoring a subscription or opening the right record from a notification.
 
 If the existing web interface already serves your customers well, that’s where Despia offers the most leverage. If the product depends on a custom native interface or a device API you haven’t confirmed, prototype that requirement before committing to the rest of the release.
+
+For the story behind the product, read [how Despia was created](https://blog.despia.com/how-despia-was-created).
