@@ -5,8 +5,8 @@ seoDescription: "Base44 apps can send push notifications. Why that alone does no
 datePublished: 2026-08-19T21:10:35.070Z
 cuid: cmt0l5ony00000akp3dm90l27
 slug: base44-push-notifications-and-apple-guideline-4-2
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/be9fa0f1-c839-43c8-92ad-0a3d4afc2beb.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/be9fa0f1-c839-43c8-92ad-0a3d4afc2beb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/07308ab7-601d-43df-a6c0-59ded96c7fc7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/07308ab7-601d-43df-a6c0-59ded96c7fc7.png
 tags: ios-apps, ios, webview, ios-app-development, no-code, ai-tools, ai-agents, base44
 
 ---
