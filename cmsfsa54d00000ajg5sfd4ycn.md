@@ -5,15 +5,15 @@ seoDescription: "Find out who needs 12 testers for 14 days on Google Play, how c
 datePublished: 2026-08-05T07:46:50.610Z
 cuid: cmsfsa54d00000ajg5sfd4ycn
 slug: 12-testers-for-14-days-passing-google-play-s-gate
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7493f737-f07c-4b61-abd5-8bbafad68ac0.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7493f737-f07c-4b61-abd5-8bbafad68ac0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5db2759b-9f72-4ed2-aa5d-143b2e727426.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5db2759b-9f72-4ed2-aa5d-143b2e727426.png
 tags: android-app-development, android, android-apps, googleplay
 
 ---
 
 [Google’s closed testing requirement](https://support.google.com/googleplay/android-developer/answer/14151465) applies to personal developer accounts created after November 13, 2023. At least 12 testers must remain opted in continuously for at least 14 days before you apply for production access.
 
-If you’re publishing through [Despia](https://despia.com/), use the Android bundle for your existing Play listing. Copy its version code into your test notes. A friend who tried a preview URL can give valuable feedback, but that visit does not enroll them in your Play test. A missing opt-in can leave you short even if everyone tried the app.
+If you’re publishing through [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=12-testers-for-14-days-passing-google-play-s-gate&utm_content=home_1), use the Android bundle for your existing Play listing. Copy its version code into your test notes. A friend who tried a preview URL can give valuable feedback, but that visit does not enroll them in your Play test. A missing opt-in can leave you short even if everyone tried the app.
 
 ## What actually counts toward the 14 days?
 
@@ -55,4 +55,4 @@ Check Play Console’s current count. An invited email address isn’t a substit
 
 Describe how you recruited people, how closely they resemble the intended audience and how they used the product. Pick a concrete issue and explain the observed problem, the change you made and the retest. If you didn’t receive useful feedback on a feature, say so and describe the additional testing you did. Avoid copying a sample response into the application.
 
-Record the track, version code and opt-in date for your test. Use Play Console to check the conditions that apply to your developer account. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/).
+Record the track, version code and opt-in date for your test. Use Play Console to check the conditions that apply to your developer account. Follow [Despia’s Android deployment steps](https://setup.despia.com/deployment/google-android/manual) to prepare your build. [Test the installed app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=12-testers-for-14-days-passing-google-play-s-gate&utm_content=home_2).
