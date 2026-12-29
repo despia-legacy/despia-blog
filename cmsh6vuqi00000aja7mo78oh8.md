@@ -5,8 +5,8 @@ seoDescription: "Budget for a Base44 app on the App Store and Google Play. Compa
 datePublished: 2026-08-06T07:23:24.414Z
 cuid: cmsh6vuqi00000aja7mo78oh8
 slug: base44-app-store-cost-the-real-10-year-math
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c625459-5502-4a97-bc36-3c9ba43e104b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0c625459-5502-4a97-bc36-3c9ba43e104b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/81b3d64d-dcd7-4de6-abe1-141794381c83.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/81b3d64d-dcd7-4de6-abe1-141794381c83.png
 tags: android-app-development, ios, android, webapp, pwa, ios-app-development, capacitor, base44
 
 ---
@@ -39,6 +39,6 @@ Model iOS and Android as separate lines before adding the shared Base44 plan. In
 
 For an Android-only launch, subtract the $25 registration fee from the example if your organization already has the account. For iOS, decide whether you’re calculating total company spend or the additional cost of this Base44 app. A team that already renews its Apple membership for other products should count that membership once in its company budget.
 
-Compare the [current Despia options](https://despia.com/) before deciding whether the second platform belongs in your first release.
+Compare the [current Despia options](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-app-store-cost-the-real-10-year-math&utm_content=home_1) before deciding whether the second platform belongs in your first release.
 
 *US dollar pricing checked December 26, 2026. Taxes excluded.*
