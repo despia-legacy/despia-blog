@@ -168,3 +168,5 @@ The tap resolves from any app state: foreground changes the path immediately, ba
 Take your Base44 app to iOS and Android with native push already wired in. Code signing and submission run from the browser, no Mac and no CLI.
 
 [See the setup docs at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
+
+If your first notification never arrives, [check the installed Base44 build](https://blog.despia.com/base44-push-notifications-the-native-fix) before editing the message or its deep link.
