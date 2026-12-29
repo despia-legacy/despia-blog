@@ -5,17 +5,17 @@ seoDescription: "Turn a Laravel web app into iOS and Android apps with Despia. K
 datePublished: 2026-12-28T15:47:19.042Z
 cuid: cmy7gajyq000107jm0iwmdptq
 slug: laravel-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10b623f7-c599-4801-8b75-c6f5d6e5efeb.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10b623f7-c599-4801-8b75-c6f5d6e5efeb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50761f6a-4ba6-4464-bca9-3943e2d891c6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50761f6a-4ba6-4464-bca9-3943e2d891c6.png
 tags: laravel, php, mobile-development
 
 ---
 
-Can you publish a Laravel app on the App Store and Google Play without rewriting your Blade views? Yes. [Despia](https://despia.com/) loads your hosted Laravel application. PHP still runs on your server, and the phone opens the pages Laravel returns.
+Can you publish a Laravel app on the App Store and Google Play without rewriting your Blade views? Yes. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=laravel-web-app-ios-android&utm_content=home_1) loads your hosted Laravel application. PHP still runs on your server, and the phone opens the pages Laravel returns.
 
 ## Connect a Laravel route to the app icon
 
-[Create your app in Despia Studio](https://v3.despia.com/) and set **Dynamic App Store Source** to the published URL of the customer route. For a service portal, try `https://example.com/tickets`. Use the full HTTPS address. A filesystem path to your Laravel project won’t work on a phone.
+[Create your app in Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=laravel-web-app-ios-android&utm_content=studio_1) and set **Dynamic App Store Source** to the published URL of the customer route. For a service portal, try `https://example.com/tickets`. Use the full HTTPS address. A filesystem path to your Laravel project won’t work on a phone.
 
 If your site is already live, leave its deployment in place. For a new deployment, [configure your web server](https://laravel.com/php/docs/deployment) to serve Laravel’s public directory. Keep the application’s environment file outside public access. Build the frontend assets using the project’s [Vite setup](https://laravel.com/php/docs/vite). The compiled assets alone cannot execute a PHP controller.
 
@@ -81,4 +81,4 @@ Rebuild your assets and deploy. Send the link to a signed-out browser. If it ope
 
 For a support team working on equipment, [add NFC to the Laravel app](https://blog.despia.com/laravel-nfc-mobile-app). Let a technician scan the tag to find the machine, then have Laravel authorize the request before returning private tickets. Test with an account assigned to another customer.
 
-[Connect your live Laravel app to Despia](https://despia.com/).
+[Connect your live Laravel app to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=laravel-web-app-ios-android&utm_content=home_2).
