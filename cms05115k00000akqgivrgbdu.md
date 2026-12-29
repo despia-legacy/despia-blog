@@ -5,8 +5,8 @@ seoDescription: "Compare Despia and Median for a Base44 mobile app. Test account
 datePublished: 2026-07-25T08:59:21.772Z
 cuid: cms05115k00000akqgivrgbdu
 slug: base44-to-app-despia-vs-median-co
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f923181-c5bb-4311-88f8-067ff6f14009.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f923181-c5bb-4311-88f8-067ff6f14009.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e806f991-3734-43a2-9990-723e0fdf2498.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e806f991-3734-43a2-9990-723e0fdf2498.png
 tags: ios, android, webview, webapp, pwa, ios-app-development, base44
 
 ---
@@ -38,6 +38,6 @@ Price a one-store Base44 launch first. Then add the second platform and any bill
 
 Using the published Despia pack prices above, moving from one platform to both adds $249 to the license line. Budget separately for a second store account and another round of testing. Ask Median for the same platform coverage and list the plugins included in its quote.
 
-Before you choose, try the same Base44 account on both devices. Confirm that a purchase grants the access you expect after sign-in and that signing out clears the previous customer’s data. [Review the Despia plans](https://despia.com/) against those requirements.
+Before you choose, try the same Base44 account on both devices. Confirm that a purchase grants the access you expect after sign-in and that signing out clears the previous customer’s data. [Review the Despia plans](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-to-app-despia-vs-median-co&utm_content=home_1) against those requirements.
 
 *US dollar pricing checked December 26, 2026. Taxes excluded.*
