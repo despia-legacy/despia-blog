@@ -5,17 +5,17 @@ seoDescription: "Publish your Bolt.new web app to the App Store and Google Play 
 datePublished: 2026-12-28T15:47:18.646Z
 cuid: cmy7gajnx000202qh59dpcjx1
 slug: bolt-new-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e9315d8b-dabd-4367-bae1-c4551c006960.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e9315d8b-dabd-4367-bae1-c4551c006960.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c96a9ccc-0c87-4c1b-acac-056ae491d49e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c96a9ccc-0c87-4c1b-acac-056ae491d49e.png
 tags: javascript, react, mobile-development
 
 ---
 
-If you’ve built a web app with Bolt.new, you can use [Despia](https://despia.com/) to ship that project on iOS and Android. Your customers download an app with your icon. You keep working on the screens and backend in Bolt.
+If you’ve built a web app with Bolt.new, you can use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=bolt-new-web-app-ios-android&utm_content=home_1) to ship that project on iOS and Android. Your customers download an app with your icon. You keep working on the screens and backend in Bolt.
 
 ## Take the published app out of the Bolt preview
 
-Choose [Publish in Bolt](https://support.bolt.new/bolt-cloud/hosting/publish). Copy the published URL and open it in a private browser on your phone. [Create a project in Despia Studio](https://v3.despia.com/) and enter that address under **Dynamic App Store Source**.
+Choose [Publish in Bolt](https://support.bolt.new/bolt-cloud/hosting/publish). Copy the published URL and open it in a private browser on your phone. [Create a project in Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=bolt-new-web-app-ios-android&utm_content=studio_1) and enter that address under **Dynamic App Store Source**.
 
 There are three different links in a typical project. For a portfolio builder, here’s where each belongs.
 
@@ -84,4 +84,4 @@ Replace the sample path with your public route. Here `project.slug` gives the re
 
 Keep a public preview separate from the restricted action. If you need an age signal, [connect the native age request to your Bolt.new screen](https://blog.despia.com/bolt-new-web-app-age-check-iframe). Open the same link on a second device and decline the request. Make sure the page handles that choice without borrowing the creator’s result.
 
-[Build your Bolt web app with Despia](https://despia.com/).
+[Build your Bolt web app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=bolt-new-web-app-ios-android&utm_content=home_2).
