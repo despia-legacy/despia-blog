@@ -5,8 +5,8 @@ seoDescription: "Connect a Lovable and Supabase app to native OneSignal push in 
 datePublished: 2026-07-25T08:41:21.777Z
 cuid: cms04dvtp00000akr2qdf8fn8
 slug: lovable-push-notifications-done-natively
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73e0c6b1-3900-40f0-aecb-1ee4af32a857.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73e0c6b1-3900-40f0-aecb-1ee4af32a857.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/68513f88-87fe-41e0-b28b-b8ac8405f9b6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/68513f88-87fe-41e0-b28b-b8ac8405f9b6.png
 tags: android-app-development, webapp, pwa, ios-app-development, onesignal, lovable
 
 ---
@@ -124,3 +124,5 @@ Enabling OneSignal in Despia requires a fresh native build. You can deploy a cha
 [Build your Lovable app with Despia](https://despia.com/) and check the test subscription before enabling production sends.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
+
+For an implementation focused on the provider, [follow the Lovable OneSignal setup](https://blog.despia.com/onesignal-push-on-a-lovable-app-the-simpler-path) and send one test notification to the installed app.
