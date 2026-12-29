@@ -5,8 +5,8 @@ seoDescription: "Set up in-app purchases for a v0 mobile app with Despia and Rev
 datePublished: 2026-12-26T13:05:07.776Z
 cuid: cmy4fm9xr000102mu070ebcfa
 slug: v0-mobile-app-in-app-purchases-revenuecat
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc4bb60-15f5-4884-b26b-7681056e4f16.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dc4bb60-15f5-4884-b26b-7681056e4f16.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0df95d29-c2e4-4ded-963d-16646c03825f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0df95d29-c2e4-4ded-963d-16646c03825f.png
 tags: nextjs, subscriptions, v0, revenuecat
 
 ---
@@ -126,3 +126,5 @@ Test these accounts in the stores’ test environments before release.
 | Returning store customer | Can reach Restore Purchases from settings |
 
 For the last case, configure RevenueCat Customer Center and [add a restore action](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). Then switch accounts on the same phone. Check that the previous customer’s protected data disappears.
+
+If part of your v0 app will stay free, [compare rewarded and interstitial ads in v0](https://blog.despia.com/v0-admob-interstitial-rewarded-ads) before deciding which actions should require a subscription.
