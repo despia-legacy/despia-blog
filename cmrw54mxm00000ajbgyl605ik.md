@@ -62,3 +62,5 @@ Keep the same links in the same order. Use a grid on wider displays and a single
 Replace the example links with your authorized records. Test a long job name, increased text size and an empty list. Keep a visible empty state so a technician can tell the difference between no assignments and a failed request.
 
 For a technician who needs to capture a work order, [add native document scanning](https://blog.despia.com/webapp-ocr-mobile-app). Let them correct the extracted reference number before attaching it to the job.
+
+Before you send a build to review, [check the website-to-app submission walkthrough](https://blog.despia.com/convert-a-website-to-a-mobile-app-without-rejection) for the screens and reviewer access you need to prepare.
