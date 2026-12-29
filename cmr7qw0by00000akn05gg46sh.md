@@ -5,16 +5,17 @@ seoDescription: "Publish a Base44 mobile app with Despia. Verify the deployment,
 datePublished: 2026-07-05T12:05:59.881Z
 cuid: cmr7qw0by00000akn05gg46sh
 slug: convert-base44-to-a-mobile-app-and-publish-it
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/0c20829a-4658-464c-8b3b-2b1fcca2728f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c45c81cd-3b32-49ed-a255-9b5d993802fd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c45c81cd-3b32-49ed-a255-9b5d993802fd.png
 tags: webview, mobile-app, web-to-app, base44
 
 ---
 
-Have your Base44 project open and ready to publish? [Despia](https://despia.com/) can turn the published web app into both store builds. Use this checklist if you’re the person submitting the listings and someone else built the project.
+Have your Base44 project open and ready to publish? [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-and-publish-it&utm_content=home_1) can turn the published web app into both store builds. Use this checklist if you’re the person submitting the listings and someone else built the project.
 
 ## What to get from your Base44 builder
 
-1. Ask for the published URL of the customer app. [Open Despia Studio](https://v3.despia.com/) and enter it in **Dynamic App Store Source**.
+1. Ask for the published URL of the customer app. [Open Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-and-publish-it&utm_content=studio_1) and enter it in **Dynamic App Store Source**.
 2. Get a test login with sample records. Confirm that login works outside the Base44 editor. If an invitation is required, arrange one that still works when the reviewer arrives.
 3. Add the final artwork and name. Choose the iOS bundle ID and Android package name. Check which business owns the developer accounts.
 
