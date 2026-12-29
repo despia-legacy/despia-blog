@@ -12,7 +12,7 @@ ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/19c05dc2-
 
 If you used Base44 to build an iPhone app for a client and Apple rejected it under Guideline 4.2.6, check whose developer account submitted the app before you buy another wrapper. An agency can build a beautiful app for a restaurant and still leave the most important question unanswered. Who provides the content and who is submitting it?
 
-In this guide we'll work through a client handoff, the difference between 4.2 and 4.2.6, and where it makes sense to keep the Base44 web app and add a mobile workflow with [Despia](https://despia.com/).
+In this guide we'll work through a client handoff, the difference between 4.2 and 4.2.6, and where it makes sense to keep the Base44 web app and add a mobile workflow with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-app-rejected-by-apple-check-guideline-4-2-6-first&utm_content=home_1).
 
 If you choose Despia for your submission, [connect the existing Base44 app and build it under your own store accounts](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide).
 
@@ -57,3 +57,5 @@ If customers often return from an order message, [Despia's Base44 integration](h
 ## What do you send back to App Review?
 
 Explain the content provider's relationship to the submitting organization truthfully. Then give the exact path to the sample order, the available time window and the expected result. Supply working demo access through App Store Connect. If the account question remains unresolved, ask Apple about that specific issue before resubmitting. The right delivery tool helps you build a better customer experience. Apple still makes the review decision.
+
+If your message cites 4.2 or 4.8 instead, [review the Base44 functionality and sign-in checks](https://blog.despia.com/base44-app-store-rejection-guideline-4-2-and-4-8) against the exact wording from Apple.
