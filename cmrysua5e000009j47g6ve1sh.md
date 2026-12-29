@@ -63,4 +63,4 @@ Enable restoration in RevenueCat Customer Center. The user initiates the restore
 
 Start from a signed-out installation. Follow the exact sign-in steps you give App Review. Open the plan selection screen without buying anything. Verify that the restore control appears, opens Customer Center and offers restoration. If the control disappears after a route change, check the conditions around the subscription component first.
 
-Read [Apple’s guidance on restorable purchases](https://developer.apple.com/app-store/review/guidelines/) and the [Despia Customer Center reference](https://setup.despia.com/payments/revenuecat/reference). [Build your Lovable project with Despia](https://despia.com/) to check the submitted flow on iPhone.
+Read [Apple’s guidance on restorable purchases](https://developer.apple.com/app-store/review/guidelines/) and the [Despia Customer Center reference](https://setup.despia.com/payments/revenuecat/reference). [Build your Lovable project with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-restore-purchases-fix-guideline-3-1-1&utm_content=home_1) to check the submitted flow on iPhone.
