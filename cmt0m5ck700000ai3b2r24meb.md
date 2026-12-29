@@ -13,7 +13,7 @@ tags: android-app-development, ios, android, ios-app-developer, ios-app-developm
 
 Your bundle ID and package name are the permanent identity of your app on both stores. Base44 generates them for you in a fixed format derived from your app ID, and they cannot be changed in the generated build. That is a five second decision at submission time with consequences you live with for the life of the listing.
 
-If you use [Despia](https://despia.com/) for the next iOS release, compare the identifier on the existing App Store Connect record with the one you plan to enter in [the iOS build settings](https://setup.despia.com/deployment/apple-ios/automatic). On Android, use the package name shown in Play Console. A renamed project can still have its old identifier.
+If you use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-bundle-id-and-package-name-what-to-know&utm_content=home_1) for the next iOS release, compare the identifier on the existing App Store Connect record with the one you plan to enter in [the iOS build settings](https://setup.despia.com/deployment/apple-ios/automatic). On Android, use the package name shown in Play Console. A renamed project can still have its old identifier.
 
 Once you’ve picked the identifiers, [use them to set up your Base44 app for the App Store and Google Play](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) in Despia.
 
