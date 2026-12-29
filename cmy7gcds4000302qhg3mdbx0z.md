@@ -5,13 +5,13 @@ seoDescription: "Take your PWA from a hosted URL to TestFlight and Google Play w
 datePublished: 2026-12-28T15:48:44.350Z
 cuid: cmy7gcds4000302qhg3mdbx0z
 slug: publish-pwa-app-store-google-play-despia
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa0648d-40c3-41b4-873d-833dff79b20c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa0648d-40c3-41b4-873d-833dff79b20c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3aaed33b-5182-481a-986d-cf86539e815b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3aaed33b-5182-481a-986d-cf86539e815b.png
 tags: javascript, mobile-development, pwa
 
 ---
 
-Can you keep the install button on your website and offer a store download too? Yes. Give [Despia](https://despia.com/) the published URL of your progressive web app. You can continue serving the PWA to browser users while you prepare signed apps for the App Store and Google Play.
+Can you keep the install button on your website and offer a store download too? Yes. Give [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-pwa-app-store-google-play-despia&utm_content=home_1) the published URL of your progressive web app. You can continue serving the PWA to browser users while you prepare signed apps for the App Store and Google Play.
 
 If you’ve already used PWABuilder, you can start with the same hosted web app. There’s no need to upload an exported Xcode project or an Android package to Despia.
 
@@ -30,7 +30,7 @@ Look at the manifest linked by your production site. For example, a transit app 
 
 With a manifest on `https://example.com`, the launch path here resolves to `https://example.com/transit/departures`. Open your own equivalent address on a phone with no cookies. Check that a direct visit loads the timetable. If you get a 404 until you start at the homepage, fix the deep route on your host first.
 
-Create the project in [Studio](https://v3.despia.com/). Enter that full address under **Dynamic App Store Source** and choose the app name and icon. The manifest helps you find a good destination. [Browser installation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing) and the store builds have separate setup steps.
+Create the project in [Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-pwa-app-store-google-play-despia&utm_content=studio_1). Enter that full address under **Dynamic App Store Source** and choose the app name and icon. The manifest helps you find a good destination. [Browser installation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing) and the store builds have separate setup steps.
 
 ## Do you already have a store listing?
 
