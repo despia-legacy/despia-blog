@@ -5,8 +5,8 @@ seoDescription: "Take your web app from Windows or Linux to TestFlight with Desp
 datePublished: 2026-12-28T04:20:01.430Z
 cuid: cmy6rqotm000202kz8grp9q0q
 slug: ship-ios-app-without-mac-testflight-build-check
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2963ccb7-cb6f-4fd0-ae98-e3e033c0d44b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2963ccb7-cb6f-4fd0-ae98-e3e033c0d44b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d900cb19-ba5c-445e-9c25-cd08882d6624.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d900cb19-ba5c-445e-9c25-cd08882d6624.png
 tags: ios, web-development, testflight
 
 ---
@@ -32,3 +32,5 @@ Prepare screenshots of the finished app, fill out privacy information and supply
 ## When would I still want a Mac?
 
 Local Xcode debugging, running Apple's iOS Simulator and custom native project work are good reasons to use a Mac. When the work is in the web interface and the native build is handled by [Despia](https://despia.com/), you can keep your current development machine. Budget time for a real iPhone test before you select that build for App Review.
+
+If signing stops with error 65, [check the registered bundle identifiers](https://blog.despia.com/ios-build-error-65-register-your-bundle-ids) against the project you’re trying to build.
