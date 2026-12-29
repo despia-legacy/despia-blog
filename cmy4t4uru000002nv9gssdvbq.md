@@ -5,8 +5,8 @@ seoDescription: "Fix dark mode in a React mobile app with Despia. Match the stat
 datePublished: 2026-12-26T19:23:29.600Z
 cuid: cmy4t4uru000002nv9gssdvbq
 slug: react-mobile-app-dark-mode-status-bar
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3da304cd-93e0-4dfc-8ea4-a0ae5f7f4b0e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3da304cd-93e0-4dfc-8ea4-a0ae5f7f4b0e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ba9053c-5956-4eef-9c96-8ce7f7222e7c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ba9053c-5956-4eef-9c96-8ce7f7222e7c.png
 tags: css, react, mobile-development
 
 ---
@@ -15,9 +15,11 @@ Does your React app switch to dark mode while the clock and battery disappear ag
 
 You can handle automatic appearance with CSS and the [Despia status bar settings](https://setup.despia.com/native-features/light-and-dark-mode). No additional React state or SDK call is needed for a theme that follows the phone.
 
+Switch system appearance while testing the builds in the [React guide to publishing on iOS and Android](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app).
+
 ## Decide who adds the top padding
 
-For a layout that draws behind the status bar, open **App > Settings > Status Bar** in [Despia](https://despia.com/). Enable **Fullscreen Mode** and disable **Auto-Inject Safe Area** for the example below. Set light mode status bar text to black and dark mode text to white. Install a fresh build with those settings.
+For a layout that draws behind the status bar, open **App > Settings > Status Bar** in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=react-mobile-app-dark-mode-status-bar&utm_content=home_1). Enable **Fullscreen Mode** and disable **Auto-Inject Safe Area** for the example below. Set light mode status bar text to black and dark mode text to white. Install a fresh build with those settings.
 
 The CSS now owns the inset. Check your existing header for another use of `env(safe-area-inset-top)` or a hardcoded spacer before adding it.
 
