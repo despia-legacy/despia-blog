@@ -5,8 +5,8 @@ seoDescription: "Add a native age check to a Base44 app using Despia. Connect th
 datePublished: 2026-12-28T05:45:47.977Z
 cuid: cmy6uszwu000302phgiu26yy0
 slug: base44-mobile-app-clear-age-verdict-logout
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2eac4346-d18c-4d35-bac1-fcc5f749deb8.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2eac4346-d18c-4d35-bac1-fcc5f749deb8.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/16e69f31-bc7c-457a-a264-d35b36442267.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/16e69f31-bc7c-457a-a264-d35b36442267.png
 tags: ios, react, android
 
 ---
