@@ -5,8 +5,8 @@ seoDescription: "Add a Restore Purchases button to a Despia mobile app with Reve
 datePublished: 2026-07-24T10:31:46.079Z
 cuid: cmrysw0ij00010ai08a2i6rmf
 slug: how-to-add-a-restore-purchases-button-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2fc44298-3fa5-4137-b759-c0996cfff537.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2fc44298-3fa5-4137-b759-c0996cfff537.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d26919a-0daa-449c-aab7-622d75d4b02f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d26919a-0daa-449c-aab7-622d75d4b02f.png
 tags: android-app-development, ios, android, webview, pwa, ios-app-development, revenuecat, appreview
 
 ---
