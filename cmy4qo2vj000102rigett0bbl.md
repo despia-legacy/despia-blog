@@ -17,7 +17,7 @@ You can try the first build before asking Codex to write any more code. Then we�
 
 ## 1. Connect your Codex web app to Despia
 
-[Open Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=studio_1) and create a project. On the project dashboard, look for **Dynamic App Store Source**. Paste the HTTPS address you want a customer to see when they tap your app icon.
+[Open Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=studio_1) and create a project. On the project dashboard, look for **Dynamic App Store Source**. Paste the HTTPS address you want a customer to see when they tap your app icon.
 
 For example, suppose your marketing site lives at `https://example.com` and your customers use `https://app.example.com`. Enter **`https://app.example.com`**. If your dashboard lives at `https://example.com/app`, enter that address instead. Keep the normal sign-in checks in place.
 
@@ -31,7 +31,7 @@ Open the address on your phone. You should see your app or its sign-in page. If 
 
 In Despia, add the name you want under the icon and upload your app artwork. Choose an iOS **Bundle ID** and an Android **package name**. For example, a company that owns `example.com` might use `com.example.bookings`. Choose your own unique identifiers and keep them with your store account details.
 
-You’re ready to create a test build. Pick the phone you have in front of you. You can come back to the other platform from this same project.
+**Launching on iPhone first?** Go straight to steps 4 and 5. You can skip the Android build. [Compare Despia licenses](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=home_2) before you choose. Solo covers one platform for $249 once. Hybrid covers both stores for $498 once. Apple and Google developer accounts are separate.
 
 ## 3. Install the Android app on your phone
 
@@ -54,6 +54,20 @@ For this route you’ll need access to the Apple Developer team that will publis
 
 At this point you can open the product from its own icon. The test release is separate from submitting it for public App Store review.
 
+### Can your tester get past both sign-ins?
+
+An [internal TestFlight tester](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) needs access to the app in App Store Connect. A customer account in your own database won’t grant that access. Once the build is installed, your web app still handles its own sign-in.
+
+| What the tester sees | What to check |
+| --- | --- |
+| TestFlight opens without an installable build | Confirm the tester and the processed build belong to the same internal group. |
+| The installed app opens a marketing page | Check the URL you saved in Dynamic App Store Source. |
+| Sign-in works, but the profile shortcut opens another account’s data | Stop the release. Check how the server authorizes profile requests and how your app clears cached data on sign-out. |
+
+Give Codex this test before enabling the shortcut later in the guide.
+
+> Read https://setup.despia.com/introduction. Trace the profile route when a signed-out user opens it directly. Use two test accounts. Save a different display name for each, sign out of the first and sign into the second. Check that a fresh visit to the profile only returns the second account’s information. Report what you tested in the browser and what I still need to check on my iPhone.
+
 ## 5. Submit your iPhone app to the App Store
 
 In **App Store Connect → Apps**, open your app and choose the iOS entry you created. Under **Build**, select the build you tested in TestFlight. Upload screenshots of the app in use, complete the listing and privacy information, and provide a working review account if sign-in is required.
@@ -67,7 +81,7 @@ Choose **Add for Review**. This puts the app into a draft submission. Open that 
 3. Check [Google’s production access requirements](https://support.google.com/googleplay/android-developer/answer/14151465). If your account requires a closed test, complete it and apply for production access. An internal test alone won’t satisfy that requirement.
 4. When eligible, open **Test and release → Production**. [Prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) using the tested bundle from your library. Choose your countries or regions, add release notes and resolve any blocking errors. Check **Publishing overview** and send any pending changes for review.
 
-[Start your first build in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=home_2). If you’d like to include the features below in your first submission, add and test them before sending the app for review.
+[Start your first build in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=home_3). If you’d like to include the features below in your first submission, add and test them before sending the app for review.
 
 ## Optional before submission — add Home Screen shortcuts and haptics with Codex
 
