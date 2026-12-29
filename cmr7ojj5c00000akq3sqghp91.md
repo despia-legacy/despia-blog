@@ -84,4 +84,4 @@ Record the account, the action and the result for three runs. A subscriber can c
 
 If a Base44 record drives a scheduled report, decide how the job will verify eligibility when nobody has opened the app. A check that only runs in the client can’t update that record while the app is closed.
 
-Use the published Base44 URL to [test both accounts in Despia](https://despia.com/).
+Use the published Base44 URL to [test both accounts in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-in-app-purchases-without-webhooks-revenuecat&utm_content=home_1).
