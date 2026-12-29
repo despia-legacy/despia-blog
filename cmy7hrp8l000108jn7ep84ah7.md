@@ -5,8 +5,8 @@ seoDescription: "Connect OneSignal to signed-in users in a Cursor mobile app. Us
 datePublished: 2026-12-28T16:28:38.657Z
 cuid: cmy7hrp8l000108jn7ep84ah7
 slug: cursor-onesignal-push-notifications-user-login
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dda4aa1e-226b-4c4c-96b3-d78f405996bf.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/dda4aa1e-226b-4c4c-96b3-d78f405996bf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7adb64ee-0470-4ec3-9332-a0efc9224136.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7adb64ee-0470-4ec3-9332-a0efc9224136.png
 tags: javascript, mobile-development, cursor
 
 ---
