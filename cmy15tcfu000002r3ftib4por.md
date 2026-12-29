@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a Lovable mobile app with Despia. Use these
 datePublished: 2026-12-24T06:07:22.931Z
 cuid: cmy15tcfu000002r3ftib4por
 slug: lovable-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8eb9e160-3d0e-42d1-a8db-151c29dcc20b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8eb9e160-3d0e-42d1-a8db-151c29dcc20b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5a9227c-6536-4cd4-a6e0-84e7b15f76d2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b5a9227c-6536-4cd4-a6e0-84e7b15f76d2.png
 tags: admob, javascript, ios, android, lovable
 
 ---
@@ -142,4 +142,4 @@ You can change the wording in the web project. Before changing the amount promis
 
 ## Get it on the stores
 
-[Read the native AdMob reference](https://setup.despia.com/native-features/admob/rewarded-ads) or [build your Lovable app for iOS and Android](https://despia.com/).
+[Read the native AdMob reference](https://setup.despia.com/native-features/admob/rewarded-ads) or [build your Lovable app for iOS and Android](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-admob-interstitial-rewarded-ads&utm_content=home_1).
