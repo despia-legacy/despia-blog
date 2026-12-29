@@ -11,11 +11,11 @@ tags: ios, web-development, testflight
 
 ---
 
-You can publish your web app to the App Store from Windows or Linux with [Despia](https://despia.com/). Despia runs the iOS build in the cloud. You still need access to an Apple Developer team and someone with an iPhone who can test the result.
+You can publish your web app to the App Store from Windows or Linux with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=ship-ios-app-without-mac-testflight-build-check&utm_content=home_1). Despia runs the iOS build in the cloud. You still need access to an Apple Developer team and someone with an iPhone who can test the result.
 
 ## What can I do from a browser?
 
-[Create a project in Despia Studio](https://v3.despia.com/). Paste your published URL into **Dynamic App Store Source**, then set your app name, artwork and iOS bundle ID. Choose the page a new customer should see on opening the app. Your computer can be switched off when the tester launches it, so use a host reachable over HTTPS.
+[Create a project in Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=ship-ios-app-without-mac-testflight-build-check&utm_content=studio_1). Paste your published URL into **Dynamic App Store Source**, then set your app name, artwork and iOS bundle ID. Choose the page a new customer should see on opening the app. Your computer can be switched off when the tester launches it, so use a host reachable over HTTPS.
 
 ## How does Apple receive the app?
 
@@ -31,6 +31,6 @@ Prepare screenshots of the finished app, fill out privacy information and supply
 
 ## When would I still want a Mac?
 
-Local Xcode debugging, running Apple's iOS Simulator and custom native project work are good reasons to use a Mac. When the work is in the web interface and the native build is handled by [Despia](https://despia.com/), you can keep your current development machine. Budget time for a real iPhone test before you select that build for App Review.
+Local Xcode debugging, running Apple's iOS Simulator and custom native project work are good reasons to use a Mac. When the work is in the web interface and the native build is handled by [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=ship-ios-app-without-mac-testflight-build-check&utm_content=home_2), you can keep your current development machine. Budget time for a real iPhone test before you select that build for App Review.
 
 If signing stops with error 65, [check the registered bundle identifiers](https://blog.despia.com/ios-build-error-65-register-your-bundle-ids) against the project you’re trying to build.
