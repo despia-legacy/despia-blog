@@ -5,7 +5,8 @@ seoDescription: "Compare Capacitor and Despia quotes for your web app. Check sig
 datePublished: 2026-07-24T09:31:33.811Z
 cuid: cmryqql9500000ai7fkb09go7
 slug: capacitor-vs-despia-the-true-cost-for-no-coders
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/dd2736c9-4275-466c-9d48-daae97f4d36f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9db9778b-530b-4783-895f-feff8280c1ca.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9db9778b-530b-4783-895f-feff8280c1ca.png
 tags: android-app-development, ios, android, webview, ios-app-development, capacitor, hybridapp, despia
 
 ---
@@ -40,3 +41,5 @@ If the contractor is the only person who can perform a step, get a written hando
 Suppose the contractor charges $80 an hour and estimates three hours of native maintenance each quarter. That’s $960 a year. If another route still needs two hours per quarter, the difference is $320 per year. Apply that difference to the quoted license and support costs. These hours are illustrative.
 
 Use the [Capacitor break-even worksheet](https://blog.despia.com/despia-vs-capacitor-the-real-cost-over-10-years) for a longer comparison. Review [which changes need a new Despia build](https://setup.despia.com/editor/publishing-an-update) and [check Despia’s current plans](https://despia.com/) against your own release schedule.
+
+Comparing a hosted wrapper as well? Check the same requirements against Median for [a Lovable project](https://blog.despia.com/lovable-to-app-despia-vs-median-co) or [a Base44 project](https://blog.despia.com/base44-to-app-despia-vs-median-co), including who maintains the native integration.
