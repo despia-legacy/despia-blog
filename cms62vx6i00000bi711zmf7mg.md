@@ -5,8 +5,8 @@ seoDescription: "Use Despia to present a RevenueCat paywall from React DOM. Chec
 datePublished: 2026-07-29T12:46:01.182Z
 cuid: cms62vx6i00000bi711zmf7mg
 slug: how-to-get-react-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a11b6880-cbe0-4346-a970-3745c12dfb12.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a11b6880-cbe0-4346-a970-3745c12dfb12.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f5376ce-cbf6-4a32-a627-bdafc9c87a7f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f5376ce-cbf6-4a32-a627-bdafc9c87a7f.png
 tags: reactjs, revenuecat, storekit
 
 ---
