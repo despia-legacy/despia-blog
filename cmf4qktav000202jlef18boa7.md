@@ -5,8 +5,8 @@ seoDescription: "Build your first Lovable mobile app with Despia. Install it thr
 datePublished: 2025-09-04T01:37:30.967Z
 cuid: cmf4qktav000202jlef18boa7
 slug: building-your-first-native-mobile-app-with-lovabledev
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24966635-1b09-4039-85b0-ae7d50409212.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/24966635-1b09-4039-85b0-ae7d50409212.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/28049290-fab4-4fa7-a918-cb49707c9646.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/28049290-fab4-4fa7-a918-cb49707c9646.png
 tags: lovable, vibe-coding, lovable-ai, despia
 
 ---
@@ -89,3 +89,5 @@ Render `<TaskReminder />` next to the list heading. The order of the fields matt
 | Disable notifications and retry | The app still works. Don’t treat the request as proof of delivery. |
 
 If the notification arrives but opens a blank screen, visit the destination directly and check the hosting fallback and authentication redirect. A locally scheduled notification can arrive without a connection. The linked page may still need the network.
+
+If you already have a Lovable project, [connect it to Despia without rewriting the original prompt](https://blog.despia.com/despia-lovable-setup-no-master-prompt-needed). Begin with one action you can test on your phone.
