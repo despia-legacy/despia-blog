@@ -11,7 +11,7 @@ tags: webview, webapp, pwa, iap, playstore, appstore, in-app-purchases
 
 ---
 
-If you tap Upgrade and see no store sheet in [Despia](https://despia.com/), try a free account first. Check whether the button fires, whether the current offering has products and whether the store can load them. These are separate failure points. Repeating checkout won’t fix a missing product.
+If you tap Upgrade and see no store sheet in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=in-app-purchases-not-working-in-webview-app-fixes&utm_content=home_1), try a free account first. Check whether the button fires, whether the current offering has products and whether the store can load them. These are separate failure points. Repeating checkout won’t fix a missing product.
 
 If you’re still testing checkout in a browser, [use Despia to build the WebView app for iOS and Android](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
@@ -21,7 +21,7 @@ A WebView is a browser surface. JavaScript inside it can do anything a browser c
 
 There is a second, harder constraint. Both stores require digital goods sold inside an app to go through their native billing. Pointing users at a Stripe checkout inside the WebView is the fastest way to get rejected from the App Store under guideline 3.1.1, and Google Play enforces the same policy. So a WebView app that sells subscriptions needs a native runtime underneath it that exposes store billing to the web layer.
 
-That is what [Despia](https://despia.com/) is. Your web app ships as a real native binary for iOS and Android, your code runs in the platform WebView, and 50+ native device features are available through a single JavaScript function: full RevenueCat-powered store billing, push notifications, haptics, GPS, camera, biometrics, everything most apps need to be genuinely native, while keeping the setup ease of the web app you already have. Billing looks like this:
+That is what [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=in-app-purchases-not-working-in-webview-app-fixes&utm_content=home_2) is. Your web app ships as a real native binary for iOS and Android, your code runs in the platform WebView, and 50+ native device features are available through a single JavaScript function: full RevenueCat-powered store billing, push notifications, haptics, GPS, camera, biometrics, everything most apps need to be genuinely native, while keeping the setup ease of the web app you already have. Billing looks like this:
 
 ```javascript
 despia(`revenuecat://purchase?external_id=${userId}&product=monthly_premium_ios`)
@@ -224,6 +224,6 @@ The pattern behind most of these is the same: the native layer was never the pro
 
 ## Add this to your app
 
-Compare a failed product lookup with a completed sandbox transaction. If the purchase went through, inspect the customer entitlement before editing the product identifiers again. [Check your Despia integration](https://despia.com/).
+Compare a failed product lookup with a completed sandbox transaction. If the purchase went through, inspect the customer entitlement before editing the product identifiers again. [Check your Despia integration](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=in-app-purchases-not-working-in-webview-app-fixes&utm_content=home_3).
 
-[Read the full reference at setup.despia.com](https://setup.despia.com) or [sign up and start building at despia.com](https://despia.com/).
+[Read the full reference at setup.despia.com](https://setup.despia.com) or [sign up and start building at despia.com](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=in-app-purchases-not-working-in-webview-app-fixes&utm_content=home_4).
