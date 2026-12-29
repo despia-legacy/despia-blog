@@ -87,4 +87,4 @@ On the app side, complete the provider exchange before the first authenticated r
 
 The [Lovable](https://blog.despia.com/lovable-google-login-native-sign-in), [Vue](https://blog.despia.com/vue-js-google-login-native-sign-in) and [React](https://blog.despia.com/react-google-login-native-sign-in) guides cover return-path problems specific to those projects.
 
-Follow the [Despia Google OAuth reference](https://setup.despia.com/native-features/oauth/google). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+Follow the [Despia Google OAuth reference](https://setup.despia.com/native-features/oauth/google). You can [build and test the mobile app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=web-app-google-login-native-sign-in&utm_content=home_1) using your published project.
