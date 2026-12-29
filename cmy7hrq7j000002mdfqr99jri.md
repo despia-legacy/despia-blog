@@ -13,7 +13,7 @@ tags: javascript, mobile-development, codex
 
 Someone reinstalls the mobile app you built with Codex. They paid last month, but the account screen is showing Upgrade again. How do you let them recover the purchase without sending them through checkout a second time?
 
-With [Despia](https://despia.com/) you can put a **Manage or restore purchases** button beside the current plan. It opens RevenueCat Customer Center. When the customer returns, your app can check what the store account actually has access to.
+With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-revenuecat-restore-purchases-customer-center&utm_content=home_1) you can put a **Manage or restore purchases** button beside the current plan. It opens RevenueCat Customer Center. When the customer returns, your app can check what the store account actually has access to.
 
 We’ll keep two pieces of information visible. One tells the customer what happened during the restore. The other shows whether Premium is active.
 
