@@ -70,7 +70,7 @@ Give the reviewer a reproducible path. For example, adapt this reply only after 
 
 > We updated the Terms of Use link in the English app description. In build [number], sign in with the review account, open Settings, then choose Upgrade. The Terms of Use and Privacy Policy links are below the plan selector.
 
-[Use Despia to test your web paywall in an installed app](https://despia.com/) before submitting it for review.
+[Use Despia to test your web paywall in an installed app](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=guideline-3-1-2-eula-rejection-the-fast-fix&utm_content=home_1) before submitting it for review.
 
 [Learn more at setup.despia.com](https://setup.despia.com)
 
