@@ -11,13 +11,13 @@ tags: android-app-development, mobile-app-development, android, google-play, mob
 
 ---
 
-You can keep the app you built in Base44 and publish it on Google Play with [Despia](https://despia.com/). Your Base44 deployment still serves the screens and customer data. Despia creates the Android package your testers install.
+You can keep the app you built in Base44 and publish it on Google Play with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-base44-app-to-android-and-publish-it&utm_content=home_1). Your Base44 deployment still serves the screens and customer data. Despia creates the Android package your testers install.
 
 ## Publish the right Base44 address
 
 Use the [Base44 publishing setup](https://setup.despia.com/platform-support/base44). Open your published URL in a fresh browser session. Try a regular member account instead of the builder account. If the product needs an invitation, create one for a tester.
 
-[Open Studio](https://v3.despia.com/), create a project and enter that URL in **Dynamic App Store Source**. Choose your app name and icon. If your product serves multiple organizations, use a shared sign-in route so each customer reaches the right workspace.
+[Open Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-base44-app-to-android-and-publish-it&utm_content=studio_1), create a project and enter that URL in **Dynamic App Store Source**. Choose your app name and icon. If your product serves multiple organizations, use a shared sign-in route so each customer reaches the right workspace.
 
 ## Generate the Android file
 
@@ -46,4 +46,4 @@ When you have production access, [prepare the production release](https://suppor
 
 Building a fitness app? [Connect Base44 to Android Health Connect](https://blog.despia.com/base44-android-health-connect-blood-glucose) before creating your test release. Ask a tester to decline access and verify the screen distinguishes unavailable data from a day with no recorded samples.
 
-[Build your Android app with Despia](https://despia.com/) or [publish the same Base44 project for iPhone](https://blog.despia.com/convert-a-base44-app-to-ios-and-publish-it).
+[Build your Android app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-base44-app-to-android-and-publish-it&utm_content=home_2) or [publish the same Base44 project for iPhone](https://blog.despia.com/convert-a-base44-app-to-ios-and-publish-it).
