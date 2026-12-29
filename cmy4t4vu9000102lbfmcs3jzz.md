@@ -37,7 +37,7 @@ If direct requests fail, check [why a mobile route returns 404](https://blog.des
 
 ## Add the icon menu item
 
-Open **Add-ons > Hard Coded > Quick Actions** in [Despia](https://despia.com/). Choose **Add New**, give it a label and icon, and leave Quick Link empty for this JavaScript action. Put the following in the editor’s JavaScript field.
+Open **Add-ons > Hard Coded > Quick Actions** in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-mobile-app-icon-shortcuts&utm_content=home_1). Choose **Add New**, give it a label and icon, and leave Quick Link empty for this JavaScript action. Put the following in the editor’s JavaScript field.
 
 ```javascript
 window.openSearch()
