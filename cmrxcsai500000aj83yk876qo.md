@@ -11,11 +11,11 @@ tags: webview, webapp, pwa, base44
 
 ---
 
-Have you finished your Base44 web app and want a customer to find it in the App Store or Google Play? With [Despia](https://despia.com/), you can publish both mobile apps from your existing Base44 URL. Keep the pages, data and account permissions you’ve already set up.
+Have you finished your Base44 web app and want a customer to find it in the App Store or Google Play? With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=turn-a-base44-web-app-into-a-mobile-app&utm_content=home_1), you can publish both mobile apps from your existing Base44 URL. Keep the pages, data and account permissions you’ve already set up.
 
 ## Which Base44 link do I paste into Despia?
 
-Publish the app in Base44 and copy its customer-facing HTTPS address. [Create a Despia project](https://v3.despia.com/) and set **Dynamic App Store Source** to that URL. For a directory, open the searchable list instead of a link to one record. People can choose an item after launch.
+Publish the app in Base44 and copy its customer-facing HTTPS address. [Create a Despia project](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=turn-a-base44-web-app-into-a-mobile-app&utm_content=studio_1) and set **Dynamic App Store Source** to that URL. For a directory, open the searchable list instead of a link to one record. People can choose an item after launch.
 
 Open the URL in a private tab. A private directory should ask for a customer login. If you see the Base44 editor, copy the published link instead. [See the Base44 setup](https://setup.despia.com/platform-support/base44).
 
