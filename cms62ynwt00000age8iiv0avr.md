@@ -5,15 +5,15 @@ seoDescription: "Fix stale subscription access after a Vue paywall closes. Use D
 datePublished: 2026-07-29T12:48:09.123Z
 cuid: cms62ynwt00000age8iiv0avr
 slug: how-to-get-vue-in-app-purchases-approved
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0e3b8fb0-5b55-4c4d-8c41-133b428df798.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0e3b8fb0-5b55-4c4d-8c41-133b428df798.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d0e8d54-5222-452a-8045-69ed27ee82fd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d0e8d54-5222-452a-8045-69ed27ee82fd.png
 tags: vuejs, revenuecat, storekit
 
 ---
 
 If your Vue paywall closes and the page still shows the upgrade button, check which component owns the customer information. A cached view can keep showing an old value.
 
-In a [Despia](https://despia.com/) build, compare the plan shown in two places immediately after dismissing the RevenueCat paywall. If Settings shows Premium while the cached Vue screen still offers an upgrade, start with the state shared by those views.
+In a [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=how-to-get-vue-in-app-purchases-approved&utm_content=home_1) build, compare the plan shown in two places immediately after dismissing the RevenueCat paywall. If Settings shows Premium while the cached Vue screen still offers an upgrade, start with the state shared by those views.
 
 For a store-connected test of the Vue paywall, [build your Vue app for TestFlight and Google Play](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
 
@@ -52,4 +52,4 @@ if (isDespia) despia('revenuecat://launchPaywall')
 
 Use the [RevenueCat customer command](https://setup.despia.com/payments/revenuecat/reference) after a restore and update the shared Vue state from the response. When the entitlement changes, both views should agree without a manual reload. Keep server-side access checks independent of the client value.
 
-Check [the offering and store setup](https://blog.despia.com/how-to-get-web-app-in-app-purchases-approved) if no products appear. [Test your Vue app with Despia](https://despia.com/) on both platforms.
+Check [the offering and store setup](https://blog.despia.com/how-to-get-web-app-in-app-purchases-approved) if no products appear. [Test your Vue app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=how-to-get-vue-in-app-purchases-approved&utm_content=home_2) on both platforms.
