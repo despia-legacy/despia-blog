@@ -40,7 +40,7 @@ the Despia settings we need to change and which phones still
 need testing. Say whether a fresh native build is required.
 ```
 
-If you’re still deciding how to distribute the app, [create a Despia project](https://despia.com/) with the deployed web address. The instructions tell the coding assistant how your project works. You still need to configure and build the apps in Despia.
+If you’re still deciding how to distribute the app, [create a Despia project](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=agents-md-mobile-app-claude-code-cursor-codex&utm_content=home_1) with the deployed web address. The instructions tell the coding assistant how your project works. You still need to configure and build the apps in Despia.
 
 ## Which file will my coding assistant read?
 
