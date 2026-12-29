@@ -5,17 +5,17 @@ seoDescription: "Convert your web app to iOS and Android with Despia. Connect yo
 datePublished: 2026-07-16T06:35:31.177Z
 cuid: cmrn4xdr600010ajm0rnp34v0
 slug: convert-your-web-app-to-ios-and-android-apps
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/295f7574-05e7-4167-bb74-432842e9f3c6.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/295f7574-05e7-4167-bb74-432842e9f3c6.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a7c036be-b492-4a46-861e-6aec7e9d915d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a7c036be-b492-4a46-861e-6aec7e9d915d.png
 tags: webview, pwa
 
 ---
 
-You have a web app and you want customers to download it from the App Store and Google Play. [Despia](https://despia.com/) can build both apps from the website you already host. You keep your backend, accounts and customer data.
+You have a web app and you want customers to download it from the App Store and Google Play. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-your-web-app-to-ios-and-android-apps&utm_content=home_1) can build both apps from the website you already host. You keep your backend, accounts and customer data.
 
 ## 1. Where do I put the URL?
 
-[Open Despia Studio](https://v3.despia.com/) and create a project. In **Dynamic App Store Source**, paste the published URL of the page people should see when they tap the icon. Use a permanent HTTPS address.
+[Open Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-your-web-app-to-ios-and-android-apps&utm_content=studio_1) and create a project. In **Dynamic App Store Source**, paste the published URL of the page people should see when they tap the icon. Use a permanent HTTPS address.
 
 For example, if your homepage explains a service and `https://example.com/account` opens the product, choose the account page. Sign in from a private tab. If you land on a blank page or a hosting login, fix that before building.
 
@@ -62,4 +62,4 @@ Complete the listings with screenshots of the installed apps, support informatio
 
 [Send a push notification with OneSignal](https://blog.despia.com/despia-push-notifications-the-complete-onesignal-guide) when an order changes. Test it with the app closed. For a paid account, [check access with RevenueCat](https://blog.despia.com/revenuecat-without-webhooks-restore-and-a-server-check) and [give returning customers a Restore Purchases button](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android). Try restoring on a second installation before asking anyone to buy again.
 
-[Start with your live app URL in Despia](https://despia.com/).
+[Start with your live app URL in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-your-web-app-to-ios-and-android-apps&utm_content=home_2).
