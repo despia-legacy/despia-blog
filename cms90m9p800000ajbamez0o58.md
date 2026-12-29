@@ -5,12 +5,15 @@ seoDescription: "Fix an invalid iOS URL scheme for a Lovable web app packaged wi
 datePublished: 2026-07-31T14:05:50.143Z
 cuid: cms90m9p800000ajbamez0o58
 slug: lovable-app-store-error-invalid-url-scheme-fix
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/35f50eb0-3459-413d-90b9-ac493a09dba4.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4677a3e2-e099-4fc6-bd42-ccebae7b40b2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4677a3e2-e099-4fc6-bd42-ccebae7b40b2.png
 tags: ios, ios-app-development, ai-tools, aitools, iosdevx, lovable
 
 ---
 
 If your Lovable website signs users in correctly but the iOS upload fails with an invalid URL scheme, keep the working website configuration intact. In [Despia](https://despia.com/) you can give the mobile build its own scheme without renaming the Lovable project.
+
+To check the corrected iPhone build, [follow the Lovable guide from Despia to TestFlight and store review](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
 
 ## Which redirect should I change in Supabase?
 
