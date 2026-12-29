@@ -1,7 +1,7 @@
 ---
 title: "How Despia was Created"
 seoTitle: "How Despia was Created"
-seoDescription: "Read how John’s Advanced Web View project evolved into Despia and why the team built a native runtime for web apps."
+seoDescription: "Read the story behind Despia, from WebView experiments to a mobile runtime for web developers, and find the current guide for building your first app."
 datePublished: 2025-06-29T20:32:11.090Z
 cuid: cmci4lxle000102l3105kcyzn
 slug: how-despia-was-created
@@ -16,77 +16,22 @@ This framework predated popular solutions like Capacitor and served as a foundat
 
 In 2024, John partnered with **NoCode ProCode**, a tool-builder and content creator in the no-code space, to bring the framework into a modern context. Instead of competing with Capacitor-based solutions, they combined their strengths to build something new.
 
-The result is **Despia**, a platform that merges a proven hybrid runtime with a one-click build pipeline, native SDK access, and automatic code signing. The platform is designed for developers, product teams, and no-code users looking for a fast, reliable path from web app to native deployment.
+The result is [**Despia**](https://despia.com/), a platform that merges a proven hybrid runtime with a one-click build pipeline, native SDK access, and automatic code signing. The platform is designed for developers, product teams, and no-code users looking for a fast, reliable path from web app to native deployment.
 
----
+## What changed for web developers?
 
-## A Modern Architecture for Web-to-Native Conversion
+The practical question behind the project was how to keep a working website while adding the parts that need a phone. Consider a customer who opens a booking page on a laptop, then needs to find that booking at the venue. The website already knows the customer and the booking. The mobile app can give them a faster way back to it.
 
-Despia combines two layers of functionality. The first is the core hybrid runtime, rewritten to meet current iOS and Android standards. The second is a cloud-based toolchain for deployment, code signing, and continuous delivery.
+A developer can add a [home screen shortcut](https://setup.despia.com/native-features/quick-actions), connect it to an existing web route and keep the booking checks on the server. The work splits across two places. The website handles the customer’s data. The mobile build registers the shortcut with the operating system.
 
-The platform provides:
+## From the original idea to the current product
 
-* One-click iOS and Android builds
-    
-* Automatic provisioning and certificate management
-    
-* Native SDK integrations including push notifications, biometrics, system access, secure storage via iCloud, and more
-    
-* A JavaScript bridge for custom native interactions
-    
-* Source code export for full control and flexibility
-    
-* Optimized native containers for performance and UX
-    
+If you’re following an older demonstration, check the current documentation for the release steps. Build settings, integrations and available plans have changed over time.
 
-Despia supports any modern frontend framework and integrates easily with no-code tools like WeWeb, Nordcraft, and others.
+1. Start with the [current Despia introduction](https://setup.despia.com/introduction) and open your published application on a phone.
+2. Pick a feature that needs an installed app. For the booking example, try the shortcut while signed in and again with an expired session.
+3. Compare a [website update and a native rebuild](https://setup.despia.com/best-practices/updates/overview). A change to a booking description and a change to the phone’s icon menu follow different release paths.
 
----
+The original design decision is still visible in that workflow. Teams can keep improving the web product while deciding which interactions deserve a native integration. For current plans and availability, visit [Despia](https://despia.com/).
 
-## Built on a Proven Foundation
-
-Unlike newer tools built from scratch, Despia is grounded in over a decade of development history. The underlying framework was originally created in 2011 and has been used in thousands of applications over the years.
-
-In 2024, the entire runtime was re-engineered for stability, security, and compliance with current app store requirements. This includes support for modern iOS and Android versions, native permission handling, and safe-area compatibility across devices.
-
-With these updates, the platform now offers a developer-grade solution that’s approachable enough for non-technical users but flexible enough for engineering teams.
-
----
-
-## No-Code and Developer-Friendly
-
-Despia was designed to remove the operational friction that typically comes with publishing native apps. Teams no longer need to:
-
-* Manage Apple Developer credentials manually
-    
-* Set up Xcode or Android Studio
-    
-* Configure certificates, entitlements, or provisioning profiles
-    
-* Maintain their own build infrastructure
-    
-
-All of this is handled through Despia’s build service, which runs on physical Apple Silicon Mac Minis and automatically signs and packages binaries for iOS and Android.
-
----
-
-## Pricing and Access
-
-Despia is available as a one-time license. There are no subscriptions or usage-based fees beyond build minutes.
-
-* $249 per app (lifetime license)
-    
-* Includes full access to build services, SDK integrations, and source export
-    
-* Custom licensing is available for agencies and partners
-    
-
----
-
-## A Technical Platform with Product Focus
-
-Despia is the result of two technical backgrounds coming together: one rooted in framework design and the other in Visual Development. The combined platform delivers a practical solution to a longstanding challenge - shipping native apps from the web stack without friction.
-
-Whether you're building an MVP, delivering apps to clients, or launching a production mobile product, Despia offers the flexibility of a developer tool with the accessibility of a no-code platform.
-
-To learn more or get started, visit [despia.com](https://www.despia.com/).
+For a current overview of the product, see [what Despia does for an existing web app](https://blog.despia.com/what-is-despia).
