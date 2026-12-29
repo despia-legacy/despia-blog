@@ -13,7 +13,7 @@ tags: ios, ios-app-developer, webview, ios-app-development, appstore, appreview
 
 A WebView can show a different product tomorrow at the same URL. If App Review flags your app under 5.6, establish exactly what the submitted version displays.
 
-For a [Despia](https://despia.com/) app, pair the installed version with the [hosted release](https://setup.despia.com/best-practices/updates/overview) it loaded. For example, if the app opened a different checkout after a website deploy, identify the redirect or flag responsible before changing the binary.
+For a [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-app-rejected-under-guideline-5-6-the-fix&utm_content=home_1) app, pair the installed version with the [hosted release](https://setup.despia.com/best-practices/updates/overview) it loaded. For example, if the app opened a different checkout after a website deploy, identify the redirect or flag responsible before changing the binary.
 
 When the review issue is resolved, [prepare the WebView build for submission with Despia](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) and give reviewers a way to reproduce the same flow.
 
@@ -39,4 +39,4 @@ Try a fresh install and an update from the previous version. Check both with a s
 
 For a product that needs a different interface, compare the [cost of keeping the WebView with rebuilding](https://blog.despia.com/convert-a-web-app-to-a-native-app-wrapper-or-rebuild).
 
-Compare a cold launch inside the submitted WebView with a direct visit to the same URL. Tell the reviewer which screen each path reaches. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+Compare a cold launch inside the submitted WebView with a direct visit to the same URL. Tell the reviewer which screen each path reaches. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-app-rejected-under-guideline-5-6-the-fix&utm_content=home_2).
