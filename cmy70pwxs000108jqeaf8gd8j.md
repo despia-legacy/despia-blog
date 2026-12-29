@@ -5,15 +5,17 @@ seoDescription: "Share a PDF attachment from a Next.js mobile app with Despia. K
 datePublished: 2026-12-28T08:30:00.000Z
 cuid: cmy70pwxs000108jqeaf8gd8j
 slug: nextjs-mobile-app-share-pdf-attachment
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/42eca48f-2cc9-42f3-8e0c-485e66a66860.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/42eca48f-2cc9-42f3-8e0c-485e66a66860.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b1102e8c-4252-4214-beb6-2bb4ab8b48f9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b1102e8c-4252-4214-beb6-2bb4ab8b48f9.png
 tags: javascript, mobile-development, nextjs
 
 ---
 
 Your invoice button opens a list of PDF readers on Android when you expected email and messaging apps. A URL that opens a PDF and a share request that attaches a PDF are different operations.
 
-Install a fresh [Despia V3 build](https://despia.com/) on both platforms. The [file sharing command](https://setup.despia.com/native-features/file-sharing) needs the updated bridge. There’s no separate File Sharing switch.
+Install a fresh [Despia V3 build](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=nextjs-mobile-app-share-pdf-attachment&utm_content=home_1) on both platforms. The [file sharing command](https://setup.despia.com/native-features/file-sharing) needs the updated bridge. There’s no separate File Sharing switch.
+
+Use the [Next.js publishing guide for iOS and Android](https://blog.despia.com/nextjs-mobile-app-server-rendering) to test the attachment in an installed Despia build while keeping your PDF endpoint online.
 
 ## Keep access checks on the server
 
