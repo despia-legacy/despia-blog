@@ -11,7 +11,7 @@ tags: javascript, mobile-development, base44
 
 ---
 
-If you’ve built a health dashboard in Base44, how do you show the blood glucose readings someone already has in Android Health Connect? You can use [Despia](https://despia.com/) to request access from your existing interface, read individual records and render them in a list with their timestamps and units.
+If you’ve built a health dashboard in Base44, how do you show the blood glucose readings someone already has in Android Health Connect? You can use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-android-health-connect-blood-glucose&utm_content=home_1) to request access from your existing interface, read individual records and render them in a list with their timestamps and units.
 
 This example reads records already stored in Health Connect when the user taps a button. It doesn’t connect to a sensor, collect data in the background or interpret the readings. We’ll start with fictional records so you can build the entire screen before testing on Android.
 
@@ -188,4 +188,4 @@ const granted = healthConnectStatus.granted
 - Reverse the example records. The newest timestamp should still appear first.
 - On an authorized test device, compare a known record with Health Connect, then revoke access and request another read. The previous list should disappear immediately.
 
-[Review the Android record and permission reference](https://setup.despia.com/health-data/google-health) and [configure your Base44 mobile app in Despia](https://despia.com/).
+[Review the Android record and permission reference](https://setup.despia.com/health-data/google-health) and [configure your Base44 mobile app in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-android-health-connect-blood-glucose&utm_content=home_2).
