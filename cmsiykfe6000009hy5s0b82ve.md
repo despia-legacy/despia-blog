@@ -11,11 +11,11 @@ tags: android-app-development, ios, android, ios-app-developer, ios-app-developm
 
 ---
 
-Want to convert a Base44 web app into an iPhone and Android app without moving your database or exporting your project? [Despia](https://despia.com/) can build both from the web app you already published. You’ll still use Base44 to build your screens. Your own developer accounts are where you submit your app for review.
+Want to convert a Base44 web app into an iPhone and Android app without moving your database or exporting your project? [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-the-full-guide&utm_content=home_1) can build both from the web app you already published. You’ll still use Base44 to build your screens. Your own developer accounts are where you submit your app for review.
 
 ## 1. Connect Base44 to your mobile project
 
-Publish the project in Base44. Copy the published URL from the customer site and paste it into **Dynamic App Store Source** in [Despia Studio](https://v3.despia.com/). If you have a custom domain, use the address customers will keep using. [Here’s the Base44 setup guide](https://setup.despia.com/platform-support/base44).
+Publish the project in Base44. Copy the published URL from the customer site and paste it into **Dynamic App Store Source** in [Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-the-full-guide&utm_content=studio_1). If you have a custom domain, use the address customers will keep using. [Here’s the Base44 setup guide](https://setup.despia.com/platform-support/base44).
 
 Imagine you’ve built a membership portal. Opening the homepage might show prices and a join button. Opening `/members` signs customers in and shows their pass. Use the second route. Test with a regular member account in a private window. If you see the editor or another customer’s pass, fix that before building.
 
@@ -85,6 +85,6 @@ The server still decides who can see a pass. The runtime check only controls the
 - **Bring customers back.** [Send a OneSignal notification](https://blog.despia.com/base44-push-notifications-with-onesignal-native) to a test account. Sign out and make sure the next person using that phone doesn’t receive the first customer’s alerts.
 - **Sell a digital plan.** [Connect native store billing to Base44](https://blog.despia.com/how-to-get-base44-in-app-purchases-approved) and check which account gets access after a purchase.
 
-[Start your Base44 mobile app in Despia](https://despia.com/).
+[Start your Base44 mobile app in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-the-full-guide&utm_content=home_2).
 
 Before handing the project to a contractor, [check ownership of the Base44 app and store accounts](https://blog.despia.com/how-to-build-a-base44-mobile-app-you-own). Write down who can sign the next update.
