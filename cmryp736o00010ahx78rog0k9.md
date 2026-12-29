@@ -14,6 +14,8 @@ A Guideline 3.1.2 rejection can point to the App Store listing, the purchase scr
 
 If you used Despia to [connect store purchases](https://setup.despia.com/store-rejections/common-rejection/in-app-purchases), save two pieces of evidence before editing. Copy the localized listing text and record which paywall the installed build displays. The listing and paywall can be maintained by different people.
 
+For the handoff from a tested paywall to App Store Connect, see the [Despia web app submission guide](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
+
 ## What should I check on the purchase screen?
 
 For an auto-renewable subscription, the app itself must clearly show:
@@ -71,3 +73,5 @@ Give the reviewer a reproducible path. For example, adapt this reply only after 
 [Use Despia to test your web paywall in an installed app](https://despia.com/) before submitting it for review.
 
 [Learn more at setup.despia.com](https://setup.despia.com)
+
+For a subscription page shared with your website, [check the WebView EULA link](https://blog.despia.com/web-app-eula-rejection-fix-guideline-3-1-2) from inside the paywall before resubmitting.
