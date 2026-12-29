@@ -5,13 +5,13 @@ seoDescription: "Share a PDF from a Vite web app on iPhone and Android with Desp
 datePublished: 2026-12-28T16:22:20.844Z
 cuid: cmy7hjlqj000002l3753nc8jb
 slug: vite-mobile-app-native-share-pdf
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10760a1f-4569-4974-bda1-535ae852787d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10760a1f-4569-4974-bda1-535ae852787d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c27f0f9b-77c9-4b15-b178-b8f0f94b9664.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c27f0f9b-77c9-4b15-b178-b8f0f94b9664.png
 tags: javascript, mobile-development, vite
 
 ---
 
-If the Share button in your Vite app sends a link to a login screen, how do you send the invoice itself? With [Despia](https://despia.com/) you can pass a direct PDF address to the installed app and let the customer pick a destination from the native share sheet.
+If the Share button in your Vite app sends a link to a login screen, how do you send the invoice itself? With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=vite-mobile-app-native-share-pdf&utm_content=home_1) you can pass a direct PDF address to the installed app and let the customer pick a destination from the native share sheet.
 
 There are two useful ways to build this. A product catalog can ship as a public file alongside your Vite frontend. An invoice needs an access check every time someone asks to share it. Start with the catalog so you can test the phone and the server separately.
 
