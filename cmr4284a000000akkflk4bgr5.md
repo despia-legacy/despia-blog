@@ -11,7 +11,7 @@ tags: webview, iap, appstore, revenuecat
 
 ---
 
-If App Review says an in-app purchase was not submitted, check the product status in App Store Connect before generating another build. [Despia](https://despia.com/) can [connect your native billing flow](https://setup.despia.com/store-rejections/common-rejection/in-app-purchases). Configuring a RevenueCat offering doesn’t submit a product to Apple.
+If App Review says an in-app purchase was not submitted, check the product status in App Store Connect before generating another build. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=in-app-purchases-not-submitted-for-review-the-fix&utm_content=home_1) can [connect your native billing flow](https://setup.despia.com/store-rejections/common-rejection/in-app-purchases). Configuring a RevenueCat offering doesn’t submit a product to Apple.
 
 For the app build that accompanies your purchase submission, see [how to publish your web app through Despia](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps).
 
