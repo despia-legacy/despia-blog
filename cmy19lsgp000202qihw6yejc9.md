@@ -140,6 +140,6 @@ Display the destination before opening it. Treat the contents as untrusted input
 
 ## Turn your v0 project into a mobile app
 
-[Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/).
+[Read the Despia NFC reference](https://setup.despia.com/connectivity/nfc) or [connect your Vercel URL to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=v0-nfc-mobile-app&utm_content=home_1).
 
 If you only have a v0 preview, [publish the project and build the iOS and Android apps with Despia](https://blog.despia.com/v0-web-app-to-ios-android) before testing a physical tag.
