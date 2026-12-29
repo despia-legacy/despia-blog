@@ -13,13 +13,13 @@ tags: nextjs, subscriptions, v0, revenuecat
 
 If your v0 app already has paying customers on the web, what happens when one of them installs your iOS app and taps Upgrade?
 
-You can keep your Next.js pricing page and use [Despia](https://despia.com/) to open RevenueCat’s native paywall only for accounts that need it. Start with two test accounts. One has an active web plan. The other has never subscribed.
+You can keep your Next.js pricing page and use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=v0-mobile-app-in-app-purchases-revenuecat&utm_content=home_1) to open RevenueCat’s native paywall only for accounts that need it. Start with two test accounts. One has an active web plan. The other has never subscribed.
 
 If you’re working in v0, paste this into the project chat.
 
 > Consult <https://setup.despia.com/payments/revenuecat/introduction> and <https://setup.despia.com/payments/revenuecat/reference>. Trace the existing account check before my Upgrade button. Keep web checkout unchanged. In Despia, show an active customer’s benefits immediately after server verification. For an eligible free account open the native paywall. Recheck access after checkout, cancellation and restoration. Never grant access just because the paywall closed.
 
-Check their existing access before opening a paywall. A customer who already has the same benefits should be able to sign in and use them. For someone who wants to subscribe in the mobile app, [Despia](https://despia.com/) can present a native RevenueCat paywall from the pricing screen you built in v0.
+Check their existing access before opening a paywall. A customer who already has the same benefits should be able to sign in and use them. For someone who wants to subscribe in the mobile app, [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=v0-mobile-app-in-app-purchases-revenuecat&utm_content=home_2) can present a native RevenueCat paywall from the pricing screen you built in v0.
 
 Match the store identifiers you use here with the ones you choose when you [publish your v0 app on iOS and Android](https://blog.despia.com/v0-web-app-to-ios-android) with Despia.
 
