@@ -5,8 +5,8 @@ seoDescription: "Let people try a Lovable mobile app as guests and register late
 datePublished: 2026-07-11T10:30:05.229Z
 cuid: cmrg83s0500000akp8g5h0dgq
 slug: lovable-loginless-mobile-app-anonymous-login-iap-push
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5447a25-f7ca-4ea4-b469-cade69e8eb2e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e5447a25-f7ca-4ea4-b469-cade69e8eb2e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57aab0a2-2606-40b9-b1e0-807dc38168db.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/57aab0a2-2606-40b9-b1e0-807dc38168db.png
 tags: mobile-app-development, login, auth, push-notifications, in-app-purchase, lovable
 
 ---
@@ -40,3 +40,5 @@ After linking a guest in Lovable, reload the published site and confirm the same
 1. Interrupt sign-up. If account creation fails, leave the guest’s work available for retry.
 2. Complete sign-up and confirm the account owns a single copy of the work.
 3. Sign in as a different test user on that phone and check that no private guest record appears.
+
+If the guest flow also asks for an age range, [connect native age checks in Lovable](https://blog.despia.com/lovable-web-app-native-age-range-react) and test what happens when the guest signs into a different account.
