@@ -11,13 +11,13 @@ tags: git, mobile-development, vercel, codex
 
 ---
 
-If you’ve built a web app with Codex and want to publish it on the Apple App Store and Google Play, you can keep the website, backend and user accounts you already have. [Despia](https://despia.com/) takes the published URL of your web app and builds an iOS app and an Android app around it.
+If you’ve built a web app with Codex and want to publish it on the Apple App Store and Google Play, you can keep the website, backend and user accounts you already have. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=home_1) takes the published URL of your web app and builds an iOS app and an Android app around it.
 
 You can try the first build before asking Codex to write any more code. Then we’ll use Codex to add two things your customers can try on their phones. They’ll be able to long-press the app icon to open their profile and feel a tap when a change is saved.
 
 ## 1. Connect your Codex web app to Despia
 
-[Open Despia Studio](https://v3.despia.com/) and create a project. On the project dashboard, look for **Dynamic App Store Source**. Paste the HTTPS address you want a customer to see when they tap your app icon.
+[Open Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=studio_1) and create a project. On the project dashboard, look for **Dynamic App Store Source**. Paste the HTTPS address you want a customer to see when they tap your app icon.
 
 For example, suppose your marketing site lives at `https://example.com` and your customers use `https://app.example.com`. Enter **`https://app.example.com`**. If your dashboard lives at `https://example.com/app`, enter that address instead. Keep the normal sign-in checks in place.
 
@@ -67,7 +67,7 @@ Choose **Add for Review**. This puts the app into a draft submission. Open that 
 3. Check [Google’s production access requirements](https://support.google.com/googleplay/android-developer/answer/14151465). If your account requires a closed test, complete it and apply for production access. An internal test alone won’t satisfy that requirement.
 4. When eligible, open **Test and release → Production**. [Prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) using the tested bundle from your library. Choose your countries or regions, add release notes and resolve any blocking errors. Check **Publishing overview** and send any pending changes for review.
 
-[Start your first build in Despia](https://despia.com/). If you’d like to include the features below in your first submission, add and test them before sending the app for review.
+[Start your first build in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=codex-web-app-ios-android&utm_content=home_2). If you’d like to include the features below in your first submission, add and test them before sending the app for review.
 
 ## Optional before submission — add Home Screen shortcuts and haptics with Codex
 
