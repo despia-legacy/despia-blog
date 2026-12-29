@@ -5,8 +5,8 @@ seoDescription: "Turn a Codex web app into an iOS and Android app with Despia. I
 datePublished: 2026-12-26T18:14:27.718Z
 cuid: cmy4qo2vj000102rigett0bbl
 slug: codex-web-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d03df459-378c-4a2c-9a9e-b0bd8319dc66.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d03df459-378c-4a2c-9a9e-b0bd8319dc66.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ed043de1-5275-4051-81d3-7139272bac9b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ed043de1-5275-4051-81d3-7139272bac9b.png
 tags: git, mobile-development, vercel, codex
 
 ---
@@ -189,3 +189,5 @@ Give Codex two different ways to open the same screen. First, [add a shortcut to
 For a booking screen, [connect OneSignal and ask for push permission after confirmation](https://blog.despia.com/codex-mobile-app-onesignal-push-permissions). Have Codex check that declining notifications leaves the booking in place. Then send a test alert to your own phone.
 
 For paying customers, [add RevenueCat Customer Center to the Codex app](https://blog.despia.com/codex-revenuecat-restore-purchases-customer-center). Try restoring after a reinstall and check what the plan label says when the restore finishes with no active entitlement.
+
+For a feature that changes what a person can open, [build an age gate with Codex](https://blog.despia.com/codex-mobile-app-age-gate-regression-tests). Test what the screen does when the device returns no usable range.
