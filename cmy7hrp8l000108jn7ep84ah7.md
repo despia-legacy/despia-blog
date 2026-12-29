@@ -5,15 +5,15 @@ seoDescription: "Connect OneSignal to signed-in users in a Cursor mobile app. Us
 datePublished: 2026-12-28T16:28:38.657Z
 cuid: cmy7hrp8l000108jn7ep84ah7
 slug: cursor-onesignal-push-notifications-user-login
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7adb64ee-0470-4ec3-9332-a0efc9224136.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7adb64ee-0470-4ec3-9332-a0efc9224136.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bcb69bd6-ec2b-4b4e-a4c6-0824d3a92359.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bcb69bd6-ec2b-4b4e-a4c6-0824d3a92359.png
 tags: javascript, mobile-development, cursor
 
 ---
 
 If you built a mobile app with Cursor, how do you send an order update to one customer instead of everyone who installed the app? And what happens when the next person signs in on the same phone?
 
-[Despia](https://despia.com/) can connect your signed-in account to OneSignal using an external ID and a token from your backend. Your server decides which account is signed in. The installed app passes that identity to OneSignal.
+[Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=cursor-onesignal-push-notifications-user-login&utm_content=home_1) can connect your signed-in account to OneSignal using an external ID and a token from your backend. Your server decides which account is signed in. The installed app passes that identity to OneSignal.
 
 Here’s how to build a small test panel that lets you check login, token refresh and logout before connecting your real order notifications.
 
