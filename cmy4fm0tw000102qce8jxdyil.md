@@ -5,19 +5,19 @@ seoDescription: "Publish your v0 web app on Google Play with Despia. Register th
 datePublished: 2026-12-26T13:04:55.970Z
 cuid: cmy4fm0tw000102qce8jxdyil
 slug: publish-v0-android-app-google-play
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4b83c6f-fd33-4b0b-b7c2-dd085e931859.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4b83c6f-fd33-4b0b-b7c2-dd085e931859.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/589f0c48-4987-4878-bcaf-1bdaa7f7322b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/589f0c48-4987-4878-bcaf-1bdaa7f7322b.png
 tags: android, google-play, nextjs, v0
 
 ---
 
-If you’ve finished a v0 project, the URL you published to Vercel is enough to start building the Android app with [Despia](https://despia.com/). Google Play takes a signed Android App Bundle. Here’s how to go from one to the other.
+If you’ve finished a v0 project, the URL you published to Vercel is enough to start building the Android app with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-v0-android-app-google-play&utm_content=home_1). Google Play takes a signed Android App Bundle. Here’s how to go from one to the other.
 
 ## Connect the live v0 app
 
 [Publish your project to Vercel](https://v0.app/docs/deployments). Copy the production HTTPS address and open it in a private browser on Android. A new customer should see the product or its login page without needing a Vercel account.
 
-[Create your app in Despia](https://v3.despia.com/) and paste that address into **Dynamic App Store Source**. If you use Next.js API routes, leave them deployed on Vercel. Choose the name and icon that will appear in the Android launcher.
+[Create your app in Despia](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-v0-android-app-google-play&utm_content=studio_1) and paste that address into **Dynamic App Store Source**. If you use Next.js API routes, leave them deployed on Vercel. Choose the name and icon that will appear in the Android launcher.
 
 ## Register the package name before you build
 
@@ -54,4 +54,4 @@ Once eligible, go to **Test and release → Production**, [create your release](
 
 For a useful Android test, [save an image from v0 to the phone](https://blog.despia.com/v0-save-image-camera-roll). Ask a tester to open the saved image outside your app and check the resolution.
 
-[Create your Android app from your v0 URL](https://despia.com/) or [take the same project to the Apple App Store](https://blog.despia.com/publish-v0-app-apple-app-store).
+[Create your Android app from your v0 URL](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-v0-android-app-google-play&utm_content=home_2) or [take the same project to the Apple App Store](https://blog.despia.com/publish-v0-app-apple-app-store).
