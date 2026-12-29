@@ -5,15 +5,15 @@ seoDescription: "Build a cached visitor guide, test an offline iPhone relaunch a
 datePublished: 2026-12-28T04:19:49.713Z
 cuid: cmy6rqfsg000002p4dvrkgnr5
 slug: pwabuilder-ios-offline-screen-app-review
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58480e74-5088-4bfc-aa9f-c05b0ae4944b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58480e74-5088-4bfc-aa9f-c05b0ae4944b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6fabee24-755a-4c8a-a018-197d75f04088.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6fabee24-755a-4c8a-a018-197d75f04088.png
 tags: javascript, ios, pwa
 
 ---
 
 If your PWABuilder iPhone app was rejected for minimum functionality, try one test before changing wrappers. Open the app online, visit the screen a customer relies on, close the app and reopen it in airplane mode. Can they still do something useful?
 
-You can keep your PWA’s hosted URL and use [Despia](https://despia.com/) to make a useful part of the app available without a connection. Here we’ll save public directions that a visitor can reopen at the venue. If the page needs a current ticket or personal details, keep those out of this public cache.
+You can keep your PWA’s hosted URL and use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=pwabuilder-ios-offline-screen-app-review&utm_content=home_1) to make a useful part of the app available without a connection. Here we’ll save public directions that a visitor can reopen at the venue. If the page needs a current ticket or personal details, keep those out of this public cache.
 
 Follow the [PWA publishing steps for iOS and Android](https://blog.despia.com/publish-pwa-app-store-google-play-despia) and test the first offline launch on the installed app.
 
@@ -21,7 +21,7 @@ Follow the [PWA publishing steps for iOS and Android](https://blog.despia.com/pu
 
 Read the rejection first. [Apple's Guideline 4.2](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality) asks whether the app provides enough utility beyond a repackaged website. It doesn't prescribe offline mode. If your customers always need a live connection to do their work, choose a different improvement. A cached error screen alone does little for them.
 
-[PWABuilder documents its iOS packaging approach](https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/faq.md). Start by testing the package you already have. If you want to keep your hosted web interface and manage the native build in [Despia](https://despia.com/), the same web code below can be used there. You don't install a second wrapper inside the first one.
+[PWABuilder documents its iOS packaging approach](https://github.com/pwa-builder/PWABuilder/blob/main/docs/builder/faq.md). Start by testing the package you already have. If you want to keep your hosted web interface and manage the native build in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=pwabuilder-ios-offline-screen-app-review&utm_content=home_2), the same web code below can be used there. You don't install a second wrapper inside the first one.
 
 ## Which part of the app should work offline?
 
