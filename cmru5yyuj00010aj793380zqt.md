@@ -5,13 +5,13 @@ seoDescription: "Set up Apple login in a Lovable mobile app with Despia. Check L
 datePublished: 2026-07-21T04:39:08.031Z
 cuid: cmru5yyuj00010aj793380zqt
 slug: lovable-apple-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9a38c814-32c2-4108-b6a5-4eaaa9aa9c14.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9a38c814-32c2-4108-b6a5-4eaaa9aa9c14.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/43281177-f5ca-4982-8bdc-c4bbef98787d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/43281177-f5ca-4982-8bdc-c4bbef98787d.png
 tags: apple, reactjs, webview, auth, webapp, lovable, vibe-coding
 
 ---
 
-If you want the native Apple sign-in sheet in a Lovable mobile app, first find out who verifies the customer’s Apple credential. [Despia](https://despia.com/) can present the sheet on iPhone. Whether your current login accepts the result depends on how Lovable Cloud or your own Supabase project is configured.
+If you want the native Apple sign-in sheet in a Lovable mobile app, first find out who verifies the customer’s Apple credential. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-apple-login-native-sign-in&utm_content=home_1) can present the sheet on iPhone. Whether your current login accepts the result depends on how Lovable Cloud or your own Supabase project is configured.
 
 **Keep the existing web Services ID.** Replacing it with an iOS bundle ID in a single field can break sign-in on the website.
 
