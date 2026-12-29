@@ -5,8 +5,8 @@ seoDescription: "Turn a Meta Muse Code web app into a mobile app with Despia. In
 datePublished: 2026-12-28T05:00:00.000Z
 cuid: cmy6t6xaz000002mnev1h6i80
 slug: meta-muse-code-web-app-to-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6b9b94b6-5f76-4639-abec-162795d2882c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6b9b94b6-5f76-4639-abec-162795d2882c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dec7f2b-df4f-4545-96cd-0e06129820c8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2dec7f2b-df4f-4545-96cd-0e06129820c8.png
 tags: javascript, mobile-development, meta
 
 ---
@@ -171,3 +171,7 @@ If customers need the choice after a restart, save the stable ID with the order.
 Let customers [set a short reminder on their phone](https://blog.despia.com/muse-code-local-reminders-without-server) while they wait. If staff scan a collection code, [make the QR ticket easier to scan](https://blog.despia.com/muse-code-qr-ticket-screen-brightness) and check that brightness returns to normal when the customer leaves the screen.
 
 For the order history, [open a PDF receipt inside the app](https://blog.despia.com/muse-code-open-native-pdf-preview). Try returning from the receipt and check that the same order is still selected.
+
+Before asking Muse Code to change your integration, [connect the Despia documentation server](https://blog.despia.com/meta-muse-code-despia-mcp-settings). Ask it to show which native settings the feature needs before it edits your page.
+
+If you’re implementing the price display in Muse Code, [match the localized store price to the selected product](https://blog.despia.com/muse-code-revenuecat-localized-prices) before enabling the purchase button.
