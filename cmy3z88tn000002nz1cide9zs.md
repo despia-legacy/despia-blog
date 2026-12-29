@@ -5,8 +5,8 @@ seoDescription: "Building a Claude Code mobile app in a monorepo? Fix a Despia i
 datePublished: 2026-12-26T05:26:19.270Z
 cuid: cmy3z88tn000002nz1cide9zs
 slug: claude-code-mobile-app-npm-workspaces
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1f8b5fb-5eee-4c8c-9213-0943573f57a0.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1f8b5fb-5eee-4c8c-9213-0943573f57a0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97b3fa39-6eb3-4e3f-be63-015f87f8935f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/97b3fa39-6eb3-4e3f-be63-015f87f8935f.png
 tags: javascript, npm, monorepo, claude-code
 
 ---
