@@ -155,4 +155,4 @@ Publish the contents of the output directory. Open `/despia/local.json` on the s
 
 Our test covered the production build and local files. For the device test, let the installed app load online first. Disable networking, close the app and reopen it. Check the initial screen and a second route separately. If the shell opens but account data is missing, inspect the network request before changing the manifest again.
 
-[Set up your SvelteKit project in Despia](https://despia.com/) and repeat that test with the routes your customers need offline.
+[Set up your SvelteKit project in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=sveltekit-mobile-app-offline&utm_content=home_1) and repeat that test with the routes your customers need offline.
