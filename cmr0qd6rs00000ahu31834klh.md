@@ -5,15 +5,15 @@ seoDescription: "Integrate RevenueCat billing in a WebView app with Despia. Chec
 datePublished: 2026-06-30T14:16:58.520Z
 cuid: cmr0qd6rs00000ahu31834klh
 slug: webview-in-app-purchases-without-apple-rejection
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/804623a2-461e-4fae-a2cb-c035b52dadf8.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/804623a2-461e-4fae-a2cb-c035b52dadf8.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8997f7fc-0d6b-4437-9dd4-924af3537e8a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8997f7fc-0d6b-4437-9dd4-924af3537e8a.png
 tags: webview, pwa, iap, appstore
 
 ---
 
 Did App Review report that your WebView paywall doesn’t work? Check the payment method, product availability and restore flow separately. This guide covers StoreKit purchases through RevenueCat in a Despia build.
 
-For a [Despia release](https://despia.com/), test the [RevenueCat product and entitlement](https://setup.despia.com/payments/revenuecat/reference) against the store account you use for review. If an old subscriber sees a purchase screen, check restoration and customer identity before offering another purchase.
+For a [Despia release](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-in-app-purchases-without-apple-rejection&utm_content=home_1), test the [RevenueCat product and entitlement](https://setup.despia.com/payments/revenuecat/reference) against the store account you use for review. If an old subscriber sees a purchase screen, check restoration and customer identity before offering another purchase.
 
 Use the iPhone steps in the [WebView publishing walkthrough](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) to give Apple the build you tested.
 
