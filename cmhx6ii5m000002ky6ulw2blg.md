@@ -13,7 +13,7 @@ tags: ios, android, lovable, lovable-ai, lovabledev
 
 If you’re moving a Lovable mobile app to Claude Code, the code is only part of what you need. Your team may also know that the checkout button has a different job on an iPhone, or that changing a return URL breaks sign-in for customers with an older build. Where will the next developer find those decisions?
 
-Keep the published URL in [Despia](https://despia.com/) stable while you move development to Claude Code. Start by proving which branch deploys to that URL. A working local preview alone cannot tell you what an existing customer will open.
+Keep the published URL in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia&utm_content=home_1) stable while you move development to Claude Code. Start by proving which branch deploys to that URL. A working local preview alone cannot tell you what an existing customer will open.
 
 Put the verified ones in the project. Start with a short `CLAUDE.md` that points to the code and tells Claude Code how to check a change. Keep account credentials and signing material out of it.
 
@@ -77,6 +77,6 @@ Do you also open the exported project in Cursor or Codex? Keep the shared mobile
 
 Have someone open the same test account in a browser and on a phone. Save a change, then reload the record on the other device. Repeat with a failed save. Verify both the stored value and what each screen told the customer.
 
-Use the [mixed-version release test](https://blog.despia.com/lovable-to-ios-and-android-app-ship-it-native) for the exact SDK check. When the web change is ready, follow [Despia’s Claude Code setup](https://setup.despia.com/platform-support/claude-code) and [test the installed mobile app with Despia](https://despia.com/).
+Use the [mixed-version release test](https://blog.despia.com/lovable-to-ios-and-android-app-ship-it-native) for the exact SDK check. When the web change is ready, follow [Despia’s Claude Code setup](https://setup.despia.com/platform-support/claude-code) and [test the installed mobile app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=the-secret-to-building-app-store-ready-mobile-apps-with-lovable-despia&utm_content=home_2).
 
 If the move also involves rewriting the mobile interface, [compare keeping the Lovable WebView with a React Native rebuild](https://blog.despia.com/convert-lovable-to-a-native-app-wrapper-or-rebuild) before you estimate the work.
