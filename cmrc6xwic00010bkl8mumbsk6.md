@@ -1,60 +1,81 @@
 ---
 title: "TestFlight Build Not Showing on Your Phone? Here's Why"
-seoTitle: "TestFlight Not Showing the Latest Build on iPhone?"
-seoDescription: "TestFlight says No Builds Available on your iPhone? Check the invitation, tester group, beta review and build expiry before uploading another iOS build."
+seoTitle: "TestFlight Build Not Showing on iPhone? How to Fix It"
+seoDescription: "TestFlight says No Builds Available or shows an old build? Check your iPhone, tester group, build status and beta review before uploading another iOS build."
 datePublished: 2026-07-08T14:46:26.783Z
 cuid: cmrc6xwic00010bkl8mumbsk6
 slug: testflight-build-not-showing-on-your-phone-here-s-why
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1ff8e843-02a7-4c0c-9826-08df6fba579f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1ff8e843-02a7-4c0c-9826-08df6fba579f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6fb27e92-9e73-475a-9cda-b963fd077bb9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6fb27e92-9e73-475a-9cda-b963fd077bb9.png
 tags: ios, ios-app-development, ios-development, appstore, appreview, testflight
 
 ---
 
-If TestFlight says “No Builds Available” on your iPhone, ask the developer for the build number and the group that received it. A build can appear in App Store Connect while your group still has no version to install.
+If your **TestFlight build isn't showing on your iPhone**, open TestFlight, tap the app and look for **Update**. If the app says **No Builds Available**, ask the developer to check one thing first. Can they see the exact build in the group that invited you?
 
-If you’re the developer using Despia, check the uploaded build number and send the tester the exact version to look for. If you’re the tester, include the invitation type and your iOS version in your reply. Keep invitation links private.
+A developer can install a build while everyone on the public link is still waiting. And if your phone already has the right build number but shows an old screen, you may be looking at a web deployment issue. Here's how to tell which problem you have before anyone uploads another build.
 
-## Does TestFlight show an old build or no build at all?
+## What do you see in TestFlight?
 
-Say the developer sent version **2.4 (108)**. Your phone shows **2.4 (107)**. The version matches, but you’re still testing the previous build. Tell the developer both numbers so they can look for 108 in your group.
-
-| What you see on iPhone | What to do first |
+| On your iPhone | Start here |
 | --- | --- |
-| An older build with days remaining | Open the app’s page in TestFlight and check whether an update is offered. The time remaining belongs to the older build. |
-| No Builds Available | Check whether your invitation is for the same group as the new build. A developer with internal access may see a different list. |
-| A public invitation mentions device requirements | Tap **Learn More** and compare the required device and OS with the device you plan to use. |
-| An expired beta | Ask for a newer eligible build. The testing window starts when the developer uploads the build. Accepting a new invitation does not restart that clock. |
+| The app is missing entirely | Open the invitation on this iPhone and accept it in TestFlight. For a public link, check the device and OS requirements under **Learn More** if shown. |
+| The app shows **Open** but you expected **Update** | Compare the installed build number with the one the developer sent. Check the other builds available to you. |
+| **No Builds Available** | Ask the developer to check the invited group, its assigned builds and any pending review. |
+| The beta has expired | Ask for a newer eligible build. A fresh invitation can't extend an expired build. |
+| You have the expected build but the old screen | Check the account, environment and deployed web app before rebuilding. |
 
-[Apple’s tester instructions](https://testflight.apple.com/) explain invitation criteria, automatic updates and where to see the remaining test period.
+## How to find the latest build on your iPhone
 
-## What should I send the developer?
+Let's say the developer asked you to test **2.4 (108)**. Your iPhone says **2.4 (107)**. Both are version 2.4, but you're one build behind.
 
-Open the latest invitation on the device you want to test with. Accept it in TestFlight if you haven’t already. If the app is there but an older version is showing, compare the build number as well as the version. Two builds can share the same version number.
+1. Open **TestFlight** and tap the app to see its details. Check the number in parentheses.
+2. If **Update** appears, tap it. If you're looking for a particular build, tap **Previous Builds** or **Versions and Build Groups** for Xcode Cloud. Choose the version and look for the build number.
+3. If 108 is listed, install it and check the number again. If you only see 107, tell the developer exactly what you can see.
 
-If another tester has the update, ask whether you’re in the same group. Send the developer your invitation email address, device model, iOS version and the build number you see. Keep invitation links and redemption codes private.
+The days remaining on 107 tell you when **107** expires. They tell you nothing about access to 108. [Apple gives each build up to 90 days](https://testflight.apple.com/) from upload, even if you joined yesterday.
 
-## How to check the build in App Store Connect
+Here's a message you can copy and send privately. Replace the example details with yours.
 
-Open your app in [App Store Connect](https://appstoreconnect.apple.com/apps) and select TestFlight. Find the exact build number before changing anything.
+> I accepted the email invitation on my iPhone 15 running iOS 18. I can open 2.4 (107). I expected 2.4 (108), but 108 isn't in the available builds. Can you check whether my group has 108?
 
-| What you see | What to check next |
+If you joined through a public link, mention that instead. Leave out invitation links and redemption codes.
+
+## The build is in App Store Connect. Why can't testers see it?
+
+Open [App Store Connect](https://appstoreconnect.apple.com/apps), select your app and open **TestFlight**. Find the iOS version and build number. Then open the group that received the invitation. You're checking two separate lists.
+
+| Example check | What you find |
 | --- | --- |
-| No upload for this build | Check the delivery log and the selected team. If the log mentions a bundle ID, [compare it with the app record](https://blog.despia.com/build-not-showing-in-testflight-fix-the-bundle-id). |
-| Processing or missing compliance information | Wait for processing or answer the outstanding export compliance questions. |
-| Build available to one group only | Open the intended group and check both its builds and its testers. |
-| Expired build | Distribute a newer eligible build. Apple allows up to 90 days of testing per build. |
+| iOS builds for the app | 2.4 (107) and 2.4 (108) |
+| Internal testing group | 2.4 (108) |
+| External group linked to the invitation | 2.4 (107) |
 
-## Why can I install it but my customer can’t?
+In this example, uploading 109 would leave the original problem unsolved. The public link goes to the group that still has 107.
 
-You might be an internal tester while your customer is external. Open the [internal testing group](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) and check whether builds are distributed automatically or manually. If you use manual distribution, add the eligible build to that group.
+**For internal testing**, select the group under **Internal Testing**. If the build wasn't distributed automatically, click **Add Builds**, choose the eligible build and complete the prompts. Confirm the tester belongs to that group. [Apple explains manual and automatic distribution here](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/).
 
-For a customer, open the [external testing group](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/). Check the build’s beta review status and whether testers have been notified. A build uploaded as **TestFlight Internal Only** can’t go to external testers. You’ll need an eligible upload for them.
+**For external testing**, select the correct external group, add the eligible build and complete any required TestFlight App Review. If you chose to notify testers manually, notify them once the build is approved. A build marked **TestFlight Internal Only** can't go to external testers. In that case you'll need an upload eligible for external distribution. See [Apple's external testing instructions](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/) or follow our [public link and external group walkthrough](https://blog.despia.com/testflight-no-builds-available-for-external-testers).
 
-If the build is visible to you but an invited tester sees nothing, [check external TestFlight availability](https://blog.despia.com/testflight-no-builds-available-for-external-testers) with the exact invitation the tester received.
+## What if the build is missing from App Store Connect too?
 
-## How do I know the fix worked?
+In the **TestFlight** tab, select iOS and check **Build Uploads**. Look for your upload by its version, build number and upload time.
 
-Have one tester from the affected group install the update and read back the build number. If it matches, you’ve verified distribution all the way to the device.
+- **Processing** means Apple is still processing the upload. If it stays there longer than 24 hours, [Apple recommends contacting support or filing feedback](https://developer.apple.com/help/app-store-connect/reference/app-uploads/build-upload-statuses/).
+- **Failed** means you should open the upload details and resolve the reported error. Waiting for a tester to accept another invitation won't fix it.
+- **Complete** means processing succeeded. Now check the [build's testing status](https://developer.apple.com/help/app-store-connect/reference/app-uploads/app-build-statuses/). **Missing Compliance** needs your export compliance response. **Ready to Submit** can be eligible for internal testing while external review is still ahead.
+- **No matching upload** means you should check the build log, Apple team and app record. If the identifier differs, follow the [bundle ID troubleshooting guide](https://blog.despia.com/build-not-showing-in-testflight-fix-the-bundle-id) before changing your signing setup.
 
-If you use [Despia](https://despia.com/), follow the [iOS deployment guide](https://setup.despia.com/deployment/apple-ios/automatic) for delivery and [Apple’s TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) for distribution.
+## How to send a web app to TestFlight with Despia
+
+If you've built a web app and have only shared its website URL, your testers won't find it in TestFlight yet. You need an iOS build. You can keep your existing web app and [create the iOS app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=testflight-build-not-showing-on-your-phone-here-s-why&utm_content=home_1).
+
+1. Publish the web app and open the production HTTPS URL on your iPhone. Sign in with a test account and check the screen you want testers to try.
+2. In your Despia project, enter that URL under **Dynamic App Store Source**. For an existing iOS app, use the bundle identifier and Apple team that own the listing.
+3. Open **Publish → iOS → Build Settings** and connect your Apple developer team using the [App Store Connect credentials guide](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Complete the required assets and build settings.
+4. Follow the [automatic iOS publishing steps](https://setup.despia.com/deployment/apple-ios/automatic). Start the build and record the version and build number from the output. Check the upload result, then find those same numbers in App Store Connect.
+5. Add the processed, eligible build to your test group. Ask a tester in that group to install it and send back the number they see.
+
+**Already on 108, but the screen still looks old?** Open the production URL in Safari using the same test account. If both show the old screen, check which web deployment is live. If Safari shows the new screen, compare the project's configured source URL and the installed app's session before deciding whether you need another native build.
+
+The final check is simple. Ask the person who originally reported the issue to open the app from TestFlight, confirm **2.4 (108)** and try the changed screen. That verifies both the build they received and the change they needed to test.
