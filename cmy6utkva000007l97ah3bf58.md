@@ -5,8 +5,8 @@ seoDescription: "Add Google Play Age Signals to an Android WebView app with Desp
 datePublished: 2026-12-28T05:46:15.099Z
 cuid: cmy6utkva000007l97ah3bf58
 slug: android-webview-play-age-verification-required
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b8367d6-364a-483b-ac20-35615b561a5f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b8367d6-364a-483b-ac20-35615b561a5f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd9ed52d-dd4d-4108-ac78-0288ad8ecbc7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bd9ed52d-dd4d-4108-ac78-0288ad8ecbc7.png
 tags: javascript, android
 
 ---
