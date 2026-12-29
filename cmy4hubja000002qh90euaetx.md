@@ -125,3 +125,5 @@ Open a fresh session in each tool and ask this question.
 Compare the answer with [Despia’s service worker documentation](https://setup.despia.com/native-features/service-workers). The website supplies and registers the worker. You select PWA under Offline Support in Despia, increase the version code and install a fresh build. A useful test starts online, loses connectivity and checks what a signed-in customer sees.
 
 For a working example, see [the Next.js reconnect screen and service worker](https://blog.despia.com/v0-mobile-app-offline-nextjs-service-worker). If the assistant suggests caching every account response, settle what can safely be stored before it changes your app.
+
+If your coding agent keeps adding Capacitor plugins, [show it how Despia’s runtime differs](https://blog.despia.com/despia-is-not-capacitor-why-your-ai-gets-it-wrong) and check the imports in its proposed patch.
