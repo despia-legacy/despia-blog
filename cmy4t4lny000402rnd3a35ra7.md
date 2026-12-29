@@ -115,4 +115,4 @@ A retry makes another request for a fresh address. The catch block handles prepa
 
 Use a disposable test document. Open a fresh link without your normal browser session and inspect the final response in the Network panel. Expect the PDF and an appropriate content type. If you reach a login page, check which URL the button received. If a newly issued link works but yesterday’s fails, request one when the customer taps.
 
-Keep private download links out of analytics and support screenshots. [Try the viewer in a Despia build](https://despia.com/) on both platforms and confirm the document, page count and return to your original screen. The JavaScript call alone can’t tell you the file opened.
+Keep private download links out of analytics and support screenshots. [Try the viewer in a Despia build](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=nextjs-mobile-app-native-pdf-preview&utm_content=home_1) on both platforms and confirm the document, page count and return to your original screen. The JavaScript call alone can’t tell you the file opened.
