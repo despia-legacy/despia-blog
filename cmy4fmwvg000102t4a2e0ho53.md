@@ -5,8 +5,8 @@ seoDescription: "Turn your v0 web app into an iPhone and Android app with Despia
 datePublished: 2026-12-26T13:05:37.495Z
 cuid: cmy4fmwvg000102t4a2e0ho53
 slug: v0-web-app-to-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e7287d9-c744-417f-8386-d5a07bffbd56.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e7287d9-c744-417f-8386-d5a07bffbd56.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6963cb7f-15c6-4242-b1ae-e03e9f368c30.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6963cb7f-15c6-4242-b1ae-e03e9f368c30.png
 tags: mobile-development, nextjs, vercel, v0
 
 ---
@@ -215,3 +215,5 @@ Once you’ve made your first native call, you can work on the features your cus
 - **“Can I search by speaking?”** [Add native voice search to v0](https://blog.despia.com/v0-mobile-app-native-voice-search) so a customer can correct the phrase before submitting it.
 
 For integrations such as OneSignal and RevenueCat, configure the provider in Despia and create a new build that includes its native SDK. A prompt in v0 can add the button and the JavaScript. The installed app also needs the native integration.
+
+If the next feature is “show places near me,” start with [nearby search in a v0 Android app](https://blog.despia.com/v0-android-approximate-location-nearby). Keep city search available so declining location access still leaves a working screen.
