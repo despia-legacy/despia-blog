@@ -5,13 +5,13 @@ seoDescription: "Add in-app purchases to a web app shipped with Despia. Build a 
 datePublished: 2026-07-04T13:29:09.767Z
 cuid: cmr6ef3vu00000akrd27s1th8
 slug: how-to-add-a-revenuecat-paywall-to-a-webview-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/76377c03-d9ea-467c-839d-db04b14455c9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/76377c03-d9ea-467c-839d-db04b14455c9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50c23f20-e68c-41e8-a69a-989e1174d7eb.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/50c23f20-e68c-41e8-a69a-989e1174d7eb.png
 tags: webview, iap, playstore, appstore, revenuecat
 
 ---
 
-If you already sell subscriptions on your website, [Despia](https://despia.com/) can open a native RevenueCat paywall in your iOS and Android builds. Keep the account ID consistent across devices. Before testing a purchase, verify the product, the billing interval and the localized amount on each store’s confirmation sheet.
+If you already sell subscriptions on your website, [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=how-to-add-a-revenuecat-paywall-to-a-webview-app&utm_content=home_1) can open a native RevenueCat paywall in your iOS and Android builds. Keep the account ID consistent across devices. Before testing a purchase, verify the product, the billing interval and the localized amount on each store’s confirmation sheet.
 
 To try the paywall with store products, [prepare a WebView app for TestFlight and Google Play](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one) in Despia.
 
