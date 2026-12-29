@@ -78,3 +78,5 @@ Do you also open the exported project in Cursor or Codex? Keep the shared mobile
 Have someone open the same test account in a browser and on a phone. Save a change, then reload the record on the other device. Repeat with a failed save. Verify both the stored value and what each screen told the customer.
 
 Use the [mixed-version release test](https://blog.despia.com/lovable-to-ios-and-android-app-ship-it-native) for the exact SDK check. When the web change is ready, follow [Despia’s Claude Code setup](https://setup.despia.com/platform-support/claude-code) and [test the installed mobile app with Despia](https://despia.com/).
+
+If the move also involves rewriting the mobile interface, [compare keeping the Lovable WebView with a React Native rebuild](https://blog.despia.com/convert-lovable-to-a-native-app-wrapper-or-rebuild) before you estimate the work.
