@@ -32,3 +32,5 @@ Compare [Capacitor maintenance costs with the Despia license](https://blog.despi
 For a visual builder example, compare a [WeWeb PWA and an installed mobile build](https://blog.despia.com/weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know) using the same button workflow.
 
 Check [Despia’s update model](https://setup.despia.com/best-practices/updates/overview). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+
+For a release-by-release example, [check which changes can ship through the web app](https://blog.despia.com/update-your-app-without-app-store-resubmission) and which require new native builds.
