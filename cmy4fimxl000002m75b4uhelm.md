@@ -5,8 +5,8 @@ seoDescription: "Compare Despia vs Capacitor for a v0 app with Next.js SSR. Test
 datePublished: 2026-12-26T13:02:18.002Z
 cuid: cmy4fimxl000002m75b4uhelm
 slug: despia-vs-capacitor-v0-nextjs-ssr
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6ddd22bf-1cd1-4680-aea2-3c90f75d387f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6ddd22bf-1cd1-4680-aea2-3c90f75d387f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e32365f-98c2-413e-a474-34511a74a6e9.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9e32365f-98c2-413e-a474-34511a74a6e9.png
 tags: nextjs, vercel, capacitor, v0
 
 ---
