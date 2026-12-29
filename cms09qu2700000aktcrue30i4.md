@@ -15,7 +15,7 @@ A WebView app displays web pages inside an installed mobile application. If you 
 
 ## How do I get my website into the WebView?
 
-[Create a Despia project](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-apps-what-they-are-and-how-to-ship-one&utm_content=studio_1). Set **Dynamic App Store Source** to the published URL of the signed-in product. Keep authorization on your server. If a user is signed out, your site should offer sign-in and take them back to the requested screen.
+[Create a Despia project](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-apps-what-they-are-and-how-to-ship-one&utm_content=studio_1). Set **Dynamic App Store Source** to the published URL of the signed-in product. Keep authorization on your server. If a user is signed out, your site should offer sign-in and take them back to the requested screen.
 
 Add your app name, icon and platform identifiers. For a document portal a good first task is opening an invoice, attaching a supporting file and checking the response. Try the task on your phone before submitting. A set of links to pages with no useful interaction can run into [Apple’s minimum functionality guideline](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality).
 
