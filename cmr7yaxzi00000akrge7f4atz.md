@@ -13,7 +13,7 @@ tags: vuejs, webview, vue, push-notifications, onesignal
 
 If a notification opens your Vue app but lands on the previous screen, test the router and the active account separately from push delivery.
 
-In your [Despia](https://despia.com/) build, try two notifications for different records on the same Vue route. If the address changes from one record to the next while the title stays the same, inspect how the component handles a changed route parameter.
+In your [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=vue-js-push-notifications-with-onesignal-native&utm_content=home_1) build, try two notifications for different records on the same Vue route. If the address changes from one record to the next while the title stays the same, inspect how the component handles a changed route parameter.
 
 To check where Vue Router lands after a tap, [build the Vue app for iOS and Android](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
 
@@ -48,4 +48,4 @@ if (isDespia) despia('registerpush://')
 
 The [OneSignal reference](https://setup.despia.com/native-features/onesignal/reference) documents the `path` field for a destination inside your app. Send a known internal route from your backend. Check whether the address and the visible view change together. If only the address changes, inspect Vue Router and the component’s response to changed route parameters. If nothing arrives, check the [OneSignal mobile configuration](https://blog.despia.com/web-app-push-notifications-with-onesignal-native) before editing the router.
 
-[Build your Vue app with Despia](https://despia.com/) and run the same test from a closed app.
+[Build your Vue app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=vue-js-push-notifications-with-onesignal-native&utm_content=home_2) and run the same test from a closed app.
