@@ -5,14 +5,14 @@ seoDescription: "Build a working consent preview for an iOS AI app, inspect the 
 datePublished: 2026-12-28T04:00:38.444Z
 cuid: cmy6r1rgx000002p963azfjvw
 slug: what-does-apple-require-before-your-app-shares-data-with-ai
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6d36690b-d770-4ce4-95b7-b64204a29fae.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6d36690b-d770-4ce4-95b7-b64204a29fae.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/09f8213f-8f72-4b3a-a9c1-4632c5efca80.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/09f8213f-8f72-4b3a-a9c1-4632c5efca80.png
 
 ---
 
 If you're turning a web app into an iPhone app and a button sends personal data to a third-party AI service, the important moment comes **before the request leaves your app**. Apple requires clear disclosure of where that data goes and explicit permission before sharing it. A link to a privacy policy doesn't give someone a choice at the point of use.
 
-In a [Despia](https://despia.com/) mobile app you can add that decision to the web screen where someone taps Generate. Put the check before the upload, including file previews or background requests that might already send the same data.
+In a [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=what-does-apple-require-before-your-app-shares-data-with-ai&utm_content=home_1) mobile app you can add that decision to the web screen where someone taps Generate. Put the check before the upload, including file previews or background requests that might already send the same data.
 
 Here's how to build and test that choice for a writing assistant. The same test works for a résumé editor, a support inbox or a meeting summary tool. Start with [App Review Guidelines 5.1.1 and 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/). Other rules can apply depending on your audience, data and features.
 
@@ -82,7 +82,7 @@ Allowlist fields on the server. Verify the actual provider, use, retention and a
 
 ## What should you show App Review?
 
-Use a synthetic phrase you can recognize in a test environment. Start a fresh session in the [Despia iOS app](https://despia.com/) built from your web project. Open the editor, type the phrase and cancel. Verify zero AI requests at both the app endpoint and the provider boundary. Check that the draft remains editable. Now approve once and verify one request with the exact displayed text. Simulate a timeout and make sure reopening the screen doesn't silently send it again.
+Use a synthetic phrase you can recognize in a test environment. Start a fresh session in the [Despia iOS app](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=what-does-apple-require-before-your-app-shares-data-with-ai&utm_content=home_2) built from your web project. Open the editor, type the phrase and cancel. Verify zero AI requests at both the app endpoint and the provider boundary. Check that the draft remains editable. Now approve once and verify one request with the exact displayed text. Simulate a timeout and make sure reopening the screen doesn't silently send it again.
 
 Give the reviewer the navigation path and both choices. If your [hosted app changes after a release](https://setup.despia.com/best-practices/updates/overview), repeat this test when you change providers or expand what goes into the prompt. A server change can make yesterday's disclosure inaccurate without changing a single iOS screen.
 
