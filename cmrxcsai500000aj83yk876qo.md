@@ -95,3 +95,5 @@ This example accepts lowercase slugs separated by hyphens. For the sample data, 
 Publish the Base44 page. Send a listing to a phone that has never signed into your app. Check that the recipient can open the public details and that any private actions still require authorization. Cancel the share sheet and confirm that the same listing remains open.
 
 If customers also find listings in person, [use NFC in Base44](https://blog.despia.com/base44-nfc-mobile-app) to open a listing from a physical tag. Compare the record with the one reached through the shared link.
+
+If your app follows a trip after the user leaves the map, [review the Base44 background GPS setup](https://blog.despia.com/base44-background-gps-tracking) before choosing a refresh policy.
