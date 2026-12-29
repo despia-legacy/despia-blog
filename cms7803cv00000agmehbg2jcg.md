@@ -5,8 +5,8 @@ seoDescription: "Compare Base44 mobile publishing with Despia using concrete che
 datePublished: 2026-07-30T07:57:00.042Z
 cuid: cms7803cv00000agmehbg2jcg
 slug: base44-mobile-app-where-the-wrapper-stops
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ec4a982-be22-45e1-9e6d-ef821f16d661.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/7ec4a982-be22-45e1-9e6d-ef821f16d661.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8764aa83-6cca-4060-b608-9420dd6cf002.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8764aa83-6cca-4060-b608-9420dd6cf002.png
 tags: android-app-development, ios, mobile-app-development, android, ios-app-development, ai-tools, base44
 
 ---
@@ -42,4 +42,8 @@ Use the [Base44 cost worksheet](https://blog.despia.com/base44-app-store-cost-th
 
 Mark the screens that depend on the feature. If you can complete the same task on the published site except for one device action, test that action on a phone first. If multiple screens depend on offline edits, include a lost connection and a second device in your [Base44 wrapper versus rebuild test](https://blog.despia.com/convert-base44-to-a-native-app-wrapper-or-rebuild).
 
-Choose the first native feature by testing the task your Base44 users can’t complete comfortably in the browser. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/).
+Choose the first native feature by testing the task your Base44 users can’t complete comfortably in the browser. See [Despia for Base44](https://setup.despia.com/platform-support/base44). [Test the installed app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-mobile-app-where-the-wrapper-stops&utm_content=home_1).
+
+Want a feature customers can use without opening your app? [Test a Base44 Home Screen widget in Android staging](https://blog.despia.com/base44-android-home-screen-widget-svg) with changing data before you decide what to show on Android.
+
+If a required feature is missing from your current build, [check the relevant Base44 mobile limitations](https://blog.despia.com/base44-mobile-app-limitations-worth-knowing-first) before you commit to a migration.
