@@ -37,6 +37,6 @@ If your build came from a different publisher workflow, confirm which package yo
 
 See the [Base44 release sequence](https://blog.despia.com/convert-base44-to-a-mobile-app-and-publish-it) when a replacement binary is required.
 
-Use the Base44 role assigned to the review account. If your walkthrough depends on administrator data, supply suitable sample records for that role. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+Use the Base44 role assigned to the review account. If your walkthrough depends on administrator data, supply suitable sample records for that role. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-app-store-approval-the-rejection-checklist&utm_content=home_1).
 
 If the reviewer specifically cites 4.2.6, start with [the Base44 template-app rejection guide](https://blog.despia.com/base44-app-rejected-by-apple-check-guideline-4-2-6-first). Keep the original review message beside you as you check who submitted the app.
