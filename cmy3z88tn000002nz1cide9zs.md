@@ -5,8 +5,8 @@ seoDescription: "Building a Claude Code mobile app in a monorepo? Fix a Despia i
 datePublished: 2026-12-26T05:26:19.270Z
 cuid: cmy3z88tn000002nz1cide9zs
 slug: claude-code-mobile-app-npm-workspaces
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0d6ee663-e5e6-436e-bea1-46add3edd964.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0d6ee663-e5e6-436e-bea1-46add3edd964.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1f8b5fb-5eee-4c8c-9213-0943573f57a0.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a1f8b5fb-5eee-4c8c-9213-0943573f57a0.png
 tags: javascript, npm, monorepo, claude-code
 
 ---
@@ -138,3 +138,5 @@ After Claude Code changes the handler, ask it to run the [React haptic command t
 We tested package resolution locally. Check physical feedback separately in an installed build on a supported device. If the browser build fails before the page loads, fix the dependency first. A runtime check cannot rescue an import the build tool cannot resolve.
 
 [Connect the published customer app to Despia](https://despia.com/) and repeat the Save test on the mobile build.
+
+If your generated code tries to call a global SDK object and gets undefined, [check how Despia is loaded in the page](https://blog.despia.com/window-despia-is-undefined-what-to-call-instead) before adding another script.
