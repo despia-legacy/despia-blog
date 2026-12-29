@@ -5,8 +5,8 @@ seoDescription: "Keep a QR code bright in a mobile WebView app with Despia. Choo
 datePublished: 2026-12-26T19:23:33.722Z
 cuid: cmy4t4xy9000202p3ahkr9kc2
 slug: webview-mobile-app-qr-code-screen-brightness
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/731993dc-5083-4c35-b620-eb643ea2f02b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/731993dc-5083-4c35-b620-eb643ea2f02b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d18b1eb-8855-478d-9ff7-a98fb61987f4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d18b1eb-8855-478d-9ff7-a98fb61987f4.png
 tags: javascript, ios, android
 
 ---
