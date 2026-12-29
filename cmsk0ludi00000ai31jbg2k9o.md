@@ -11,7 +11,7 @@ tags: reactjs, webapp, pwa, tanstack, lovable
 
 ---
 
-If your Lovable app flashes white every time you change screens, you may be loading a new document on every tap. Before turning off server-side rendering, check what actually reloads. When you use [Despia](https://despia.com/) to ship the same URL as a mobile app, the fix may be as small as changing one internal link.
+If your Lovable app flashes white every time you change screens, you may be loading a new document on every tap. Before turning off server-side rendering, check what actually reloads. When you use [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-mobile-app-slow-turn-off-ssr-in-tanstack-start&utm_content=home_1) to ship the same URL as a mobile app, the fix may be as small as changing one internal link.
 
 To compare navigation on actual devices, [set up the Lovable project in Despia for TestFlight and Google Play](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
 
