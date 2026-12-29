@@ -5,8 +5,8 @@ seoDescription: "Convert a website into a mobile app with Despia. Check Apple Gu
 datePublished: 2026-06-28T10:20:28.826Z
 cuid: cmqxn1clb00000ajf5m0w3dc6
 slug: convert-a-website-to-a-mobile-app-without-rejection
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/059c359b-cc49-4c1b-907f-0ed44070dde1.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/059c359b-cc49-4c1b-907f-0ed44070dde1.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa4f108-5cd1-44ab-8949-9e428074a60b.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa4f108-5cd1-44ab-8949-9e428074a60b.png
 tags: webview, appstore, web-native
 
 ---
