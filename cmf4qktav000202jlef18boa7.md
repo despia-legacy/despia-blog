@@ -11,11 +11,11 @@ tags: lovable, vibe-coding, lovable-ai, despia
 
 ---
 
-Built a task list in Lovable? You can publish the same project as an iPhone and Android app with [Despia](https://despia.com/). We’ll install it first, then add a reminder that brings someone back to their tasks.
+Built a task list in Lovable? You can publish the same project as an iPhone and Android app with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=building-your-first-native-mobile-app-with-lovabledev&utm_content=home_1). We’ll install it first, then add a reminder that brings someone back to their tasks.
 
 ## Connect your existing task list
 
-Publish the site in Lovable. Copy the published URL for the list, such as `https://example.com/tasks`. [Create a Despia project](https://v3.despia.com/) and paste the address into **Dynamic App Store Source**. Verify the route works after signing in from a fresh tab. [See the Lovable setup](https://setup.despia.com/platform-support/lovable).
+Publish the site in Lovable. Copy the published URL for the list, such as `https://example.com/tasks`. [Create a Despia project](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=building-your-first-native-mobile-app-with-lovabledev&utm_content=studio_1) and paste the address into **Dynamic App Store Source**. Verify the route works after signing in from a fresh tab. [See the Lovable setup](https://setup.despia.com/platform-support/lovable).
 
 Set the app name, icon and mobile identifiers. If reminders are part of your launch, follow the example below before the final test and submission.
 
