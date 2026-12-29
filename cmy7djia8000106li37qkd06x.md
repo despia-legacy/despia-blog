@@ -5,8 +5,8 @@ seoDescription: "Raise screen brightness for QR tickets in a Muse Code mobile ap
 datePublished: 2026-12-28T14:30:00.000Z
 cuid: cmy7djia8000106li37qkd06x
 slug: muse-code-qr-ticket-screen-brightness
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d1c45d64-0d0e-4f91-8fd0-343c59aeb4f9.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d1c45d64-0d0e-4f91-8fd0-343c59aeb4f9.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0075233b-ee62-46ed-b54c-ee218d39a2f3.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0075233b-ee62-46ed-b54c-ee218d39a2f3.png
 tags: javascript, mobile-development, meta
 
 ---
