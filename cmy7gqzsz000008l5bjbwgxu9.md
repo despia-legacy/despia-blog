@@ -5,13 +5,13 @@ seoDescription: "Build a Lovable restaurant app with one menu for web, iOS and A
 datePublished: 2026-12-28T16:00:00.000Z
 cuid: cmy7gqzsz000008l5bjbwgxu9
 slug: lovable-restaurant-app-one-menu-web-mobile
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1c1710f1-4fa6-4401-afed-40875d761d27.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1c1710f1-4fa6-4401-afed-40875d761d27.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c24d5292-1295-46a1-8892-30bae974b175.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c24d5292-1295-46a1-8892-30bae974b175.png
 tags: react, mobile-development, lovable
 
 ---
 
-If you already built your restaurant’s ordering website in Lovable, do you need to build the menu again for iPhone and Android? With [Despia](https://despia.com/) you can use the same ordering page for all three.
+If you already built your restaurant’s ordering website in Lovable, do you need to build the menu again for iPhone and Android? With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-restaurant-app-one-menu-web-mobile&utm_content=home_1) you can use the same ordering page for all three.
 
 The easiest way to decide whether that matters is to look at your last menu change.
 
