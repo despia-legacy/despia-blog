@@ -5,8 +5,8 @@ seoDescription: "Compare Despia vs Capacitor for a v0 app with Next.js SSR. Test
 datePublished: 2026-12-26T13:02:18.002Z
 cuid: cmy4fimxl000002m75b4uhelm
 slug: despia-vs-capacitor-v0-nextjs-ssr
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8f27b2c-dceb-4a0f-a8d0-d100dc40027c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f8f27b2c-dceb-4a0f-a8d0-d100dc40027c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6ddd22bf-1cd1-4680-aea2-3c90f75d387f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6ddd22bf-1cd1-4680-aea2-3c90f75d387f.png
 tags: nextjs, vercel, capacitor, v0
 
 ---
@@ -14,6 +14,8 @@ tags: nextjs, vercel, capacitor, v0
 If you built your v0 app around Next.js server rendering, I’d start with Despia. You can keep your existing Vercel deployment and the server code behind each request. The biggest saving can be the work you avoid separating a working website into a packaged client and a remote API.
 
 If your project already builds to static files and your team wants to maintain the native projects, Capacitor can be a good fit. Here’s how to tell which case you have.
+
+For the hosted approach, [connect the production v0 app to Despia and publish it to the App Store and Google Play](https://blog.despia.com/v0-web-app-to-ios-android).
 
 ## Can I copy my v0 build into Capacitor?
 
