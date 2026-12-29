@@ -5,13 +5,13 @@ seoDescription: "Google Play warns about missing native debug symbols in your An
 datePublished: 2026-07-01T09:49:04.067Z
 cuid: cmr1w8iba00000akpcv2v98yc
 slug: app-bundle-debug-symbols-warning-safe-to-ignore
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/15f96c37-58e1-42a3-b0cd-9d76f6b545d3.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/15f96c37-58e1-42a3-b0cd-9d76f6b545d3.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10706bbf-53f3-44b1-86f8-90ab82cd59f3.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/10706bbf-53f3-44b1-86f8-90ab82cd59f3.png
 tags: android, googleplay
 
 ---
 
-When Google Play says your Android App Bundle contains native code without debug symbols, check the release screen for separate blocking errors. The missing-symbols warning tells you something specific about the crash reports you’ll get. Here’s how to decide what to do with a bundle you built through [Despia](https://despia.com/).
+When Google Play says your Android App Bundle contains native code without debug symbols, check the release screen for separate blocking errors. The missing-symbols warning tells you something specific about the crash reports you’ll get. Here’s how to decide what to do with a bundle you built through [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=app-bundle-debug-symbols-warning-safe-to-ignore&utm_content=home_1).
 
 ## What do you lose without the symbols?
 
@@ -49,3 +49,5 @@ android {
 `SYMBOL_TABLE` can provide function names. Use `FULL` when you also need source files and line numbers and that information is available. A dependency may already have stripped its debug information. Changing Gradle settings cannot recreate missing data from that library.
 
 After the next build, check the new version’s files separately. Keep each set associated with the exact artifact that produced it. Before rolling out, test the affected action on an installed release and check the console for any outstanding errors.
+
+For a separate upload error about a reused number, [check the Google Play version code](https://blog.despia.com/google-play-version-code-already-used-the-fix) on the next bundle.
