@@ -17,7 +17,7 @@ If you’ve finished a v0 project, the URL you published to Vercel is enough to 
 
 [Publish your project to Vercel](https://v0.app/docs/deployments). Copy the production HTTPS address and open it in a private browser on Android. A new customer should see the product or its login page without needing a Vercel account.
 
-[Create your app in Despia](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-v0-android-app-google-play&utm_content=studio_1) and paste that address into **Dynamic App Store Source**. If you use Next.js API routes, leave them deployed on Vercel. Choose the name and icon that will appear in the Android launcher.
+[Create your app in Despia](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=publish-v0-android-app-google-play&utm_content=studio_1) and paste that address into **Dynamic App Store Source**. If you use Next.js API routes, leave them deployed on Vercel. Choose the name and icon that will appear in the Android launcher.
 
 ## Register the package name before you build
 
