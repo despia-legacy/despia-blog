@@ -121,7 +121,7 @@ Enabling OneSignal in Despia requires a fresh native build. You can deploy a cha
 
 ## Add this to your app
 
-[Build your Lovable app with Despia](https://despia.com/) and check the test subscription before enabling production sends.
+[Build your Lovable app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-push-notifications-done-natively&utm_content=home_1) and check the test subscription before enabling production sends.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
 
