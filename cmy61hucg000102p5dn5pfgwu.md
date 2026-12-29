@@ -5,8 +5,8 @@ seoDescription: "Add Apple Wallet to a web app. Present a signed pass on iPhone 
 datePublished: 2026-12-27T16:05:00.000Z
 cuid: cmy61hucg000102p5dn5pfgwu
 slug: webapp-apple-wallet-mobile-app
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58279012-569e-4c9c-9473-3dafd8f4c8e5.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/58279012-569e-4c9c-9473-3dafd8f4c8e5.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a884dcd2-a5ce-4a2d-bd44-88f0486b97c6.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/a884dcd2-a5ce-4a2d-bd44-88f0486b97c6.png
 tags: apple, javascript, ios, webview
 
 ---
