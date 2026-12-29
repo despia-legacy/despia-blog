@@ -5,8 +5,8 @@ seoDescription: "Everything that breaks when setting up Despia push notification
 datePublished: 2026-07-09T10:10:15.446Z
 cuid: cmrdcikmz000109hp3ba69c0v
 slug: despia-push-notifications-the-complete-onesignal-guide
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d5e613f-5c67-4856-9172-408f5f24be1b.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3d5e613f-5c67-4856-9172-408f5f24be1b.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5133017e-2ffa-4956-bbb4-3e0304c4e97e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5133017e-2ffa-4956-bbb4-3e0304c4e97e.png
 tags: mobile-apps, push-notifications, native-apps, fcm, onesignal, apn
 
 ---
@@ -288,3 +288,5 @@ window.onNotificationEvent = function (payload) {
 Every call in this post runs from your existing web codebase, one JavaScript function away, with the native SDK already bundled and registered for you. No Xcode, no token handling, no native project to maintain. The full OneSignal reference, including critical alerts, segmentation, and the complete payload options, is in the docs.
 
 [Read the full push notifications reference at setup.despia.com](https://setup.despia.com/native-features/onesignal/introduction)
+
+If delivery fails, [isolate the push notification problem](https://blog.despia.com/push-notifications-not-working-fix-it-in-despia) with one known device before sending another campaign.
