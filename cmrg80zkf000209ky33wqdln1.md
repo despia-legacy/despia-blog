@@ -5,8 +5,8 @@ seoDescription: "Offer guest access in a Base44 mobile app. Keep public content 
 datePublished: 2026-07-11T10:27:55.042Z
 cuid: cmrg80zkf000209ky33wqdln1
 slug: base44-loginless-mobile-app-anonymous-login
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/287b9bfb-fc9d-4ae7-9113-f77258623475.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/287b9bfb-fc9d-4ae7-9113-f77258623475.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/858a686a-125e-42ae-9b65-af9a3f0deeea.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/858a686a-125e-42ae-9b65-af9a3f0deeea.png
 tags: mobile-app-development, login, auth, push-notifications, in-app-purchase, base44
 
 ---
@@ -37,3 +37,5 @@ When offering a paid feature, verify the customer’s entitlement before exposin
 Compare the [Base44 billing walkthrough](https://blog.despia.com/how-to-get-base44-in-app-purchases-approved) with the [guest identity model](https://blog.despia.com/loginless-mobile-apps-anonymous-login-iap-and-push).
 
 In Base44, try signing in with an account that already has records. Choose how to resolve a conflict before moving any guest data. Check [Storage Vault](https://setup.despia.com/native-features/storage-vault), [RevenueCat customer identity](https://setup.despia.com/payments/revenuecat/reference) and [OneSignal identity verification](https://setup.despia.com/native-features/onesignal/reference) before linking providers. [Test the installed app with Despia](https://despia.com/).
+
+If you use an age signal during onboarding, [add it to the Base44 app](https://blog.despia.com/base44-mobile-app-clear-age-verdict-logout) and check that a second person using the same phone starts with a clean session.
