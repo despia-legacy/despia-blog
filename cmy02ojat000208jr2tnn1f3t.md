@@ -151,4 +151,6 @@ Run `node handoff.mjs`. Expect six rows for this fixture. If the new host alone 
 
 ## Keep control of your mobile app
 
-[Read the Despia ownership checklist](https://setup.despia.com/lovable/ownership) or [build your mobile app on a domain you own](https://despia.com/).
+[Read the Despia ownership checklist](https://setup.despia.com/lovable/ownership) or [build your mobile app on a domain you own](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=move-off-lovable&utm_content=home_1).
+
+If the project is still hosted in Lovable, you can also [publish the Lovable app to both stores](https://blog.despia.com/lovable-to-mobile-app-how-to-get-on-the-stores) before moving development to Claude Code.
