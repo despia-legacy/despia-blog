@@ -34,3 +34,5 @@ Try a completed payment, a cancelled checkout and a return link opened without p
 If you offer store billing alongside web checkout, [prepare your in-app purchases for review](https://blog.despia.com/how-to-get-web-app-in-app-purchases-approved) and test each purchase route with a separate account.
 
 Describe your checkout route in App Review notes. [Build your iOS app with Despia](https://despia.com/) and test the complete return path before submitting.
+
+If your payment provider is PayPal, [walk through the WebView checkout flow on iOS and Android](https://blog.despia.com/paypal-in-a-webview-app-ios-and-android) before deciding where the payment button belongs.
