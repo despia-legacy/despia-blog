@@ -73,3 +73,5 @@ The browser may have a separate cookie jar from the app. Test a signed-out brows
 For this sample endpoint, a pending order returns `{"paid":false}`. After the backend confirms payment, it returns `{"paid":true}`. These are example application responses, not PayPal API fields. The app reads `order.paid`. A browser closing or a return URL opening is insufficient evidence of payment.
 
 On the installed iOS and Android builds, test cancellation, delayed confirmation and reopening the app on a second device. If the order is still pending, offer another status check before inviting the customer to pay again.
+
+For a US storefront, [review the external checkout question separately](https://blog.despia.com/how-to-avoid-apples-30-fee-after-the-court-ruling-using-despia) and check the current Apple rules for your product before releasing.
