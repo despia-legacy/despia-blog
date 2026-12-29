@@ -11,7 +11,7 @@ tags: react-native, webview, vibecoding, base44
 
 ---
 
-Should you move the Base44 interface to React Native or publish the existing website in [Despia](https://despia.com/)? Take one demanding screen and compare the work involved. Try a large list, open an item, edit it and return to the same scroll position. Check for a lost draft after the app has been in the background.
+Should you move the Base44 interface to React Native or publish the existing website in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-to-mobile-app-react-native-vs-web-wrapper&utm_content=home_1)? Take one demanding screen and compare the work involved. Try a large list, open an item, edit it and return to the same scroll position. Check for a lost draft after the app has been in the background.
 
 ## The kernel of truth: a bare wrapper is a rejection
 
@@ -111,6 +111,6 @@ If your app needs a frame-by-frame game loop, deeply custom native gesture recog
 
 If you are going to keep building in Base44, keep building there. Despia ships that app to the App Store and Google Play, gives it native push, billing, biometrics, and device access, and updates it over the air, from the one codebase you already have.
 
-[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com/).
+[Learn more about Despia in the docs](https://setup.despia.com) or [start building at despia.com](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-to-mobile-app-react-native-vs-web-wrapper&utm_content=home_2).
 
 For a more specific comparison, [walk through the Base44 and Despia publishing paths](https://blog.despia.com/despia-vs-base44-which-one-ships-your-mobile-app) using the same app and store accounts.
