@@ -5,8 +5,8 @@ seoDescription: "Compare Capacitor and Despia for a hosted Lovable web app. Chec
 datePublished: 2026-06-30T00:25:04.984Z
 cuid: cmqzwnd8w00010aje62q614g3
 slug: lovable-capacitor-vs-despia-for-native-apps
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a41c471-ad7d-4035-9f7f-123b55758d3c.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2a41c471-ad7d-4035-9f7f-123b55758d3c.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4f992468-74bd-422f-b78c-94522a7eed8c.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4f992468-74bd-422f-b78c-94522a7eed8c.png
 tags: webview, webapp, capacitor, wrapper, lovable, lovable-capacitor-vs-despia-for-native-apps, webtoapp
 
 ---
@@ -68,6 +68,8 @@ If you need a vendor SDK that requires custom application delegate code, check i
 
 ## Which workflow fits your team?
 
-[Try Despia with your hosted Lovable project](https://despia.com/) if the supported integrations cover your release and you want managed builds. Choose direct project ownership when editing native code is part of your day-to-day development.
+[Try Despia with your hosted Lovable project](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-capacitor-vs-despia-for-native-apps&utm_content=home_1) if the supported integrations cover your release and you want managed builds. Choose direct project ownership when editing native code is part of your day-to-day development.
 
 [Learn more about Despia in the docs](https://setup.despia.com)
+
+Considering a different builder altogether? [Compare Despia and Rork for a Lovable app](https://blog.despia.com/lovable-to-mobile-app-despia-vs-rork) before committing to a new interface.
