@@ -12,9 +12,15 @@ tags: ios, ios-app-developer, webview, webapp, ios-app-development, appstore, ba
 
 If Apple cited Guideline 5.6 for your Base44 app, start with the exact concern in App Store Connect. The number alone doesn’t tell you which screen to change.
 
+If you ship your Base44 URL through [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-app-rejected-under-guideline-5-6-the-fix&utm_content=home_1), sign in on the installed build with the account you gave Apple. Your Base44 editor session may have access to records the review account can’t see. Give that account a sample record it owns, then try the action described in your listing.
+
+If you’re submitting a Despia build, the [Base44 store guide](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) shows where to attach the tested iOS build and provide reviewer access.
+
 ## What does the reviewer actually see?
 
-Install the submitted build on a phone without a Base44 editor session. Use the account you supplied to Apple. Write down the first screen after sign-in, the company name on the consent screen and where the support link goes. A project can look complete to its owner while the reviewer lands in an empty workspace.
+1. Launch the submitted version on a phone without your editor session. Record the workspace and first screen after login.
+2. Open the sample record through the normal menu. If it only opens by direct link, check the menu’s role conditions as well as record access.
+3. Sign out and try a second test account without access. The record should stay private. Fix the missing assignment without making the whole table public.
 
 ## Match the concern to the fix
 
@@ -28,4 +34,4 @@ Tell App Review which account role to use, the exact path through the corrected 
 
 If the letter also mentions data access, use the [Base44 permission checklist](https://blog.despia.com/base44-app-permissions-fix-the-5-1-1-rejection) to check the actual system prompt.
 
-On Base44, repeat the reviewer’s path with a non-admin account. Record the first step where it differs from the account you used in the editor. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+On Base44, repeat the reviewer’s path with a non-admin account. Record the first step where it differs from the account you used in the editor. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-app-rejected-under-guideline-5-6-the-fix&utm_content=home_2).
