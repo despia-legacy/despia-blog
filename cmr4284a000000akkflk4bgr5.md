@@ -61,3 +61,5 @@ The takeaway is worth keeping: when App Review complains about missing In-App Pu
 Take the app you already built and ship it to iOS and Android without a CLI or a Mac. Code signing, subscriptions, and submission run from the browser.
 
 [See the setup docs at setup.despia.com](https://setup.despia.com)
+
+For the next review submission, [check how the WebView presents RevenueCat purchases to App Review](https://blog.despia.com/webview-in-app-purchases-without-apple-rejection) with a fresh test account.
