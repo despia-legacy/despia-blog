@@ -5,8 +5,8 @@ seoDescription: "Add native Bluetooth in a Svelte mobile app with Despia. Connec
 datePublished: 2026-12-23T11:15:31.580Z
 cuid: cmy01drpc000308l3anad4cmv
 slug: sveltekit-bluetooth-ble-svelte-5
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/48123bbd-4d8b-433a-b35f-95d3b56e6650.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/48123bbd-4d8b-433a-b35f-95d3b56e6650.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6285675b-4fb8-4dd7-aaf6-fb593c0aeace.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6285675b-4fb8-4dd7-aaf6-fb593c0aeace.png
 tags: javascript, ios, android, bluetooth, svelte
 
 ---
@@ -110,4 +110,4 @@ Count incoming events while the screen is visible, then leave and return once. A
 
 ## Build your Svelte mobile app
 
-[See Despia’s Bluetooth examples](https://setup.despia.com/connectivity/web-bluetooth) or [connect your SvelteKit project to Despia](https://despia.com/).
+[See Despia’s Bluetooth examples](https://setup.despia.com/connectivity/web-bluetooth) or [connect your SvelteKit project to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=sveltekit-bluetooth-ble-svelte-5&utm_content=home_1).
