@@ -5,16 +5,17 @@ seoDescription: "Turn a web app into a mobile app using JavaScript and Despia. L
 datePublished: 2026-07-23T11:01:10.584Z
 cuid: cmrxehzc400000akw50kuhtf8
 slug: turn-a-web-app-into-a-mobile-app
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/4c8489eb-e69e-49b3-93dc-a63cfb3bd509.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f5e6d235-f801-4b71-9a7e-12e1caf9e163.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f5e6d235-f801-4b71-9a7e-12e1caf9e163.png
 tags: cdn, npm, webview, webapp, pwa
 
 ---
 
-Can you take a plain HTML, CSS and JavaScript web app to the App Store and Google Play without moving to React? Yes. [Despia](https://despia.com/) loads the site you already host. You can use a browser module for native actions later, even if your project has no build command.
+Can you take a plain HTML, CSS and JavaScript web app to the App Store and Google Play without moving to React? Yes. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=turn-a-web-app-into-a-mobile-app&utm_content=home_1) loads the site you already host. You can use a browser module for native actions later, even if your project has no build command.
 
 ## Start with the page your customers use
 
-Publish your files on an HTTPS host. [Create a project in Despia](https://v3.despia.com/). Paste the published URL into **Dynamic App Store Source**. If `index.html` is a brochure and `planner.html` holds the interactive planner, use `https://example.com/planner.html`.
+Publish your files on an HTTPS host. [Create a project in Despia](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=turn-a-web-app-into-a-mobile-app&utm_content=studio_1). Paste the published URL into **Dynamic App Store Source**. If `index.html` is a brochure and `planner.html` holds the interactive planner, use `https://example.com/planner.html`.
 
 Try entering a task, saving it and opening it again. If the planner relies on browser storage, don’t promise users that installing the app will import their browser’s saved tasks. For cross-device access, connect saved records to the customer account on your server.
 
@@ -62,6 +63,6 @@ if (isDespia) despia('lighthaptic://')
 
 An ordinary browser should keep its normal behavior. If the installed app gives no feedback, check the phone’s haptic settings and the loaded deployment before assuming the package failed. For a visible device workflow, [read an NFC tag](https://blog.despia.com/web-app-nfc-javascript-ios-android) on supported hardware.
 
-Try the button with the same HTTPS page in a browser and in an installed build. Both should keep the visible action. Compare the device response with the [haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Create a Despia build from your web URL](https://despia.com/).
+Try the button with the same HTTPS page in a browser and in an installed build. Both should keep the visible action. Compare the device response with the [haptic feedback reference](https://setup.despia.com/native-features/haptic-feedback). [Create a Despia build from your web URL](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=turn-a-web-app-into-a-mobile-app&utm_content=home_2).
 
 For a page that needs a result back from the phone, [request an age signal from plain HTML](https://blog.despia.com/html-web-app-despia-age-assurance-cdn). Try declining the request. Check that the page leaves the result unknown instead of displaying a guessed age. If you put that button in a fixed footer, [check the spacing around the home indicator](https://blog.despia.com/making-your-despia-app-feel-super-native-with-css) on a small screen.
