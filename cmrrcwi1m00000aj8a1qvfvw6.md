@@ -5,12 +5,15 @@ seoDescription: "Connect Sign in with Apple to a web app on iOS and Android. Che
 datePublished: 2026-07-19T05:29:51.737Z
 cuid: cmrrcwi1m00000aj8a1qvfvw6
 slug: web-app-apple-login-native-sign-in
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/f0b271a0-0f9a-41ac-9a7f-2bda663f9caf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4c70665-9476-4352-b701-a9271f248fad.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4c70665-9476-4352-b701-a9271f248fad.png
 tags: oauth, webview, webapp, pwa
 
 ---
 
 You can offer Sign in with Apple from a web app on both phones. The important decision is which client is asking Apple for the credential.
+
+For the first device test, [set up the WebView app in Despia and build for iOS and Android](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
 ## Which integration do I need?
 
@@ -96,4 +99,4 @@ Check a returning customer before allowing new account creation. If the same per
 
 Use an account with a known saved item. Open the website, sign out and return through Apple. Repeat on the iPhone build and then Android. Confirm that a cancelled attempt never creates a profile. Test a second attempt without refreshing the page. For a Vue project, check [cached login views](https://blog.despia.com/vue-js-apple-login-native-sign-in). In React, inspect [which action launches the sheet](https://blog.despia.com/react-apple-login-native-sign-in).
 
-Use [Despia’s Apple sign-in reference](https://setup.despia.com/native-features/oauth/apple) for the provider-specific setup. [Build your signed app with Despia](https://despia.com/).
+Use [Despia’s Apple sign-in reference](https://setup.despia.com/native-features/oauth/apple) for the provider-specific setup. [Build your signed app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=web-app-apple-login-native-sign-in&utm_content=home_1).
