@@ -11,7 +11,7 @@ tags: react-native, flutter
 
 ---
 
-Should you turn your existing web app into a mobile app with [Despia](https://despia.com/), rebuild the interface in React Native or start with Flutter? Take the screen that earns your revenue and work out what you can keep. The most expensive difference is often the amount of working product your team has to recreate and maintain.
+Should you turn your existing web app into a mobile app with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=despia-react-native-or-flutter&utm_content=home_1), rebuild the interface in React Native or start with Flutter? Take the screen that earns your revenue and work out what you can keep. The most expensive difference is often the amount of working product your team has to recreate and maintain.
 
 ## How much of the existing product can you reuse?
 
@@ -63,6 +63,6 @@ A framework name cannot predict the speed of your calendar. If the wait comes fr
 
 ## Choose the smallest project that answers the decision
 
-For an existing web product, start by [building the deployed site in Despia](https://despia.com/) and testing your hardest workflow. If that meets your requirements, you have a path to [iOS](https://setup.despia.com/deployment/apple-ios/automatic) and [Android](https://setup.despia.com/deployment/google-android/automatic) without replacing the booking UI. If a required device integration or interaction falls short, you have a specific requirement to evaluate in React Native or Flutter.
+For an existing web product, start by [building the deployed site in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=despia-react-native-or-flutter&utm_content=home_2) and testing your hardest workflow. If that meets your requirements, you have a path to [iOS](https://setup.despia.com/deployment/apple-ios/automatic) and [Android](https://setup.despia.com/deployment/google-android/automatic) without replacing the booking UI. If a required device integration or interaction falls short, you have a specific requirement to evaluate in React Native or Flutter.
 
 To test the existing web route first, [build an iOS and Android app from your web project](https://blog.despia.com/convert-your-web-app-to-ios-and-android-apps) and compare one real user journey.
