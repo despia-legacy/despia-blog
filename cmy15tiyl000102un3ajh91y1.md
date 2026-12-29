@@ -5,8 +5,8 @@ seoDescription: "Add Google AdMob to a React web app for iOS and Android with De
 datePublished: 2026-12-24T06:07:31.375Z
 cuid: cmy15tiyl000102un3ajh91y1
 slug: react-admob-interstitial-rewarded-ads
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b7616ac3-5e0b-4351-98cd-96540fc931f7.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/b7616ac3-5e0b-4351-98cd-96540fc931f7.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f56339d-b981-49f6-93ed-627faa088196.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/3f56339d-b981-49f6-93ed-627faa088196.png
 tags: admob, javascript, ios, react, android
 
 ---
@@ -125,4 +125,4 @@ Check whether an effect watches a persistent success value. Reopening the page c
 
 ## Add native ads to your React app
 
-[See the Despia AdMob reference](https://setup.despia.com/native-features/admob/rewarded-ads) or [build your React web app for iOS and Android](https://despia.com/).
+[See the Despia AdMob reference](https://setup.despia.com/native-features/admob/rewarded-ads) or [build your React web app for iOS and Android](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=react-admob-interstitial-rewarded-ads&utm_content=home_1).
