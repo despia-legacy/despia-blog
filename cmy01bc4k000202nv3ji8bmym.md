@@ -134,4 +134,4 @@ Ask the manufacturer whether it exposes a BLE GATT service and which characteris
 
 ## Add Bluetooth to your Base44 app
 
-[See the supported Bluetooth operations](https://setup.despia.com/connectivity/web-bluetooth) or [build your Base44 app with Despia](https://despia.com/).
+[See the supported Bluetooth operations](https://setup.despia.com/connectivity/web-bluetooth) or [build your Base44 app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-native-bluetooth-ios-android&utm_content=home_1).
