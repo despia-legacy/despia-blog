@@ -82,4 +82,4 @@ For an app with purchases, use [Google’s license testing instructions](https:/
 
 If you use [RevenueCat with Despia](https://setup.despia.com/payments/revenuecat/introduction), compare the customer’s entitlement with what the app displays. A working payment screen alone doesn’t establish that the customer received access.
 
-[Open Despia](https://despia.com/) to prepare your Android release. Keep the tested version code with your release notes so you can match the next Play Console notice to the right build.
+[Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=fix-the-google-play-billing-library-warning-in-despia&utm_content=home_1) to prepare your Android release. Keep the tested version code with your release notes so you can match the next Play Console notice to the right build.
