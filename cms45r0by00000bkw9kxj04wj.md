@@ -5,8 +5,8 @@ seoDescription: "window.despia is undefined in your app because it is not a publ
 datePublished: 2026-07-28T04:30:38.478Z
 cuid: cms45r0by00000bkw9kxj04wj
 slug: window-despia-is-undefined-what-to-call-instead
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e8deeafa-c98d-4056-a3dc-2fe72d6e0813.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e8deeafa-c98d-4056-a3dc-2fe72d6e0813.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/64ecbdc3-8ef2-40a5-8744-22c8fbb972b8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/64ecbdc3-8ef2-40a5-8744-22c8fbb972b8.png
 tags: cursor, lovable, vibecoding, claude-code, base44
 
 ---
@@ -218,6 +218,6 @@ Most tickets that start with a missing object end at step three.
 
 ## Add this to your app
 
-Before changing the SDK, repeat the same button action twice. If only the second tap fails, check whether the client still holds the original imported function. [Open Despia](https://despia.com/) to confirm the build you tested.
+Before changing the SDK, repeat the same button action twice. If only the second tap fails, check whether the client still holds the original imported function. [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=window-despia-is-undefined-what-to-call-instead&utm_content=home_1) to confirm the build you tested.
 
 [Read the full reference at setup.despia.com](https://setup.despia.com)
