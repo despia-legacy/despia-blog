@@ -5,8 +5,8 @@ seoDescription: "Fix a private PDF preview in a Next.js mobile app. Use Despiaâ€
 datePublished: 2026-12-26T19:23:17.802Z
 cuid: cmy4t4lny000402rnd3a35ra7
 slug: nextjs-mobile-app-native-pdf-preview
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/042559d3-727d-448b-8cd9-897d01da1d59.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/042559d3-727d-448b-8cd9-897d01da1d59.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f59801e-ec7a-4c8d-b4c3-7b38af8ab459.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/0f59801e-ec7a-4c8d-b4c3-7b38af8ab459.png
 tags: javascript, web-development, nextjs
 
 ---
