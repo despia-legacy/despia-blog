@@ -135,6 +135,6 @@ The settings file, tool lookup and installed-app test answer different questions
 
 [Meta’s MCP settings](https://dev.meta.ai/docs/muse-code/extending) let an optional server fail with a warning. If every run requires the docs, switch `mode` to `required`. A startup failure then stops the run. You should still check that the agent actually called the tool.
 
-Once the lookup works, [open Despia](https://despia.com/) and compare the proposed settings with your project before rebuilding.
+Once the lookup works, [open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=meta-muse-code-despia-mcp-settings&utm_content=home_1) and compare the proposed settings with your project before rebuilding.
 
 A useful first lookup is the [Muse Code age-check integration](https://blog.despia.com/meta-muse-code-mobile-app-age-checks). Compare the agent’s proposed callback with the guide before you connect it to a real account.
