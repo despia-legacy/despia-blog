@@ -15,7 +15,7 @@ You can publish your web app to the App Store from Windows or Linux with [Despia
 
 ## What can I do from a browser?
 
-[Create a project in Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=ship-ios-app-without-mac-testflight-build-check&utm_content=studio_1). Paste your published URL into **Dynamic App Store Source**, then set your app name, artwork and iOS bundle ID. Choose the page a new customer should see on opening the app. Your computer can be switched off when the tester launches it, so use a host reachable over HTTPS.
+[Create a project in Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=ship-ios-app-without-mac-testflight-build-check&utm_content=studio_1). Paste your published URL into **Dynamic App Store Source**, then set your app name, artwork and iOS bundle ID. Choose the page a new customer should see on opening the app. Your computer can be switched off when the tester launches it, so use a host reachable over HTTPS.
 
 ## How does Apple receive the app?
 
