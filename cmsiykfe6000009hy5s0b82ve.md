@@ -15,7 +15,7 @@ Want to convert a Base44 web app into an iPhone and Android app without moving y
 
 ## 1. Connect Base44 to your mobile project
 
-Publish the project in Base44. Copy the published URL from the customer site and paste it into **Dynamic App Store Source** in [Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-the-full-guide&utm_content=studio_1). If you have a custom domain, use the address customers will keep using. [Here’s the Base44 setup guide](https://setup.despia.com/platform-support/base44).
+Publish the project in Base44. Copy the published URL from the customer site and paste it into **Dynamic App Store Source** in [Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-base44-to-a-mobile-app-the-full-guide&utm_content=studio_1). If you have a custom domain, use the address customers will keep using. [Here’s the Base44 setup guide](https://setup.despia.com/platform-support/base44).
 
 Imagine you’ve built a membership portal. Opening the homepage might show prices and a join button. Opening `/members` signs customers in and shows their pass. Use the second route. Test with a regular member account in a private window. If you see the editor or another customer’s pass, fix that before building.
 
