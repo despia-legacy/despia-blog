@@ -5,8 +5,8 @@ seoDescription: "Get native Bluetooth in a WebView mobile app with Despia. Acces
 datePublished: 2026-12-23T11:16:04.625Z
 cuid: cmy01eh7w000002mhbte66ykh
 slug: html-web-bluetooth-ble-javascript
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f5c6871-6172-486f-924f-bdf5140267a0.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1f5c6871-6172-486f-924f-bdf5140267a0.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f33f8031-6a22-4de6-b57b-11f984ebf46a.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f33f8031-6a22-4de6-b57b-11f984ebf46a.png
 tags: javascript, ios, html, android, bluetooth
 
 ---
