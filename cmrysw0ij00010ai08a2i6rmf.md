@@ -5,8 +5,8 @@ seoDescription: "Add a Restore Purchases button to a Despia mobile app with Reve
 datePublished: 2026-07-24T10:31:46.079Z
 cuid: cmrysw0ij00010ai08a2i6rmf
 slug: how-to-add-a-restore-purchases-button-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/140dce2c-741a-4212-be50-e117a9ccdfc1.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/140dce2c-741a-4212-be50-e117a9ccdfc1.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2fc44298-3fa5-4137-b759-c0996cfff537.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2fc44298-3fa5-4137-b759-c0996cfff537.png
 tags: android-app-development, ios, android, webview, pwa, ios-app-development, revenuecat, appreview
 
 ---
@@ -65,3 +65,5 @@ Opening the sheet doesn’t restore anything by itself. The customer selects Res
 3. Try an expired subscription without any other active grant. Check that the app doesn’t unlock paid features from a historical transaction.
 
 The [Despia RevenueCat reference](https://setup.despia.com/payments/revenuecat/reference) distinguishes legacy purchase history from a restore request. For Apple’s rule on restorable purchases, see [Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/). [Build your app with Despia](https://despia.com/) to test the flow on both stores.
+
+If App Review could not find the control, [check the restore button against the Guideline 3.1.1 feedback](https://blog.despia.com/restore-purchases-button-missing-fix-guideline-3-1-1) using a fresh install.
