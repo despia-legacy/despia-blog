@@ -5,17 +5,17 @@ seoDescription: "Publish a Cursor web app on the App Store and Google Play with 
 datePublished: 2026-12-28T15:44:27.599Z
 cuid: cmy7g6voe000002r01ovqbaat
 slug: cursor-web-app-first-ios-android-build
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c555773b-20ed-47d8-a09a-4f9242552280.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c555773b-20ed-47d8-a09a-4f9242552280.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2514ee7b-8ee8-4ebe-abca-458932d6aeec.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/2514ee7b-8ee8-4ebe-abca-458932d6aeec.png
 tags: javascript, react, mobile-development
 
 ---
 
-You’ve built your web app in Cursor. How do you publish it on the App Store and Google Play? You can keep your existing code and hosting. [Despia](https://despia.com/) builds the iPhone and Android apps from the web address you give it.
+You’ve built your web app in Cursor. How do you publish it on the App Store and Google Play? You can keep your existing code and hosting. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=cursor-web-app-first-ios-android-build&utm_content=home_1) builds the iPhone and Android apps from the web address you give it.
 
 ## Connect your Cursor project to Despia
 
-[Create your app in Studio](https://v3.despia.com/) and put the published URL into **Dynamic App Store Source**. Use the HTTPS address a customer can open outside Cursor. If your project only runs locally, try this request in Cursor.
+[Create your app in Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=cursor-web-app-first-ios-android-build&utm_content=studio_1) and put the published URL into **Dynamic App Store Source**. Use the HTTPS address a customer can open outside Cursor. If your project only runs locally, try this request in Cursor.
 
 > Read <https://setup.despia.com/platform-support/cursor>. Help me deploy this web app to my hosting provider. Show me the customer URL I should use in Despia. Make sure opening it signed out returns me to the right page after login. Keep the existing authentication and database.
 
