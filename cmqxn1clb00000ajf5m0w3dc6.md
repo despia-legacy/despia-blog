@@ -11,11 +11,11 @@ tags: webview, appstore, web-native
 
 ---
 
-You can turn a website into an iOS and Android app with [Despia](https://despia.com/). Before submitting, consider what customers can actually do in the installed app. Apple’s [Guideline 4.2](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality) addresses minimum functionality. No individual SDK call can guarantee acceptance.
+You can turn a website into an iOS and Android app with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-website-to-a-mobile-app-without-rejection&utm_content=home_1). Before submitting, consider what customers can actually do in the installed app. Apple’s [Guideline 4.2](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality) addresses minimum functionality. No individual SDK call can guarantee acceptance.
 
 ## Start with the useful page on your website
 
-[Open Despia Studio](https://v3.despia.com/) and put your published URL into **Dynamic App Store Source**. For a service business, try `/appointments` instead of the homepage. Let customers find their next appointment, reschedule it and get confirmation. If all you have today is a brochure, build that workflow before you submit.
+[Open Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-website-to-a-mobile-app-without-rejection&utm_content=studio_1) and put your published URL into **Dynamic App Store Source**. For a service business, try `/appointments` instead of the homepage. Let customers find their next appointment, reschedule it and get confirmation. If all you have today is a brochure, build that workflow before you submit.
 
 Add your app icon and name. Choose the iOS bundle ID and Android package name. Configure any permissions your workflow genuinely needs.
 
@@ -50,4 +50,4 @@ Upload screenshots of the real flow and complete the listing, privacy and permis
 
 For example, if customers submit receipts, [add a native scanner with OCR](https://blog.despia.com/webapp-ocr-mobile-app). Give the reviewer a sample receipt and show where to check the extracted total.
 
-[Build your website’s mobile app in Despia](https://despia.com/).
+[Build your website’s mobile app in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-website-to-a-mobile-app-without-rejection&utm_content=home_2).
