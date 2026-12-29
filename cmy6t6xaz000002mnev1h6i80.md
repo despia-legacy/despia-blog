@@ -11,11 +11,11 @@ tags: javascript, mobile-development, meta
 
 ---
 
-If you built your web app with [Meta Muse Code](https://dev.meta.ai/docs/muse-code), how do you get it onto the App Store and Google Play without building your screens a second time? [Despia](https://despia.com/) can load your hosted app inside an iOS and Android app. Your customers can sign in with their existing accounts.
+If you built your web app with [Meta Muse Code](https://dev.meta.ai/docs/muse-code), how do you get it onto the App Store and Google Play without building your screens a second time? [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=meta-muse-code-web-app-to-ios-android&utm_content=home_1) can load your hosted app inside an iOS and Android app. Your customers can sign in with their existing accounts.
 
 ## Connect the web app you built with Muse Code
 
-[Create a Despia project](https://v3.despia.com/) and paste your app’s published HTTPS address into **Dynamic App Store Source**. For a pickup app, that might be `https://example.com/order`. Start at the page where customers choose a location so they can place an order as soon as they open the app.
+[Create a Despia project](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=meta-muse-code-web-app-to-ios-android&utm_content=studio_1) and paste your app’s published HTTPS address into **Dynamic App Store Source**. For a pickup app, that might be `https://example.com/order`. Start at the page where customers choose a location so they can place an order as soon as they open the app.
 
 If you’ve only run the app locally, give Muse Code this prompt first.
 
@@ -39,7 +39,7 @@ Use screenshots of the pickup flow. Give reviewers a test account, a sample loca
 
 **Google Play**. Build a signed Android App Bundle (AAB) in Despia. Upload it to Play Console and test it through Google Play. Complete the store listing, Data safety form and any [required closed testing](https://support.google.com/googleplay/android-developer/answer/14151465). Once you have production access, [prepare the production release](https://support.google.com/googleplay/android-developer/answer/9859348) and send the changes for review.
 
-[Build your Muse Code app in Despia](https://despia.com/).
+[Build your Muse Code app in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=meta-muse-code-web-app-to-ios-android&utm_content=home_2).
 
 ## Optional before submission — remember a customer’s preferred pickup branch
 
