@@ -51,3 +51,5 @@ Yes. Suppose your production release shows version name 2.4 and code 41. Interna
 Open the release summary and match the code to the bundle you intended to distribute. Install the release using an eligible tester account and verify the change on the phone. If the release is accepted but production access is unavailable, check the separate [Google Play closed testing requirements](https://blog.despia.com/12-testers-for-14-days-passing-google-play-s-gate).
 
 For a hosted web app, [configure Android delivery in Despia](https://despia.com/) and choose one upload workflow so your team knows which release to check.
+
+If Play accepts the new version code but also warns about symbols, [read the Android debug symbols warning](https://blog.despia.com/app-bundle-debug-symbols-warning-safe-to-ignore) separately before starting another build.
