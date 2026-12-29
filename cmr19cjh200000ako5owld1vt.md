@@ -11,7 +11,7 @@ tags: webview, appst
 
 ---
 
-If Apple rejected your WebView app over login, read the sentence after the guideline number. **A missing equivalent sign-in option and a button that never completes login need different fixes.** With [Despia](https://despia.com/) you can keep your web account system and connect the iOS sign-in sheet to it when your provider supports native credentials.
+If Apple rejected your WebView app over login, read the sentence after the guideline number. **A missing equivalent sign-in option and a button that never completes login need different fixes.** With [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=fix-sign-in-with-apple-rejection-in-a-webview-app&utm_content=home_1) you can keep your web account system and connect the iOS sign-in sheet to it when your provider supports native credentials.
 
 Test the corrected sign-in flow in TestFlight using the [WebView guide to building for iOS and Android](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
