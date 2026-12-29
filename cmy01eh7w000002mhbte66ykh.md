@@ -113,4 +113,4 @@ For a value that arrives over time, see the [Svelte notification example](https:
 
 ## Add native Bluetooth to your WebView
 
-[Read the Despia Bluetooth reference](https://setup.despia.com/connectivity/web-bluetooth) or [build your iOS and Android app from your existing URL](https://despia.com/).
+[Read the Despia Bluetooth reference](https://setup.despia.com/connectivity/web-bluetooth) or [build your iOS and Android app from your existing URL](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=html-web-bluetooth-ble-javascript&utm_content=home_1).
