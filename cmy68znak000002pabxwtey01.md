@@ -5,8 +5,8 @@ seoDescription: "Save a Next.js image to the phone’s photo library with Despia
 datePublished: 2026-12-27T19:35:00.000Z
 cuid: cmy68znak000002pabxwtey01
 slug: nextjs-mobile-app-save-image-original-url
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e123b89-47dd-4d61-9053-2089894fdeab.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1e123b89-47dd-4d61-9053-2089894fdeab.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/938862c7-a0b0-4fb8-86f3-236546e87248.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/938862c7-a0b0-4fb8-86f3-236546e87248.png
 tags: javascript, mobile-development, nextjs
 
 ---
