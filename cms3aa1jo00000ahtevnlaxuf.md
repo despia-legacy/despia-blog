@@ -5,8 +5,8 @@ seoDescription: "Replace placeholder iOS purpose strings with clear camera, micr
 datePublished: 2026-07-27T13:49:38.802Z
 cuid: cms3aa1jo00000ahtevnlaxuf
 slug: placeholder-purpose-strings-fix-the-5-1-1-rejection
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/029974a2-370f-4816-b43c-b8fc4258d00d.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/029974a2-370f-4816-b43c-b8fc4258d00d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/285b87bf-ffaf-44c8-aa7b-4d305b987418.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/285b87bf-ffaf-44c8-aa7b-4d305b987418.png
 tags: ios, ios-app-developer, ios-app-development, appstore, appreview
 
 ---
@@ -39,4 +39,6 @@ See the [Base44](https://blog.despia.com/base44-app-permissions-fix-the-5-1-1-re
 
 For a site using plain JavaScript, [follow the iOS build and submission steps in the JavaScript publishing guide](https://blog.despia.com/turn-a-web-app-into-a-mobile-app).
 
-Save a screenshot of the new system prompt beside the build number. If the old wording still appears, confirm which binary is installed. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+Save a screenshot of the new system prompt beside the build number. If the old wording still appears, confirm which binary is installed. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=placeholder-purpose-strings-fix-the-5-1-1-rejection&utm_content=home_1).
+
+If the upload names NSUserTrackingUsageDescription specifically, [check the tracking usage description issue](https://blog.despia.com/fix-nsusertrackingusagedescription-app-store-block) against the integrations included in your build.
