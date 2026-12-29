@@ -5,8 +5,8 @@ seoDescription: "Fix iOS Universal Links and Android App Links after changing ho
 datePublished: 2026-12-26T12:50:00.061Z
 cuid: cmy4f2tjb000008k1hj1h66wp
 slug: universal-links-android-app-links-hosting-migration
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f45b90e6-f898-4aa4-a564-0bd6f3a1d603.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f45b90e6-f898-4aa4-a564-0bd6f3a1d603.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e409a97b-4577-42bc-9ee0-17d1197d81ee.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/e409a97b-4577-42bc-9ee0-17d1197d81ee.png
 tags: javascript, web-development, android, claude-code
 
 ---
@@ -130,3 +130,5 @@ Send one real link to an existing page by email. On both iOS and Android, test i
 If the app opens but displays the homepage, trace the destination inside the app. If the browser returns a 404 for just one route, check the [Next.js static export example](https://blog.despia.com/nextjs-mobile-app-static-export-404). If you’re leaving Lovable, use the [Claude Code migration guide](https://blog.despia.com/move-off-lovable) to separate editor, hosting and domain changes.
 
 [Configure your mobile app in Despia](https://despia.com/) and keep one known working link in your release checklist for each domain you support.
+
+When the exact same link fails only inside TikTok, [test the AppsFlyer OneLink handoff](https://blog.despia.com/fix-appsflyer-onelink-white-pages-in-tiktok-s-webview) before changing the destination page.
