@@ -13,7 +13,7 @@ tags: vuejs, oauth, webview, webapp, pwa, vue-js
 
 If Sign in with Apple succeeds on the first visit to your Vue login page but stops responding after navigation, check who owns the pending request.
 
-In your [Despia](https://despia.com/) iOS build, cancel the sign-in sheet once, leave the Vue route and come back. A button that works only after a full reload points to state kept by the page or a listener it registered.
+In your [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=vue-js-apple-login-native-sign-in&utm_content=home_1) iOS build, cancel the sign-in sheet once, leave the Vue route and come back. A button that works only after a full reload points to state kept by the page or a listener it registered.
 
 To check the Apple login sheet in an installed app, [take your Vue project through TestFlight](https://blog.despia.com/turn-a-vue-web-app-into-a-mobile-app) with Despia.
 
@@ -39,4 +39,4 @@ Send the resulting credential through your provider’s verification flow. Alway
 
 Check the sign-in result on a physical iPhone and in a normal browser with the same account.
 
-See [Despia’s Apple integration options](https://setup.despia.com/native-features/oauth/apple). You can [build and test the mobile app with Despia](https://despia.com/) using your published project.
+See [Despia’s Apple integration options](https://setup.despia.com/native-features/oauth/apple). You can [build and test the mobile app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=vue-js-apple-login-native-sign-in&utm_content=home_2) using your published project.
