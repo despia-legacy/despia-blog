@@ -5,8 +5,8 @@ seoDescription: "Everything that breaks when setting up Despia push notification
 datePublished: 2026-07-09T10:10:15.446Z
 cuid: cmrdcikmz000109hp3ba69c0v
 slug: despia-push-notifications-the-complete-onesignal-guide
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5133017e-2ffa-4956-bbb4-3e0304c4e97e.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5133017e-2ffa-4956-bbb4-3e0304c4e97e.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d930d60-709f-4339-98a8-c738c84dd307.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1d930d60-709f-4339-98a8-c738c84dd307.png
 tags: mobile-apps, push-notifications, native-apps, fcm, onesignal, apn
 
 ---
