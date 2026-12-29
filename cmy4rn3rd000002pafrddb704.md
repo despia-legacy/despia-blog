@@ -5,19 +5,19 @@ seoDescription: "Turn a Grok Build web app into an iOS and Android app with Desp
 datePublished: 2026-12-26T18:41:41.820Z
 cuid: cmy4rn3rd000002pafrddb704
 slug: grok-build-mobile-app-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92c4c48a-26de-4da1-8871-7f222faa1f5a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/92c4c48a-26de-4da1-8871-7f222faa1f5a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1ce693ea-2e29-4f4f-9955-f0c0a8cd4565.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/1ce693ea-2e29-4f4f-9955-f0c0a8cd4565.png
 tags: ios, android, mobile-development, grok
 
 ---
 
-Want to put your Grok Build app on the App Store and Google Play? Take the web app you already published, connect it to [Despia](https://despia.com/) and build both mobile apps from the same URL. We’ll install the app first and then add an iOS and Android share sheet so customers can send someone a booking link.
+Want to put your Grok Build app on the App Store and Google Play? Take the web app you already published, connect it to [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=grok-build-mobile-app-ios-android&utm_content=home_1) and build both mobile apps from the same URL. We’ll install the app first and then add an iOS and Android share sheet so customers can send someone a booking link.
 
 ## From the Grok Build preview to your mobile app
 
 In [Grok Build Apps](https://docs.grok.com/build/agents-window/cloud-agent/apps), publish the preview and copy the HTTPS address you chose for your app. If you host the project yourself, copy the live address from your host.
 
-[Open Despia Studio](https://v3.despia.com/), create a project and paste that address into **Dynamic App Store Source**. For example, if customers book at `https://example.com/book`, use that page. The Grok conversation URL would send them to your workspace.
+[Open Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=grok-build-mobile-app-ios-android&utm_content=studio_1), create a project and paste that address into **Dynamic App Store Source**. For example, if customers book at `https://example.com/book`, use that page. The Grok conversation URL would send them to your workspace.
 
 Give the app a name and icon. Set the Android package name and iOS bundle ID. These identify your app in the stores.
 
@@ -36,7 +36,7 @@ Use a test booking calendar and include access instructions for reviewers. If yo
 * **Google Play**. Return to Despia and choose the signed Android App Bundle (AAB) for Google Play. Create your listing in Play Console, fill out app access and Data safety and test the bundle through Play. Check [production eligibility](https://support.google.com/googleplay/android-developer/answer/14151465), then [create your production release](https://support.google.com/googleplay/android-developer/answer/9859348). Review the pending changes in Publishing overview and send them for review.
 * **App Store**. Open your app in App Store Connect. Select the build you tested, upload screenshots of the booking process and complete privacy and review details. Click **Add for Review**, then [Submit for Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) in the submission.
 
-[Create your mobile app from your Grok Build URL](https://despia.com/).
+[Create your mobile app from your Grok Build URL](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=grok-build-mobile-app-ios-android&utm_content=home_2).
 
 ## Can I add native features from Grok Build?
 
@@ -120,3 +120,5 @@ Before accepting a real booking, check availability and price on the server. A s
 ## What if a booking has an age restriction?
 
 If the product needs an age signal, [add a native age request to the Grok Build app](https://blog.despia.com/grok-build-cursor-web-app-age-callback) before the restricted step. Test the invitation on a second phone where the recipient declines to share. Keep the public booking details readable where appropriate and handle the missing result explicitly.
+
+When your web deployment itself fails, [fix the Grok Build publishing step](https://blog.despia.com/grok-build-publish-failed-before-mobile-launch) before generating another mobile build. Confirm the intended URL opens on a second phone.
