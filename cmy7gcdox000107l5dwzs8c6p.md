@@ -5,13 +5,13 @@ seoDescription: "Use the web app behind a Capacitor project to build with Despia
 datePublished: 2026-12-28T15:48:44.221Z
 cuid: cmy7gcdox000107l5dwzs8c6p
 slug: capacitor-web-app-to-despia-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15e2fba-429c-46ab-b145-a2b5a73cb84f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15e2fba-429c-46ab-b145-a2b5a73cb84f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d5d22cfb-22a9-4523-82dd-9279f0a79afd.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d5d22cfb-22a9-4523-82dd-9279f0a79afd.png
 tags: javascript, mobile-development, capacitor
 
 ---
 
-If your Capacitor app and your website already use the same frontend, you can try [Despia](https://despia.com/) with the website you have today. Connect its HTTPS address, build for iOS and Android and test the native actions your customers rely on before deciding whether to switch.
+If your Capacitor app and your website already use the same frontend, you can try [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=capacitor-web-app-to-despia-ios-android&utm_content=home_1) with the website you have today. Connect its HTTPS address, build for iOS and Android and test the native actions your customers rely on before deciding whether to switch.
 
 Start with a separate test installation. Keep the current store release available while you compare the two apps.
 
@@ -21,7 +21,7 @@ Open the web project that supplies your [Capacitor build](https://capacitorjs.co
 
 Watch for screens that wait for a native plugin before rendering anything. For example, if the app reads a token from a Capacitor storage plugin at startup, a brand new installation might need a sign-in screen instead. Account records can still exist on your server even when the device has no local session.
 
-Create an app in [Despia Studio](https://v3.despia.com/). Set **Dynamic App Store Source** to the hosted entry page. Choose an icon and a distinguishable test name. For side-by-side testing use separate identifiers so both apps can live on the same device.
+Create an app in [Despia Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=capacitor-web-app-to-despia-ios-android&utm_content=studio_1). Set **Dynamic App Store Source** to the hosted entry page. Choose an icon and a distinguishable test name. For side-by-side testing use separate identifiers so both apps can live on the same device.
 
 ## Compare a plugin with a Despia action
 
