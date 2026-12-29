@@ -5,12 +5,15 @@ seoDescription: "Plan offline mode in a Lovable mobile app with Despia. Test sta
 datePublished: 2026-08-09T05:03:28.774Z
 cuid: cmslc7gmj00000aiz6707edjz
 slug: lovable-offline-mode-service-workers-and-local-data
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/4f613d86-144f-4143-9ace-aae93f2bddab.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/72ed1dce-4b96-4e9c-bfdd-1d9ff20ae37d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/72ed1dce-4b96-4e9c-bfdd-1d9ff20ae37d.png
 tags: webapp, pwa, web-api, indexeddb, lovable
 
 ---
 
 If a Lovable form lets someone keep typing offline, what happens to their edits when the phone reconnects? Make that decision before displaying a Saved message.
+
+For the installed sync test, [build the Lovable app for iPhone and Android](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app) from the same production URL.
 
 ## Can your published project start offline?
 
@@ -50,4 +53,6 @@ When a Lovable deployment changes an offline screen, compare the assets on a pre
 
 Planning to switch tools as well? [Move the Lovable repository to a Claude Code workflow](https://blog.despia.com/move-off-lovable) first and retest pending edits before changing the site origin.
 
-Use the [Local Server build reference](https://setup.despia.com/local-server/reference) to check the deployed entry point. [Test your Lovable build in Despia](https://despia.com/) and reconnect after making one pending edit.
+Use the [Local Server build reference](https://setup.despia.com/local-server/reference) to check the deployed entry point. [Test your Lovable build in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-offline-mode-service-workers-and-local-data&utm_content=home_1) and reconnect after making one pending edit.
+
+When delays also occur online, [check TanStack Start navigation in the Lovable app](https://blog.despia.com/lovable-mobile-app-slow-turn-off-ssr-in-tanstack-start) before expanding your offline cache.
