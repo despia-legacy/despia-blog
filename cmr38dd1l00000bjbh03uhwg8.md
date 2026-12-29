@@ -5,8 +5,8 @@ seoDescription: "Why in-app purchases fail in WebView apps, the detection bug th
 datePublished: 2026-07-02T08:16:32.104Z
 cuid: cmr38dd1l00000bjbh03uhwg8
 slug: in-app-purchases-not-working-in-webview-app-fixes
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f2ac9723-a14d-4a2a-acac-658ccaff8376.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f2ac9723-a14d-4a2a-acac-658ccaff8376.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c0e27941-637e-4e51-aea9-f0d6114e2449.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c0e27941-637e-4e51-aea9-f0d6114e2449.png
 tags: webview, webapp, pwa, iap, playstore, appstore, in-app-purchases
 
 ---
