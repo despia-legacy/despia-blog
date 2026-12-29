@@ -5,8 +5,8 @@ seoDescription: "Troubleshoot OneSignal in a Lovable mobile app. Separate native
 datePublished: 2026-07-05T14:47:33.236Z
 cuid: cmr7wnrrw00000aks8ke48324
 slug: onesignal-push-on-a-lovable-app-the-simpler-path
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/815cd684-3129-4323-8c85-6db86970fc57.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/815cd684-3129-4323-8c85-6db86970fc57.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c25a0706-0df1-45b3-b76f-027368df553d.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c25a0706-0df1-45b3-b76f-027368df553d.png
 tags: webview, push-notifications, capacitor, onesignal, lovable
 
 ---
@@ -81,6 +81,6 @@ Under the default configuration, Despia registers the device on launch. Associat
 
 If your team needs to modify native startup code directly, maintaining a Capacitor project may be worthwhile. For a hosted Lovable app whose main requirement is OneSignal delivery, Despia manages the native integration while your team controls the messages and account logic.
 
-[Build a test version with Despia](https://despia.com/) and verify direct delivery before connecting the backend sender.
+[Build a test version with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=onesignal-push-on-a-lovable-app-the-simpler-path&utm_content=home_1) and verify direct delivery before connecting the backend sender.
 
 [Read the OneSignal setup in the docs](https://setup.despia.com/native-features/onesignal/introduction) or see [Despia for Lovable](https://setup.despia.com/platform-support/lovable).
