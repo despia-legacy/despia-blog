@@ -5,8 +5,8 @@ seoDescription: "Find out why your v0 mobile app still shows an older screen. Co
 datePublished: 2026-12-28T10:00:00.000Z
 cuid: cmy73w70e000102phgunbcoqm
 slug: v0-mobile-app-old-version-production-deployment
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5db1d56c-6549-4817-b660-06be219e8afe.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5db1d56c-6549-4817-b660-06be219e8afe.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ade1df1c-3f34-43c9-b3d3-f1c75f786c83.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ade1df1c-3f34-43c9-b3d3-f1c75f786c83.png
 tags: nextjs, vercel, v0
 
 ---
