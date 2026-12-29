@@ -85,3 +85,5 @@ The question is not which tool is better. It is whether you want your mobile app
 ## Bottom line
 
 If you are going to keep building in Lovable, keep building in Lovable. Despia ships that app to both stores, gives it native device access, and updates it over the air, all from the one codebase you already have. Rork builds you a second, native app and hands you the job of keeping it in sync with the first.
+
+If you choose to keep your existing web project, [follow the Lovable App Store walkthrough](https://blog.despia.com/lovable-to-app-store) to prepare the iPhone release.
