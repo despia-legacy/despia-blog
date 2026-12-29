@@ -5,13 +5,13 @@ seoDescription: "iOS build Error 65 means your Apple Bundle IDs are not register
 datePublished: 2026-07-01T11:53:55.586Z
 cuid: cmr20p2sm00000ai3df0oa5ck
 slug: ios-build-error-65-register-your-bundle-ids
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea0a5507-e803-4670-b288-6f2baafa3377.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/ea0a5507-e803-4670-b288-6f2baafa3377.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9c92a9ba-ef66-4800-a8dd-d276be31eb14.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9c92a9ba-ef66-4800-a8dd-d276be31eb14.png
 tags: ios-app, webview, pwa, ci-cd, appstore
 
 ---
 
-If your [Despia](https://despia.com/) iOS build stops with error 65, open the first detailed error above it. This guide covers the case where the log names an App ID or a provisioning profile. For a compiler error, start with the file and line in that message.
+If your [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=ios-build-error-65-register-your-bundle-ids&utm_content=home_1) iOS build stops with error 65, open the first detailed error above it. This guide covers the case where the log names an App ID or a provisioning profile. For a compiler error, start with the file and line in that message.
 
 ## What Error 65 actually means
 
@@ -128,3 +128,7 @@ The full walkthrough with screenshots lives in the docs: [setup.despia.com/deplo
 Take the app you already built and ship it to iOS and Android without a CLI or a Mac. Code signing and submission run from the browser, and Bundle ID setup like this is a one-time step.
 
 [See the setup docs at setup.despia.com](https://setup.despia.com)
+
+Working from Windows? [Review the iOS publishing steps you can complete without a Mac](https://blog.despia.com/do-you-need-a-mac-to-publish-an-ios-app) before changing your build setup.
+
+If the build succeeds and the upload then reports ITMS-90158, [inspect the registered URL schemes](https://blog.despia.com/invalid-url-scheme-fix-the-itms-90158-upload-error) before revisiting the signing settings.
