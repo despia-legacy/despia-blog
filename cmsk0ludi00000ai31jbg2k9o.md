@@ -5,8 +5,8 @@ seoDescription: "Check why your Lovable mobile app reloads between screens. Comp
 datePublished: 2026-08-08T06:50:58.186Z
 cuid: cmsk0ludi00000ai31jbg2k9o
 slug: lovable-mobile-app-slow-turn-off-ssr-in-tanstack-start
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6318035c-c40c-4844-a0f7-1aec9eb532cb.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/6318035c-c40c-4844-a0f7-1aec9eb532cb.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d3c25c51-0a61-4742-ab12-7403c3932c2f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d3c25c51-0a61-4742-ab12-7403c3932c2f.png
 tags: reactjs, webapp, pwa, tanstack, lovable
 
 ---
