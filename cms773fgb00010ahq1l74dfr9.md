@@ -5,8 +5,8 @@ seoDescription: "Compare Lovable’s Expo workflow with shipping your existing w
 datePublished: 2026-07-30T07:31:36.069Z
 cuid: cms773fgb00010ahq1l74dfr9
 slug: lovable-to-mobile-app-how-to-get-on-the-stores
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ce686cc-df39-4087-87db-fc2f66b012cf.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5ce686cc-df39-4087-87db-fc2f66b012cf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8f4d46af-78fb-4a80-80c0-fc2ebb58dfd0.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8f4d46af-78fb-4a80-80c0-fc2ebb58dfd0.png
 tags: android-app-development, ios, android, ios-app-development, ai-tools, appstore, ai-agents, googleplay, lovable
 
 ---
@@ -35,3 +35,5 @@ Add screenshots, privacy disclosures and review access. In App Store Connect att
 For a product that sells digital subscriptions, [see the Lovable and RevenueCat walkthrough](https://blog.despia.com/turn-a-lovable-web-app-into-a-mobile-app).
 
 When an order is ready, [notify the customer with OneSignal](https://blog.despia.com/lovable-push-notifications-with-onesignal-native). Use a [Lovable deep link](https://blog.despia.com/lovable-deep-links) to bring them back to that order and check that another account cannot open it.
+
+For the iPhone submission, [run the Lovable App Store review checklist](https://blog.despia.com/lovable-app-store-approval-the-rejection-checklist) while signed in with the account you plan to give the reviewer.
