@@ -35,4 +35,4 @@ If your build loads the Lovable web project, verify the published route in that 
 
 Use the [Lovable billing guide](https://blog.despia.com/how-to-get-lovable-in-app-purchases-approved) for the purchase path or [the permission guide](https://blog.despia.com/lovable-app-permissions-fix-the-5-1-1-rejection) for native prompts.
 
-Give someone outside your Lovable workspace the review steps. They should be able to reach the main task without opening the editor. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/).
+Give someone outside your Lovable workspace the review steps. They should be able to reach the main task without opening the editor. See the [Despia submission guide for iOS](https://setup.despia.com/deployment/apple-ios/manual). [Open Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=lovable-app-store-approval-the-rejection-checklist&utm_content=home_1).
