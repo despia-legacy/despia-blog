@@ -5,15 +5,15 @@ seoDescription: "Fix a missing Restore Purchases button under Apple Guideline 3.
 datePublished: 2026-07-24T10:26:33.337Z
 cuid: cmryspb6r00000ahx7ilrdzgj
 slug: restore-purchases-button-missing-fix-guideline-3-1-1
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa9ed6b-c361-49a9-8b8a-d413323f5ebc.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/8aa9ed6b-c361-49a9-8b8a-d413323f5ebc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73fbce9a-3ec0-4925-a8bf-c5c93a5d31e8.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/73fbce9a-3ec0-4925-a8bf-c5c93a5d31e8.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, appreview
 
 ---
 
 If Apple says your Restore Purchases button is missing, try opening the submitted build with an account that has no paid access. Can you reach Restore without starting a new purchase? Then check whether tapping it actually starts a restore or only reads the account’s current status.
 
-[Despia](https://despia.com/) provides different restore paths for [RevenueCat and direct store purchases](https://setup.despia.com/native-features/restore-purchase). Find the code that originally opened checkout. A restore action wired to the other billing integration can leave the account screen unchanged even if the user tapped the right button.
+[Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=restore-purchases-button-missing-fix-guideline-3-1-1&utm_content=home_1) provides different restore paths for [RevenueCat and direct store purchases](https://setup.despia.com/native-features/restore-purchase). Find the code that originally opened checkout. A restore action wired to the other billing integration can leave the account screen unchanged even if the user tapped the right button.
 
 [Apple’s App Review Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/) calls for a way to restore restorable in-app purchases. If you already check subscriptions at startup, a visible Restore Purchases action gives returning customers a way to ask the store to check again.
 
@@ -97,4 +97,4 @@ Describe the path you verified in the submitted version. For example, if your ap
 
 Replace the labels with the actual ones in your build. If your button starts the direct restore request, omit the Customer Center step. Include the tested build number and provide any required reviewer access through App Store Connect.
 
-[Build your iOS app with Despia](https://despia.com/) and use the [App Store submission checklist](https://blog.despia.com/publish-an-app-built-with-ai-to-the-app-store) to repeat the review path before resubmitting.
+[Build your iOS app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=restore-purchases-button-missing-fix-guideline-3-1-1&utm_content=home_2) and use the [App Store submission checklist](https://blog.despia.com/publish-an-app-built-with-ai-to-the-app-store) to repeat the review path before resubmitting.
