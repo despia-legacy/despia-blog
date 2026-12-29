@@ -5,8 +5,8 @@ seoDescription: "Use Lovable OTA updates with Despia to publish changes to your 
 datePublished: 2026-12-23T09:30:00.000Z
 cuid: cmxzxn28p000208ld5latgwqm
 slug: lovable-ota-updates
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4ded6e8a-eb24-438c-829c-b99d8ddb9bfc.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4ded6e8a-eb24-438c-829c-b99d8ddb9bfc.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6501842-9ae1-42c7-a8ff-0a17e10c18a7.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/f6501842-9ae1-42c7-a8ff-0a17e10c18a7.png
 tags: ios, android, webview, ota, lovable
 
 ---
@@ -116,3 +116,5 @@ These IDs describe your web deployment only. You still need to test native capab
 ## Keep publishing from Lovable
 
 [Read how Despia handles OTA updates](https://setup.despia.com/best-practices/updates/overview) or [connect your Lovable app to Despia](https://despia.com/). You can keep one web project for your website and your installed mobile apps.
+
+Moving to another host at the same time? [Check the native app’s dependencies on the old domain](https://blog.despia.com/change-hosting-without-breaking-your-native-app) before switching traffic.
