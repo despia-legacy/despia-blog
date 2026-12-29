@@ -47,3 +47,5 @@ Choose the tested build on the iOS listing and include any required purchase sub
 If your app offers [native Sign in with Apple in Base44](https://blog.despia.com/base44-apple-login-native-sign-in), have a tester sign in again after closing the app. Verify the same customer record opens before testing an upgrade.
 
 [Start your Base44 iPhone build](https://despia.com/). For Android, follow the [Google Play publishing guide](https://blog.despia.com/convert-a-base44-app-to-android-and-publish-it).
+
+If you’re still choosing a publishing route, [compare Base44 Mobile Submit and Despia for the App Store](https://blog.despia.com/publish-base44-to-appstore-despia-vs-base44-mobile-submit) with the same iPhone release in mind.
