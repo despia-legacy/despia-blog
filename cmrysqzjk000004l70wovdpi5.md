@@ -1,82 +1,67 @@
 ---
 title: "Base44 Restore Purchases: Fix Guideline 3.1.1"
 seoTitle: "Base44 Restore Purchases: Fix Guideline 3.1.1"
-seoDescription: "Apple rejected your Base44 app under Guideline 3.1.1 for no Restore Purchases button. Here is why, and the exact code to add the restore flow."
+seoDescription: "Choose the correct restore flow for a Base44 iOS build or a Despia mobile app using RevenueCat. Check accounts and troubleshoot missing access."
 datePublished: 2026-07-24T10:27:51.551Z
 cuid: cmrysqzjk000004l70wovdpi5
 slug: base44-restore-purchases-fix-guideline-3-1-1
-cover: https://cdn.hashnode.com/uploads/covers/67f0239ff4f5a0b7b4a852c4/4acb2afd-3b11-419a-bc69-208a405fb52d.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4749e27-ba80-43bc-9d68-102099ae5da2.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d4749e27-ba80-43bc-9d68-102099ae5da2.png
 tags: android-app-development, ios, android, ios-app-development, revenuecat, base44, appreview
 
 ---
 
-Apple rejected your Base44 app under Guideline 3.1.1, saying it offers In-App Purchases that can be restored but has no "Restore Purchases" feature. AI-built paywalls ship the buy button and skip the restore, so this rejection hits Base44 apps almost by default. It is not a bug, it is a missing required element, and it is quick to add once you know it is the cause.
+Looking for the right way to restore a subscription in a Base44 mobile app? Check which build you submitted. The restore control needs to use the billing system that handled the purchase.
 
-## What the guideline demands
+To put the fixed paywall on your test phone, [follow the Base44 store build instructions](https://blog.despia.com/convert-base44-to-a-mobile-app-the-full-guide) for iOS or Android.
 
-If a user can restore a purchase, for example after reinstalling or switching devices, you must give them a distinct button that does it. Apple states directly that restoring automatically on launch does not satisfy the rule. It has to be a control the user can tap.
+## Did you generate the iOS files in Base44?
 
-## The Base44 billing problem underneath this
+Use [Base44’s restoring purchases instructions](https://docs.base44.com/documentation/building-your-app/preparing-your-app-for-app-stores). Base44 supports Apple In-App Purchase in its iOS build. Adding the Despia NPM package to that project alone won’t install RevenueCat in an existing binary.
 
-There is a catch that is specific to Base44. Base44 has no native billing yet, and Apple rejects Stripe for digital goods, so a Base44 app on its own cannot process In-App Purchases at all, let alone restore them. To get a real restore flow you need StoreKit, which Despia provides through its built-in RevenueCat integration. Once that is in place, restore is a single native call.
+## Did you build the Base44 app with Despia and RevenueCat?
 
-## The restore code
+Configure Customer Center in RevenueCat and make Restore available. In Base44, ask the builder to install `despia-native` and add a **Restore Purchases** button to the plan screen. Keep it available to returning customers who currently appear to be on the free plan.
 
-Query the native store for prior purchases and re-grant anything still active:
+Use this in the Base44 client after sign-in. Keep the import at module scope. The callback should belong to one active billing screen.
+
+Show the result beside the current Base44 account. In the React component that owns billing, import `useState` and declare `const [message, setMessage] = useState('')`. Render `<p role="status">{message}</p>` under the button. Import the SDK once at the top of the client file.
 
 ```javascript
 import despia from 'despia-native'
-
-async function restorePurchases() {
-    const data   = await despia('getpurchasehistory://', ['restoredData'])
-    const active = (data.restoredData ?? []).filter(p => p.isActive)
-
-    if (active.length === 0) {
-        showMessage('No active purchases found.')
-        return
-    }
-    if (active.some(p => p.entitlementId === 'premium')) unlockPremium()
-}
 ```
 
-`getpurchasehistory://` runs against the device store, so it is instant and works offline. Wire that function to a visible button:
+Put this part in the existing Restore button’s click handler. It assumes your signed-in customer listener is already registered and refreshes the visible plan. If you already handle Customer Center events centrally, add the cases there.
 
 ```javascript
 const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-
-// Render a "Restore Purchases" button when running in the native app
 if (isDespia) {
-    showRestoreButton(restorePurchases)
+  window.onRevenueCatCenter = activity => {
+    if (activity.event === 'restoreFailed') {
+      setMessage('Could not restore. Check the store account and try again.')
+    }
+    if (activity.event === 'restoreCompleted') {
+      setMessage('Restore finished. Checking your current plan…')
+      despia('revenuecat://customer')
+    }
+    if (activity.event === 'dismissed') despia('revenuecat://customer')
+  }
+  despia('revenuecat://center')
 }
 ```
 
-Put the button somewhere obvious, the paywall or the account screen, so the reviewer finds it without hunting.
+This partial event tells the account page when to request updated customer information.
 
-## Protect the paid features on the server
+```json
+{"event":"restoreCompleted"}
+```
 
-The restore reflects what the client claims, which is right for toggling the UI and not enough to protect anything valuable. When a Base44 app calls a backend function for something that costs money or serves premium content, verify entitlement server-side at request time by asking RevenueCat directly. No webhook, no subscription table to keep in sync. The full pattern, using a Base44 server function for the check, is here: [Base44 in-app purchases without webhooks](https://blog.despia.com/base44-in-app-purchases-without-webhooks-revenuecat).
+A restore and a dismissal can each trigger a refresh. Use those reads to update the view. Never increment a balance for each callback. Clear the status when the account changes.
 
-## Google Play, same button
+The user selects Restore in the sheet. Follow the [Customer Center callback example](https://blog.despia.com/how-to-add-a-restore-purchases-button-ios-android) to refresh access after restore or dismissal. The legacy purchase history query cannot trigger this flow.
 
-Apple names this Guideline 3.1.1. Google Play has no equivalent number, but its Play Billing docs state that supporting restore is required for all developers, so ship the button on Android too. There is no separate Android code: the same `restorePurchases()` runs against whichever store the device uses, and one RevenueCat entitlement returns the same `entitlementId` on both.
+## Check the account before granting access
 
-## Where to place it so review passes
+Compare the signed-in Base44 account with the RevenueCat identity used at purchase. Check the store account on the test device too. If a restore completes but the paid screen stays locked, check the product’s entitlement mapping in RevenueCat and the active IDs returned by `revenuecat://customer`. Verify protected actions on your backend.
 
-The reviewer looks for the button near the purchase options and in account settings. The paywall plus a profile or settings screen covers both. Do not bury it. A restore control the reviewer cannot locate is treated the same as one that does not exist.
-
-## The checklist
-
-*   Real StoreKit billing in place (RevenueCat via Despia)
-    
-*   A distinct, tappable Restore Purchases button
-    
-*   Button placed on the paywall or account screen
-    
-*   Restore re-grants active entitlements, not just a silent launch check
-    
-
-## Get it on the stores
-
-Point Despia at your Base44 app, add native In-App Purchase and a Restore button from your existing code, and ship to iOS and Android without Xcode or a Mac.
-
-[See the setup docs at setup.despia.com](https://setup.despia.com)
+Give App Review the exact path to the button. Check [Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/) and the [Despia billing documentation](https://setup.despia.com/payments/revenuecat/reference) before submitting your [Despia build](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-restore-purchases-fix-guideline-3-1-1&utm_content=home_1).
