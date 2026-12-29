@@ -11,7 +11,7 @@ tags: javascript, ios, android
 
 ---
 
-If you’re building a web app in Bolt.new and want to add Apple Declared Age Range or Google Play Age Signals, start with your published site. [Despia](https://despia.com/) loads that site inside the mobile app and connects its JavaScript to the operating system. The button can live alongside the settings you already built.
+If you’re building a web app in Bolt.new and want to add Apple Declared Age Range or Google Play Age Signals, start with your published site. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=bolt-new-web-app-age-check-iframe&utm_content=home_1) loads that site inside the mobile app and connects its JavaScript to the operating system. The button can live alongside the settings you already built.
 
 Use the published URL when you [connect Bolt.new to Despia and prepare your store builds](https://blog.despia.com/bolt-new-web-app-ios-android).
 
@@ -87,4 +87,4 @@ The expression compares window references. It doesn’t read the parent’s URL 
 
 ## Test the page your customers will open
 
-Publish the change in Bolt and follow the navigation from the home page to settings in the [Despia build](https://despia.com/). **Ready in the app** means the top-level page can make the request. Tap once. If the action is unavailable, confirm the top-level URL and installed build. If a test person declines, the screen should return to **Range unresolved** and allow a later attempt. Run this on both store test builds before submitting them.
+Publish the change in Bolt and follow the navigation from the home page to settings in the [Despia build](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=bolt-new-web-app-age-check-iframe&utm_content=home_2). **Ready in the app** means the top-level page can make the request. Tap once. If the action is unavailable, confirm the top-level URL and installed build. If a test person declines, the screen should return to **Range unresolved** and allow a later attempt. Run this on both store test builds before submitting them.
