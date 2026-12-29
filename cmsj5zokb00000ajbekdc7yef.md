@@ -17,7 +17,7 @@ You can keep the app you built in Base44 and publish it on Google Play with [Des
 
 Use the [Base44 publishing setup](https://setup.despia.com/platform-support/base44). Open your published URL in a fresh browser session. Try a regular member account instead of the builder account. If the product needs an invitation, create one for a tester.
 
-[Open Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-base44-app-to-android-and-publish-it&utm_content=studio_1), create a project and enter that URL in **Dynamic App Store Source**. Choose your app name and icon. If your product serves multiple organizations, use a shared sign-in route so each customer reaches the right workspace.
+[Open Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=convert-a-base44-app-to-android-and-publish-it&utm_content=studio_1), create a project and enter that URL in **Dynamic App Store Source**. Choose your app name and icon. If your product serves multiple organizations, use a shared sign-in route so each customer reaches the right workspace.
 
 ## Generate the Android file
 
