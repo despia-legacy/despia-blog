@@ -5,15 +5,15 @@ seoDescription: "Add native OneSignal notifications to React DOM with Despia. Se
 datePublished: 2026-07-05T15:31:22.608Z
 cuid: cmr7y84ko00000akqdeym30nl
 slug: react-push-notifications-with-onesignal-native
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9ca60dff-4f8e-4afb-b9c8-bf3daeec4738.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/9ca60dff-4f8e-4afb-b9c8-bf3daeec4738.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d9633ab5-ab2a-4877-a641-25756fddb32e.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d9633ab5-ab2a-4877-a641-25756fddb32e.png
 tags: react, reactjs, webview, push-notifications, onesignal
 
 ---
 
 If your React mobile app keeps asking for notifications during sign-in, separate the permission button from the work that identifies the customer.
 
-In [Despia](https://despia.com/), decide whether the native build or your React screen will ask for permission. If you want a customer to choose reminders on the schedule screen, configure manual prompting before wiring the button below.
+In [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=react-push-notifications-with-onesignal-native&utm_content=home_1), decide whether the native build or your React screen will ask for permission. If you want a customer to choose reminders on the schedule screen, configure manual prompting before wiring the button below.
 
 For an installed push test, [take your React app through TestFlight and Google Play](https://blog.despia.com/turn-a-react-web-app-into-a-mobile-app) with Despia.
 
@@ -54,4 +54,4 @@ On a test device where a permission request is still available, open Settings in
 
 Keep the permission status separate from your account ID. On a shared phone, the OS can still allow notifications after one customer logs out. Clear the old customer’s UI state and wait for the [OneSignal logout result](https://setup.despia.com/native-features/onesignal/reference) before linking the next one. Check the [platform credentials](https://blog.despia.com/web-app-push-notifications-with-onesignal-native) only if delivery fails for both customers.
 
-[Connect your React project to Despia](https://despia.com/) and verify the result with two separate test accounts.
+[Connect your React project to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=react-push-notifications-with-onesignal-native&utm_content=home_2) and verify the result with two separate test accounts.
