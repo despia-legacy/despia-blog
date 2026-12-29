@@ -11,7 +11,7 @@ tags: javascript, android
 
 ---
 
-If you want to add Google Play Age Signals to your Android WebView app, you can keep the web interface you already built. [Despia](https://despia.com/) packages your HTTPS site with the native integration. From the page you can ask Play for an age signal and offer the user a way to complete verification when Play requires it.
+If you want to add Google Play Age Signals to your Android WebView app, you can keep the web interface you already built. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=android-webview-play-age-verification-required&utm_content=home_1) packages your HTTPS site with the native integration. From the page you can ask Play for an age signal and offer the user a way to complete verification when Play requires it.
 
 For a first Play release, follow the Android section of the [Despia WebView guide to Google Play and the App Store](https://blog.despia.com/webview-apps-what-they-are-and-how-to-ship-one).
 
@@ -108,4 +108,4 @@ The [Despia reference](https://setup.despia.com/native-features/age-assurance) d
 
 Use [Despia’s Android publishing steps](https://setup.despia.com/deployment/google-android/automatic) to generate a signed AAB. Roll it out to an internal testing track, join with a test account and install from Play. Test once with a definitive answer and once without one. If verification remains pending after the second tap, leave restricted actions unavailable under your product policy. Test access decisions on your backend independently of this display.
 
-When the test version behaves as expected, prepare the release in the same Play listing. [Connect the Android project in Despia](https://despia.com/) before changing anything in your web frontend.
+When the test version behaves as expected, prepare the release in the same Play listing. [Connect the Android project in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=android-webview-play-age-verification-required&utm_content=home_2) before changing anything in your web frontend.
