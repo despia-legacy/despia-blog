@@ -5,8 +5,8 @@ seoDescription: "Set up OneSignal for a Base44 mobile app with Despia. Connect A
 datePublished: 2026-07-24T11:23:40.420Z
 cuid: cmryuqrjh00000ajjgu4q4xo5
 slug: base44-push-notifications-done-natively
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4b1c6e4-d83d-45f2-b7e9-1c129afa1bfa.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4b1c6e4-d83d-45f2-b7e9-1c129afa1bfa.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4b3dcb49-faa2-46ac-95bc-16e2933580b4.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4b3dcb49-faa2-46ac-95bc-16e2933580b4.png
 tags: push-notifications, onesignal, base44
 
 ---
@@ -86,3 +86,5 @@ Use a route that exists on the deployed Base44 site. For a production event, der
 Sign in as test user A, confirm the linked ID and send a message. Sign out, then sign in as B. After verifying the updated subscription, send a fresh message to A and another to B. This installation should receive only the new B message. If it gets both, inspect the identity transition before enabling sends to customers.
 
 [Build your Base44 mobile app with Despia](https://despia.com/) using the published site and repeat the test on iOS and Android.
+
+If your review feedback mentions minimum functionality, [see how push fits into a Base44 Guideline 4.2 response](https://blog.despia.com/base44-push-notifications-and-apple-guideline-4-2). Show what the user can actually do after opening the notification.
