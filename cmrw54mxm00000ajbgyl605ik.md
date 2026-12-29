@@ -11,13 +11,13 @@ tags: webview, webapp, pwa, capacitor
 
 ---
 
-If you already maintain a web app, you can ship it to iOS and Android with [Despia](https://despia.com/) and keep one backend. The practical design question is what customers should be able to finish on a phone.
+If you already maintain a web app, you can ship it to iOS and Android with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=web-app-to-mobile-app-stop-thinking-wrapper&utm_content=home_1) and keep one backend. The practical design question is what customers should be able to finish on a phone.
 
 ## Launch into the task people repeat
 
 Suppose your product lets technicians review work orders. On desktop they compare several jobs side by side. On a phone they need the next job, a way to attach a photo and a button to finish the visit.
 
-[Create your Despia project](https://v3.despia.com/). Put the published URL of the jobs list in **Dynamic App Store Source**. Choose a route like `/jobs/today` that uses the current login. A single technician’s private work order would be the wrong entry point for the entire team.
+[Create your Despia project](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=web-app-to-mobile-app-stop-thinking-wrapper&utm_content=studio_1). Put the published URL of the jobs list in **Dynamic App Store Source**. Choose a route like `/jobs/today` that uses the current login. A single technician’s private work order would be the wrong entry point for the entire team.
 
 Choose your icon, name and platform identifiers. Test the same screen at a narrow width. Keep the server responsible for which jobs the user can access.
 
