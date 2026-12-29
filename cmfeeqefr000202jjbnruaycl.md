@@ -11,11 +11,11 @@ tags: native, lovable, despia
 
 ---
 
-You can ship a Lovable and Supabase web app on iPhone with [Despia](https://despia.com/), then connect Apple sign-in, purchases and notifications to the same customer. Start with the iOS app identity. Each of those integrations needs to point to the app you’ll submit.
+You can ship a Lovable and Supabase web app on iPhone with [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=building-a-complete-ios-app-with-apple-sign-in-in-app-purchases-and-push-notifications-in-under-2-hours&utm_content=home_1), then connect Apple sign-in, purchases and notifications to the same customer. Start with the iOS app identity. Each of those integrations needs to point to the app you’ll submit.
 
 ## Set up the iOS app first
 
-[Create a project in Studio](https://v3.despia.com/). Enter your published URL in **Dynamic App Store Source** and add the name and icon. [Register the app and extension identifiers](https://setup.despia.com/deployment/apple-ios/automatic) with your Apple Developer team. Select the main bundle ID for the new App Store Connect record.
+[Create a project in Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=building-a-complete-ios-app-with-apple-sign-in-in-app-purchases-and-push-notifications-in-under-2-hours&utm_content=studio_1). Enter your published URL in **Dynamic App Store Source** and add the name and icon. [Register the app and extension identifiers](https://setup.despia.com/deployment/apple-ios/automatic) with your Apple Developer team. Select the main bundle ID for the new App Store Connect record.
 
 In **Publish → iOS → Build Settings → Add Development Team**, [configure an App Manager key](https://setup.despia.com/deployment/apple-ios/publishing-credentials). Upload its .p8 file and enter the Key ID and Issuer ID. Keep publishing keys separate from your login and purchase credentials.
 
