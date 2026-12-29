@@ -5,17 +5,17 @@ seoDescription: "Learn how a WebView app works, connect your web app to Despia a
 datePublished: 2026-07-25T11:11:24.106Z
 cuid: cms09qu2700000aktcrue30i4
 slug: webview-apps-what-they-are-and-how-to-ship-one
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69227bbf-0f94-4291-8f03-a7ea276ae39a.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/69227bbf-0f94-4291-8f03-a7ea276ae39a.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4feb1ba-0642-4de6-b987-5a97d8babe72.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/c4feb1ba-0642-4de6-b987-5a97d8babe72.png
 tags: webview, webapp, pwa
 
 ---
 
-A WebView app displays web pages inside an installed mobile application. If you have a working web product, [Despia](https://despia.com/) can package that experience for the App Store and Google Play and let your JavaScript request native features.
+A WebView app displays web pages inside an installed mobile application. If you have a working web product, [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-apps-what-they-are-and-how-to-ship-one&utm_content=home_1) can package that experience for the App Store and Google Play and let your JavaScript request native features.
 
 ## How do I get my website into the WebView?
 
-[Create a Despia project](https://v3.despia.com/). Set **Dynamic App Store Source** to the published URL of the signed-in product. Keep authorization on your server. If a user is signed out, your site should offer sign-in and take them back to the requested screen.
+[Create a Despia project](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=webview-apps-what-they-are-and-how-to-ship-one&utm_content=studio_1). Set **Dynamic App Store Source** to the published URL of the signed-in product. Keep authorization on your server. If a user is signed out, your site should offer sign-in and take them back to the requested screen.
 
 Add your app name, icon and platform identifiers. For a document portal a good first task is opening an invoice, attaching a supporting file and checking the response. Try the task on your phone before submitting. A set of links to pages with no useful interaction can run into [Apple’s minimum functionality guideline](https://developer.apple.com/app-store/review/guidelines/#minimum-functionality).
 
@@ -53,3 +53,7 @@ For a ticket or pass, the issue may be the display itself. [Use scanning mode](h
 ## What if customers need to capture information?
 
 For a receipt, [scan the document and extract text](https://blog.despia.com/webapp-ocr-mobile-app) so the customer can correct the total before saving. For a field note, [dictate into an editable text field](https://blog.despia.com/webapp-speech-mobile-app). If the reading comes from a nearby sensor, [connect the WebView app to a Bluetooth device](https://blog.despia.com/html-web-bluetooth-ble-javascript) and try disconnecting it mid-reading. Keep the last recorded value visibly separate from a new one.
+
+An audio player is a useful test of how the app behaves outside the page. [Check playback when the iPhone locks](https://blog.despia.com/webapp-background-audio-mobile-app) before promising background listening.
+
+If you’re evaluating a provider, [check what a WebView wrapper actually delivers](https://blog.despia.com/are-webview-wrappers-a-scam-an-honest-answer) against the work your app requires.
