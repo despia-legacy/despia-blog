@@ -66,6 +66,6 @@ On your server, resolve the RevenueCat customer from the authenticated account. 
 
 ## What should I test in my framework?
 
-Test a [WebView document reload](https://blog.despia.com/webview-in-app-purchases-without-webhooks-revenuecat), a [React component remount](https://blog.despia.com/react-in-app-purchases-without-webhooks-revenuecat) or a [cached Vue screen](https://blog.despia.com/vue-js-in-app-purchases-without-webhooks-revenuecat). [Build your mobile app with Despia](https://despia.com/) and check the same paid account after a restart.
+Test a [WebView document reload](https://blog.despia.com/webview-in-app-purchases-without-webhooks-revenuecat), a [React component remount](https://blog.despia.com/react-in-app-purchases-without-webhooks-revenuecat) or a [cached Vue screen](https://blog.despia.com/vue-js-in-app-purchases-without-webhooks-revenuecat). [Build your mobile app with Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=revenuecat-without-webhooks-restore-and-a-server-check&utm_content=home_1) and check the same paid account after a restart.
 
 If the payment succeeds but the paid screen remains locked, [compare the RevenueCat entitlement with the access check](https://blog.despia.com/revenuecat-purchase-not-confirming-cause-and-fix) before asking anyone to pay again.
