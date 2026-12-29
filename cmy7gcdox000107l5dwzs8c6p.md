@@ -5,8 +5,8 @@ seoDescription: "Use the web app behind a Capacitor project to build with Despia
 datePublished: 2026-12-28T15:48:44.221Z
 cuid: cmy7gcdox000107l5dwzs8c6p
 slug: capacitor-web-app-to-despia-ios-android
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/425f0cfe-37f4-40b8-a2d2-765687552cdf.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/425f0cfe-37f4-40b8-a2d2-765687552cdf.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15e2fba-429c-46ab-b145-a2b5a73cb84f.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/d15e2fba-429c-46ab-b145-a2b5a73cb84f.png
 tags: javascript, mobile-development, capacitor
 
 ---
@@ -80,3 +80,5 @@ For a comparison that exercises the phone’s hardware, [build the NFC reader in
 A separate test app cannot become an update to a different package. Before moving an existing listing, confirm the original identifiers, signing access, entitlements and upload credentials with your team and Despia. Test an actual upgrade on a device with saved data. Check sign-in, purchased access, notification delivery and local files. Keep the original implementation if any essential plugin still lacks a working replacement.
 
 For the intended release identity, complete the listings, privacy disclosures and reviewer access. Select the build in App Store Connect and [submit it for review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). In Play Console finish Data safety and App access, meet any [closed test requirement](https://support.google.com/googleplay/android-developer/answer/14151465) and [send the production release for review](https://support.google.com/googleplay/android-developer/answer/9859348).
+
+If Lovable supplies the web interface, [compare the Lovable and Capacitor setup with Despia](https://blog.despia.com/lovable-capacitor-vs-despia-for-native-apps) before deciding what to keep in your project.
