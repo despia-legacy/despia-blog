@@ -5,8 +5,8 @@ seoDescription: "Build a working consent preview for an iOS AI app, inspect the 
 datePublished: 2026-12-28T04:00:38.444Z
 cuid: cmy6r1rgx000002p963azfjvw
 slug: what-does-apple-require-before-your-app-shares-data-with-ai
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bdbcf50b-55a1-45b7-9ed1-6b2fb6aa1d3f.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/bdbcf50b-55a1-45b7-9ed1-6b2fb6aa1d3f.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/340816ae-f36d-49ee-ad49-17c00cd20771.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/340816ae-f36d-49ee-ad49-17c00cd20771.png
 
 ---
 
@@ -85,3 +85,7 @@ Allowlist fields on the server. Verify the actual provider, use, retention and a
 Use a synthetic phrase you can recognize in a test environment. Start a fresh session in the [Despia iOS app](https://despia.com/) built from your web project. Open the editor, type the phrase and cancel. Verify zero AI requests at both the app endpoint and the provider boundary. Check that the draft remains editable. Now approve once and verify one request with the exact displayed text. Simulate a timeout and make sure reopening the screen doesn't silently send it again.
 
 Give the reviewer the navigation path and both choices. If your [hosted app changes after a release](https://setup.despia.com/best-practices/updates/overview), repeat this test when you change providers or expand what goes into the prompt. A server change can make yesterday's disclosure inaccurate without changing a single iOS screen.
+
+If users can share generated content with one another, [walk through reporting and blocking](https://blog.despia.com/ai-app-store-review-report-block-community-feed) with two test accounts. Check what the second person can still see after a block.
+
+When a prompt includes personal information, [check the consent flow for AI apps](https://blog.despia.com/apple-app-store-guidelines-2025-how-to-make-your-ai-app-compliant-and-better) at the point where the information leaves the screen.
