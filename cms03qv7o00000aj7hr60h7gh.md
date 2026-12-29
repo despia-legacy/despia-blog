@@ -21,7 +21,7 @@ The documentation server is available at this address.
 https://setup.despia.com/mcp
 ```
 
-The assistant can use it to look up an SDK command, a callback or a required setting. You still need to configure your project in [Despia](https://despia.com/) and install a build that supports the feature.
+The assistant can use it to look up an SDK command, a callback or a required setting. You still need to configure your project in [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=despia-mcp-server-stop-burning-credits-on-bad-code&utm_content=home_1) and install a build that supports the feature.
 
 Once the agent can read the docs, follow the [Claude Code](https://blog.despia.com/publish-claude-code-web-app-ios-android) or [Codex](https://blog.despia.com/codex-web-app-ios-android) walkthrough to take the hosted app through both store submissions.
 
