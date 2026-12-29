@@ -144,4 +144,4 @@ Compare the account attached to the test offer with the account credited by your
 
 ## Get it on the stores
 
-[See the Despia server verification example](https://setup.despia.com/native-features/admob/rewarded-ads#verify-rewards-on-your-server) or [connect your Replit app to Despia](https://despia.com/).
+[See the Despia server verification example](https://setup.despia.com/native-features/admob/rewarded-ads#verify-rewards-on-your-server) or [connect your Replit app to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=replit-admob-interstitial-rewarded-ads&utm_content=home_1).
