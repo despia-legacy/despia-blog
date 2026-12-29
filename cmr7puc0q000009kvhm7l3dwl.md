@@ -5,8 +5,8 @@ seoDescription: "Keep a React mobile app in sync with RevenueCat using Despia. R
 datePublished: 2026-07-05T11:36:42.094Z
 cuid: cmr7puc0q000009kvhm7l3dwl
 slug: react-in-app-purchases-without-webhooks-revenuecat
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4328dda0-2a6d-4dd3-8310-13538d8fceb1.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/4328dda0-2a6d-4dd3-8310-13538d8fceb1.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/88ca13a7-882b-47f9-9cbf-52a897e543f3.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/88ca13a7-882b-47f9-9cbf-52a897e543f3.png
 tags: reactjs, webview, mobile-app, webtoapp, react-web
 
 ---
@@ -88,4 +88,4 @@ Give Cursor or Codex this review task before editing the component.
 
 Unmounting a component stops it from displaying later changes. For backend provisioning that must run even when React is closed, use a server-side event flow.
 
-[Test the React build in Despia](https://despia.com/) after checking both development remounts and the production bundle.
+[Test the React build in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=react-in-app-purchases-without-webhooks-revenuecat&utm_content=home_1) after checking both development remounts and the production bundle.
