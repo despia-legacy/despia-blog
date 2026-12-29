@@ -15,7 +15,7 @@ If you already have a WeWeb PWA, you can keep browser installation and also publ
 
 ## Use the same WeWeb page in both apps
 
-Publish your WeWeb site. [Create a project in Studio](https://v3.despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know&utm_content=studio_1) and paste the published URL into **Dynamic App Store Source**. Open your catalog directly in a private tab. If refreshing a product detail page returns an error, check your WeWeb route and permissions. Choose the icon, display name and app identifiers.
+Publish your WeWeb site. [Create a project in Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=weweb-pwas-vs-weweb-native-apps-with-despia-what-you-really-need-to-know&utm_content=studio_1) and paste the published URL into **Dynamic App Store Source**. Open your catalog directly in a private tab. If refreshing a product detail page returns an error, check your WeWeb route and permissions. Choose the icon, display name and app identifiers.
 
 ## Put the WeWeb project on the stores
 
