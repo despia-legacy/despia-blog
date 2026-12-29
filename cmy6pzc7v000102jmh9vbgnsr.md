@@ -13,7 +13,7 @@ tags: javascript, mobile-development, base44
 
 If you’ve built your app in Base44 and want to sell a monthly subscription on Google Play, how do you get the native purchase screen to open when someone taps **Upgrade**?
 
-You can keep your Base44 app, your login and the page you’ve already designed. [Despia](https://despia.com/) brings the native RevenueCat SDK into your Android app. RevenueCat presents your paywall, Google Play handles checkout and your Base44 account determines who should get access.
+You can keep your Base44 app, your login and the page you’ve already designed. [Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-android-revenuecat-paywall-offering-test&utm_content=home_1) brings the native RevenueCat SDK into your Android app. RevenueCat presents your paywall, Google Play handles checkout and your Base44 account determines who should get access.
 
 We’ll take the flow all the way through the first paid action. A subscriber will be able to share a private PDF report from their phone.
 
@@ -29,7 +29,7 @@ For the signed Play installation, follow the Android steps in the [Base44 guide 
 
 ## What you need from Base44
 
-Publish your app from Base44. Copy the HTTPS address your customers use to sign in. [Create an Android app in Despia](https://despia.com/) and paste that URL into **Dynamic App Store Source**.
+Publish your app from Base44. Copy the HTTPS address your customers use to sign in. [Create an Android app in Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-android-revenuecat-paywall-offering-test&utm_content=home_2) and paste that URL into **Dynamic App Store Source**.
 
 Choose the Android package name for your app. If you already have a Play listing, use its existing package name and confirm you have the right upload signing credentials. You’ll use the same package name when connecting Google Play to RevenueCat.
 
@@ -260,4 +260,6 @@ Install from Google Play with an eligible [license tester](https://developer.and
 
 Once that works, prepare your Google Play release. Your customers can now go from the Upgrade button you built in Base44 to a native Google Play purchase.
 
-[Connect your Base44 app to Despia](https://despia.com/) and start with the subscription you want to sell.
+[Connect your Base44 app to Despia](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=base44-android-revenuecat-paywall-offering-test&utm_content=home_3) and start with the subscription you want to sell.
+
+If Play Console flags the billing library itself, [resolve the Android billing dependency warning](https://blog.despia.com/fix-the-google-play-billing-library-warning-in-despia) before changing any subscription prices.
