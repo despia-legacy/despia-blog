@@ -5,156 +5,143 @@ seoDescription: "Diagnose offline loading in Despia. Test the Local Server manif
 datePublished: 2026-07-03T09:42:26.402Z
 cuid: cmr4qvose00000aj8969gcgcs
 slug: despia-offline-not-working-local-server-vs-pwa
-cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/602c4465-0fa2-496c-a3f6-d4e59cffaa22.png
-ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/602c4465-0fa2-496c-a3f6-d4e59cffaa22.png
+cover: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b6e47b8-859e-4c98-bb35-6f5be8592bfc.png
+ogImage: https://cdn.hashnode.com/uploads/gql/67f0239ff4f5a0b7b4a852c4/5b6e47b8-859e-4c98-bb35-6f5be8592bfc.png
 tags: webview, webapp, pwa
 
 ---
 
-You watched the setup video, filled in every field, pushed a build, and now TestFlight opens to "Unable to connect to server. Please check your internet." Your internet is fine. The build is fine. What happened is that you turned on offline support, skipped the warning the dashboard showed you, and the app is now trying to serve itself from a place that has nothing in it.
+If your Despia app opens online but shows **Unable to connect to server** in airplane mode, start with the offline mode you selected. A Local Server build needs a downloadable set of web files. A PWA build needs a service worker that can answer the very first request after the app closes.
 
-For the JavaScript examples, check which document is active when the network fails. An offline page that opens successfully can still depend on a live API for its data. Show a clear unavailable state instead of displaying a stale record as current.
+**Can you open the app from its icon with Wi-Fi and cellular data off?** That’s a different test from opening a page online and then losing the connection. An already open screen can keep working from memory even when the phone has nothing saved for the next launch.
 
-Start with the route you expect to work offline. Does the app shell load? Does the screen have any data? A successful launch and a successful request for fresh data are separate tests.
+First get the screen to open. Then check the data. A cached account page may still need a live API to show the latest balance or order status.
 
 For a hosted PWA, [follow the store installation steps](https://blog.despia.com/publish-pwa-app-store-google-play-despia) and repeat the test on each phone with the network disabled.
 
-## The two offline modes, and what each one really does
+## Which offline mode is your installed app using?
 
-Under Despia > Settings > Offline Support, check which mode the installed build uses.
+Open **App → Settings → Offline Support** in Despia. If you change the native mode, raise the version code, create a new build and install it before testing.
 
-**Local Server (Native)** serves downloaded web assets from the device. After the assets are available locally, a compatible frontend can start without a network connection. Remote API calls still need a fallback.
+**Local Server** downloads your frontend files to the device on first launch and serves them at `http://localhost`. The first download needs a connection. Check the manifest on your hosting domain if a new installation fails even on Wi-Fi.
 
-**PWA** leaves your app hosted where it already is and relies on a service worker you wrote to cache assets in the browser and serve them when the network is gone. Despia does not write the service worker for you. Your web app owns that logic, exactly as it would in Safari or Chrome.
+**PWA** keeps your hosted origin. Your service worker chooses what to cache and what to serve when a request fails. A successful visit while online doesn’t prove the worker cached the start page. If this is your setup, skip to the Android restart test below.
 
-The difference that trips people up is not just what each mode needs, it is how each one behaves when it is set up wrong.
+## Where should I look for the Local Server manifest?
 
-In PWA mode, online success can hide an empty cache. A worker can also return stale assets while online. Test a previously visited route and a new route separately.
+Open the following path on the domain where you deployed your frontend. Substitute your real domain.
 
-Local Server fails closed. Once it is enabled, Despia always loads the app from the local cache built off the manifest, online or not. It does not fall back to your live https site when the manifest will not resolve, because in this mode the app is meant to run entirely from the device. So a Local Server that is not set up correctly does not load at all, even on a full network. That is why you can be sitting on Wi-Fi and still get "Unable to connect to server."
-
-## Despia Local Server not working: the missing manifest
-
-When you enable Local Server, Despia looks for a manifest at `/despia/local.json` on your origin. That file lists the assets to pull onto the device. If that URL does not return a real Despia manifest, there is nothing to bundle, and the local server has nothing to serve. Boot, empty, error.
-
-First, open the manifest URL directly.
-
-```plaintext
-https://your-app.com/despia/local.json
+```bash
+curl -i https://your-app.com/despia/local.json
 ```
 
-If you get your app's client-side 404 page back instead of JSON, that is the whole problem. Your SPA router caught the request, saw a route it didn't recognise, and served the catch-all 404 view. Despia asked for a manifest and got an HTML error page. The dashboard warned you about exactly this before you enabled it, and it is easy to click past.
+Look at the body as well as the status code. A host can return **200 OK** and still send your HTML homepage for every unknown path. If you see `<!doctype html>`, check that the deployed files include `despia/local.json` and that your host serves the file before applying an SPA fallback. A 404 can also mean you published the wrong output directory.
 
-Here is the part people miss: you do not write that manifest by hand. It is generated at build time by the `@despia/local` plugin, which scans your output directory and writes `despia/local.json` with the list of assets. A 404 at that URL almost always means the plugin was never added to your build, so the file does not exist to serve.
+## Generate and check a real manifest
 
-Install it:
+In the frontend package, install the [Despia build plugin](https://setup.despia.com/local-server/reference).
 
-```shellscript
+```bash
 npm install --save-dev @despia/local
 ```
 
-Then wire it into your build. Vite:
-
-For the page that tests the native bridge, run `npm install despia-native` in the web project and import the SDK once at the top of the client module.
+For Vite, add `despiaLocalPlugin()` to the plugins you already have. Here’s a minimal `vite.config.js`. Keep your React or Vue plugin and any existing build settings.
 
 ```javascript
-import despia from 'despia-native'
-```
-
-```javascript
-// vite.config.js
-import { defineConfig } from 'vite';
-import { despiaLocalPlugin } from '@despia/local/vite';
+import { defineConfig } from 'vite'
+import { despiaLocalPlugin } from '@despia/local/vite'
 
 export default defineConfig({
   plugins: [despiaLocalPlugin()]
-});
+})
 ```
 
-There are official plugins for Webpack, Rollup, Nuxt, SvelteKit, Astro, Remix, and esbuild, plus a universal CLI you can drop into a `postbuild` script if your build tool is not in the list:
+If you already have a static build and want to inspect the output before changing your configuration, use the CLI instead. Run this from the project root after your normal build. Replace `dist` with the actual output directory if it differs.
+
+```bash
+npx despia-local dist
+node -e "const m = require('./dist/despia/local.json'); console.log(m.entry, m.assets.length, m.assets.includes(m.entry))"
+```
+
+We ran the CLI from `@despia/local` 1.0.9 against a directory containing one HTML file, one stylesheet and one JavaScript file. The tool printed `Included undefined assets` on that run. The second command returned **/index.html 3 true**. Here’s the generated file.
+
+```json
+{
+  "entry": "/index.html",
+  "deployed_at": "1798892795839",
+  "assets": [
+    "/assets/app.css",
+    "/assets/main.js",
+    "/index.html"
+  ]
+}
+```
+
+The check counts the actual entries and confirms the starting file is listed. It can’t tell you whether your host has deployed those files. Publish the output directory, then open the manifest URL again and verify that each listed URL returns its real file. Check the content type of the JavaScript and stylesheet too.
+
+To run the CLI automatically on a project that writes to `dist`, merge this setting into the existing `scripts` in `package.json`. Keep your original build command and any other postbuild work. Choose the plugin or the CLI so you generate the file once.
 
 ```json
 {
   "scripts": {
-    "build": "your-build-command",
-    "postbuild": "despia-local"
+    "postbuild": "despia-local dist"
   }
 }
 ```
 
-Rebuild and redeploy your web app, then confirm `/despia/local.json` returns JSON with an `entry`, a `deployed_at` timestamp, and an `assets` array. You do not need a new Despia build for this. Despia checks the manifest on launch, so once the correct file is live, close the app and open it again and it resolves. Keep the manifest at exactly `despia/local.json`. Despia looks for it at that path to detect and apply updates, so do not move or rename it. If the URL still returns your SPA shell after adding the plugin, your host is rewriting unknown paths to `index.html` before the static file is served, and you need to let that one path through untouched.
+A corrected manifest is a web deployment for a build that already has Local Server enabled. Open it online so Despia can check `deployed_at` and download the assets. Changing the offline mode or adding a native runtime fix requires an updated app binary.
 
-## Local Server runs over HTTP, and that has consequences
+## Will sign-in still work from localhost?
 
 Despia’s Local Server uses a local HTTP origin. Check `window.location.origin` and `window.isSecureContext` in the installed WebView. A provider can require an approved HTTPS return URL even when the browser treats a loopback origin as trustworthy. Test the specific sign-in flow you depend on.
 
-The trade you get for that limitation is the native file system, which comes with much larger storage limits than a browser cache. For a media-heavy app that wants to hold a lot of assets locally, that headroom matters.
+For a file-heavy app, check the actual amount downloaded on first launch. Store only the assets you need, then test the app on a phone with limited storage. For a product that needs a specific hosted origin for sign-in, test the callback before choosing a mode.
 
-So Local Server is a good fit when:
+## Can Next.js, Nuxt or SvelteKit work offline?
 
-*   You built a client-rendered SPA (React with Vite is the common case).
-    
-*   You want true zero-network boot.
-    
-*   You are not depending on secure-context-only browser APIs.
-    
+Look at your build output. A statically exported project with a working entry document and all its assets is a candidate for Local Server. The [framework reference](https://setup.despia.com/local-server/reference) covers Vite, Webpack, Rollup, Nuxt, SvelteKit, Astro, Remix, esbuild and the standalone CLI.
 
-If the app requires a hosted origin, compare the service worker approach and test its offline fallback.
+A server-rendered page that needs a new database query on each request still needs its server. For a hosted Next.js app, keep that server online and design a response for the moments when the phone can’t reach it. This [v0 and Next.js service worker example](https://blog.despia.com/v0-mobile-app-offline-nextjs-service-worker) shows how to offer a reconnect screen without caching private pages.
 
-## Local Server and SSR: it is the rendering mode, not the framework
+## Why does my Android PWA fail after I close the app?
 
-People assume Local Server means React with Vite only. It does not. The `@despia/local` plugin supports Vite, Webpack (so Create React App, Vue CLI, Angular), Rollup, Nuxt, SvelteKit, Astro, Remix, and esbuild, plus the universal CLI. What actually matters is not the framework name, it is what your build produces.
+In Despia, set **App → Settings → Offline Support** to **PWA**. Use a fresh Android build that includes the [January 2 offline startup change](https://setup.despia.com/changelog). If the first offline request fails or the worker returns a browser error, the updated runtime will **retry once**. If the retry fails too, you’ll see the offline screen.
 
-Local Server serves static files off the device. So the rule is about rendering mode:
+The retry gives an existing cache a second chance. It can’t download a missing start page while the phone is offline. Here’s how to test it.
 
-*   If your build outputs static assets to a directory (a client-rendered SPA, or a prerendered or statically exported site), the plugin scans that directory, writes the manifest, and Local Server works. This is true even for Nuxt, SvelteKit, Astro, and Remix when you build them to static output.
-    
-*   If your app renders every page on a server, per request, at runtime, there is nothing static to put on the device and no server on the phone to render it. That app cannot use Local Server.
-    
+1. Install the new build and open it online. Give your [service worker](https://setup.despia.com/native-features/service-workers) time to install, activate and cache the route configured as your start page.
+2. Check that the page is controlled. In the test WebView’s JavaScript console, run the snippet below. If the first visit has no controller yet, reload online and check again.
+3. Completely close the app. Turn off Wi-Fi and mobile data, then open it from the app icon. Test the start screen before navigating anywhere else.
+4. Repeat with an account that lands on a different route after sign-in. Check that signed-out visitors cannot see content from the previous session.
 
-A default Next.js app in full server mode is the clearest case that will not work. Prerender or statically export it, or switch to PWA. When you genuinely need runtime server rendering, PWA is the offline route that fits, because it keeps your app on its real origin and lets a service worker handle the offline shell.
+```javascript
+console.table({
+  origin: location.origin,
+  path: location.pathname,
+  workerSupported: 'serviceWorker' in navigator,
+  controlled: Boolean(navigator.serviceWorker?.controller)
+})
+```
 
-## Despia PWA offline not working: the service worker is yours
-
-Select PWA in Despia's offline settings and the offline behaviour becomes your service worker's job. A service worker is client-side code. Offline handling has to be client-side by nature: the whole point is that there is no connection to the server when it runs, so the logic that decides what to serve has to already be sitting on the device, in the browser, inside the app's own web logic.
-
-Check these two service worker issues separately.
-
-1.  **It was never set up correctly.** The worker registers but caches nothing useful, or scopes the cache wrong, so the first offline load has no shell to fall back to.
-    
-2.  **It never clears its cache when online.** The worker keeps serving an old cached version even when the device has a network. That is the failure that quietly wrecks your Despia OTA updates, covered below.
-    
-
-A service worker that looks plausible in code review can still fail both of these. The only way to know is to test it, and there is exactly one test that counts.
+If `controlled` is false after the online reload, check that your worker’s scope includes the start page. If it’s true but the app won’t restart, inspect the worker’s navigation handler. For example, caching `/home` won’t help if the first request is for `/` and your handler only looks for an exact match. A controller proves the page has a worker. It doesn’t prove the worker can serve that URL offline.
 
 ## Compare the browser and installed app
 
 Use a standalone PWA as a baseline. The installed Despia build can have different storage, service worker support and configuration. Test each environment independently.
 
-The procedure:
+1. Install or open your hosted PWA on the same phone. Let the worker take control and populate the cache in that browser.
+2. Close the PWA, disable Wi-Fi and cellular data and reopen it. Airplane mode can leave Wi-Fi enabled, so verify both connections.
+3. Compare the origin, starting path and controller status with the installed build. If the browser works but the installed app fails, verify that the app contains the PWA setting and has completed its own online visit.
 
-1.  Install your web app as a PWA on your phone. Not the Despia build. The web app, added to the home screen from the browser.
-    
-2.  Open it online. Confirm the worker has installed, controls the page and has cached the assets you need. Close the app.
-    
-3.  Turn Wi-Fi **and** cellular off. Both of them, manually.
-    
-4.  Open the PWA again.
-    
+A successful offline home screen can still lead to an unavailable detail page. Try a page you visited online and another one you never opened. Show a clear message when a route or its data is unavailable.
 
-If the page fails, check the worker scope, cached responses and whether the failing route makes a network request. A cached start screen can still lead to an unavailable detail page.
-
-One trap in the test itself: do not use airplane mode. Airplane mode can leave Wi-Fi on, so the device is still online and you are testing nothing. Turn the two radios off by hand.
-
-Repeat the same sequence in your installed Despia app. If only one environment fails, compare the origin, cached routes and service worker state before changing the code.
-
-## The OTA trap: serving stale cache breaks your updates
+## How do I keep offline pages up to date?
 
 When Despia loads a hosted app, a service worker can keep returning an old bundle after a deployment. Add a visible version label to a test build, reconnect the device and confirm that the new version eventually replaces the cached one.
 
 Choose an update strategy that revalidates the entry page and makes the new assets available together. Test a return from offline mode with a previous version installed. Check that the app does not mix an old page with missing JavaScript files.
 
-You want the worker to serve cache offline, and refresh cache online. Not one or the other.
+For account changes, check cached responses before and after signing out. A previously opened screen must never expose another customer’s data.
 
 With Local Server, inspect the deployed manifest and its `deployed_at` timestamp after a new web build. Verify which version opens after reconnecting. A manifest update cannot add a missing native SDK to an existing binary.
 
@@ -170,19 +157,14 @@ Choose Local Server when you can produce a client-side build with a complete ass
 | Protocol | HTTP | HTTPS |
 | Rendering mode | Static assets or a client-rendered build | Hosted routes with a deliberate offline response |
 | Authentication | Verify local origin and redirect support | Verify hosted origin and offline session behavior |
-| Storage headroom | Large, native file system | Browser cache limits |
+| Where files live | On the device’s file system | WebView cache storage |
 | Who owns the offline logic | Despia manifest at `/despia/local.json` | Your service worker |
 | Best fit | Locally available frontend assets | Existing service worker and cache strategy |
 
-Whichever you pick, the environment check inside your app stays the same:
-
-```javascript
-const isDespia = navigator.userAgent.toLowerCase().includes('despia')
-if (isDespia) despia('successhaptic://')
-```
+For a repeatable check, record the installed version, start path and what you see before the phone reconnects. Compare the same three details after your next deployment.
 
 ## Add offline support to your app
 
-For [Local Server](https://setup.despia.com/local-server/introduction), validate the deployed manifest. For [service workers](https://setup.despia.com/native-features/service-workers), inspect the cached routes. Repeat the offline launch on an installed [Despia build](https://despia.com/) after a deployment.
+For [Local Server](https://setup.despia.com/local-server/introduction), validate the deployed manifest. For [service workers](https://setup.despia.com/native-features/service-workers), inspect the cached routes. Repeat the offline launch on an installed [Despia build](https://despia.com/?utm_source=despia_blog&utm_medium=referral&utm_campaign=despia-offline-not-working-local-server-vs-pwa&utm_content=home_1) after a deployment.
 
-[Read the full docs at setup.despia.com](https://setup.despia.com)
+[Open your project in Despia Studio](https://v3.despia.com/auth?utm_source=despia_blog&utm_medium=referral&utm_campaign=despia-offline-not-working-local-server-vs-pwa&utm_content=studio_1) and check which offline mode is in your installed build.
